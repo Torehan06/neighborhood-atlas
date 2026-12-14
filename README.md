@@ -54,7 +54,13 @@ A mahalle uses OSM floors when at least 30 of its buildings carry `building:leve
 | **Total** | **497** | **50** | **185,775** | **6,152** | **3%** |
 <!-- coverage:end -->
 
-Known gaps: Çankaya/Namık Kemal has no population record. Altındağ/Gicik has no election match. Yenimahalle's Cumhuriyet and Çakırlar are on the official list but have no polygon in the ABB layer.
+Known gaps. Each was checked against all the sources (ABB, TÜİK, YSK and OSM); none of these values exists in them, so the atlas leaves them blank rather than guessing:
+
+- **Çankaya/Namık Kemal**: no TÜİK 2023 population. In the YSK data it appears only in 2014 (383 voters), so it has no population, density, elections or rent.
+- **Altındağ/Gicik**: 366 residents in TÜİK, but no YSK ballot-box data in any year, so no elections or voter counts.
+- **Yenimahalle/Cumhuriyet and Çakırlar**: on the official mahalle list and in OSM, but they have no ABB polygon, TÜİK record or YSK data. They look newly split from Yeni Batı, which still holds their area, residents and voters.
+- **Mahalle created after 2014** (Etimesgut's Atayurt, Turkuaz, Orhun, Devlet and Yeni Bağlıca; Mamak's Zirvekent; Yenimahalle's Ata and İvedikköy) have no voter counts from before they existed, so there is no 2014→24 voter growth.
+- **Blank by design**: the 7 organised industrial zones (OSB) have no residents. Rent and sale prices are only shown where more than 200 people live and the area isn't industrial (37 mahalle are blank). The under-18 share is only shown above 2,000 residents. 12 mahalle with no hand-written row use their district's default estimate and have no one-line description.
 
 ## Licences
 

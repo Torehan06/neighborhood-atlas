@@ -167,7 +167,8 @@ for r in base:
     growth = (v24 / v14 - 1) if (v14 and v24 and v14 > 50) else None
 
     e = est.get((r["district"], r["key"]))
-    rural = (pop < 1500 and dens < 150) or (pop < 3000 and dens < 60)
+    # unknown population (industrial zones, Namık Kemal) says nothing about being rural: don't read it as 0
+    rural = r["pop2023"] is not None and ((pop < 1500 and dens < 150) or (pop < 3000 and dens < 60))
     if e is None:
         if r["osb"]:
             e = dict(fl=2, fmax=4, biz=2, era="I", renew=0, ses=2, tags={"blue": 1}, vibe="Organised industrial zone (no residents)", conf="h", src="rule")
