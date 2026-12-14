@@ -197,7 +197,7 @@ const LOCALY={'2009':'2009','2014':'2014','2019':'2019','2024':'2024'};
 const KURD={'2014cb':'2014 presidential: Demirtaş','2015Haziran':'June 2015: HDP','2015Kasim':'Nov 2015: HDP','2018':'2018: HDP','2023':'2023: Yeşil Sol (YSP)'};
 const TURN={'2019yerel':'2019 local','2023':'2023 general','2023cb2tur':'2023 runoff','2024yerel':'2024 local'};
 const WINS={'2024yerel':'2024 district mayor','2019yerel':'2019 district mayor','2014yerel':'2014 district mayor','2023':'2023 general','2018':'2018 general','2015Kasim':'Nov 2015 general','2015Haziran':'June 2015 general','2011':'2011 general'};
-const per1k=(f,n)=>f.pop2023>=1000?1000*n/f.pop2023:null;
+const per1k=(f,n)=>n!=null&&f.pop2023>=1000?1000*n/f.pop2023:null;
 const pct=v=>Math.round(v)+'%';
 const LAYERS=[
  {grp:'People',id:'density',label:'Population density',tag:'measured',v:f=>f.pop2023?f.density:null,fmt:v=>nf(v)+'/km²'},
@@ -253,7 +253,7 @@ const ARCHC=['#8d6cab','#e4002b','#6b4226','#008080','#9bc53d','#74a892','#b5a46
 
 // ------------------------------------------------ loading
 async function load(){
-  const r=await fetch('atlas.json');const rd=r.body.getReader();let n=0,parts=[];
+  const r=await fetch('atlas.json',{cache:'no-cache'});const rd=r.body.getReader();let n=0,parts=[];
   for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;$('#load').textContent='Loading atlas… '+(n/1048576).toFixed(1)+' MB'}
   const blob=new Blob(parts);return JSON.parse(await blob.text());
 }
@@ -268,7 +268,8 @@ function computeBreaks(){
   const vals=F.map(f=>L.v(f.p,cur.sub)).filter(v=>v!=null&&isFinite(v));
   if(L.div){cur.breaks=null;cur.lo=L.div[0];cur.hi=L.div[2];return}
   if(L.pol||L.polE){cur.breaks=null;return}
-  cur.breaks=L.steps||quant(vals);
+  const pos=vals.filter(v=>v>0);
+  cur.breaks=L.steps||(pos.length&&pos.length<vals.length*0.6?[0,...quant(pos,6)]:quant(vals));
 }
 function colorOf(p){
   const L=current();
@@ -311,7 +312,7 @@ function sky(p){
 function chipsFor(lines){return lines.map(id=>{const L=D.rail.find(r=>r.id===id);return `<span class="chip" style="background:${L?.color||'#555'}">${esc(id==='B'?'Başkentray':id==='T'?'Cable car':id)}</span>`}).join(' ')}
 const CONF={h:'high confidence',m:'medium confidence',l:'low confidence'};
 let EL=null,elP=null;
-function loadEl(){return elP||(elP=fetch('elections.json').then(r=>r.json()).then(j=>EL=j))}
+function loadEl(){return elP||(elP=fetch('elections.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>EL=j))}
 const EDATE={'2009yerel':2009.24,'2010referandum':2010.7,'2011':2011.45,'2014yerel':2014.25,'2014cb':2014.6,'2015Haziran':2015.43,'2015Kasim':2015.84,'2017referandum':2017.29,'2018':2018.48,'2018cb':2018.48,'2019yerel':2019.24,'2023':2023.37,'2023cb1tur':2023.37,'2023cb2tur':2023.4,'2024yerel':2024.25};
 function lineChart(series,{h=170,ymax=100,ylab=v=>v+'%',xs=[2009,2011,2015,2019,2023]}={}){
   const W=380,L=30,R=8,T=8,B=20,x=t=>L+(t-2009)/(2024.5-2009)*(W-L-R),y=v=>T+(1-v/ymax)*(h-T-B);
@@ -360,7 +361,7 @@ function urbanBlock(p){const u=p.urban,a=p.access;
    <div><b>${u.green_pc==null?'–':nf(u.green_pc)+' m²'}</b><span>public green space per resident</span></div></div>`;
   if(u.osm_done<70)h+=`<p class="small mute">OSM has only ${u.osm_done}% of the buildings ABB counts here, so footprint figures are left blank and amenity counts are likely low.</p>`;
   if(p.pop2023>0&&a.ess800!=null)h+=`<h3>Everyday essentials within 800 m <span class="est">share of residents</span></h3>${bars(Object.entries(ESS).map(([k,n])=>[n,a[k],a[k]+'%']),100,1)}`;
-  const rows=Object.entries(POI_G).filter(([k])=>k!=='cafe').map(([k,n])=>[n,u.poi[k],nf(u.poi[k])+(p.pop2023>=1000?` · ${(1000*u.poi[k]/p.pop2023).toFixed(1)}/1k`:'')]);
+  const rows=Object.entries(POI_G).filter(([k])=>k!=='cafe').map(([k,n])=>[n,u.poi[k]??0,nf(u.poi[k])+(u.poi[k]!=null&&p.pop2023>=1000?` · ${(1000*u.poi[k]/p.pop2023).toFixed(1)}/1k`:'')]);
   h+=`<h3>Amenities <span class="est">OSM + Overture · ${nf(u.poi_total)} points${u.poi_div!=null?' · mix '+u.poi_div.toFixed(2):''}</span></h3>${bars(rows,Math.max(1,...rows.map(r=>r[1])),0,'w')}<p class="small mute" style="margin:6px 0 0">Each count is the higher of OpenStreetMap and Overture Maps (business listings from Meta, Microsoft, Foursquare and others). Neither is complete, so read them as a minimum: places just across a mahalle border count for the neighbour.</p>`;
   return h}
 function profile(p){
