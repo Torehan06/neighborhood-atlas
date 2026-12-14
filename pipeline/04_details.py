@@ -156,6 +156,10 @@ GROUPS = {
     "health":   lambda k, v: (k == "amenity" and v in ("hospital", "clinic", "doctors", "dentist")) or (k == "healthcare" and v != "pharmacy"),
     "worship":  lambda k, v: k == "amenity" and v == "place_of_worship",
     "culture":  lambda k, v: (k == "amenity" and v in ("library", "theatre", "cinema", "arts_centre", "community_centre")) or (k == "tourism" and v in ("museum", "gallery")),
+    "library":  lambda k, v: k == "amenity" and v == "library",
+    "cinema":   lambda k, v: k == "amenity" and v == "cinema",
+    "theatre":  lambda k, v: k == "amenity" and v == "theatre",
+    "museum":   lambda k, v: k == "tourism" and v == "museum",
     "bank":     lambda k, v: k == "amenity" and v in ("bank", "atm"),
     "sport":    lambda k, v: k == "leisure" and v in ("sports_centre", "fitness_centre", "pitch", "swimming_pool", "stadium", "sports_hall"),
 }

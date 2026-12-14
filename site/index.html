@@ -189,7 +189,7 @@ const mixv=(p,k)=>k in MIX2?(p.mix2?.[k]??null):p.mix[k];
 const MIX={students:'Students',young_pros:'Young pros 25–35',white_collar:'White collar',families_kids:'Families with kids',large_families:'Large families',retirees:'Retirees',affluent:'Affluent',hs_or_less:'High school or less',blue_collar:'Blue collar',migrants:'Migrants / refugees',state_military:'State / military housing',villagers:'Villagers'};
 let D,F=[],A={},byId={},sel=null,lay,railL,distL,map,matchScore={};
 
-const POI_G={food:'Restaurants, cafés & bars',cafe:'Cafés',grocery:'Grocers, bakeries, markets',shops:'All shops',pharmacy:'Pharmacies',school:'Schools & kindergartens',health:'Clinics, doctors, hospitals',worship:'Places of worship',culture:'Libraries, cinemas, theatres, museums',bank:'Banks & ATMs',sport:'Sports facilities'};
+const POI_G={food:'Restaurants, cafés & bars',cafe:'Cafés',grocery:'Grocers, bakeries, markets',shops:'All shops',pharmacy:'Pharmacies',school:'Schools & kindergartens',health:'Clinics, doctors, hospitals',worship:'Places of worship',library:'Libraries',cinema:'Cinemas',theatre:'Theatres',museum:'Museums',bank:'Banks & ATMs',sport:'Sports facilities'};
 const ESS={ess800:'All five essentials',grocery800:'Grocer or bakery',pharmacy800:'Pharmacy',school800:'School',park800:'Park (≥ 0.1 ha)',transit800:'Bus stop or station'};
 const ERD={'2010referandum':'2010 referendum: Yes','2014cb':'2014 presidential: Erdoğan','2017referandum':'2017 referendum: Yes','2018cb':'2018 presidential: Erdoğan','2023cb1tur':'2023 round 1: Erdoğan','2023cb2tur':'2023 runoff: Erdoğan'};
 const LOCALY={'2009':'2009','2014':'2014','2019':'2019','2024':'2024'};
@@ -360,7 +360,7 @@ function urbanBlock(p){const u=p.urban,a=p.access;
   if(u.osm_done<70)h+=`<p class="small mute">OSM has only ${u.osm_done}% of the buildings ABB counts here, so footprint figures are left blank and amenity counts are likely low.</p>`;
   if(p.pop2023>0&&a.ess800!=null)h+=`<h3>Everyday essentials within 800 m <span class="est">share of residents</span></h3>${bars(Object.entries(ESS).map(([k,n])=>[n,a[k],a[k]+'%']),100,1)}`;
   const rows=Object.entries(POI_G).filter(([k])=>k!=='cafe').map(([k,n])=>[n,u.poi[k],nf(u.poi[k])+(p.pop2023>=1000?` · ${(1000*u.poi[k]/p.pop2023).toFixed(1)}/1k`:'')]);
-  h+=`<h3>Amenities mapped in OSM <span class="est">${nf(u.poi_total)} points${u.poi_div!=null?' · mix '+u.poi_div.toFixed(2):''}</span></h3>${bars(rows,Math.max(1,...rows.map(r=>r[1])),0,'w')}`;
+  h+=`<h3>Amenities mapped in OSM <span class="est">${nf(u.poi_total)} points${u.poi_div!=null?' · mix '+u.poi_div.toFixed(2):''}</span></h3>${bars(rows,Math.max(1,...rows.map(r=>r[1])),0,'w')}<p class="small mute" style="margin:6px 0 0">These are only the places OpenStreetMap volunteers have mapped. Pharmacies and schools are fairly complete; restaurants, cafés, shops, banks and ATMs are far undercounted almost everywhere (about 2,500 food places mapped across the nine districts). Read them as a minimum.</p>`;
   return h}
 function profile(p){
   const arch=D.archetypes.map(a=>[a.name,p.arch[a.id]]).sort((a,b)=>b[1]-a[1]);
