@@ -15,7 +15,7 @@ python3 osm_rail.py                # data/osm/ snapshot → data/rail.json (stat
 python3 osm_levels.py              # data/osm/ snapshot → per-mahalle building:levels, README coverage table
 python3 02_features.py             # rail access, commute model, estimates, archetype scores
 python3 03_build.py                # → site/atlas.json
-python3 check_stations.py          # every station inside the right mahalle (vs OSM admin boundaries)
+python3 check_stations.py          # every station inside an official mahalle polygon; OSM disagreements listed
 ```
 
 The OSM inputs are a committed snapshot in `data/osm/`, so builds never hit Overpass. To refresh it, run `python3 fetch_osm.py` (needs Overpass access), or let `.github/workflows/refresh-osm.yml` do it: it runs every Monday (or on demand), rebuilds, runs the station check, and commits and redeploys only if everything passes.
