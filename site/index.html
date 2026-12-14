@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ankara mahalle atlas</title>
+<meta name="claude:search" content="An interactive atlas of Ankara's neighbourhoods (mahalle) across nine central districts. Pick a layer such as density, rail access, building heights, building era, residents, rent or archetype scores, tap a neighbourhood for its full profile, rank neighbourhoods against your own priorities, or compare two side by side. A choropleth city map with metro lines, like a census atlas or neighbourhood explorer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0f13);--ink:light-dark(#0b0b10,#ecebe6);--mute:light-dark(#5d5f68,#a2a3ab);--line:light-dark(#e4e2dc,#2a2c33);--soft:light-dark(#f5f3ee,#17191f);--acc:#e4002b;--map:light-dark(#efece4,#15171c);--hd:"Space Grotesk",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--hd);font-weight:700;line-height:1.08;margin:0}
+button,select,input{font:inherit;color:inherit}
+select,input[type=search],input[type=number]{font-size:16px;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 12px}
+button{min-height:40px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:0 14px;cursor:pointer}
+button[aria-pressed=true],button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.mute{color:var(--mute)}.small{font-size:13px}
+.est{font-size:11px;font-weight:600;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--mute);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:end;justify-content:space-between;padding:14px 16px 12px;border-bottom:1px solid var(--line)}
+header h1{font-size:clamp(26px,4vw,40px)}
+header p{margin:4px 0 0;color:var(--mute)}
+#q{width:min(320px,100%)}
+</style>
+<header>
+  <div>
+    <h1>Ankara, mahalle by mahalle</h1>
+    <p id="sub">497 neighbourhoods in Çankaya, Altındağ, Keçiören, Mamak, Yenimahalle, Etimesgut, Sincan, Pursaklar and Gölbaşı</p>
+  </div>
+  <input id="q" type="search" list="names" placeholder="Find a mahalle…" aria-label="Find a mahalle">
+  <datalist id="names"></datalist>
+</header>
+
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 420px;height:calc(100dvh - 92px);min-height:560px}
+#mapbox{position:relative;background:var(--map)}
+#map{position:absolute;inset:0;background:var(--map)}
+.ctl{position:absolute;z-index:500;left:12px;top:12px;right:60px;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}
+.ctl>*{pointer-events:auto;box-shadow:0 1px 4px #0002}
+.ctl select{max-width:100%}
+#legend{position:absolute;z-index:500;left:12px;bottom:28px;background:var(--bg);border-radius:12px;padding:10px 12px;max-width:min(330px,calc(100% - 24px));box-shadow:0 1px 6px #0003;font-size:13px}
+#legend b{display:block;font-family:var(--hd);font-size:14px;margin-bottom:6px}
+.ramp{display:flex;height:12px;border-radius:3px;overflow:hidden}.ramp i{flex:1}
+.rlab{display:flex;justify-content:space-between;color:var(--mute);margin-top:3px;gap:6px}
+.cats{display:flex;flex-wrap:wrap;gap:4px 10px}.cats span{display:inline-flex;gap:5px;align-items:center}.cats i{width:11px;height:11px;border-radius:2px;display:inline-block}
+.tog{position:absolute;z-index:500;right:10px;top:92px;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.leaflet-control-attribution{font-size:10px!important}
+.tog label{background:var(--bg);border-radius:999px;padding:6px 12px;box-shadow:0 1px 4px #0002;font-size:13px;display:flex;gap:6px;align-items:center;min-height:36px}
+#load{position:absolute;inset:0;display:grid;place-items:center;z-index:600;font-family:var(--hd);font-size:18px;color:var(--mute)}
+.leaflet-container{background:var(--map);font:inherit}
+.dlab{font-family:var(--hd);font-weight:700;font-size:13px;color:var(--ink);text-shadow:0 0 3px var(--bg),0 0 3px var(--bg);white-space:nowrap;pointer-events:none}
+.leaflet-tooltip{font:13px Inter,sans-serif}
+@media(max-width:900px){.wrap{grid-template-columns:1fr;height:auto}#mapbox{height:66vh;min-height:440px}#legend{bottom:22px;font-size:12px;padding:8px 10px}}
+</style>
+<div class="wrap">
+  <div id="mapbox">
+    <div id="map" role="img" aria-label="Choropleth map of Ankara neighbourhoods"></div>
+    <div id="load">Loading atlas…</div>
+    <div class="ctl">
+      <select id="layer" aria-label="Map layer"></select>
+      <select id="sublayer" aria-label="Layer option" hidden></select>
+    </div>
+    <div id="legend"></div>
+    <div class="tog">
+      <label><input type="checkbox" id="trail" checked> Rail</label>
+      <label><input type="checkbox" id="tdist" checked> Districts</label>
+    </div>
+  </div>
+
+<style>
+aside{border-left:1px solid var(--line);overflow-y:auto;display:flex;flex-direction:column}
+.tabs{flex:none;display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:0;background:var(--bg);z-index:2}
+.tabs button{flex:none}
+.pane{padding:16px}
+.pane h2{font-size:28px}
+.pane h3{font-size:16px;margin:22px 0 8px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.kpis div{background:var(--soft);border-radius:10px;padding:8px 10px}
+.kpis b{display:block;font-family:var(--hd);font-size:22px;line-height:1.1}
+.kpis span{font-size:12px;color:var(--mute)}
+.bars{display:grid;gap:5px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.4em;gap:8px;align-items:center;font-size:13px}
+.bar .t{height:10px;background:var(--soft);border-radius:5px;overflow:hidden}.bar .t i{display:block;height:100%;border-radius:5px;background:var(--ink)}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.bar.hi .t i{background:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;color:#fff}
+.vibe{font-size:17px;margin:8px 0 0}
+.sky{width:100%;height:120px;display:block}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lst{list-style:none;margin:0;padding:0}.lst li{border-bottom:1px solid var(--line)}
+.lst button{all:unset;cursor:pointer;display:grid;grid-template-columns:1.6em minmax(0,1fr) auto;gap:8px;width:100%;padding:9px 2px;box-sizing:border-box}
+.lst button:focus-visible{outline:3px solid var(--acc)}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) 120px 1.4em;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.sl input{accent-color:var(--acc);height:32px}
+table.cmp{width:100%;border-collapse:collapse;font-size:13px}
+table.cmp td,table.cmp th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+table.cmp td:first-child,table.cmp th:first-child{text-align:left;color:var(--mute)}
+.win{font-weight:700;color:var(--acc)}
+.about p,.about li{font-size:14px}
+</style>
+  <aside>
+    <nav class="tabs" role="tablist">
+      <button data-tab="profile" class="on">Profile</button>
+      <button data-tab="match">Match me</button>
+      <button data-tab="compare">Compare</button>
+      <button data-tab="arch">Archetypes</button>
+      <button data-tab="about">Data & honesty</button>
+    </nav>
+    <section class="pane" id="profile"><h2>Tap a mahalle</h2><p class="mute">Every neighbourhood has a full profile: population, density, rail and commute times, building heights and era, who lives there, rents, elections, and a 0–100 score on 16 urban archetypes.</p></section>
+    <section class="pane" id="match" hidden></section>
+    <section class="pane" id="compare" hidden></section>
+    <section class="pane" id="arch" hidden></section>
+    <section class="pane about" id="about" hidden>
+      <h2>What's measured and what's guessed</h2>
+      <p>Each layer is tagged <span class="est">measured</span>, <span class="est">model</span> or <span class="est">estimate</span>.</p>
+      <h3>Measured</h3>
+      <ul>
+        <li><b>Boundaries</b>: Ankara Büyükşehir Belediyesi, Şeffaf Ankara MAKS mahalle layer (CC BY 4.0), via ttezer/turkiye-harita-verisi. 497 polygons including 8 OSBs; Çankaya's Namık Kemal has no population record.</li>
+        <li><b>Population</b>: TÜİK ADNKS, 31 Dec 2023, by mahalle (via furkanipek/turkiye-veritabani). Density is gross: forests, campuses and fields count as area.</li>
+        <li><b>Voters and elections</b>: YSK ballot-box data aggregated to mahalle by hamikumbasar/turkiye-secim-haritasi (CC BY-SA 4.0). 2024 is the <i>district</i> mayoral race. Registered voters 2014→2024 stand in for "then vs now", because mahalle population history isn't in the bundle.</li>
+        <li><b>Under-18 share</b> = 1 − (2023 voters ÷ population). A proxy: foreign residents, prisoners, conscripts and dorm students who vote back home all push it up.</li>
+      </ul>
+      <h3>Model</h3>
+      <ul>
+        <li><b>Rail</b>: station positions entered by hand (±300 m) and lines drawn station to station, not along the real track. Walk distance is the median over points spread evenly across the polygon, × 1.25 for street detours.</li>
+        <li><b>Commute</b>: walk (80 m/min) or a feeder bus beyond ~1.2 km, plus half a headway, plus ride time at average line speed, plus 4 min per transfer. Car-free, off-peak, no traffic. Buses that go straight to the destination aren't modelled, except as a rough direct-bus fallback.</li>
+        <li><b>Rent and sale per m²</b>: district averages (Emlakjet/Evdeğer, mid-2026, nudged forward to late 2026) spread across mahalle by my wealth estimate and building age. Use it for ranking, not budgeting.</li>
+      </ul>
+      <h3>Estimate (written by Claude)</h3>
+      <ul>
+        <li><b>Floors, building era, renewal, wealth (1–5), resident mix and the one-line vibe</b> were written by hand for about 380 mahalle. Former villages got a rural default. Each row carries a confidence level (shown in the profile). Well-known places such as Kavaklıdere, Çukurambar, Eryaman and Tuzluçayır are solid. Many interchangeable Dikmen, Keçiören and Sincan blocks are educated guesses.</li>
+        <li><b>Resident mix</b> blends those hand tags (60%) with the measured under-18 and adult shares (40%).</li>
+        <li><b>Archetype scores</b> are formulas over all of the above, scaled so the 99th percentile = 100. They're relative: 100 means "among the most X in this set".</li>
+      </ul>
+      <p class="mute small">Built 14 Dec 2026. The pipeline that rebuilds every number ships alongside this page.</p>
+    </section>
+  </aside>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=n=>n==null?'–':Math.round(n).toLocaleString('en-US');
+const clip=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const SEQ=['#fbf3d5','#f6d98f','#f2b14f','#e4802f','#cc4f25','#a12b1f','#5e1717'];
+const DIV=['#7f4f24','#b08055','#ddc4a5','#f3efe6','#a8d5a2','#4fa765','#1c6b3a'];
+const POL=['#f2a900','#f6c75a','#f9e3b0','#f5f1ea','#f2b0ab','#e2605a','#c0161f'];
+const PARTY={'CHP':'#d7191c','AK Parti':'#f2a900','YENİDEN REFAH':'#1b8a3c','MHP':'#a3262a','İYİ Parti':'#3aa6d8','DEM PARTİ':'#7b3fa0','ZP':'#1f3f8f','BBP':'#5b2c83','Bağımsız':'#8a8a8a','Diğer':'#bbbbbb'};
+const ERA_C={R:'#b5a46a',G:'#c7522a',O:'#6b4226',A:'#e5c185',K:'#74a892',T:'#3d5a80',S:'#008080',V:'#9bc53d',U:'#e63946',I:'#555',C:'#8d6cab'};
+const MIX={students:'Students',young_pros:'Young pros 25–35',white_collar:'White collar',families_kids:'Families with kids',large_families:'Large families',retirees:'Retirees',affluent:'Affluent',hs_or_less:'High school or less',blue_collar:'Blue collar',migrants:'Migrants / refugees',state_military:'State / military housing',villagers:'Villagers'};
+let D,F=[],A={},byId={},sel=null,lay,railL,distL,map,matchScore={};
+
+const LAYERS=[
+ {id:'density',label:'Population density',tag:'measured',v:f=>f.pop2023?f.density:null,fmt:v=>nf(v)+'/km²'},
+ {id:'pop',label:'Population (2023)',tag:'measured',v:f=>f.pop2023,fmt:nf},
+ {id:'growth',label:'Then vs now: voter growth 2014→24',tag:'measured',v:f=>f.growth_14_24,fmt:v=>(v>0?'+':'')+v+'%',div:[-40,0,150]},
+ {id:'kids',label:'Under-18 share (proxy)',tag:'measured',v:f=>f.adult_share==null||f.adult_share<45||f.pop2023<2000?null:100-f.adult_share,fmt:v=>Math.round(v)+'%'},
+ {id:'rail',label:'Area within 800 m of rail',tag:'model',v:f=>f.pop2023||f.rail.share800?f.rail.share800:null,fmt:v=>v+'%'},
+ {id:'walk',label:'Walk to nearest station',tag:'model',v:f=>f.rail.median_m,fmt:v=>v>=1000?(v/1000).toFixed(1)+' km':v+' m'},
+ {id:'commute',label:'Commute time, no car',tag:'model',sub:()=>Object.entries(D.dests),v:(f,s)=>f.commute[s],fmt:v=>v+' min'},
+ {id:'fl',label:'Typical floors (homes)',tag:'estimate',v:f=>f.floors.typ,fmt:v=>v+' fl',steps:[2,4,6,8,10,13,99]},
+ {id:'fmax',label:'Tallest common buildings',tag:'estimate',v:f=>f.floors.max,fmt:v=>v+' fl',steps:[4,8,12,16,20,30,99]},
+ {id:'biz',label:'Typical commercial floors',tag:'estimate',v:f=>f.floors.biz,fmt:v=>v+' fl',steps:[1,2,3,5,7,12,99]},
+ {id:'era',label:'Dominant building era',tag:'estimate',cat:f=>f.era.split('/')[0],cats:()=>Object.entries(D.eras).map(([k,n])=>[k,n,ERA_C[k]])},
+ {id:'renew',label:'Urban renewal intensity',tag:'estimate',cat:f=>String(f.renewal),cats:()=>[['0','None','#e9e4d8'],['1','Some','#f2b14f'],['2','Major','#c7161f']]},
+ {id:'ses',label:'Wealth level (1–5)',tag:'estimate',v:f=>f.pop2023>200?f.ses:null,fmt:v=>v.toFixed(1),steps:[1.5,2,2.5,3,3.5,4,5]},
+ {id:'rent',label:'Rent per m² (late 2026)',tag:'model',v:f=>f.rent_m2,fmt:v=>'₺'+nf(v)},
+ {id:'sale',label:'Sale price per m²',tag:'model',v:f=>f.sale_m2,fmt:v=>'₺'+nf(v)},
+ {id:'mix',label:'Who lives here',tag:'estimate',sub:()=>Object.entries(MIX),v:(f,s)=>f.pop2023>200?f.mix[s]:null,fmt:v=>v+'/100',steps:[5,15,30,45,60,75,101]},
+ {id:'arch',label:'Archetype score',tag:'estimate',sub:()=>D.archetypes.map(a=>[a.id,a.name]),v:(f,s)=>f.arch[s],fmt:v=>v+'/100',steps:[10,25,40,55,70,85,101]},
+ {id:'top',label:'Strongest archetype',tag:'estimate',cat:f=>f.top_arch[0],cats:()=>D.archetypes.map((a,i)=>[a.id,a.name,ARCHC[i]])},
+ {id:'el24',label:'2024 district mayor: winner',tag:'measured',cat:f=>f.el2024?.winner??null,cats:()=>Object.entries(PARTY).filter(([k])=>k!=='Diğer').map(([k,c])=>[k,k,c])},
+ {id:'cb23',label:'2023 runoff: Kılıçdaroğlu share',tag:'measured',v:f=>f.cb2023_r2?.shares?.['Kemal Kılıçdaroğlu']??null,fmt:v=>v.toFixed(0)+'%',pol:true},
+ {id:'match',label:'My match score',tag:'model',v:f=>matchScore[f.id]??null,fmt:v=>Math.round(v)+'/100',steps:[20,35,50,60,70,80,101]},
+];
+const ARCHC=['#8d6cab','#e4002b','#6b4226','#008080','#9bc53d','#74a892','#b5a46a','#c7522a','#ff7b00','#3d5a80','#e5c185','#f2a900','#0b0b10','#a8c686','#777','#00a6d6'];
+
+// ------------------------------------------------ loading
+async function load(){
+  const r=await fetch('atlas.json');const rd=r.body.getReader();let n=0,parts=[];
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;$('#load').textContent='Loading atlas… '+(n/1048576).toFixed(1)+' MB'}
+  const blob=new Blob(parts);return JSON.parse(await blob.text());
+}
+
+function quant(vals,k=7){const s=vals.slice().sort((a,b)=>a-b);const br=[];for(let i=1;i<=k;i++)br.push(s[Math.min(s.length-1,Math.floor(i*s.length/k)-1)]);return br}
+
+let cur={id:'density',sub:null,breaks:null};
+function current(){return LAYERS.find(l=>l.id===cur.id)}
+function computeBreaks(){
+  const L=current();
+  if(L.cat){cur.breaks=null;return}
+  const vals=F.map(f=>L.v(f.p,cur.sub)).filter(v=>v!=null&&isFinite(v));
+  if(L.div){cur.breaks=null;cur.lo=L.div[0];cur.hi=L.div[2];return}
+  if(L.pol){cur.breaks=null;return}
+  cur.breaks=L.steps||quant(vals);
+}
+function colorOf(p){
+  const L=current();
+  if(L.cat){const k=L.cat(p);if(k==null)return null;const c=L.cats().find(x=>x[0]===k);return c?c[2]:'#bbb'}
+  const v=L.v(p,cur.sub);if(v==null||!isFinite(v))return null;
+  if(L.div){const t=v<0?3-3*clip(v/cur.lo):3+3*clip(v/cur.hi);return DIV[Math.round(t)]}
+  if(L.pol){return POL[Math.round(clip((v-20)/60)*6)]}
+  const b=cur.breaks;if(!b)return null;for(let i=0;i<b.length;i++)if(v<=b[i])return SEQ[i];return SEQ[6];
+}
+function style(feat){
+  const c=colorOf(feat.properties);const on=sel&&feat.properties.id===sel;
+  return {fillColor:c||'transparent',fillOpacity:c?0.86:0,color:on?'#e4002b':'rgba(60,50,40,.35)',weight:on?3:0.5,dashArray:c?null:'2 3'};
+}
+function legend(){
+  const L=current();let h=`<b>${esc(L.label)}${cur.sub?': '+esc(subName()):''} <span class="est">${L.tag}</span></b>`;
+  if(L.cat){const used=new Set(F.map(f=>L.cat(f.p)));h+='<div class="cats">'+L.cats().filter(c=>used.has(c[0])).map(c=>`<span><i style="background:${c[2]}"></i>${esc(c[1])}</span>`).join('')+'</div>'}
+  else if(L.div){h+=`<div class="ramp">${DIV.map(c=>`<i style="background:${c}"></i>`).join('')}</div><div class="rlab"><span>shrank ${cur.lo}%</span><span>0</span><span>grew +${cur.hi}%+</span></div>`}
+  else if(L.pol){h+=`<div class="ramp">${POL.map(c=>`<i style="background:${c}"></i>`).join('')}</div><div class="rlab"><span>Erdoğan 80%</span><span>50/50</span><span>Kılıçdaroğlu 80%</span></div>`}
+  else{const b=cur.breaks;const f0=L.fmt;h+=`<div class="ramp">${SEQ.map(c=>`<i style="background:${c}"></i>`).join('')}</div><div class="rlab"><span>low</span><span>≤${esc(f0(b[2]))}</span><span>≤${esc(f0(b[4]))}</span><span>high</span></div>`}
+  h+='<div class="rlab"><span>Dashed outline = no data / not applicable</span></div>';
+  $('#legend').innerHTML=h;
+}
+function subName(){const L=current();if(!L.sub)return '';const s=L.sub().find(x=>x[0]===cur.sub);return s?s[1]:''}
+function setLayer(id,sub){
+  cur.id=id;const L=current();$('#layer').value=id;
+  const ss=$('#sublayer');
+  if(L.sub){const opts=L.sub();ss.hidden=false;ss.innerHTML=opts.map(([k,n])=>`<option value="${esc(k)}">${esc(n)}</option>`).join('');cur.sub=sub&&opts.some(o=>o[0]===sub)?sub:opts[0][0];ss.value=cur.sub}
+  else{ss.hidden=true;cur.sub=null}
+  computeBreaks();lay.setStyle(style);legend();
+}
+
+// ------------------------------------------------ profile
+function bars(rows,max=100,hiN=0){return '<div class="bars">'+rows.map(([l,v,txt],i)=>`<div class="bar${i<hiN?' hi':''}"><span>${esc(l)}</span><span class="t"><i style="width:${clip((v??0)/max)*100}%"></i></span><em>${esc(txt??nf(v))}</em></div>`).join('')+'</div>'}
+function sky(p){
+  const W=380,H=120,fl=[['Homes',p.floors.typ],['Tallest',p.floors.max],['Shops/offices',p.floors.biz]];const m=Math.max(20,...fl.map(x=>x[1]));
+  return `<svg class="sky" viewBox="0 0 ${W} ${H}" aria-label="Building heights">${fl.map(([n,v],i)=>{const h=Math.max(4,(H-30)*v/m),x=20+i*125,w=90;let win='';for(let k=1;k<Math.min(v,40);k++){const y=H-18-k*(H-30)/m;win+=`<line x1="${x+8}" x2="${x+w-8}" y1="${y}" y2="${y}" stroke="var(--bg)" stroke-width="1" opacity=".5"/>`}return `<rect x="${x}" y="${H-18-h}" width="${w}" height="${h}" fill="${i==1?'var(--acc)':'var(--ink)'}" rx="2"/>${win}<text x="${x+w/2}" y="${H-18-h-5}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">${v} fl</text><text x="${x+w/2}" y="${H-3}" text-anchor="middle" font-size="12" fill="var(--mute)">${n}</text>`}).join('')}</svg>`;
+}
+function chipsFor(lines){return lines.map(id=>{const L=D.rail.find(r=>r.id===id);return `<span class="chip" style="background:${L?.color||'#555'}">${esc(id==='B'?'Başkentray':id==='T'?'Cable car':id)}</span>`}).join(' ')}
+const CONF={h:'high confidence',m:'medium confidence',l:'low confidence'};
+function profile(p){
+  const arch=D.archetypes.map(a=>[a.name,p.arch[a.id]]).sort((a,b)=>b[1]-a[1]);
+  const mix=Object.entries(MIX).map(([k,n])=>[n,p.mix[k]]).sort((a,b)=>b[1]-a[1]);
+  const v=p.voters,vmax=Math.max(...Object.values(v).filter(Boolean),1);
+  const el=p.el2024,cb=p.cb2023_r2;
+  const kids=p.adult_share!=null&&p.adult_share>=45&&p.pop2023>=2000?100-p.adult_share:null;
+  let h=`<p class="mute small">${esc(p.district)}</p><h2>${esc(p.name)}</h2>${p.vibe?`<p class="vibe">${esc(p.vibe)}</p>`:''}
+  <div class="row small" style="margin-top:8px"><span class="est">${esc(p.era_main)}</span><span class="est">estimates: ${CONF[p.conf]||'–'}</span>${p.institutional?'<span class="est">institutional population</span>':''}</div>
+  <div class="kpis">
+   <div><b>${nf(p.pop2023)}</b><span>people (2023)</span></div>
+   <div><b>${nf(p.density)}</b><span>per km² · ${p.area_km2.toFixed(2)} km²</span></div>
+   <div><b>${p.growth_14_24==null?'–':(p.growth_14_24>0?'+':'')+p.growth_14_24+'%'}</b><span>voters 2014→2024</span></div>
+   <div><b>${kids==null?'–':Math.round(kids)+'%'}</b><span>under 18 (proxy)</span></div>
+  </div>
+  <h3>Building heights <span class="est">estimate</span></h3>${sky(p)}
+  <p class="small mute">${esc(D.eras[p.era.split('/')[0]])}${p.era.includes('/')?' with '+esc(D.eras[p.era.split('/')[1]]).toLowerCase():''}. Urban renewal: ${['none','some','major'][p.renewal]}. Wealth level ${p.ses}/5.</p>
+  <h3>Rail and commute <span class="est">model</span></h3>
+  <p class="small">Nearest station <b>${esc(p.rail.nearest)}</b> ${chipsFor(p.rail.lines)} · typical walk ${p.rail.median_m>=1000?(p.rail.median_m/1000).toFixed(1)+' km':p.rail.median_m+' m'} · ${p.rail.share800}% of the area within 800 m</p>
+  ${bars(Object.entries(D.dests).map(([k,n])=>[n,p.commute[k],p.commute[k]+' min']),90)}
+  <h3>Who lives here <span class="est">estimate</span></h3>${bars(mix,100,3)}
+  <h3>Archetype scores <span class="est">0–100</span></h3>${bars(arch,100,3)}
+  <h3>Housing cost <span class="est">model</span></h3>
+  ${p.rent_m2?`<div class="kpis"><div><b>₺${nf(p.rent_m2)}</b><span>rent per m² / month</span></div><div><b>₺${nf(p.rent_m2*100)}</b><span>≈ 100 m² flat / month</span></div><div><b>₺${nf(p.sale_m2)}</b><span>sale per m²</span></div><div><b>₺${(p.sale_m2*100/1e6).toFixed(1)}M</b><span>≈ 100 m² flat</span></div></div>`:'<p class="mute small">No meaningful housing market here.</p>'}
+  <h3>Then vs now <span class="est">registered voters</span></h3>${bars(Object.entries(v).map(([y,n])=>[y,n,nf(n)]),vmax)}
+  <h3>Elections <span class="est">measured</span></h3>`;
+  if(el){const top=Object.entries(el.shares).slice(0,5);h+=`<p class="small">2024 district mayor · turnout ${el.turnout}%</p><div class="bars">${top.map(([k,s])=>`<div class="bar"><span>${esc(k)}</span><span class="t"><i style="width:${s}%;background:${PARTY[k]||'#999'}"></i></span><em>${s.toFixed(1)}%</em></div>`).join('')}</div>`}
+  if(cb){const k=cb.shares['Kemal Kılıçdaroğlu'];h+=`<p class="small" style="margin-top:12px">2023 presidential runoff · turnout ${cb.turnout}%</p><div class="ramp" style="height:16px"><i style="flex:${100-k};background:#f2a900"></i><i style="flex:${k};background:#d7191c"></i></div><div class="rlab small"><span>Erdoğan ${(100-k).toFixed(1)}%</span><span>Kılıçdaroğlu ${k.toFixed(1)}%</span></div>`}
+  if(!el&&!cb)h+='<p class="mute small">No ballot-box data matched.</p>';
+  h+=`<div class="row" style="margin-top:18px"><button id="toA">Compare as A</button><button id="toB">Compare as B</button></div>`;
+  $('#profile').innerHTML=h;
+  $('#toA').onclick=()=>{cmp[0]=p.id;tab('compare')};$('#toB').onclick=()=>{cmp[1]=p.id;tab('compare')};
+}
+function select(id,zoom,quiet){
+  sel=id;const f=byId[id];if(!f)return;lay.setStyle(style);profile(f.p);tab('profile');
+  if(zoom){map.fitBounds(f.layer.getBounds(),{maxZoom:14,padding:[30,30]})}
+  if(!quiet&&innerWidth<=900)$('aside').scrollIntoView({behavior:'smooth'});
+}
+
+// ------------------------------------------------ match
+const CRIT=[
+ ['rail','Rail within walking distance',p=>p.rail.share800/100*.7+p.rail.share1500/100*.3],
+ ['commute','Short commute to…',(p,d)=>1-clip((p.commute[d]-12)/70)],
+ ['lively','Dense and lively',p=>clip(Math.log10(Math.max(p.density,10))/4.5)],
+ ['quiet','Quiet and spacious',p=>1-clip(Math.log10(Math.max(p.density,10))/4.5)],
+ ['young','Young crowd (20s–30s)',p=>clip((p.mix.young_pros+p.mix.students*.5)/100)],
+ ['families','Families with kids',p=>p.mix.families_kids/100],
+ ['affluent','Affluent',p=>p.mix.affluent/100],
+ ['cheap','Affordable rent',p=>p.rent_m2?1-clip((p.rent_m2-180)/360):0],
+ ['new','Newer buildings',p=>{const e=p.era.split('/');return e[0]in{S:1,T:1,V:1}?1:e.includes('U')||e.includes('S')?.6:e[0]==='K'?.45:.1}],
+ ['low','Low-rise',p=>1-clip((p.floors.typ-2)/12)],
+ ['high','High-rise living',p=>clip((p.floors.max-4)/26)],
+ ['center','Close to Kızılay',p=>1-clip(p.dist_kizilay_km/18)],
+];
+const PRESETS={
+ 'Car-free 20s–30s':{rail:3,commute:3,lively:2,young:3,cheap:1,center:2,dest:'kizilay'},
+ 'Young family':{families:3,new:2,quiet:1,cheap:1,rail:1,dest:'sogutozu'},
+ 'Student on a budget':{cheap:3,young:2,rail:2,commute:3,dest:'odtu'},
+ 'Quiet and green':{quiet:3,low:2,affluent:1,dest:'kizilay'},
+ 'Tower life':{high:3,new:3,affluent:1,rail:1,dest:'sogutozu'},
+};
+let W={rail:3,commute:3,lively:2,young:3,cheap:1,center:2},mDest='kizilay',mMaxRent=0,mMinPop=2000;
+function runMatch(){
+  const tot=Object.values(W).reduce((a,b)=>a+b,0)||1;matchScore={};
+  for(const f of F){const p=f.p;if((p.pop2023||0)<mMinPop||p.osb||p.institutional)continue;if(mMaxRent&&p.rent_m2&&p.rent_m2>mMaxRent)continue;
+    let s=0;for(const [k,,fn] of CRIT)if(W[k])s+=W[k]*fn(p,mDest);matchScore[p.id]=100*s/tot}
+  const top=Object.entries(matchScore).sort((a,b)=>b[1]-a[1]).slice(0,15);
+  $('#mlist').innerHTML=top.map(([id,s],i)=>{const p=byId[id].p;return `<li><button data-id="${esc(id)}"><b>${i+1}</b><span>${esc(p.name)} <span class="mute small">${esc(p.district)}</span></span><span>${Math.round(s)}</span></button></li>`}).join('');
+  if(cur.id==='match'){computeBreaks();lay.setStyle(style);legend()}
+}
+function buildMatch(){
+  $('#match').innerHTML=`<h2>Rank every mahalle against what you want</h2><p class="mute small">Set how much each thing matters (0–3). The map switches to your match score.</p>
+  <div class="row" id="pres">${Object.keys(PRESETS).map(k=>`<button>${esc(k)}</button>`).join('')}</div>
+  <div id="sls" style="margin-top:12px">${CRIT.map(([k,l])=>`<div class="sl"><label for="w_${k}">${esc(l)}${k==='commute'?` <select id="mdest" aria-label="Destination">${Object.entries(D.dests).map(([d,n])=>`<option value="${d}">${esc(n)}</option>`).join('')}</select>`:''}</label><input type="range" min="0" max="3" step="1" id="w_${k}" value="${W[k]||0}"><b id="o_${k}">${W[k]||0}</b></div>`).join('')}</div>
+  <div class="row" style="margin-top:8px"><label class="small">Max rent ₺/m² <input type="number" id="mrent" min="0" step="10" placeholder="any" style="width:110px"></label><label class="small">Min population <input type="number" id="mpop" min="0" step="500" value="2000" style="width:110px"></label></div>
+  <h3>Best matches</h3><ol class="lst" id="mlist"></ol>`;
+  for(const [k] of CRIT)$('#w_'+k).oninput=e=>{W[k]=+e.target.value;$('#o_'+k).textContent=e.target.value;runMatch()};
+  $('#mdest').onchange=e=>{mDest=e.target.value;runMatch()};
+  $('#mrent').oninput=e=>{mMaxRent=+e.target.value||0;runMatch()};
+  $('#mpop').oninput=e=>{mMinPop=+e.target.value||0;runMatch()};
+  $('#pres').onclick=e=>{const b=e.target.closest('button');if(!b)return;const P=PRESETS[b.textContent];W={};for(const k in P)if(k!=='dest')W[k]=P[k];mDest=P.dest;$('#mdest').value=mDest;for(const [k] of CRIT){$('#w_'+k).value=W[k]||0;$('#o_'+k).textContent=W[k]||0}runMatch()};
+  $('#mlist').onclick=e=>{const b=e.target.closest('button');if(b)select(b.dataset.id,true)};
+}
+
+// ------------------------------------------------ compare
+const cmp=[null,null];
+function buildCompare(){
+  const opt=F.slice().sort((a,b)=>a.p.name.localeCompare(b.p.name,'tr')).map(f=>`<option value="${esc(f.p.id)}">${esc(f.p.name)} · ${esc(f.p.district)}</option>`).join('');
+  const [a,b]=cmp.map(id=>id&&byId[id]?.p);
+  let h=`<h2>Side by side</h2><div class="row" style="margin-top:10px"><select id="ca" aria-label="Mahalle A"><option value="">Choose A…</option>${opt}</select><select id="cb" aria-label="Mahalle B"><option value="">Choose B…</option>${opt}</select></div>`;
+  if(a&&b){
+    const rows=[['Population',p=>p.pop2023,nf,0],['Density /km²',p=>p.density,nf,0],['Voter growth 2014→24',p=>p.growth_14_24,v=>v==null?'–':v+'%',0],['Under-18 share',p=>p.adult_share&&p.adult_share>=45&&p.pop2023>=2000?100-p.adult_share:null,v=>v==null?'–':Math.round(v)+'%',0],
+      ['Walk to rail',p=>p.rail.median_m,v=>nf(v)+' m',-1],['Area ≤800 m of rail',p=>p.rail.share800,v=>v+'%',1],
+      ...Object.entries(D.dests).map(([k,n])=>['→ '+n,p=>p.commute[k],v=>v+' min',-1]),
+      ['Typical floors',p=>p.floors.typ,v=>v,0],['Tallest',p=>p.floors.max,v=>v,0],['Wealth (1–5)',p=>p.ses,v=>v,0],['Rent ₺/m²',p=>p.rent_m2,v=>v?'₺'+nf(v):'–',-1],['Sale ₺/m²',p=>p.sale_m2,v=>v?'₺'+nf(v):'–',-1],
+      ...Object.entries(MIX).map(([k,n])=>[n,p=>p.mix[k],v=>v,0]),
+      ...D.archetypes.map(x=>[x.name,p=>p.arch[x.id],v=>v,0])];
+    h+=`<table class="cmp" style="margin-top:12px"><tr><th></th><th>${esc(a.name)}</th><th>${esc(b.name)}</th></tr>${rows.map(([l,g,fm,dir])=>{const va=g(a),vb=g(b);let ca='',cb='';if(dir&&va!=null&&vb!=null&&va!==vb){const aw=dir>0?va>vb:va<vb;ca=aw?'win':'';cb=aw?'':'win'}return `<tr><td>${esc(l)}</td><td class="${ca}">${esc(fm(va))}</td><td class="${cb}">${esc(fm(vb))}</td></tr>`}).join('')}
+    <tr><td>Era</td><td>${esc(a.era_main)}</td><td>${esc(b.era_main)}</td></tr><tr><td>Vibe</td><td>${esc(a.vibe)}</td><td>${esc(b.vibe)}</td></tr></table><p class="small mute">Red marks the better value where "better" is obvious (shorter trips, closer rail, cheaper rent).</p>`;
+  } else h+='<p class="mute">Pick two mahalle, or use "Compare as A/B" on any profile.</p>';
+  $('#compare').innerHTML=h;
+  $('#ca').value=cmp[0]||'';$('#cb').value=cmp[1]||'';
+  $('#ca').onchange=e=>{cmp[0]=e.target.value;buildCompare()};$('#cb').onchange=e=>{cmp[1]=e.target.value;buildCompare()};
+}
+
+// ------------------------------------------------ archetypes
+function buildArch(){
+  $('#arch').innerHTML=`<h2>16 urban archetypes</h2><p class="mute small">Every mahalle gets a 0–100 score on each. Tap one to paint the map.</p>`+D.archetypes.map((a,i)=>{
+    const top=F.filter(f=>!f.p.osb).sort((x,y)=>y.p.arch[a.id]-x.p.arch[a.id]).slice(0,5).map(f=>f.p.name).join(', ');
+    return `<h3><button data-a="${a.id}" style="border-color:${ARCHC[i]}"><span style="color:${ARCHC[i]}">●</span> ${esc(a.name)}</button></h3><p class="small" style="margin:0">${esc(a.desc)}</p><p class="small mute" style="margin:2px 0 0">Top: ${esc(top)}</p>`}).join('');
+  $('#arch').onclick=e=>{const b=e.target.closest('button[data-a]');if(b)setLayer('arch',b.dataset.a)};
+}
+
+function tab(t){for(const b of document.querySelectorAll('.tabs button'))b.classList.toggle('on',b.dataset.tab===t);for(const s of document.querySelectorAll('.pane'))s.hidden=s.id!==t;
+  if(t==='compare')buildCompare();if(t==='match'){runMatch();setLayer('match')}}
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.tab)};
+
+// ------------------------------------------------ init
+load().then(data=>{
+  D=data;$('#load').remove();
+  const dark=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark';
+  map=L.map('map',{zoomControl:false,zoomSnap:.25,preferCanvas:true,attributionControl:true}).setView([39.93,32.82],11);
+  L.control.zoom({position:'topright'}).addTo(map);map.attributionControl.setPrefix('').addAttribution('ABB Şeffaf Ankara · TÜİK · YSK/turkiye-secim-haritasi');
+  lay=L.geoJSON(D.mahalle,{style,onEachFeature:(ft,l)=>{const p=ft.properties;F.push({p,layer:l});byId[p.id]={p,layer:l};
+    l.bindTooltip(()=>{const Ly=current();const v=Ly.cat?(Ly.cats().find(c=>c[0]===Ly.cat(p))?.[1]??'–'):(Ly.v(p,cur.sub)==null?'–':Ly.fmt(Ly.v(p,cur.sub)));return `<b>${esc(p.name)}</b> · ${esc(p.district)}<br>${esc(v)}`},{sticky:true});
+    l.on('click',()=>select(p.id,false))}}).addTo(map);
+  distL=L.layerGroup([L.geoJSON(D.districts,{style:{fill:false,color:dark?'#ecebe6':'#0b0b10',weight:2,opacity:.75},interactive:false}),...D.districts.features.map(d=>L.marker([d.properties.lat,d.properties.lon],{interactive:false,icon:L.divIcon({className:'dlab',html:esc(d.properties.name),iconSize:null})}))]).addTo(map);
+  railL=L.layerGroup(D.rail.flatMap(r=>{const ll=r.stations.map(s=>[s[1],s[2]]);return [L.polyline(ll,{color:'#fff',weight:6,opacity:.9,interactive:false}),L.polyline(ll,{color:r.color,weight:3.5,dashArray:r.status==='open'?null:'6 6',interactive:false}),...r.stations.map(s=>L.circleMarker([s[1],s[2]],{radius:3.5,color:r.color,weight:2,fillColor:'#fff',fillOpacity:1}).bindTooltip(`${esc(s[0])} · ${esc(r.name)}`))]})).addTo(map);
+  map.fitBounds(L.featureGroup(F.filter(f=>f.p.density>3000).map(f=>f.layer)).getBounds(),{padding:[10,10]});
+  $('#trail').onchange=e=>e.target.checked?railL.addTo(map):railL.remove();
+  $('#tdist').onchange=e=>e.target.checked?distL.addTo(map):distL.remove();
+  $('#layer').innerHTML=LAYERS.map(l=>`<option value="${l.id}">${esc(l.label)}</option>`).join('');
+  $('#layer').onchange=e=>{setLayer(e.target.value);if(e.target.value==='match')runMatch()};
+  $('#sublayer').onchange=e=>{cur.sub=e.target.value;computeBreaks();lay.setStyle(style);legend()};
+  $('#names').innerHTML=F.map(f=>`<option value="${esc(f.p.name)} · ${esc(f.p.district)}">`).join('');
+  $('#q').onchange=e=>{const v=e.target.value.toLocaleLowerCase('tr');const f=F.find(f=>(f.p.name+' · '+f.p.district).toLocaleLowerCase('tr')===v)||F.find(f=>f.p.name.toLocaleLowerCase('tr').startsWith(v.split(' · ')[0]));if(f)select(f.p.id,true)};
+  const tp=F.reduce((a,f)=>a+(f.p.pop2023||0),0);$('#sub').textContent=`${F.length} neighbourhoods · ${(tp/1e6).toFixed(2)} million people · Çankaya, Altındağ, Keçiören, Mamak, Yenimahalle, Etimesgut, Sincan, Pursaklar, Gölbaşı`;
+  buildMatch();buildArch();setLayer('density');
+  const nc=F.find(f=>f.p.name==='Kızılay');if(nc)select(nc.p.id,false,true);
+}).catch(err=>{console.error(err.stack);const l=$('#load');if(l)l.textContent='Could not load the atlas data: '+err.message});
+}
+</script>
+</body>
+</html>

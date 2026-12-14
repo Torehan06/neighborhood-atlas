@@ -1,0 +1,592 @@
+{
+ "_note": "Hand-entered approximate station coordinates (±300 m), Dec 2026. Line geometry is drawn station-to-station (schematic). Replace with OSM via pipeline/fetch_osm.py when Overpass is reachable.",
+ "lines": [
+  {
+   "id": "A1",
+   "name": "Ankaray (A1)",
+   "color": "#E4002B",
+   "mode": "light metro",
+   "status": "open",
+   "speed_kmh": 30,
+   "headway_min": 4,
+   "stations": [
+    [
+     "AŞTİ",
+     39.918,
+     32.811
+    ],
+    [
+     "Emek",
+     39.9213,
+     32.8195
+    ],
+    [
+     "Bahçelievler",
+     39.9227,
+     32.8278
+    ],
+    [
+     "Beşevler",
+     39.9252,
+     32.8352
+    ],
+    [
+     "Anadolu/Anıtkabir",
+     39.9262,
+     32.8418
+    ],
+    [
+     "Maltepe",
+     39.925,
+     32.8478
+    ],
+    [
+     "Demirtepe",
+     39.9236,
+     32.8522
+    ],
+    [
+     "Kızılay",
+     39.9207,
+     32.8545
+    ],
+    [
+     "Kolej",
+     39.9238,
+     32.8612
+    ],
+    [
+     "Kurtuluş",
+     39.9258,
+     32.869
+    ],
+    [
+     "Dikimevi",
+     39.929,
+     32.8775
+    ]
+   ]
+  },
+  {
+   "id": "M1",
+   "name": "M1 Kızılay–Batıkent",
+   "color": "#D6001C",
+   "mode": "metro",
+   "status": "open",
+   "speed_kmh": 34,
+   "headway_min": 4,
+   "stations": [
+    [
+     "Kızılay",
+     39.9207,
+     32.8545
+    ],
+    [
+     "Sıhhiye",
+     39.9288,
+     32.8578
+    ],
+    [
+     "Ulus",
+     39.9418,
+     32.8548
+    ],
+    [
+     "AKM",
+     39.9448,
+     32.8462
+    ],
+    [
+     "Akköprü",
+     39.95,
+     32.8352
+    ],
+    [
+     "İvedik",
+     39.9548,
+     32.8235
+    ],
+    [
+     "Yenimahalle",
+     39.9598,
+     32.811
+    ],
+    [
+     "Demetevler",
+     39.9653,
+     32.8
+    ],
+    [
+     "Hastane",
+     39.97,
+     32.7888
+    ],
+    [
+     "Macunköy",
+     39.9752,
+     32.7763
+    ],
+    [
+     "OSTİM",
+     39.9772,
+     32.762
+    ],
+    [
+     "Batıkent",
+     39.9685,
+     32.7315
+    ]
+   ]
+  },
+  {
+   "id": "M2",
+   "name": "M2 Kızılay–Koru",
+   "color": "#00A651",
+   "mode": "metro",
+   "status": "open",
+   "speed_kmh": 38,
+   "headway_min": 5,
+   "stations": [
+    [
+     "Kızılay",
+     39.9207,
+     32.8545
+    ],
+    [
+     "Necatibey",
+     39.919,
+     32.847
+    ],
+    [
+     "Milli Kütüphane",
+     39.9145,
+     32.8335
+    ],
+    [
+     "Söğütözü",
+     39.9105,
+     32.81
+    ],
+    [
+     "MTA",
+     39.9068,
+     32.7925
+    ],
+    [
+     "ODTÜ",
+     39.9028,
+     32.777
+    ],
+    [
+     "Bilkent",
+     39.8963,
+     32.759
+    ],
+    [
+     "Tarım Bakanlığı–Danıştay",
+     39.8905,
+     32.744
+    ],
+    [
+     "Beytepe",
+     39.887,
+     32.729
+    ],
+    [
+     "Ümitköy",
+     39.8925,
+     32.7095
+    ],
+    [
+     "Çayyolu",
+     39.889,
+     32.6935
+    ],
+    [
+     "Koru",
+     39.8825,
+     32.683
+    ]
+   ]
+  },
+  {
+   "id": "M3",
+   "name": "M3 Batıkent–Törekent",
+   "color": "#0072BC",
+   "mode": "metro",
+   "status": "open",
+   "speed_kmh": 40,
+   "headway_min": 7,
+   "stations": [
+    [
+     "Batıkent",
+     39.9685,
+     32.7315
+    ],
+    [
+     "Batı Merkez",
+     39.9738,
+     32.7262
+    ],
+    [
+     "Mesa",
+     39.974,
+     32.7142
+    ],
+    [
+     "Botanik",
+     39.9733,
+     32.7027
+    ],
+    [
+     "İstanbul Yolu",
+     39.9708,
+     32.6912
+    ],
+    [
+     "Eryaman 1-2",
+     39.9693,
+     32.6735
+    ],
+    [
+     "Eryaman 5",
+     39.9712,
+     32.6575
+    ],
+    [
+     "Devlet Mahallesi",
+     39.9745,
+     32.6425
+    ],
+    [
+     "Harikalar Diyarı",
+     39.9768,
+     32.6248
+    ],
+    [
+     "Fatih",
+     39.9792,
+     32.6112
+    ],
+    [
+     "GOP",
+     39.981,
+     32.5965
+    ],
+    [
+     "OSB–Törekent",
+     39.985,
+     32.5785
+    ]
+   ]
+  },
+  {
+   "id": "M4",
+   "name": "M4 Kızılay–Şehitler",
+   "color": "#F7941D",
+   "mode": "metro",
+   "status": "open",
+   "speed_kmh": 34,
+   "headway_min": 6,
+   "stations": [
+    [
+     "Kızılay",
+     39.9207,
+     32.8545
+    ],
+    [
+     "Adliye",
+     39.93,
+     32.8475
+    ],
+    [
+     "Gar",
+     39.9362,
+     32.8442
+    ],
+    [
+     "AKM",
+     39.9448,
+     32.8462
+    ],
+    [
+     "ASKİ",
+     39.95,
+     32.8555
+    ],
+    [
+     "Dışkapı",
+     39.9553,
+     32.8603
+    ],
+    [
+     "Meteoroloji",
+     39.9613,
+     32.8633
+    ],
+    [
+     "Belediye",
+     39.9678,
+     32.8645
+    ],
+    [
+     "Mecidiye",
+     39.9738,
+     32.864
+    ],
+    [
+     "Kuyubaşı",
+     39.979,
+     32.8622
+    ],
+    [
+     "Dutluk",
+     39.985,
+     32.86
+    ],
+    [
+     "Şehitler",
+     39.9908,
+     32.8575
+    ]
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Başkentray (B1)",
+   "color": "#7A4FA0",
+   "mode": "commuter rail",
+   "status": "open",
+   "speed_kmh": 40,
+   "headway_min": 15,
+   "stations": [
+    [
+     "Sincan",
+     39.9668,
+     32.5805
+    ],
+    [
+     "Lale",
+     39.9612,
+     32.6005
+    ],
+    [
+     "Elvankent",
+     39.9565,
+     32.6205
+    ],
+    [
+     "Eryaman YHT",
+     39.9525,
+     32.639
+    ],
+    [
+     "Özgüneş",
+     39.948,
+     32.654
+    ],
+    [
+     "Etimesgut",
+     39.944,
+     32.67
+    ],
+    [
+     "Havadurağı",
+     39.944,
+     32.703
+    ],
+    [
+     "Behiçbey",
+     39.942,
+     32.732
+    ],
+    [
+     "Marşandiz",
+     39.9395,
+     32.764
+    ],
+    [
+     "Gazimuhtarpaşa",
+     39.9405,
+     32.793
+    ],
+    [
+     "Hipodrom",
+     39.9385,
+     32.828
+    ],
+    [
+     "Ankara Gar",
+     39.9362,
+     32.8442
+    ],
+    [
+     "Yenişehir",
+     39.9308,
+     32.858
+    ],
+    [
+     "Kurtuluş",
+     39.93,
+     32.87
+    ],
+    [
+     "Cebeci",
+     39.9292,
+     32.88
+    ],
+    [
+     "Saimekadın",
+     39.929,
+     32.896
+    ],
+    [
+     "Mamak",
+     39.9292,
+     32.91
+    ],
+    [
+     "Bağderesi",
+     39.9262,
+     32.9265
+    ],
+    [
+     "Üreğil",
+     39.9188,
+     32.94
+    ],
+    [
+     "Köstence",
+     39.9212,
+     32.95
+    ],
+    [
+     "Kayaş",
+     39.9232,
+     32.9745
+    ]
+   ]
+  },
+  {
+   "id": "T",
+   "name": "Yenimahalle–Şentepe cable car",
+   "color": "#00AEEF",
+   "mode": "cable car",
+   "status": "open",
+   "speed_kmh": 15,
+   "headway_min": 1,
+   "stations": [
+    [
+     "Yenimahalle",
+     39.9598,
+     32.811
+    ],
+    [
+     "Anadolu",
+     39.965,
+     32.8125
+    ],
+    [
+     "Yunus Emre",
+     39.9702,
+     32.8133
+    ],
+    [
+     "Şentepe",
+     39.979,
+     32.8075
+    ]
+   ]
+  },
+  {
+   "id": "M5",
+   "name": "Dikimevi–Natoyolu (under construction)",
+   "color": "#9E9E9E",
+   "mode": "metro",
+   "status": "construction",
+   "speed_kmh": 34,
+   "headway_min": 6,
+   "stations": [
+    [
+     "Dikimevi",
+     39.929,
+     32.8775
+    ],
+    [
+     "Abidinpaşa",
+     39.9325,
+     32.892
+    ],
+    [
+     "Tuzluçayır",
+     39.9355,
+     32.903
+    ],
+    [
+     "Şirintepe",
+     39.9395,
+     32.913
+    ],
+    [
+     "Natoyolu",
+     39.944,
+     32.923
+    ]
+   ]
+  }
+ ],
+ "transfers": [
+  [
+   "Kızılay",
+   [
+    "A1",
+    "M1",
+    "M2",
+    "M4"
+   ]
+  ],
+  [
+   "AKM",
+   [
+    "M1",
+    "M4"
+   ]
+  ],
+  [
+   "Batıkent",
+   [
+    "M1",
+    "M3"
+   ]
+  ],
+  [
+   "Gar",
+   [
+    "M4",
+    "B"
+   ],
+   "Ankara Gar"
+  ],
+  [
+   "Yenimahalle",
+   [
+    "M1",
+    "T"
+   ]
+  ],
+  [
+   "Kurtuluş",
+   [
+    "A1",
+    "B"
+   ]
+  ],
+  [
+   "Dikimevi",
+   [
+    "A1",
+    "M5"
+   ]
+  ]
+ ]
+}
