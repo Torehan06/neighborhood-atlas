@@ -105,6 +105,25 @@ def describe_all(props):
             gq = pct(p, "urban.green_pc")
             if gq >= 90: s.append(f"Plenty of public green space: {gpc:.0f} m² per resident.")
             elif gq < 10: s.append(f"Very little public green space ({gpc:.1f} m² per resident).")
+        # land and hazards (Copernicus DEM, Landsat, OSM roads, ABB fire-brigade records, MTA faults)
+        sl = _get(p, "land.slope")
+        if sl is not None and pop >= 1000:
+            sq = pct(p, "land.slope")
+            if sq >= 90: s.append(f"Built on steep ground: homes sit on an average {sl:.0f}% slope.")
+            elif sq < 10: s.append(f"Flat ground (average slope {sl:.1f}%).")
+        ht = _get(p, "land.heat")
+        if ht is not None and pop >= 1000 and (_get(p, "land.heat_passes") or 0) >= 4:
+            if ht >= 2: s.append(f"Runs hot in summer: on clear July–August mornings its ground is {ht:.1f} °C hotter than the city average (Landsat).")
+            elif ht <= -2: s.append(f"Stays cool in summer: on clear July–August mornings its ground is {-ht:.1f} °C cooler than the city average (Landsat).")
+        rd = _get(p, "hazard.road100")
+        if rd is not None and pop >= 1000 and rd >= 40:
+            s.append(f"{rd}% of residents live within 100 m of a motorway or main road.")
+        fl, fk = _get(p, "hazard.flood_per1k"), _get(p, "hazard.flood_calls")
+        if fl is not None and fk and fk >= 20 and pct(p, "hazard.flood_per1k") >= 92:
+            s.append(f"Flooding is a recurring problem: the fire brigade answered {fk} flood calls here since 2017 ({fl:.0f} per 1,000 residents).")
+        fa = _get(p, "hazard.fault_km")
+        if fa is not None and fa < 3:
+            s.append(f"A mapped active fault lies about {fa:.1f} km away.")
         # transit
         r800, near, lines = _get(p, "access.rail800"), _get(p, "rail.nearest"), _get(p, "rail.lines") or []
         mins = _get(p, "commute.kizilay") if (p.get("dist_kizilay_km") or 99) >= 1.5 else None

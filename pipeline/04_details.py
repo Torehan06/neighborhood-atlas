@@ -267,6 +267,54 @@ acc = {"rail800": share_within(d_rail, 800), "rail800_built": share_within(d_rai
        "bus300": share_within(d_bus, 300), "ess800": share_within(all_ess, 800),
        **{f"{k}800": share_within(d, 800) for k, d in d_ess.items()}}
 
+# ---------------------------------------------------------------- hazards and roads
+def lines_xy(lines):
+    return [shapely.LineString(xy(np.array(l)[:, 0], np.array(l)[:, 1])) for l in lines if len(l) >= 2]
+
+def per_mahalle_mean(d):
+    w = np.bincount(R_own, weights=R_wt * d, minlength=len(base)); t = np.bincount(R_own, weights=R_wt, minlength=len(base))
+    return np.where(t > 0, w / np.maximum(t, 1e-9), np.nan)
+
+with gzip.open(OSM / "major_roads.json.gz", "rt") as fh:
+    roads = lines_xy([p for _, p in json.load(fh)])
+_, d_road = STRtree(roads).query_nearest(shapely.points(R_xy[:, 0], R_xy[:, 1]), return_distance=True, all_matches=False)
+road100 = share_within(d_road, 100)
+
+with gzip.open(ABB / "faults.json.gz", "rt") as fh:
+    faults = lines_xy(json.load(fh))
+f_tree = STRtree(faults)
+_, d_fault = f_tree.query_nearest(shapely.points(R_xy[:, 0], R_xy[:, 1]), return_distance=True, all_matches=False)
+fault_km = per_mahalle_mean(d_fault) / 1000
+for i in range(len(base)):            # nobody placed (industrial zones): use the polygon's middle
+    if np.isnan(fault_km[i]):
+        c = gm[i].representative_point(); fault_km[i] = f_tree.geometries[f_tree.query_nearest(c)[0]].distance(c) / 1000
+
+# fire-brigade flood callouts: by recorded position, else by recorded district + mahalle name
+def tr_key(s):
+    s = s.replace("İ", "i").replace("I", "ı").lower()
+    s = s.translate(str.maketrans("çğıöşüâî", "cgiosuai"))
+    return "".join(ch for ch in s if ch.isalnum())
+name_ix = {(tr_key(r["district"]), tr_key(r["name"])): i for i, r in enumerate(base)}
+with gzip.open(ABB / "flood_calls.csv.gz", "rt", encoding="utf-8") as fh:
+    FL = list(csv.DictReader(fh))
+fl_lat = np.array([float(r["lat"]) if r["lat"] else np.nan for r in FL]); fl_lon = np.array([float(r["lon"]) if r["lon"] else np.nan for r in FL])
+has = ~np.isnan(fl_lat)
+fl_own = np.full(len(FL), -1); fl_own[has] = owner_of(fl_lat[has], fl_lon[has])
+for k in np.where(fl_own < 0)[0]:
+    fl_own[k] = name_ix.get((tr_key(FL[k]["district"]), tr_key(FL[k]["mahalle"])), -1)
+flood_n = np.bincount(fl_own[fl_own >= 0], minlength=len(base))
+fl_years = sorted({r["year"] for r in FL if r["year"]})
+print(f"flood callouts {fl_years[0]}–{fl_years[-1]}: {int((fl_own >= 0).sum()):,} of {len(FL):,} placed in an atlas mahalle;"
+      f" residents within 100 m of a major road: {np.nansum(road100 * pop) / 100 / pop.sum():.1%}")
+
+# terrain (fetch_terrain.py, Copernicus GLO-30) and summer surface heat (fetch_heat.py, Landsat), when present
+def by_id(path):
+    if not path.exists(): print("missing", path.name, "(run its fetch script)"); return {}
+    with open(path) as fh: return {r["id"]: r for r in csv.DictReader(fh)}
+TERRAIN = by_id(ROOT / "data" / "terrain" / "terrain.csv")
+HEAT = by_id(ROOT / "data" / "heat" / "heat.csv")
+num = lambda v, f=float: f(v) if v not in (None, "") else None
+
 # ---------------------------------------------------------------- elections
 names = load_json(RAW / "secim" / "mahalle_names_06.json")
 dist_ids = {r["district_id"]: r["district_name"] for r in load_json(RAW / "yerlesimler.json")
@@ -382,6 +430,18 @@ for i, r in enumerate(base):
             "code2018": round(100 * code[i][2] / code[i][0]) if code.get(i, [0])[0] >= 20 else None, "poi_total": int(max(poi_total[i], o_total[i])), "poi_div": div,
         },
         "access": {k: (None if np.isnan(v[i]) else round(float(v[i]))) for k, v in acc.items()},
+        "land": {
+            "elev_m": num(TERRAIN.get(mid, {}).get("elev_m"), int), "slope": num(TERRAIN.get(mid, {}).get("slope_res")),
+            "slope_area": num(TERRAIN.get(mid, {}).get("slope_area")), "relief_m": num(TERRAIN.get(mid, {}).get("relief_m"), int),
+            "lst_c": num(HEAT.get(mid, {}).get("lst_c")), "heat": num(HEAT.get(mid, {}).get("anomaly_c")),
+            "heat_passes": num(HEAT.get(mid, {}).get("passes"), int),
+        },
+        "hazard": {
+            "fault_km": round(float(fault_km[i]), 1),
+            "flood_calls": int(flood_n[i]),
+            "flood_per1k": round(1000 * flood_n[i] / P, 1) if P >= 2000 else None,   # few residents: calls are shops and offices
+            "road100": None if P <= 0 or np.isnan(road100[i]) else round(float(road100[i])),
+        },
         "pol": {
             "erd": {k: sh(mid, k, *v) for k, v in ERD.items()},
             "cumhur": cum,
