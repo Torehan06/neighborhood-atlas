@@ -10,20 +10,28 @@ on:
 permissions:
   contents: write
 
+env:
+  EP: --endpoint https://overpass-api.de/api/interpreter --endpoint https://overpass.private.coffee/api/interpreter
+
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -r pipeline/requirements.txt
-      - name: Query Overpass
+      - name: Query Overpass (rail, stations, boundaries)
         working-directory: pipeline
-        run: python3 fetch_osm.py
-      - name: Commit snapshot to this branch
+        run: python3 fetch_osm.py --only rail $EP
+      - name: Query Overpass (buildings, tiled)
+        if: always()
+        working-directory: pipeline
+        run: python3 fetch_osm.py --only buildings $EP
+      - name: Commit whatever was fetched to this branch
+        if: always()
         run: |
           ls -la data/osm
           git add data/osm
