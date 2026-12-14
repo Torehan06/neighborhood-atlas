@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 env:
-  EP: --endpoint https://overpass-api.de/api/interpreter --endpoint https://overpass.private.coffee/api/interpreter
+  EP: --endpoint https://overpass-api.de/api/interpreter
 
 jobs:
   fetch:
@@ -23,13 +23,19 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r pipeline/requirements.txt
-      - name: Query Overpass (rail, stations, boundaries)
+      - name: Overpass (cable-car track, admin boundaries)
         working-directory: pipeline
-        run: python3 fetch_osm.py --only rail $EP
-      - name: Query Overpass (buildings, tiled)
+        run: python3 fetch_osm.py --only aerialway admin $EP
+      - name: Buildings from the Geofabrik Turkey extract (same OSM data, as a file)
         if: always()
-        working-directory: pipeline
-        run: python3 fetch_osm.py --only buildings $EP
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool >/dev/null
+          pip install -q osmium
+          cd "$RUNNER_TEMP"
+          curl -fsSLO https://download.geofabrik.de/europe/turkey-latest.osm.pbf
+          curl -fsSL https://download.geofabrik.de/europe/turkey-latest.osm.pbf.md5 | md5sum -c -
+          osmium extract --overwrite -b 32.23,39.24,33.18,40.22 turkey-latest.osm.pbf -o ankara.osm.pbf
+          cd "$GITHUB_WORKSPACE/pipeline" && python3 fetch_osm.py --only buildings --pbf "$RUNNER_TEMP/ankara.osm.pbf"
       - name: Commit whatever was fetched to this branch
         if: always()
         run: |
@@ -37,5 +43,5 @@ jobs:
           git add data/osm
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "OSM snapshot from Overpass ($(date -u +%F)), fetched on a GitHub runner" || exit 0
+          git commit -m "OSM snapshot ($(date -u +%F)): Overpass + Geofabrik, fetched on a GitHub runner" || exit 0
           git push origin HEAD:${GITHUB_REF_NAME}
