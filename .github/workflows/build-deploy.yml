@@ -2,8 +2,14 @@ name: Build atlas and deploy to Pages
 
 on:
   push:
+    paths-ignore: ["**.md"]
   pull_request:
   workflow_dispatch:
+  workflow_call:   # refresh-osm.yml calls this after committing a new snapshot
+    inputs:
+      ref:
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -17,6 +23,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
