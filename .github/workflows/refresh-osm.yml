@@ -36,8 +36,17 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool >/dev/null
           pip install -q osmium
           cd "$RUNNER_TEMP"
-          curl -fsSLO https://download.geofabrik.de/europe/turkey-latest.osm.pbf
-          curl -fsSL https://download.geofabrik.de/europe/turkey-latest.osm.pbf.md5 | md5sum -c -
+          # Geofabrik first, openstreetmap.fr as a mirror; both are full OSM extracts of Turkey
+          got=""
+          for base in https://download.geofabrik.de/europe https://download.openstreetmap.fr/extracts/asia; do
+            curl -fsSLO --retry 5 --retry-all-errors --retry-delay 20 "$base/turkey-latest.osm.pbf" || continue
+            # checksum where published; otherwise make osmium read the whole file
+            if curl -fsSL --retry 3 -o sum.md5 "$base/turkey-latest.osm.pbf.md5"; then md5sum -c sum.md5 || continue
+            else osmium fileinfo -e turkey-latest.osm.pbf >/dev/null || continue; fi
+            got=$base; break
+          done
+          [ -n "$got" ] || { echo "no Turkey extract could be downloaded"; exit 1; }
+          echo "extract from $got"
           osmium extract --overwrite -b 32.23,39.24,33.18,40.22 turkey-latest.osm.pbf -o ankara.osm.pbf
           cd "$GITHUB_WORKSPACE/pipeline" && python3 fetch_osm.py --only buildings --pbf "$RUNNER_TEMP/ankara.osm.pbf"
       - name: Query Overpass and rebuild
