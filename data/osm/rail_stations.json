@@ -1,0 +1,5208 @@
+{
+"elements": [
+{
+"id": 288732906,
+"lat": 39.910226,
+"lon": 32.7957764,
+"tags": {
+"amenity": "bus_station",
+"bus": "yes",
+"name": "Boss Turizm Söğütözü",
+"phone": "+90 312 287 23 00",
+"public_transport": "station"
+},
+"type": "node"
+},
+{
+"id": 412341358,
+"lat": 39.9515913,
+"lon": 32.834168,
+"tags": {
+"name": "Akköprü",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q6045583",
+"wikimedia_commons": "Category:Akköprü Station",
+"wikipedia": "tr:Akköprü (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 412341361,
+"lat": 39.9435727,
+"lon": 32.8451553,
+"tags": {
+"alt_name": "AKM",
+"name": "Atatürk Kültür Merkezi",
+"network": "Ankara Metrosu",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q48989752",
+"wikimedia_commons": "Category:Atatürk Kültür Merkezi Station, Ankara",
+"wikipedia": "tr:Atatürk Kültür Merkezi (Ankara Metrosu)"
+},
+"type": "node"
+},
+{
+"id": 413398214,
+"lat": 39.9718746,
+"lon": 32.7666244,
+"tags": {
+"name": "Macunköy",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q6056471",
+"wikimedia_commons": "Category:Macunköy Station",
+"wikipedia": "tr:Macunköy (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 610320351,
+"lat": 39.9691716,
+"lon": 32.7834458,
+"tags": {
+"name": "Hastane",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wheelchair": "yes",
+"wikidata": "Q6021525",
+"wikimedia_commons": "Category:Hastane Station, Ankara",
+"wikipedia": "tr:Hastane (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 610320358,
+"lat": 39.9619089,
+"lon": 32.8045448,
+"tags": {
+"name": "Yenimahalle",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wheelchair": "yes",
+"wikidata": "Q6032555",
+"wikimedia_commons": "Category:Yenimahalle Station, Ankara",
+"wikipedia": "tr:Yenimahalle (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 610320364,
+"lat": 39.9572395,
+"lon": 32.8170492,
+"tags": {
+"name": "İvedik",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wheelchair": "yes",
+"wikidata": "Q12812706",
+"wikimedia_commons": "Category:İvedik Station",
+"wikipedia": "tr:İvedik (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 670243216,
+"lat": 39.9281643,
+"lon": 32.8550777,
+"tags": {
+"name": "Sıhhiye",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q48989754",
+"wikimedia_commons": "Category:Sıhhiye Station",
+"wikipedia": "tr:Sıhhiye (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 670243519,
+"lat": 39.9392197,
+"lon": 32.8506708,
+"tags": {
+"name": "Ulus",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q48989756",
+"wikimedia_commons": "Category:Ulus Station",
+"wikipedia": "tr:Ulus (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 670245629,
+"lat": 39.9655294,
+"lon": 32.7938351,
+"tags": {
+"name": "Demetevler",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wheelchair": "yes",
+"wikidata": "Q6031979",
+"wikimedia_commons": "Category:Demetevler Station",
+"wikipedia": "tr:Demetevler (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 670246271,
+"lat": 39.9702293,
+"lon": 32.7449331,
+"tags": {
+"name": "OSTİM",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wheelchair": "yes",
+"wikidata": "Q6019305",
+"wikimedia_commons": "Category:OSTİM Station",
+"wikipedia": "tr:OSTİM (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 670252468,
+"lat": 39.9232031,
+"lon": 32.8148986,
+"tags": {
+"light_rail": "yes",
+"name": "Emek",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q58594855",
+"wikimedia_commons": "Category:Emek Station",
+"wikipedia": "tr:Emek (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 1339863753,
+"lat": 39.9492467,
+"lon": 32.6630925,
+"tags": {
+"name": "Etimesgut",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"railway": "station",
+"train": "yes",
+"wikidata": "Q55611107",
+"wikimedia_commons": "Category:Etimesgut railway station",
+"wikipedia": "tr:Etimesgut Tren İstasyonu"
+},
+"type": "node"
+},
+{
+"id": 1339958347,
+"lat": 39.9517529,
+"lon": 32.6492715,
+"tags": {
+"name": "Özgüneş",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"railway": "station",
+"train": "yes",
+"wikidata": "Q55638300",
+"wikimedia_commons": "Category:Özgüneş railway station",
+"wikipedia": "tr:Özgüneş Tren İstasyonu"
+},
+"type": "node"
+},
+{
+"id": 1437395978,
+"lat": 39.9311256,
+"lon": 32.8199646,
+"tags": {
+"light_rail": "yes",
+"name": "Bahçelievler",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q16301689",
+"wikimedia_commons": "Category:Bahçelievler Station (Ankaray)",
+"wikipedia": "tr:Bahçelievler (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 1437395982,
+"lat": 39.9326548,
+"lon": 32.8288782,
+"tags": {
+"light_rail": "yes",
+"name": "Beşevler",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q16301915",
+"wikimedia_commons": "Category:Beşevler Station",
+"wikipedia": "tr:Beşevler (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 2400068302,
+"lat": 39.9347287,
+"lon": 32.8373663,
+"tags": {
+"light_rail": "yes",
+"name": "Anadolu/Anıtkabir",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q16637736",
+"wikimedia_commons": "Category:Anadolu Station",
+"wikipedia": "tr:Anadolu/Anıtkabir"
+},
+"type": "node"
+},
+{
+"id": 2588336393,
+"lat": 39.981109,
+"lon": 32.6274057,
+"tags": {
+"name": "Eryaman 5",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q6056447",
+"wikimedia_commons": "Category:Eryaman 5 Station",
+"wikipedia": "tr:Eryaman 5 (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 2588336399,
+"lat": 39.9796442,
+"lon": 32.6627671,
+"tags": {
+"name": "İstanbul Yolu",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wheelchair": "no",
+"wikidata": "Q31192539",
+"wikimedia_commons": "Category:İstanbul Yolu Station",
+"wikipedia": "tr:İstanbul Yolu (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 2588377331,
+"lat": 39.9677059,
+"lon": 32.7153974,
+"tags": {
+"name": "Batı Merkez",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wheelchair": "limited",
+"wikidata": "Q6028983",
+"wikimedia_commons": "Category:Batı Merkez Station",
+"wikipedia": "tr:Batı Merkez (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 2588377342,
+"lat": 39.9807579,
+"lon": 32.6941504,
+"tags": {
+"name": "Botanik",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q31193165",
+"wikimedia_commons": "Category:Botanik Station",
+"wikipedia": "tr:Botanik (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 2626019497,
+"lat": 39.9135134,
+"lon": 32.9656817,
+"tags": {
+"ele": "936",
+"name": "Kayaş",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"not:network:wikidata": "Q497844",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"railway": "station",
+"train": "yes",
+"wikidata": "Q25473696",
+"wikimedia_commons": "Category:Kayaş railway station",
+"wikipedia": "tr:Kayaş Tren İstasyonu"
+},
+"type": "node"
+},
+{
+"id": 2627509575,
+"lat": 39.8925764,
+"lon": 32.4678529,
+"tags": {
+"ele": "762",
+"name": "Esenkent",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"railway": "station",
+"train": "yes",
+"wikidata": "Q124617586"
+},
+"type": "node"
+},
+{
+"id": 2715588436,
+"lat": 39.9053491,
+"lon": 32.7078663,
+"tags": {
+"internet_access": "no",
+"name": "Ümitköy",
+"public_transport": "station",
+"railway": "station",
+"source": "local",
+"station": "subway",
+"subway": "yes",
+"toilets:wheelchair": "no",
+"wheelchair": "yes",
+"wikidata": "Q6071309",
+"wikimedia_commons": "Category:Ümitköy Station",
+"wikipedia": "tr:Ümitköy (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 2715588449,
+"lat": 39.907552,
+"lon": 32.7654021,
+"tags": {
+"name": "Bilkent",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q6056630",
+"wikimedia_commons": "Category:Bilkent Station",
+"wikipedia": "tr:Bilkent (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 2715588455,
+"lat": 39.9062214,
+"lon": 32.7332714,
+"tags": {
+"name": "Beytepe",
+"public_transport": "station",
+"railway": "station",
+"source": "local",
+"station": "subway",
+"subway": "yes",
+"wheelchair": "yes",
+"wikidata": "Q6035666",
+"wikimedia_commons": "Category:Beytepe Station",
+"wikipedia": "tr:Beytepe (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 2715588472,
+"lat": 39.9088993,
+"lon": 32.7963315,
+"tags": {
+"name": "MTA",
+"public_transport": "station",
+"railway": "station",
+"source": "local",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q6016203",
+"wikimedia_commons": "Category:MTA Station",
+"wikipedia": "tr:MTA (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 2715588478,
+"lat": 39.8868495,
+"lon": 32.6863368,
+"tags": {
+"name": "Koru",
+"public_transport": "station",
+"railway": "station",
+"source": "local",
+"station": "subway",
+"subway": "yes",
+"wheelchair": "yes",
+"wikidata": "Q48967183",
+"wikimedia_commons": "Category:Koru Station",
+"wikipedia": "tr:Koru (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 2715588508,
+"lat": 39.9083599,
+"lon": 32.7845691,
+"tags": {
+"name": "ODTÜ",
+"public_transport": "station",
+"railway": "station",
+"short_name": "ODTÜ",
+"station": "subway",
+"subway": "yes",
+"wheelchair": "yes",
+"wikidata": "Q6005083",
+"wikimedia_commons": "Category:ODTÜ Station",
+"wikipedia": "tr:ODTÜ (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 2715588517,
+"lat": 39.9069407,
+"lon": 32.750084,
+"tags": {
+"name": "Tarım Bakanlığı-Danıştay",
+"public_transport": "station",
+"railway": "station",
+"source": "local",
+"station": "subway",
+"subway": "yes",
+"wheelchair": "yes",
+"wikidata": "Q6058830",
+"wikimedia_commons": "Category:Tarım Bakanlığı Danıştay Station",
+"wikipedia": "tr:Tarım Bakanlığı-Danıştay (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 2722447843,
+"lat": 39.9325882,
+"lon": 32.8780219,
+"tags": {
+"light_rail": "yes",
+"name": "Dikimevi",
+"operator": "EGO Genel Müdürlüğü",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wheelchair": "yes",
+"wikidata": "Q16557040",
+"wikimedia_commons": "Category:Dikimevi Station",
+"wikipedia": "tr:Dikimevi (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 2722447845,
+"lat": 39.9283131,
+"lon": 32.8684395,
+"tags": {
+"light_rail": "yes",
+"name": "Kurtuluş",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q19611753",
+"wikimedia_commons": "Category:Kurtuluş railway station",
+"wikipedia": "tr:Kurtuluş Tren İstasyonu"
+},
+"type": "node"
+},
+{
+"id": 2722494903,
+"lat": 39.9182467,
+"lon": 32.8143741,
+"tags": {
+"light_rail": "yes",
+"name": "AŞTİ",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wheelchair": "yes",
+"wikidata": "Q19610648",
+"wikimedia_commons": "Category:AŞTİ Station",
+"wikipedia": "tr:AŞTİ (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 3052428421,
+"lat": 39.9625067,
+"lon": 32.8038121,
+"tags": {
+"disused:aerialway": "station",
+"name": "Yenimahalle",
+"network": "T1",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "station",
+"wikipedia": "tr:Yenimahalle (Ankara teleferiği)"
+},
+"type": "node"
+},
+{
+"id": 3052428422,
+"lat": 39.9695775,
+"lon": 32.8083726,
+"tags": {
+"disused:aerialway": "station",
+"name": "Yunus Emre",
+"network": "T1",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "station",
+"wikipedia": "tr:Yunus Emre (Ankara teleferiği)"
+},
+"type": "node"
+},
+{
+"id": 3052485795,
+"lat": 39.9739705,
+"lon": 32.8051213,
+"tags": {
+"disused:aerialway": "station",
+"name": "TRT Seyir",
+"network": "T1",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "station",
+"wikipedia": "tr:TRT Seyir (Ankara teleferiği)"
+},
+"type": "node"
+},
+{
+"id": 3642134329,
+"lat": 39.9907276,
+"lon": 32.7999179,
+"tags": {
+"disused:aerialway": "station",
+"name": "Şentepe",
+"network": "T1",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "station",
+"wikipedia": "tr:Şentepe (Ankara teleferiği)"
+},
+"type": "node"
+},
+{
+"id": 4347223415,
+"lat": 39.9257178,
+"lon": 32.8476875,
+"tags": {
+"light_rail": "yes",
+"name": "Demirtepe",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q16555940",
+"wikimedia_commons": "Category:Demirtepe Station",
+"wikipedia": "tr:Demirtepe (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 4540821444,
+"lat": 39.9234186,
+"lon": 32.861441,
+"tags": {
+"addr:city": "Ankara",
+"addr:district": "Çankaya",
+"addr:neighbourhood": "TED Üniversitesi",
+"addr:postcode": "06420",
+"addr:street": "Ziya Gökalp Caddesi",
+"internet_access": "no",
+"light_rail": "yes",
+"name": "Kolej",
+"network": "A1",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q19611726",
+"wikimedia_commons": "Category:Kolej Station",
+"wikipedia": "tr:Kolej (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 4544835059,
+"lat": 39.9323856,
+"lon": 32.8426667,
+"tags": {
+"light_rail": "yes",
+"name": "Maltepe",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q16597121",
+"wikimedia_commons": "Category:Maltepe Station, Ankara",
+"wikipedia": "tr:Maltepe (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 5164226700,
+"lat": 40.0229538,
+"lon": 32.9174773,
+"tags": {
+"addr:city": "Ankara",
+"addr:district": "Altındağ",
+"addr:neighbourhood": "Karacaören Mahallesi",
+"addr:postcode": "06145",
+"amenity": "bus_station",
+"bus": "yes",
+"name": "443-441 Ego Otobüs Son Durak",
+"operator": "Ankara EGO",
+"public_transport": "station"
+},
+"type": "node"
+},
+{
+"id": 5322442817,
+"lat": 39.9716935,
+"lon": 32.7030788,
+"tags": {
+"name": "Mesa",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wheelchair": "limited",
+"wikidata": "Q6006318",
+"wikimedia_commons": "Category:Mesa Station",
+"wikipedia": "tr:Mesa (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 5377335269,
+"lat": 39.9840727,
+"lon": 32.5853008,
+"tags": {
+"name": "Fatih",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q5998123",
+"wikimedia_commons": "Category:Fatih Station, Ankara",
+"wikipedia": "tr:Fatih (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 5377342267,
+"lat": 39.9855529,
+"lon": 32.5743392,
+"tags": {
+"name": "GOP",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q6007569",
+"wikimedia_commons": "Category:GOP Station",
+"wikipedia": "tr:GOP (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 5377342886,
+"lat": 39.9876684,
+"lon": 32.5587016,
+"tags": {
+"name": "OSB-Törekent",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q48967185",
+"wikimedia_commons": "Category:OSB-Törekent Station",
+"wikipedia": "tr:OSB-Törekent (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 5388669628,
+"lat": 39.9681734,
+"lon": 32.7267398,
+"tags": {
+"name": "Batıkent",
+"public_transport": "station",
+"railway": "station",
+"ref": "S13",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q48989698",
+"wikimedia_commons": "Category:Batıkent Station",
+"wikipedia": "tr:Batıkent (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 5491682224,
+"lat": 39.9619922,
+"lon": 32.847148,
+"tags": {
+"amenity": "bus_station",
+"bus": "yes",
+"name": "Etlik Eski Garajlar",
+"public_transport": "station"
+},
+"type": "node"
+},
+{
+"id": 5949134597,
+"lat": 39.9396729,
+"lon": 32.8496048,
+"tags": {
+"amenity": "bus_station",
+"bus": "yes",
+"name:en": "Bus to hasanoglan and more",
+"public_transport": "station"
+},
+"type": "node"
+},
+{
+"id": 6080817083,
+"lat": 39.9403072,
+"lon": 32.7963138,
+"tags": {
+"name": "Gazi",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"railway": "station",
+"shelter": "yes",
+"train": "yes",
+"wikidata": "Q43398825",
+"wikimedia_commons": "Category:Gazi railway station",
+"wikipedia": "tr:Gazi Tren İstasyonu"
+},
+"type": "node"
+},
+{
+"id": 6315960885,
+"lat": 39.9711816,
+"lon": 32.7457631,
+"tags": {
+"amenity": "bus_station",
+"bus": "yes",
+"name": "Dolmuş Durağı Sincan Fatih Törekent",
+"public_transport": "station"
+},
+"type": "node"
+},
+{
+"id": 6554580491,
+"lat": 39.920537,
+"lon": 32.8539508,
+"tags": {
+"light_rail": "yes",
+"name": "15 Temmuz Kızılay Millî İrade",
+"old_name": "Kızılay",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q19362101",
+"wikimedia_commons": "Category:Kızılay Station",
+"wikipedia": "tr:Kızılay (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 6942688137,
+"lat": 39.9291091,
+"lon": 32.857846,
+"tags": {
+"name": "Yenişehir",
+"network": "TR-railway",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"railway": "station",
+"train": "yes",
+"wikidata": "Q43398852",
+"wikimedia_commons": "Category:Yenişehir railway station",
+"wikipedia": "tr:Yenişehir Tren İstasyonu"
+},
+"type": "node"
+},
+{
+"id": 6942688138,
+"lat": 39.9288155,
+"lon": 32.8678929,
+"tags": {
+"name": "Kurtuluş",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"railway": "station",
+"train": "yes",
+"wikidata": "Q19611753",
+"wikimedia_commons": "Category:Kurtuluş railway station",
+"wikipedia": "tr:Kurtuluş Tren İstasyonu"
+},
+"type": "node"
+},
+{
+"id": 6942688149,
+"lat": 39.9332701,
+"lon": 32.875965,
+"tags": {
+"name": "Cebeci",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"railway": "station",
+"train": "yes",
+"wikidata": "Q96374602",
+"wikimedia_commons": "Category:Cebeci railway station",
+"wikipedia": "tr:Cebeci Tren İstasyonu"
+},
+"type": "node"
+},
+{
+"id": 6942688150,
+"lat": 39.9400682,
+"lon": 32.8831855,
+"tags": {
+"name": "Demirlibahçe",
+"network": "TR-railway",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"railway": "station",
+"train": "yes",
+"wikidata": "Q85752831",
+"wikipedia": "tr:Demirlibahçe Tren İstasyonu"
+},
+"type": "node"
+},
+{
+"id": 6942688151,
+"lat": 39.9375596,
+"lon": 32.8947918,
+"tags": {
+"name": "Saimekadın",
+"network": "TR-railway",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"railway": "station",
+"train": "yes",
+"wikidata": "Q85752837",
+"wikipedia": "tr:Saimekadın Tren İstasyonu"
+},
+"type": "node"
+},
+{
+"id": 6942688152,
+"lat": 39.9313985,
+"lon": 32.9116115,
+"tags": {
+"name": "Mamak",
+"network": "TR-railway",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"railway": "station",
+"train": "yes",
+"wikidata": "Q96391711",
+"wikimedia_commons": "Category:Mamak railway station",
+"wikipedia": "tr:Mamak Tren İstasyonu"
+},
+"type": "node"
+},
+{
+"id": 6942688153,
+"lat": 39.9260014,
+"lon": 32.9229894,
+"tags": {
+"name": "Bağderesi",
+"network": "TR-railway",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"railway": "station",
+"train": "yes",
+"wikidata": "Q85752847",
+"wikipedia": "tr:Bağderesi Tren İstasyonu"
+},
+"type": "node"
+},
+{
+"id": 6942688154,
+"lat": 39.9225045,
+"lon": 32.9321733,
+"tags": {
+"name": "Üreğil",
+"network": "TR-railway",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"railway": "station",
+"train": "yes",
+"wikidata": "Q85752854",
+"wikipedia": "tr:Üreğil Tren İstasyonu"
+},
+"type": "node"
+},
+{
+"id": 6942688155,
+"lat": 39.9168514,
+"lon": 32.9500583,
+"tags": {
+"name": "Köstence",
+"network": "TR-railway",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"railway": "station",
+"train": "yes",
+"wikidata": "Q55616343",
+"wikimedia_commons": "Category:Köstence railway station",
+"wikipedia": "tr:Köstence Tren İstasyonu"
+},
+"type": "node"
+},
+{
+"id": 6981627649,
+"lat": 39.9440165,
+"lon": 32.8125362,
+"tags": {
+"name": "Gazi Mahallesi",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"railway": "station",
+"train": "yes",
+"wikidata": "Q55612383",
+"wikimedia_commons": "Category:Gazi Mahallesi railway station",
+"wikipedia": "tr:Gazi Mahallesi Tren İstasyonu"
+},
+"type": "node"
+},
+{
+"id": 6981627650,
+"lat": 39.9342115,
+"lon": 32.7784715,
+"tags": {
+"name": "Motor Durağı",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"old_name:--2019-02": "Marşandiz",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"railway": "station",
+"train": "yes",
+"wikidata": "Q43398854",
+"wikimedia_commons": "Category:Motordurağı railway station",
+"wikipedia": "tr:Motor Durağı Tren İstasyonu"
+},
+"type": "node"
+},
+{
+"id": 6981627652,
+"lat": 39.9314992,
+"lon": 32.7501306,
+"tags": {
+"name": "Behiçbey",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"railway": "station",
+"train": "yes",
+"wikidata": "Q55605139",
+"wikimedia_commons": "Category:Behiçbey railway station",
+"wikipedia": "tr:Behiçbey Tren İstasyonu"
+},
+"type": "node"
+},
+{
+"id": 6981627663,
+"lat": 39.9323547,
+"lon": 32.7045927,
+"tags": {
+"name": "Yıldırım",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"railway": "station",
+"train": "yes",
+"wikidata": "Q55638174",
+"wikimedia_commons": "Category:Yıldırım railway station",
+"wikipedia": "tr:Yıldırım Tren İstasyonu"
+},
+"type": "node"
+},
+{
+"id": 6981627664,
+"lat": 39.9420923,
+"lon": 32.6883198,
+"tags": {
+"name": "Hava Durağı",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"note": "Hava Durağı'ndan Türk Hava Kurumu Üniversitesi'ne geçiş yapabilmek için oradaki nöbetçi askere öğrenci kimlik kartı vb. göstermek zorunludur.",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"railway": "station",
+"train": "yes",
+"wikidata": "Q55613495",
+"wikimedia_commons": "Category:Havadurağı railway station",
+"wikipedia": "tr:Hava Durağı Tren İstasyonu"
+},
+"type": "node"
+},
+{
+"id": 6982425707,
+"lat": 39.9557565,
+"lon": 32.6302888,
+"tags": {
+"ele": "842",
+"name": "Eryaman YHT",
+"name:en": "Eryaman high-speed railway station",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"railway": "station",
+"train": "yes",
+"wikidata": "Q42955245",
+"wikimedia_commons": "Category:Eryaman YHT railway station",
+"wikipedia": "tr:Eryaman Yüksek Hızlı Tren Garı"
+},
+"type": "node"
+},
+{
+"id": 7481815085,
+"lat": 39.8978291,
+"lon": 32.6910711,
+"tags": {
+"name": "Çayyolu",
+"network": "Metro-Çayyolu-Sincan",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "station",
+"railway": "station",
+"ref": "M32",
+"source": "local",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q6021705",
+"wikimedia_commons": "Category:Çayyolu Station",
+"wikipedia": "tr:Çayyolu (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 7528826155,
+"lat": 39.9449971,
+"lon": 32.8260009,
+"tags": {
+"name": "Hipodrom",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"railway": "station",
+"train": "yes",
+"wikidata": "Q15224188",
+"wikimedia_commons": "Category:Hipodrom railway station",
+"wikipedia": "tr:Hipodrom Tren İstasyonu"
+},
+"type": "node"
+},
+{
+"id": 8004018090,
+"lat": 39.9645375,
+"lon": 32.5839944,
+"tags": {
+"name": "Sincan",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"railway": "station",
+"train": "yes",
+"wikidata": "Q25472756",
+"wikimedia_commons": "Category:Sincan railway station",
+"wikipedia": "tr:Sincan Tren İstasyonu"
+},
+"type": "node"
+},
+{
+"id": 8004018093,
+"lat": 39.9614599,
+"lon": 32.5986952,
+"tags": {
+"name": "Lale",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"railway": "station",
+"train": "yes",
+"wikidata": "Q55616521",
+"wikimedia_commons": "Category:Lale railway station",
+"wikipedia": "tr:Lale Tren İstasyonu"
+},
+"type": "node"
+},
+{
+"id": 8004018096,
+"lat": 39.958563,
+"lon": 32.612193,
+"tags": {
+"name": "Elvankent",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"railway": "station",
+"train": "yes",
+"wikidata": "Q55610787",
+"wikimedia_commons": "Category:Elvankent railway station",
+"wikipedia": "tr:Elvankent Tren İstasyonu"
+},
+"type": "node"
+},
+{
+"id": 8100473444,
+"lat": 39.9822637,
+"lon": 32.5984079,
+"tags": {
+"name": "Harikalar Diyarı",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q6088450",
+"wikimedia_commons": "Category:Harikalar Diyarı Station",
+"wikipedia": "tr:Harikalar Diyarı (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 8100504872,
+"lat": 39.9815285,
+"lon": 32.6132533,
+"tags": {
+"name": "Devlet Mahallesi/1910 Ankaragücü",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q6020925",
+"wikimedia_commons": "Category:Devlet Mahallesi Station",
+"wikipedia": "tr:Devlet Mahallesi/1910 Ankaragücü (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 8100531118,
+"lat": 39.9805004,
+"lon": 32.6478121,
+"tags": {
+"name": "Eryaman 1-2",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q6048585",
+"wikimedia_commons": "Category:Eryaman 1-2 Station",
+"wikipedia": "tr:Eryaman 1-2 (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 8231524673,
+"lat": 39.9150973,
+"lon": 32.8443864,
+"tags": {
+"name": "Necatibey",
+"network": "Sincan-Çayyolu Metro Line (Former M2)",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q19613740",
+"wikimedia_commons": "Category:Necatibey Station",
+"wikipedia": "tr:Necatibey (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 8231524677,
+"lat": 39.9152297,
+"lon": 32.8272158,
+"tags": {
+"name": "Millî Kütüphane",
+"name:en": "National Library",
+"network": "Sincan-Çayyolu Metro Line (Former M2)",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q31188632",
+"wikimedia_commons": "Category:Milli Kütüphane Station",
+"wikipedia": "tr:Millî Kütüphane (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 8231524680,
+"lat": 39.910638,
+"lon": 32.8081227,
+"tags": {
+"name": "Söğütözü",
+"network": "Sincan-Çayyolu Metro Line (Former M2)",
+"public_transport": "station",
+"railway": "station",
+"source": "local",
+"station": "subway",
+"subway": "yes",
+"toilets:wheelchair": "no",
+"wheelchair": "yes",
+"wikidata": "Q19612584",
+"wikimedia_commons": "Category:Söğütözü Station",
+"wikipedia": "tr:Söğütözü (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 9261381509,
+"lat": 39.9962226,
+"lon": 32.8609972,
+"tags": {
+"name": "Şehitler",
+"network": "M4",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q20477188",
+"wikimedia_commons": "Category:Şehitler Station",
+"wikipedia": "tr:Şehitler (Ankara Metrosu)"
+},
+"type": "node"
+},
+{
+"id": 9261381510,
+"lat": 39.9477975,
+"lon": 32.8504836,
+"tags": {
+"name": "ASKİ",
+"network": "Ankara Metrosu",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q6035642",
+"wikimedia_commons": "Category:ASKİ Station",
+"wikipedia": "tr:ASKİ (Ankara Metrosu)"
+},
+"type": "node"
+},
+{
+"id": 9261381511,
+"lat": 39.9554587,
+"lon": 32.8586755,
+"tags": {
+"name": "Dışkapı",
+"network": "M4",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q19612880",
+"wikimedia_commons": "Category:Dışkapı Station",
+"wikipedia": "tr:Dışkapı (Ankara Metrosu)"
+},
+"type": "node"
+},
+{
+"id": 9261381512,
+"lat": 39.9663951,
+"lon": 32.8639206,
+"tags": {
+"name": "Meteoroloji",
+"network": "M4",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q20471709",
+"wikimedia_commons": "Category:Meteoroloji Station",
+"wikipedia": "tr:Meteoroloji (Ankara Metrosu)"
+},
+"type": "node"
+},
+{
+"id": 9261381513,
+"lat": 39.9779993,
+"lon": 32.8682013,
+"tags": {
+"name": "Belediye",
+"network": "M4",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q6060654",
+"wikimedia_commons": "Category:Belediye Station",
+"wikipedia": "tr:Belediye (Ankara Metrosu)"
+},
+"type": "node"
+},
+{
+"id": 9261381514,
+"lat": 39.9837526,
+"lon": 32.8752968,
+"tags": {
+"name": "Mecidiye",
+"network": "M4",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q6082505",
+"wikimedia_commons": "Category:Mecidiye Station",
+"wikipedia": "tr:Mecidiye (Ankara Metrosu)"
+},
+"type": "node"
+},
+{
+"id": 9261381515,
+"lat": 39.9903649,
+"lon": 32.8753538,
+"tags": {
+"name": "Kuyubaşı",
+"network": "M4",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q6089064",
+"wikimedia_commons": "Category:Kuyubaşı Station",
+"wikipedia": "tr:Kuyubaşı (Ankara Metrosu)"
+},
+"type": "node"
+},
+{
+"id": 9261381516,
+"lat": 39.9997261,
+"lon": 32.8703472,
+"tags": {
+"name": "Dutluk",
+"network": "M4",
+"operator": "EGO",
+"public_transport": "station",
+"railway": "station",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q6061586",
+"wikimedia_commons": "Category:Dutluk Station",
+"wikipedia": "tr:Dutluk (Ankara Metrosu)"
+},
+"type": "node"
+},
+{
+"id": 9747501490,
+"lat": 39.9359609,
+"lon": 32.8434244,
+"tags": {
+"ele": "851",
+"name": "Ankara",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"railway": "station",
+"train": "yes",
+"wikidata": "Q800389",
+"wikimedia_commons": "Category:Ankara Central Station",
+"wikipedia": "tr:Ankara Garı"
+},
+"type": "node"
+},
+{
+"id": 9828505028,
+"lat": 39.9296829,
+"lon": 32.8883747,
+"tags": {
+"name": "Abidin Paşa",
+"network": "A2",
+"operator": "EGO Genel Müdürlüğü",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q111133498",
+"wikimedia_commons": "Category:Abidin Paşa Station",
+"wikipedia": "tr:Abidin Paşa (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 9828505047,
+"lat": 39.9258988,
+"lon": 32.8963022,
+"tags": {
+"name": "Aşık Veysel",
+"network": "A2",
+"operator": "EGO Genel Müdürlüğü",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q111133506",
+"wikimedia_commons": "Category:Aşık Veysel Station",
+"wikipedia": "tr:Aşık Veysel (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 9828505072,
+"lat": 39.9235402,
+"lon": 32.903569,
+"tags": {
+"name": "Tuzluçayır",
+"network": "A2",
+"operator": "EGO Genel Müdürlüğü",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q111133601",
+"wikimedia_commons": "Category:Tuzluçayır Station",
+"wikipedia": "tr:Tuzluçayır (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 9828505087,
+"lat": 39.9176302,
+"lon": 32.9109723,
+"tags": {
+"name": "General Zeki Doğan",
+"network": "A2",
+"operator": "EGO Genel Müdürlüğü",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q111133606",
+"wikimedia_commons": "Category:General Zeki Doğan Station",
+"wikipedia": "tr:General Zeki Doğan (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 9828505134,
+"lat": 39.911671,
+"lon": 32.9160858,
+"tags": {
+"name": "Fahri Korutürk",
+"network": "A2",
+"operator": "EGO Genel Müdürlüğü",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q111253708",
+"wikimedia_commons": "Category:Fahri Korutürk Station",
+"wikipedia": "tr:Fahri Korutürk (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 9828505162,
+"lat": 39.901201,
+"lon": 32.9190449,
+"tags": {
+"name": "Cengizhan",
+"network": "A2",
+"operator": "EGO Genel Müdürlüğü",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q111253738",
+"wikimedia_commons": "Category:Cengizhan Station",
+"wikipedia": "tr:Cengizhan (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 9828505200,
+"lat": 39.8958446,
+"lon": 32.9241966,
+"tags": {
+"name": "Akşemsettin",
+"network": "A2",
+"operator": "EGO Genel Müdürlüğü",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q111253816",
+"wikimedia_commons": "Category:Akşemsettin Station",
+"wikipedia": "tr:Akşemsettin (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 9828505218,
+"lat": 39.8928505,
+"lon": 32.9330359,
+"tags": {
+"name": "Natoyolu",
+"network": "A2",
+"operator": "EGO Genel Müdürlüğü",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q111133511",
+"wikimedia_commons": "Category:Natoyolu Station",
+"wikipedia": "tr:Natoyolu (Ankara metrosu)"
+},
+"type": "node"
+},
+{
+"id": 9829301389,
+"lat": 39.9689562,
+"lon": 32.8657706,
+"tags": {
+"aerialway": "station",
+"building": "yes",
+"name": "Atatürk",
+"network": "Keçiören teleferiği",
+"operator": "Keçiören Belediyesi",
+"public_transport": "station",
+"wikipedia": "tr:Atatürk (Ankara teleferiği)"
+},
+"type": "node"
+},
+{
+"id": 9829301390,
+"lat": 39.984039,
+"lon": 32.8658926,
+"tags": {
+"aerialway": "station",
+"building": "yes",
+"name": "Cumhuriyet",
+"network": "Keçiören teleferiği",
+"operator": "Keçiören Belediyesi",
+"public_transport": "station",
+"wikipedia": "tr:Cumhuriyet (Ankara teleferiği)"
+},
+"type": "node"
+},
+{
+"id": 9834000455,
+"lat": 40.003552,
+"lon": 32.8534592,
+"tags": {
+"name": "Sanatoryum",
+"network": "M4",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"source": "https://www.ankara.bel.tr/files/2022/06/19/250f120d8dc39dcf35f9a7cce4bf7e69.jpeg",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 9834000456,
+"lat": 40.0145969,
+"lon": 32.8583083,
+"tags": {
+"name": "Ufuktepe",
+"network": "M4",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"source": "https://www.ankara.bel.tr/files/2022/06/19/250f120d8dc39dcf35f9a7cce4bf7e69.jpeg",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 9834000470,
+"lat": 40.0150163,
+"lon": 32.8347019,
+"tags": {
+"name": "Forum",
+"network": "M4",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"source": "https://www.ankara.bel.tr/files/2022/06/19/250f120d8dc39dcf35f9a7cce4bf7e69.jpeg",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 9834000472,
+"lat": 40.0194026,
+"lon": 32.8476036,
+"tags": {
+"name": "Ovacık",
+"network": "M4",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"source": "https://www.ankara.bel.tr/files/2022/06/19/250f120d8dc39dcf35f9a7cce4bf7e69.jpeg",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 9834000947,
+"lat": 39.9093237,
+"lon": 32.8597262,
+"tags": {
+"name": "Esat",
+"network": "M5",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 9834000948,
+"lat": 39.9018111,
+"lon": 32.8598307,
+"tags": {
+"name": "Kuğulu",
+"network": "M5",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 9834000950,
+"lat": 39.8967841,
+"lon": 32.844129,
+"tags": {
+"name": "Dikmen Vadisi",
+"network": "M5",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 9834000951,
+"lat": 39.8862183,
+"lon": 32.8253992,
+"tags": {
+"name": "Öveçler",
+"network": "M5",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 9834000952,
+"lat": 39.8818995,
+"lon": 32.8365507,
+"tags": {
+"name": "Dikmen",
+"network": "M5",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 9834000953,
+"lat": 39.8726283,
+"lon": 32.8312733,
+"tags": {
+"name": "Malazgirt",
+"network": "M5",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 9834000954,
+"lat": 39.8681102,
+"lon": 32.8219144,
+"tags": {
+"name": "Keklik Pınarı",
+"network": "M5",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 9834000955,
+"lat": 39.8585287,
+"lon": 32.8150023,
+"tags": {
+"name": "Akpınar",
+"network": "M5",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 9834000956,
+"lat": 39.8492611,
+"lon": 32.81311,
+"tags": {
+"name": "Atatürk Sitesi",
+"network": "M5",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 9836027180,
+"lat": 39.9339453,
+"lon": 32.8425824,
+"tags": {
+"building": "yes",
+"name": "Gar",
+"network": "Ankara Metrosu",
+"public_transport": "station",
+"railway": "station",
+"source": "https://www.ankara.bel.tr/files/2022/06/19/250f120d8dc39dcf35f9a7cce4bf7e69.jpeg",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q111253820",
+"wikimedia_commons": "Category:Gar Station",
+"wikipedia": "tr:Gar (Ankara Metrosu)"
+},
+"type": "node"
+},
+{
+"id": 9836027181,
+"lat": 39.9305582,
+"lon": 32.850394,
+"tags": {
+"name": "Adliye",
+"network": "Ankara Metrosu",
+"public_transport": "station",
+"railway": "station",
+"source": "https://www.ankara.bel.tr/files/2022/06/19/250f120d8dc39dcf35f9a7cce4bf7e69.jpeg",
+"station": "subway",
+"subway": "yes",
+"wikidata": "Q111133521",
+"wikipedia": "tr:Adliye (Ankara Metrosu)"
+},
+"type": "node"
+},
+{
+"id": 9838414554,
+"lat": 39.8785728,
+"lon": 32.6754636,
+"tags": {
+"name": "Konutkent",
+"network": "M2",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 9838414555,
+"lat": 39.8726683,
+"lon": 32.6479606,
+"tags": {
+"name": "Yaşamkent Giriş",
+"network": "M2",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 9838414556,
+"lat": 39.8608447,
+"lon": 32.6439758,
+"tags": {
+"name": "Yaşamkent Merkez",
+"network": "M2",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 9838414568,
+"lat": 39.8838872,
+"lon": 32.6575775,
+"tags": {
+"name": "Başkent Üniversitesi",
+"network": "M2",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 9838414569,
+"lat": 39.8968362,
+"lon": 32.6468463,
+"tags": {
+"name": "Bağlıca",
+"network": "M2",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 10724418208,
+"lat": 39.8954111,
+"lon": 32.8312655,
+"tags": {
+"name": "Çetin Emeç",
+"network": "M5",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 11056845809,
+"lat": 39.9349345,
+"lon": 32.843351,
+"tags": {
+"air_conditioning": "yes",
+"baby_feeding": "room",
+"changing_table": "yes",
+"ele": "842",
+"internet_access": "wlan",
+"name": "Ankara YHT",
+"name:de": "Ankara YHT",
+"name:en": "Ankara YHT",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"not:network:wikidata": "Q497844",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"railway": "station",
+"start_date": "2016-10-29",
+"toilets": "yes",
+"toilets:wheelchair": "yes",
+"train": "yes",
+"wheelchair": "yes",
+"wikidata": "Q31189493",
+"wikimedia_commons": "Category:Ankara High Speed Train Station",
+"wikipedia": "tr:Ankara Yüksek Hızlı Tren Garı"
+},
+"type": "node"
+},
+{
+"id": 11219751438,
+"lat": 39.9847655,
+"lon": 32.8069775,
+"tags": {
+"amenity": "bus_station",
+"bus": "yes",
+"public_transport": "station"
+},
+"type": "node"
+},
+{
+"id": 12453188227,
+"lat": 39.9710341,
+"lon": 32.6092331,
+"tags": {
+"name": "Şapka Devrimi",
+"network": "M2",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 12453188232,
+"lat": 39.9551826,
+"lon": 32.6302282,
+"tags": {
+"name": "Eryaman YHT",
+"network": "M2",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 12453188237,
+"lat": 39.9394841,
+"lon": 32.6389754,
+"tags": {
+"name": "Ahi Evran",
+"network": "M2",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 12453188242,
+"lat": 39.9300555,
+"lon": 32.6547998,
+"tags": {
+"name": "Alsancak",
+"network": "M2",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 12453188247,
+"lat": 39.9102455,
+"lon": 32.6494178,
+"tags": {
+"name": "Ahi Mesut",
+"network": "M2",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 12748869525,
+"lat": 39.8565852,
+"lon": 32.8527474,
+"tags": {
+"name": "İlkbahar Mahallesi",
+"network": "M5",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 12748869526,
+"lat": 39.8487194,
+"lon": 32.8404629,
+"tags": {
+"name": "TRT",
+"network": "M5",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 12748869527,
+"lat": 39.8485794,
+"lon": 32.8275025,
+"tags": {
+"name": "Oran Sitesi",
+"network": "M5",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 13136677838,
+"lat": 39.9590233,
+"lon": 32.8664774,
+"tags": {
+"amenity": "bus_station",
+"bus": "yes",
+"highway": "bus_stop",
+"public_transport": "station"
+},
+"type": "node"
+},
+{
+"id": 13246774221,
+"lat": 39.9338447,
+"lon": 32.8421572,
+"tags": {
+"name": "YHT Garı",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 13246774222,
+"lat": 39.940599,
+"lon": 32.8365723,
+"tags": {
+"name": "Ankara Büyükşehir Belediyesi",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 13246774223,
+"lat": 39.9505488,
+"lon": 32.8338472,
+"tags": {
+"name": "Ankamall",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 13246774224,
+"lat": 39.9615335,
+"lon": 32.82914,
+"tags": {
+"name": "Etlik Şehir Hastanesi",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 13246774225,
+"lat": 39.9696006,
+"lon": 32.8252009,
+"tags": {
+"name": "Antares",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 13246774226,
+"lat": 39.9790201,
+"lon": 32.8242736,
+"tags": {
+"name": "Etlik",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 13246774227,
+"lat": 39.9878474,
+"lon": 32.8196778,
+"tags": {
+"name": "Ayvalı",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 13246774228,
+"lat": 40.0042694,
+"lon": 32.8236045,
+"tags": {
+"name": "Ovacık",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 13246774229,
+"lat": 40.0134651,
+"lon": 32.826611,
+"tags": {
+"name": "Ankara Forum",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 13368141522,
+"lat": 39.9309142,
+"lon": 32.8590452,
+"tags": {
+"name": "Hastaneler",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 13368141523,
+"lat": 39.9412737,
+"lon": 32.8853542,
+"tags": {
+"name": "Demirlibahçe",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 13368141524,
+"lat": 39.9608265,
+"lon": 32.8967422,
+"tags": {
+"name": "Siteler",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 13368141525,
+"lat": 39.972845,
+"lon": 32.8878696,
+"tags": {
+"name": "Güneşevler-Solfasol",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 13368141526,
+"lat": 39.9911233,
+"lon": 32.876204,
+"tags": {
+"name": "Kuyubaşı",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 13371825857,
+"lat": 39.9424254,
+"lon": 33.0305035,
+"tags": {
+"ele": "980",
+"name": "Nenek",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"railway": "station",
+"train": "yes",
+"wikidata": "Q85752866"
+},
+"type": "node"
+},
+{
+"id": 13810839498,
+"lat": 40.043665,
+"lon": 32.9049205,
+"tags": {
+"name": "Pursaklar",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 13810875107,
+"lat": 40.0703112,
+"lon": 32.9223507,
+"tags": {
+"name": "Sarayköy",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 13810875112,
+"lat": 40.0801746,
+"lon": 32.9663628,
+"tags": {
+"name": "Fuar",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 13810875133,
+"lat": 40.008772,
+"lon": 32.8902923,
+"tags": {
+"name": "Kuzey Ankara",
+"proposed": "station",
+"public_transport": "station",
+"railway": "proposed",
+"station": "subway",
+"subway": "yes"
+},
+"type": "node"
+},
+{
+"id": 13817977435,
+"lat": 39.9762032,
+"lon": 32.5502642,
+"tags": {
+"name": "Sincan OSB",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"railway": "station",
+"train": "yes"
+},
+"type": "node"
+},
+{
+"id": 13817977436,
+"lat": 40.0030526,
+"lon": 32.5269103,
+"tags": {
+"construction": "station",
+"name": "Yenikent Merkez",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"railway": "construction",
+"train": "yes"
+},
+"type": "node"
+},
+{
+"id": 13817977445,
+"lat": 40.0210092,
+"lon": 32.5160947,
+"tags": {
+"construction": "station",
+"name": "Yenikent Sanayi",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"railway": "construction",
+"train": "yes"
+},
+"type": "node"
+},
+{
+"id": 14268269940,
+"lat": 39.9630163,
+"lon": 32.5671465,
+"tags": {
+"name": "Sazpınarı",
+"network": "TR-railway",
+"operator": "TCDDT",
+"public_transport": "station",
+"railway": "halt",
+"train": "yes"
+},
+"type": "node"
+},
+{
+"center": {
+"lat": 39.9181054,
+"lon": 32.8108574
+},
+"id": 52529691,
+"tags": {
+"addr:city": "Ankara",
+"addr:country": "TR",
+"addr:district": "Yenimahalle",
+"addr:housenumber": "82",
+"addr:neighbourhood": "Beştepe Mahallesi",
+"addr:postcode": "06560",
+"addr:street": "Mevlana Bulvarı",
+"alt_name": "AŞTİ",
+"amenity": "bus_station",
+"bus": "yes",
+"name": "Ankara Şehirlerarası Terminal İşletmesi",
+"name:de": "Fernbusbahnhof Ankara",
+"name:en": "Ankara Intercity Bus Station",
+"name:tr": "Ankara Şehirlerarası Otobüs Terminali",
+"operator": "Ankara Şehirlerarası Terminal İşletmesi",
+"owner": "Ankara Şehirlerarası Terminal İşletmesi",
+"public_transport": "station",
+"website": "https://www.asti.com.tr/",
+"wheelchair": "limited",
+"wikidata": "Q7223434",
+"wikimedia_commons": "Category:Ankara Intercity Bus Terminal",
+"wikipedia": "tr:Ankara Şehirlerarası Otobüs Terminali"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9181992,
+"lon": 32.8123779
+},
+"id": 52530393,
+"tags": {
+"addr:postcode": "06560",
+"alt_name": "AŞTİ",
+"amenity": "bus_station",
+"building": "yes",
+"building:levels": "2",
+"building:levels:underground": "1",
+"bus": "yes",
+"name": "Ankara Şehirlerarası Otobüs Terminali (AŞTİ)",
+"name:de": "Fernbusbahnhof Ankara",
+"name:en": "Ankara Intercity Coach Terminal",
+"public_transport": "station",
+"website": "https://www.asti.com.tr/",
+"wikidata": "Q7223434",
+"wikimedia_commons": "Category:Ankara Intercity Bus Terminal",
+"wikipedia": "tr:Ankara Şehirlerarası Otobüs Terminali"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9192996,
+"lon": 32.8525618
+},
+"id": 266724568,
+"tags": {
+"public_transport": "station",
+"surface": "paved"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 40.0496166,
+"lon": 32.8827268
+},
+"id": 273477133,
+"tags": {
+"depot": "bus",
+"industrial": "depot",
+"landuse": "industrial",
+"name": "Pursaklar Hareket Noktası",
+"operator": "EGO Genel Müdürlüğü",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9695622,
+"lon": 32.8083152
+},
+"id": 360419858,
+"tags": {
+"building": "yes",
+"disused:aerialway": "station",
+"layer": "1",
+"public_transport": "station",
+"wheelchair": "yes"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9739661,
+"lon": 32.8051403
+},
+"id": 360419859,
+"tags": {
+"building": "yes",
+"disused:aerialway": "station",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9624038,
+"lon": 32.8040152
+},
+"id": 402267877,
+"tags": {
+"building": "transportation",
+"disused:aerialway": "station",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 40.0085095,
+"lon": 32.8666019
+},
+"id": 406041218,
+"tags": {
+"depot": "bus",
+"industrial": "depot",
+"landuse": "industrial",
+"name": "Uyanış Hareket Noktası",
+"operator": "EGO Genel Müdürlüğü",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9995872,
+"lon": 32.8844262
+},
+"id": 410223032,
+"tags": {
+"depot": "bus",
+"industrial": "depot",
+"landuse": "industrial",
+"name": "Aktepe Hareket Noktası",
+"operator": "EGO Genel Müdürlüğü",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9796462,
+"lon": 32.6627158
+},
+"id": 429128732,
+"tags": {
+"building": "train_station",
+"layer": "1",
+"public_transport": "station",
+"source": "mapbox"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.937631,
+"lon": 32.8553841
+},
+"id": 482738924,
+"tags": {
+"depot": "bus",
+"industrial": "depot",
+"landuse": "industrial",
+"name": "Opera Hareket Noktası",
+"operator": "EGO Genel Müdürlüğü",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9108434,
+"lon": 32.8102025
+},
+"id": 487947707,
+"tags": {
+"amenity": "bus_station",
+"bus": "yes",
+"name": "Ulusoy",
+"operator": "Ulusoy",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9351742,
+"lon": 32.8584642
+},
+"id": 640971555,
+"tags": {
+"name": "Denizciler Dolmuş Durağı",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9430609,
+"lon": 32.8610912
+},
+"id": 919752956,
+"tags": {
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9429612,
+"lon": 32.8599968
+},
+"id": 919752964,
+"tags": {
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9839504,
+"lon": 32.865892
+},
+"id": 928969988,
+"tags": {
+"aerialway": "station",
+"building": "yes",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9690538,
+"lon": 32.8656931
+},
+"id": 928969989,
+"tags": {
+"aerialway": "station",
+"building": "yes",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9134566,
+"lon": 32.965652
+},
+"id": 933631914,
+"tags": {
+"building": "train_station",
+"layer": "1",
+"name": "Kayaş Tren İstasyonu",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"train": "yes",
+"wikidata": "Q25473696",
+"wikimedia_commons": "Category:Kayaş railway station",
+"wikipedia": "tr:Kayaş Tren İstasyonu"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9702648,
+"lon": 32.7450185
+},
+"id": 1021626001,
+"tags": {
+"building": "train_station",
+"building:levels": "1",
+"name": "Ostim Metro İstasyon Binası",
+"nohousenumber": "yes",
+"public_transport": "station",
+"roof:shape": "flat"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.7822743,
+"lon": 32.8146997
+},
+"id": 1030884573,
+"tags": {
+"amenity": "shelter",
+"building": "yes",
+"name": "Gölbaşı Dolmuş Durağı",
+"public_transport": "station",
+"shelter_type": "public_transport"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9906431,
+"lon": 32.8000052
+},
+"id": 1064131054,
+"tags": {
+"building": "yes",
+"disused:aerialway": "station",
+"layer": "1",
+"public_transport": "station",
+"wheelchair": "yes"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.961472,
+"lon": 32.5987219
+},
+"id": 1092464293,
+"tags": {
+"building": "train_station",
+"layer": "1",
+"name": "Lale Tren İstasyonu",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"train": "yes",
+"wikidata": "Q55616521",
+"wikimedia_commons": "Category:Lale railway station",
+"wikipedia": "tr:Lale Tren İstasyonu"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9586049,
+"lon": 32.61225
+},
+"id": 1092465143,
+"tags": {
+"building": "train_station",
+"layer": "1",
+"name": "Elvankent Tren İstasyonu",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"train": "yes",
+"wikidata": "Q55610787",
+"wikimedia_commons": "Category:Elvankent railway station",
+"wikipedia": "tr:Elvankent Tren İstasyonu"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9421732,
+"lon": 32.6884
+},
+"id": 1092695367,
+"tags": {
+"building": "train_station",
+"layer": "-1",
+"name": "Hava Durağı Tren İstasyonu",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"train": "yes",
+"wikidata": "Q55613495",
+"wikimedia_commons": "Category:Havadurağı railway station",
+"wikipedia": "tr:Hava Durağı Tren İstasyonu"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9324104,
+"lon": 32.7045429
+},
+"id": 1092696286,
+"tags": {
+"building": "train_station",
+"layer": "-1",
+"name": "Yıldırım Tren İstasyonu",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"train": "yes",
+"wikidata": "Q55638174",
+"wikimedia_commons": "Category:Yıldırım railway station",
+"wikipedia": "tr:Yıldırım Tren İstasyonu"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9315725,
+"lon": 32.7510673
+},
+"id": 1092697877,
+"tags": {
+"building": "train_station",
+"layer": "1",
+"name": "Behiçbey Tren İstasyonu",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"train": "yes",
+"wikidata": "Q55605139",
+"wikimedia_commons": "Category:Behiçbey railway station",
+"wikipedia": "tr:Behiçbey Tren İstasyonu"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9342603,
+"lon": 32.778447
+},
+"id": 1092699569,
+"tags": {
+"building": "train_station",
+"layer": "1",
+"name": "Motor Durağı Tren İstasyonu",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"train": "yes",
+"wikidata": "Q43398854",
+"wikimedia_commons": "Category:Motordurağı railway station",
+"wikipedia": "tr:Motor Durağı Tren İstasyonu"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.940224,
+"lon": 32.7963395
+},
+"id": 1092700855,
+"tags": {
+"building": "train_station",
+"layer": "-1",
+"name": "Gazi Tren İstasyonu",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"train": "yes",
+"wikidata": "Q43398825",
+"wikimedia_commons": "Category:Gazi railway station",
+"wikipedia": "tr:Gazi Tren İstasyonu"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9440549,
+"lon": 32.8125196
+},
+"id": 1092701679,
+"tags": {
+"building": "train_station",
+"layer": "-1",
+"name": "Gazi Mahallesi Tren İstasyonu",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"train": "yes",
+"wikidata": "Q55612383",
+"wikimedia_commons": "Category:Gazi Mahallesi railway station",
+"wikipedia": "tr:Gazi Mahallesi Tren İstasyonu"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9452443,
+"lon": 32.8261221
+},
+"id": 1092703028,
+"tags": {
+"building": "train_station",
+"layer": "1",
+"name": "Hipodrom Tren İstasyonu",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"train": "yes",
+"wikidata": "Q15224188",
+"wikimedia_commons": "Category:Hipodrom railway station",
+"wikipedia": "tr:Hipodrom Tren İstasyonu"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9291202,
+"lon": 32.8592268
+},
+"id": 1092705269,
+"tags": {
+"building": "train_station",
+"layer": "-1",
+"name": "Yenişehir Tren İstasyonu",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"train": "yes",
+"wikidata": "Q43398852",
+"wikimedia_commons": "Category:Yenişehir railway station",
+"wikipedia": "tr:Yenişehir Tren İstasyonu"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9288404,
+"lon": 32.8678984
+},
+"id": 1092706765,
+"tags": {
+"building": "train_station",
+"name": "Kurtuluş Tren İstasyonu",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"train": "yes",
+"wikidata": "Q19611753",
+"wikimedia_commons": "Category:Kurtuluş railway station",
+"wikipedia": "tr:Kurtuluş Tren İstasyonu"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9328108,
+"lon": 32.8750575
+},
+"id": 1092712990,
+"tags": {
+"building": "train_station",
+"layer": "1",
+"name": "Cebeci Tren İstasyonu",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"train": "yes",
+"wikidata": "Q85752826",
+"wikimedia_commons": "Category:Cebeci railway station",
+"wikipedia": "tr:Cebeci Tren İstasyonu"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9399235,
+"lon": 32.8830686
+},
+"id": 1092713841,
+"tags": {
+"building": "train_station",
+"layer": "1",
+"name": "Demirbahçe Tren İstasyonu",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"train": "yes",
+"wikidata": "Q85752831",
+"wikimedia_commons": "Category:Demirlibahçe railway station",
+"wikipedia": "tr:Demirlibahçe Tren İstasyonu"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9375461,
+"lon": 32.8947871
+},
+"id": 1092715296,
+"tags": {
+"building": "train_station",
+"layer": "-1",
+"name": "Saimekadın Tren İstasyonu",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"train": "yes",
+"wikidata": "Q85752837",
+"wikimedia_commons": "Category:Saimekadın railway station",
+"wikipedia": "tr:Saimekadın Tren İstasyonu"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9314138,
+"lon": 32.9115656
+},
+"id": 1092716172,
+"tags": {
+"building": "train_station",
+"layer": "0",
+"name": "Mamak Tren İstasyonu",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"train": "yes",
+"wikidata": "Q85752843",
+"wikimedia_commons": "Category:Mamak railway station",
+"wikipedia": "tr:Mamak Tren İstasyonu"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9259809,
+"lon": 32.9229882
+},
+"id": 1092717250,
+"tags": {
+"building": "train_station",
+"layer": "1",
+"name": "Bağderesi Tren İstasyonu",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"train": "yes",
+"wikidata": "Q85752847",
+"wikimedia_commons": "Category:Bağderesi railway station",
+"wikipedia": "tr:Bağderesi Tren İstasyonu"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9225567,
+"lon": 32.9320322
+},
+"id": 1092717594,
+"tags": {
+"building": "train_station",
+"layer": "-1",
+"name": "Üreğil Tren İstasyonu",
+"network": "Türkiye Cumhuriyeti Devlet Demiryolları",
+"network:short": "TCDD",
+"network:wikidata": "Q499967",
+"operator": "TCDD Taşımacılık",
+"operator:wikidata": "Q28220824",
+"public_transport": "station",
+"train": "yes",
+"wikidata": "Q85752854",
+"wikimedia_commons": "Category:Üreğil railway station",
+"wikipedia": "tr:Üreğil Tren İstasyonu"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9549042,
+"lon": 32.8278889
+},
+"id": 1133556447,
+"tags": {
+"amenity": "bus_station",
+"building": "yes",
+"bus": "yes",
+"name": "Başkent İlçeler Terminali",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "station",
+"source": "https://www.ankara.bel.tr/haberler/ankara-buyuksehir-duyurdu-balik-hali-ve-baskent-ilceler-terminali-aciliyor-15842"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9769053,
+"lon": 32.6591075
+},
+"id": 1268984388,
+"tags": {
+"addr:city": "Ankara",
+"addr:district": "Etimesgut",
+"addr:neighbourhood": "Şehit Osman Avcı",
+"addr:street": "2672. Cadde",
+"amenity": "bus_station",
+"bus": "yes",
+"name": "Eryaman Şehirlerarası Yolcu İndirme Bindirme Noktası",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 40.0190151,
+"lon": 32.8253073
+},
+"id": 1307135179,
+"tags": {
+"depot": "bus",
+"industrial": "depot",
+"landuse": "industrial",
+"name": "Ovacık Hareket Noktası",
+"operator": "EGO Genel Müdürlüğü",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9041162,
+"lon": 32.911734
+},
+"id": 1324363276,
+"tags": {
+"depot": "bus",
+"industrial": "depot",
+"landuse": "industrial",
+"name": "Mutlu Hareket Noktası",
+"operator": "EGO Genel Müdürlüğü",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9050959,
+"lon": 32.7077063
+},
+"id": 1455536455,
+"tags": {
+"layer": "-1",
+"location": "underground",
+"name": "Ümitköy",
+"proposed": "station",
+"proposed:station": "subway",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9900477,
+"lon": 32.7041026
+},
+"id": 1455536456,
+"tags": {
+"layer": "-1",
+"location": "underground",
+"name": "Turgut Özal",
+"proposed": "station",
+"proposed:station": "subway",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9843752,
+"lon": 32.7239712
+},
+"id": 1455536457,
+"tags": {
+"layer": "-1",
+"location": "underground",
+"name": "1940. Cadde",
+"proposed": "station",
+"proposed:station": "subway",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9670811,
+"lon": 32.7274063
+},
+"id": 1455536458,
+"tags": {
+"layer": "-1",
+"location": "underground",
+"name": "Batıkent Aktarma Merkezi",
+"proposed": "station",
+"proposed:station": "subway",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9570619,
+"lon": 32.7210701
+},
+"id": 1455536459,
+"tags": {
+"layer": "-1",
+"location": "underground",
+"name": "İnönü",
+"proposed": "station",
+"proposed:station": "subway",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9467791,
+"lon": 32.7111645
+},
+"id": 1455536460,
+"tags": {
+"layer": "-1",
+"location": "underground",
+"name": "Şaşmaz",
+"proposed": "station",
+"proposed:station": "subway",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9420949,
+"lon": 32.6907497
+},
+"id": 1455536461,
+"tags": {
+"layer": "-1",
+"location": "underground",
+"name": "Hava Durağı",
+"proposed": "station",
+"proposed:station": "subway",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.932937,
+"lon": 32.670575
+},
+"id": 1455536462,
+"tags": {
+"layer": "-1",
+"location": "underground",
+"name": "MSB Lojmanları",
+"proposed": "station",
+"proposed:station": "subway",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.913515,
+"lon": 32.674841
+},
+"id": 1455536463,
+"tags": {
+"layer": "-1",
+"location": "underground",
+"name": "MİT-MSB",
+"proposed": "station",
+"proposed:station": "subway",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9058161,
+"lon": 32.7071778
+},
+"id": 1455536464,
+"tags": {
+"layer": "-1",
+"location": "underground",
+"name": "Ümitköy",
+"proposed": "station",
+"proposed:station": "subway",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 40.0000464,
+"lon": 32.8464027
+},
+"id": 1497037880,
+"tags": {
+"depot": "bus",
+"industrial": "depot",
+"landuse": "industrial",
+"name": "İncirli Hareket Noktası",
+"operator": "EGO Genel Müdürlüğü",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 40.0600204,
+"lon": 32.8387738
+},
+"id": 1508905739,
+"tags": {
+"depot": "bus",
+"industrial": "depot",
+"landuse": "industrial",
+"name": "Bağlum Hareket Noktası",
+"operator": "EGO Genel Müdürlüğü",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 40.0057397,
+"lon": 32.7968066
+},
+"id": 1526069874,
+"tags": {
+"depot": "bus",
+"industrial": "depot",
+"landuse": "industrial",
+"name": "Yükseltepe Hareket Noktası",
+"operator": "EGO Genel Müdürlüğü",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.8546254,
+"lon": 32.8231536
+},
+"id": 1533047908,
+"tags": {
+"depot": "bus",
+"industrial": "depot",
+"landuse": "industrial",
+"name": "Oran Hareket Noktası",
+"operator": "EGO Genel Müdürlüğü",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9061375,
+"lon": 32.7642572
+},
+"id": 1533047909,
+"tags": {
+"depot": "bus",
+"industrial": "depot",
+"landuse": "industrial",
+"name": "Bilkent Hareket Noktası",
+"operator": "EGO Genel Müdürlüğü",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.8587585,
+"lon": 32.8152999
+},
+"id": 1533047910,
+"tags": {
+"amenity": "bus_station",
+"bus": "yes",
+"name": "Sokullu Hareket Noktası",
+"network": "EGO",
+"operator": "EGO Genel Müdürlüğü",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9109512,
+"lon": 32.8078023
+},
+"id": 1533047911,
+"tags": {
+"depot": "bus",
+"industrial": "depot",
+"landuse": "industrial",
+"name": "SoğutözüHareket Noktası",
+"operator": "EGO Genel Müdürlüğü",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9579023,
+"lon": 32.8157334
+},
+"id": 1533047912,
+"tags": {
+"depot": "bus",
+"industrial": "depot",
+"landuse": "industrial",
+"name": "İvedik Hareket Noktası",
+"operator": "EGO Genel Müdürlüğü",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9703174,
+"lon": 32.7789504
+},
+"id": 1533047914,
+"tags": {
+"depot": "bus",
+"industrial": "depot",
+"landuse": "industrial",
+"name": "Hastane Metro Hareket Noktası",
+"operator": "EGO Genel Müdürlüğü",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 40.0112313,
+"lon": 32.849108
+},
+"id": 1533047916,
+"tags": {
+"depot": "bus",
+"industrial": "depot",
+"landuse": "industrial",
+"name": "Atapark Hareket Noktası",
+"operator": "EGO Genel Müdürlüğü",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9154842,
+"lon": 32.9702353
+},
+"id": 1533047917,
+"tags": {
+"depot": "bus",
+"industrial": "depot",
+"landuse": "industrial",
+"name": "Kayaş Hareket Noktası",
+"operator": "EGO Genel Müdürlüğü",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9590215,
+"lon": 32.9470784
+},
+"id": 1533047918,
+"tags": {
+"depot": "bus",
+"industrial": "depot",
+"landuse": "industrial",
+"name": "Ekin Hareket Noktası",
+"operator": "EGO Genel Müdürlüğü",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.8907965,
+"lon": 32.9831399
+},
+"id": 1533047919,
+"tags": {
+"amenity": "bus_station",
+"bus": "yes",
+"name": "Kıbrısköy Hareket Noktası",
+"network": "EGO",
+"operator": "EGO Genel Müdürlüğü",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9602367,
+"lon": 32.9827364
+},
+"id": 1533047920,
+"tags": {
+"depot": "bus",
+"industrial": "depot",
+"landuse": "industrial",
+"name": "Karapürçek Hareket Noktası",
+"operator": "EGO Genel Müdürlüğü",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9836022,
+"lon": 32.9339067
+},
+"id": 1533047921,
+"tags": {
+"depot": "bus",
+"industrial": "depot",
+"landuse": "industrial",
+"name": "Doğantepe Hareket Noktası",
+"operator": "EGO Genel Müdürlüğü",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9769555,
+"lon": 32.8958316
+},
+"id": 1533047922,
+"tags": {
+"depot": "bus",
+"industrial": "depot",
+"landuse": "industrial",
+"name": "Solfasol Hareket Noktası",
+"operator": "EGO Genel Müdürlüğü",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9713852,
+"lon": 32.8762165
+},
+"id": 1533047923,
+"tags": {
+"depot": "bus",
+"industrial": "depot",
+"landuse": "industrial",
+"name": "Subayevleri Hareket Noktası",
+"operator": "EGO Genel Müdürlüğü",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.7677274,
+"lon": 32.8162868
+},
+"id": 1556853557,
+"tags": {
+"depot": "bus",
+"industrial": "depot",
+"landuse": "industrial",
+"name": "Gölbaşı Hareket Noktası",
+"operator": "EGO Genel Müdürlüğü",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.884084,
+"lon": 32.9343821
+},
+"id": 1556853558,
+"tags": {
+"depot": "bus",
+"industrial": "depot",
+"landuse": "industrial",
+"name": "Ege Hareket Noktası",
+"operator": "EGO Genel Müdürlüğü",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.8753859,
+"lon": 32.9980312
+},
+"id": 1556853559,
+"tags": {
+"depot": "bus",
+"industrial": "depot",
+"landuse": "industrial",
+"name": "Kıbrısköyü Hareket Noktası",
+"operator": "EGO Genel Müdürlüğü",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.7252143,
+"lon": 32.8143603
+},
+"id": 1556853560,
+"tags": {
+"depot": "bus",
+"industrial": "depot",
+"landuse": "industrial",
+"name": "EGO 1. Bölge Otobüs İşletme Şube Müdürlüğü",
+"operator": "EGO Genel Müdürlüğü",
+"public_transport": "station"
+},
+"type": "way"
+},
+{
+"center": {
+"lat": 39.9107305,
+"lon": 32.8079008
+},
+"id": 7877739,
+"tags": {
+"name": "Söğütözü",
+"network": "M2",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"ref": "S27",
+"type": "public_transport",
+"wikidata": "Q19612584",
+"wikipedia": "tr:Söğütözü (Ankara metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9181638,
+"lon": 32.8138132
+},
+"id": 7877740,
+"tags": {
+"name": "AŞTİ",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9231777,
+"lon": 32.8146406
+},
+"id": 7877741,
+"tags": {
+"name": "Emek",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9310615,
+"lon": 32.8198852
+},
+"id": 7877742,
+"tags": {
+"name": "Bahçelievler",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.932652,
+"lon": 32.8284012
+},
+"id": 7877743,
+"tags": {
+"name": "Beşevler",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9347458,
+"lon": 32.8373541
+},
+"id": 7877744,
+"tags": {
+"name": "Anadolu/Anıtkabir",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9324063,
+"lon": 32.8428086
+},
+"id": 7877745,
+"tags": {
+"name": "Maltepe",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9256053,
+"lon": 32.8477322
+},
+"id": 7877746,
+"tags": {
+"name": "Demirtepe",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9204426,
+"lon": 32.8541916
+},
+"id": 7877747,
+"tags": {
+"name": "15 Temmuz Kızılay Millî İrade (Ankaray)",
+"public_transport": "stop_area",
+"type": "public_transport",
+"wikidata": "Q19362101",
+"wikimedia_commons": "Category:Kızılay Station",
+"wikipedia": "tr:15 Temmuz Kızılay Millî İrade (Ankara Metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9234365,
+"lon": 32.8615296
+},
+"id": 7877748,
+"tags": {
+"name": "Kolej",
+"network": "Ankaray",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9283351,
+"lon": 32.8687795
+},
+"id": 7877750,
+"tags": {
+"name": "Kurtuluş (Metro)",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9325754,
+"lon": 32.8779837
+},
+"id": 7877751,
+"tags": {
+"name": "Dikimevi",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9620883,
+"lon": 32.8045104
+},
+"id": 7877770,
+"tags": {
+"name": "Yenimahalle",
+"network": "M1",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"ref": "S18",
+"type": "public_transport",
+"wikidata": "Q6032555",
+"wikipedia": "tr:Yenimahalle (Ankara metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9281509,
+"lon": 32.8550355
+},
+"id": 7877771,
+"tags": {
+"name": "Sıhhiye",
+"network": "M1",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"ref": "S23",
+"type": "public_transport",
+"wikidata": "Q48989754",
+"wikipedia": "tr:Sıhhiye (Ankara metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9204426,
+"lon": 32.8541916
+},
+"id": 7877772,
+"tags": {
+"name": "15 Temmuz Kızılay Millî İrade",
+"network": "M1",
+"old_name": "Kızılay",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"ref": "S24",
+"type": "public_transport",
+"wikidata": "Q19362101",
+"wikimedia_commons": "Category:Kızılay Station",
+"wikipedia": "tr:15 Temmuz Kızılay Millî İrade (Ankara Metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9153991,
+"lon": 32.8272789
+},
+"id": 7877886,
+"tags": {
+"name": "Millî Kütüphane",
+"network": "M2",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"ref": "S26",
+"type": "public_transport",
+"wikidata": "Q31188632",
+"wikimedia_commons": "Category:Milli Kütüphane Station",
+"wikipedia": "tr:Millî Kütüphane (Ankara metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9082303,
+"lon": 32.7846713
+},
+"id": 7877887,
+"tags": {
+"name": "ODTÜ",
+"network": "M2",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"ref": "S29",
+"type": "public_transport",
+"wikidata": "Q6005083",
+"wikimedia_commons": "Category:ODTÜ Station",
+"wikipedia": "tr:ODTÜ (Ankara metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9075701,
+"lon": 32.7648287
+},
+"id": 7877888,
+"tags": {
+"name": "Bilkent",
+"network": "M2",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"ref": "S30",
+"type": "public_transport",
+"wikidata": "Q6056630",
+"wikimedia_commons": "Category:Bilkent Station",
+"wikipedia": "tr:Bilkent (Ankara metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.8871685,
+"lon": 32.6863929
+},
+"id": 7877889,
+"tags": {
+"name": "Koru",
+"network": "M2",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"ref": "S35",
+"type": "public_transport",
+"wikidata": "Q48967183",
+"wikimedia_commons": "Category:Koru Station",
+"wikipedia": "tr:Koru (Ankara metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9822694,
+"lon": 32.5983418
+},
+"id": 7878073,
+"tags": {
+"name": "Harikalar Diyarı",
+"network": "M3",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"ref": "S04",
+"type": "public_transport",
+"wikidata": "Q6088450",
+"wikimedia_commons": "Category:Harikalar Diyarı Station",
+"wikipedia": "tr:Harikalar Diyarı (Ankara metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9815205,
+"lon": 32.6132102
+},
+"id": 7878075,
+"tags": {
+"name": "Devlet Mahallesi/1910 Ankaragücü",
+"network": "M3",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"ref": "S05",
+"type": "public_transport",
+"wikidata": "Q6020925",
+"wikimedia_commons": "Category:Devlet Mahallesi Station",
+"wikipedia": "tr:Devlet Mahallesi/1910 Ankaragücü (Ankara metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9807541,
+"lon": 32.6941853
+},
+"id": 7878076,
+"tags": {
+"name": "Botanik",
+"network": "M3",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"ref": "S10",
+"type": "public_transport",
+"wikidata": "Q31193165",
+"wikimedia_commons": "Category:Botanik Station",
+"wikipedia": "tr:Botanik (Ankara metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9840603,
+"lon": 32.585509
+},
+"id": 7963451,
+"tags": {
+"name": "Fatih",
+"network": "M3",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"public_transport:version": "2",
+"ref": "S03",
+"type": "public_transport",
+"wikidata": "Q5998123",
+"wikipedia": "tr:Fatih (Ankara Metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9855404,
+"lon": 32.5743322
+},
+"id": 7963452,
+"tags": {
+"name": "GOP",
+"network": "M3",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"public_transport:version": "2",
+"ref": "S02",
+"type": "public_transport",
+"wikidata": "Q6007569",
+"wikipedia": "tr:GOP (Ankara metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9877214,
+"lon": 32.5586312
+},
+"id": 7963453,
+"tags": {
+"name": "OSB-Törekent",
+"network": "M3",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"public_transport:version": "2",
+"ref": "S01",
+"type": "public_transport",
+"wikidata": "Q48967185",
+"wikipedia": "tr:OSB-Törekent (Ankara metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9472187,
+"lon": 32.8499394
+},
+"id": 7981740,
+"tags": {
+"name": "ASKİ",
+"network": "M4",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"public_transport:version": "2",
+"ref": "S37",
+"type": "public_transport",
+"wikidata": "Q6035642",
+"wikimedia_commons": "Category:ASKİ Station",
+"wikipedia": "tr:ASKİ (Ankara Metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9554289,
+"lon": 32.8586232
+},
+"id": 7981741,
+"tags": {
+"name": "Dışkapı",
+"network": "M4",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"public_transport:version": "2",
+"ref": "S38",
+"type": "public_transport",
+"wikidata": "Q19612880",
+"wikipedia": "tr:Dışkapı (Ankara Metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9682562,
+"lon": 32.7267723
+},
+"id": 7982371,
+"tags": {
+"name": "Batıkent",
+"network": "M1",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"ref": "S13",
+"type": "public_transport",
+"wikidata": "Q48989698",
+"wikimedia_commons": "Category:Batıkent Station",
+"wikipedia": "tr:Batıkent (Ankara metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9428158,
+"lon": 32.8443173
+},
+"id": 7982377,
+"tags": {
+"name": "Atatürk Kültür Merkezi (M4)",
+"network": "M4",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"public_transport:version": "2",
+"ref": "S36",
+"type": "public_transport",
+"wikidata": "Q48989752",
+"wikimedia_commons": "Category:Atatürk Kültür Merkezi Station, Ankara",
+"wikipedia": "tr:Atatürk Kültür Merkezi (Ankara Metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9436298,
+"lon": 32.8442312
+},
+"id": 7982378,
+"tags": {
+"name": "Atatürk Kültür Merkezi (M1)",
+"network": "M1",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"public_transport:version": "2",
+"ref": "S21",
+"type": "public_transport",
+"wikidata": "Q48989752",
+"wikimedia_commons": "Category:Atatürk Kültür Merkezi Station, Ankara",
+"wikipedia": "tr:Atatürk Kültür Merkezi (Ankara Metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9718908,
+"lon": 32.7666255
+},
+"id": 9705526,
+"tags": {
+"name": "Macunköy",
+"network": "M1",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"ref": "S15",
+"type": "public_transport",
+"wikidata": "Q6056471",
+"wikimedia_commons": "Category:Macunköy Station",
+"wikipedia": "tr:Macunköy (Ankara metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9392821,
+"lon": 32.8507843
+},
+"id": 10008170,
+"tags": {
+"name": "Ulus",
+"network": "M1",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"ref": "S22",
+"type": "public_transport",
+"wikidata": "Q48989756",
+"wikipedia": "tr:Ulus (Ankara metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9804884,
+"lon": 32.6478619
+},
+"id": 10230632,
+"tags": {
+"name": "Eryaman 1-2",
+"network": "M3",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"ref": "S07",
+"type": "public_transport",
+"wikidata": "Q6048585",
+"wikimedia_commons": "Category:Eryaman 1-2 Station",
+"wikipedia": "tr:Eryaman 1-2 (Ankara metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.8977267,
+"lon": 32.6912459
+},
+"id": 11068092,
+"tags": {
+"name": "Çayyolu",
+"network": "M2",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"ref": "S34",
+"type": "public_transport",
+"wikidata": "Q6021705",
+"wikipedia": "tr:Çayyolu (Ankara metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9053473,
+"lon": 32.7078743
+},
+"id": 11579101,
+"tags": {
+"name": "Ümitköy",
+"network": "M2",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"ref": "S33",
+"type": "public_transport",
+"wikidata": "Q6071309",
+"wikimedia_commons": "Category:Ümitköy Station",
+"wikipedia": "tr:Ümitköy (Ankara metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9062773,
+"lon": 32.7333257
+},
+"id": 11620870,
+"tags": {
+"name": "Beytepe",
+"network": "M2",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"ref": "S32",
+"type": "public_transport",
+"wikidata": "Q6035666",
+"wikimedia_commons": "Category:Beytepe Station",
+"wikipedia": "tr:Beytepe (Ankara metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9071999,
+"lon": 32.7500535
+},
+"id": 11732803,
+"tags": {
+"name": "Tarım Bakanlığı-Danıştay",
+"network": "M2",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"ref": "S31",
+"type": "public_transport",
+"wikidata": "Q6058830",
+"wikimedia_commons": "Category:Tarım Bakanlığı Danıştay Station",
+"wikipedia": "tr:Tarım Bakanlığı-Danıştay (Ankara metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9090467,
+"lon": 32.7962515
+},
+"id": 11733010,
+"tags": {
+"name": "MTA",
+"network": "M2",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"ref": "S28",
+"type": "public_transport",
+"wikidata": "Q6016203",
+"wikimedia_commons": "Category:MTA Station",
+"wikipedia": "tr:MTA (Ankara metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9152771,
+"lon": 32.8441179
+},
+"id": 11733482,
+"tags": {
+"name": "Necatibey",
+"network": "M2",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"ref": "S25",
+"type": "public_transport",
+"wikidata": "Q19613740",
+"wikipedia": "tr:Necatibey (Ankara metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9702281,
+"lon": 32.7448831
+},
+"id": 11736302,
+"tags": {
+"name": "OSTİM",
+"network": "M1",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"ref": "S14",
+"type": "public_transport",
+"wikidata": "Q6019305",
+"wikimedia_commons": "Category:OSTİM Station",
+"wikipedia": "tr:OSTİM (Ankara metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9691465,
+"lon": 32.7835554
+},
+"id": 11736303,
+"tags": {
+"name": "Hastane",
+"network": "M1",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"ref": "S16",
+"type": "public_transport",
+"wikidata": "Q6021525",
+"wikipedia": "tr:Hastane (Ankara metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9654854,
+"lon": 32.793992
+},
+"id": 11736304,
+"tags": {
+"name": "Demetevler",
+"network": "M1",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"ref": "S17",
+"type": "public_transport",
+"wheelchair": "yes",
+"wikidata": "Q6031979",
+"wikipedia": "tr:Demetevler (Ankara metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9572395,
+"lon": 32.8170542
+},
+"id": 11736305,
+"tags": {
+"name": "İvedik",
+"network": "M1",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"ref": "S19",
+"type": "public_transport",
+"wikidata": "Q12812706",
+"wikimedia_commons": "Category:İvedik Station",
+"wikipedia": "tr:İvedik (Ankara metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9515778,
+"lon": 32.8341859
+},
+"id": 11736306,
+"tags": {
+"name": "Akköprü",
+"network": "M1",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"ref": "S20",
+"type": "public_transport",
+"wikidata": "Q6045583",
+"wikipedia": "tr:Akköprü (Ankara metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9716429,
+"lon": 32.7033297
+},
+"id": 11736823,
+"tags": {
+"name": "Mesa",
+"network": "M3",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"ref": "S11",
+"type": "public_transport",
+"wikidata": "Q6006318",
+"wikimedia_commons": "Category:Mesa Station",
+"wikipedia": "tr:Mesa (Ankara metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9676977,
+"lon": 32.7153603
+},
+"id": 11736824,
+"tags": {
+"name": "Batı Merkez",
+"network": "M3",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"ref": "S12",
+"type": "public_transport",
+"wikidata": "Q6028983",
+"wikimedia_commons": "Category:Batı Merkez Station",
+"wikipedia": "tr:Batımerkez (Ankara metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.981141,
+"lon": 32.6273677
+},
+"id": 11745923,
+"tags": {
+"name": "Eryaman 5",
+"network": "M3",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"ref": "S06",
+"type": "public_transport",
+"wikidata": "Q6056447",
+"wikipedia": "tr:Eryaman 5 (Ankara metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9780153,
+"lon": 32.8682305
+},
+"id": 11746278,
+"tags": {
+"name": "Belediye",
+"network": "M4",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"public_transport:version": "2",
+"ref": "S40",
+"type": "public_transport",
+"wikipedia": "tr:Beklediye (Ankara Metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9664042,
+"lon": 32.8639223
+},
+"id": 11746279,
+"tags": {
+"name": "Meteoroloji",
+"network": "M4",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"public_transport:version": "2",
+"ref": "S39",
+"type": "public_transport",
+"wikidata": "Q20471709",
+"wikimedia_commons": "Category:Meteoroloji Station",
+"wikipedia": "tr:Meteoroloji (Ankara Metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9905339,
+"lon": 32.8751307
+},
+"id": 11746285,
+"tags": {
+"name": "Kuyubaşı",
+"network": "M4",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"public_transport:version": "2",
+"ref": "S42",
+"type": "public_transport",
+"wikidata": "Q6089064",
+"wikipedia": "tr:Kuyubaşı (Ankara Metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9837335,
+"lon": 32.8752809
+},
+"id": 11746286,
+"tags": {
+"name": "Mecidiye",
+"network": "M4",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"public_transport:version": "2",
+"ref": "S41",
+"type": "public_transport",
+"wikidata": "Q6082505",
+"wikipedia": "tr:Mecidiye (Ankara Metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9962468,
+"lon": 32.8611069
+},
+"id": 11746291,
+"tags": {
+"name": "Şehitler",
+"network": "M4",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"public_transport:version": "2",
+"ref": "S44",
+"type": "public_transport",
+"wikidata": "Q20477188",
+"wikipedia": "tr:Şehitler (Ankara Metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9997316,
+"lon": 32.8705415
+},
+"id": 11746292,
+"tags": {
+"name": "Dutluk",
+"network": "M4",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"public_transport:version": "2",
+"ref": "S43",
+"type": "public_transport",
+"wikidata": "Q6061586",
+"wikipedia": "tr:Dutluk (Ankara Metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9134566,
+"lon": 32.9655321
+},
+"id": 11748092,
+"tags": {
+"name": "Kayaş",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9169045,
+"lon": 32.9499571
+},
+"id": 11750427,
+"tags": {
+"name": "Köstence",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.922526,
+"lon": 32.9321172
+},
+"id": 11750441,
+"tags": {
+"name": "Üreğil",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9291381,
+"lon": 32.8577055
+},
+"id": 11750697,
+"tags": {
+"name": "Yenişehir",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9288404,
+"lon": 32.8676789
+},
+"id": 11750698,
+"tags": {
+"name": "Kurtuluş",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9331837,
+"lon": 32.8758637
+},
+"id": 11750699,
+"tags": {
+"name": "Cebeci",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9399664,
+"lon": 32.8833777
+},
+"id": 11750700,
+"tags": {
+"name": "Demirlibahçe",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9378403,
+"lon": 32.8945284
+},
+"id": 11750701,
+"tags": {
+"name": "Saimekadın",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9313724,
+"lon": 32.9116205
+},
+"id": 11750702,
+"tags": {
+"name": "Mamak",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9259809,
+"lon": 32.9231235
+},
+"id": 11750703,
+"tags": {
+"name": "Bağderesi",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9360878,
+"lon": 32.8426767
+},
+"id": 11750716,
+"tags": {
+"name": "Ankara Garı",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9402525,
+"lon": 32.7962991
+},
+"id": 11750759,
+"tags": {
+"name": "Gazi",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9440703,
+"lon": 32.8124445
+},
+"id": 11750760,
+"tags": {
+"name": "Gazi Mahallesi",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9451824,
+"lon": 32.825705
+},
+"id": 11750761,
+"tags": {
+"name": "Hipodrom",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9342679,
+"lon": 32.778537
+},
+"id": 11750781,
+"tags": {
+"name": "Motor Durağı",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9518617,
+"lon": 32.6490653
+},
+"id": 11750790,
+"tags": {
+"name": "Özgüneş",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.949381,
+"lon": 32.6628258
+},
+"id": 11750791,
+"tags": {
+"name": "Etimesgut",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.942217,
+"lon": 32.6884158
+},
+"id": 11750792,
+"tags": {
+"name": "Havadurağı",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9321924,
+"lon": 32.7048087
+},
+"id": 11750793,
+"tags": {
+"name": "Yıldırım",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9314938,
+"lon": 32.7497384
+},
+"id": 11750794,
+"tags": {
+"name": "Behiçbey",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9646503,
+"lon": 32.5839557
+},
+"id": 11750816,
+"tags": {
+"name": "Sincan",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9615238,
+"lon": 32.5986636
+},
+"id": 11750817,
+"tags": {
+"name": "Lale",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9586257,
+"lon": 32.6122851
+},
+"id": 11750818,
+"tags": {
+"name": "Elvankent",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9556976,
+"lon": 32.630408
+},
+"id": 11750819,
+"tags": {
+"name": "Eryaman YHT",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9906331,
+"lon": 32.8000272
+},
+"id": 11759306,
+"tags": {
+"name": "Şentepe (Cable Car)",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9741932,
+"lon": 32.8048485
+},
+"id": 11759307,
+"tags": {
+"name": "TRT Seyir (Cable Car)",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9695711,
+"lon": 32.808288
+},
+"id": 11759308,
+"tags": {
+"name": "Yunus Emre Meydan (Cable Car)",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9796441,
+"lon": 32.6627043
+},
+"id": 11872095,
+"tags": {
+"name": "İstanbul Yolu",
+"network": "M3",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"ref": "S08",
+"type": "public_transport",
+"wikidata": "Q31192539",
+"wikipedia": "tr:İstanbul Yolu (Ankara metrosu)"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9336703,
+"lon": 32.8424365
+},
+"id": 14626623,
+"tags": {
+"name": "Gar",
+"network": "M4",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"public_transport:version": "2",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9305567,
+"lon": 32.8504108
+},
+"id": 14626624,
+"tags": {
+"name": "Adliye",
+"network": "M4",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"public_transport:version": "2",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9203202,
+"lon": 32.8536649
+},
+"id": 14626625,
+"tags": {
+"name": "15 Temmuz Kızılay Millî İrade (M4)",
+"network": "M4",
+"old_name": "Kızılay",
+"operator": "Ankara Büyükşehir Belediyesi",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9625191,
+"lon": 32.8038563
+},
+"id": 14660318,
+"tags": {
+"name": "Yenimahalle",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+},
+{
+"center": {
+"lat": 39.9344893,
+"lon": 32.8443897
+},
+"id": 15722695,
+"tags": {
+"name": "Ankara YHT Garı",
+"public_transport": "stop_area",
+"type": "public_transport"
+},
+"type": "relation"
+}
+],
+"generator": "Overpass API 0.7.62.11 87bfad18",
+"osm3s": {
+"copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+"timestamp_osm_base": "2026-12-14T13:12:28Z"
+},
+"version": 0.6
+}
