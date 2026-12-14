@@ -1,0 +1,51 @@
+{
+ "census": "2020 Population Census, small-area tables (e-Stat)",
+ "fields": [
+  [
+   "median_age",
+   "Median age (5-year bands)",
+   "age"
+  ],
+  [
+   "p65",
+   "Aged 65+",
+   "pct"
+  ],
+  [
+   "u15",
+   "Under 15",
+   "pct"
+  ],
+  [
+   "one_person",
+   "One-person households",
+   "pct"
+  ],
+  [
+   "couple_kids",
+   "Couples with children",
+   "pct"
+  ],
+  [
+   "owner",
+   "Households owning their home",
+   "pct"
+  ],
+  [
+   "private_rent",
+   "Private renters",
+   "pct"
+  ],
+  [
+   "detached",
+   "Households in detached houses",
+   "pct"
+  ],
+  [
+   "highrise",
+   "Households in buildings of 11+ floors",
+   "pct"
+  ]
+ ],
+ "source": "2020 Population Census small-area tables and boundaries (e-Stat, Statistics Bureau of Japan)"
+}

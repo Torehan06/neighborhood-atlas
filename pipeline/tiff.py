@@ -75,3 +75,44 @@ def read(path):
     x0, y0 = tp[3] - tp[0] * sx, tp[4] + tp[1] * sy
     nodata = float(t[42113]) if 42113 in t else None
     return out, (x0, sx, y0, -sy), nodata, t.get(34737, "")
+
+
+def read_window(url, xmin, ymin, xmax, ymax, session=None, head=1 << 20):
+    """Read only the tiles of a remote tiled GeoTIFF (COG) that cover [xmin, xmax] x [ymin, ymax] in the file's own
+    coordinates, with HTTP range requests. Returns (array, (x0, dx, y0, dy), nodata) for the window."""
+    import requests
+    s = session or requests.Session()
+    def rng(a, b):
+        r = s.get(url, headers={"Range": f"bytes={a}-{b - 1}"}, timeout=120); r.raise_for_status(); return r.content
+    buf = rng(0, head)
+    e = "<" if buf[:2] == b"II" else ">"
+    big = struct.unpack_from(e + "H", buf, 2)[0] == 43
+    off = struct.unpack_from(e + "Q", buf, 8)[0] if big else struct.unpack_from(e + "I", buf, 4)[0]
+    t = _ifd(buf, e, off, big)
+    W, H = t[256][0], t[257][0]
+    bits, comp, pred, fmt = t.get(258, [8])[0], t.get(259, [1])[0], t.get(317, [1])[0], t.get(339, [1])[0]
+    kind = {1: "u", 2: "i", 3: "f"}[fmt]; dt = np.dtype(f"{e}{kind}{bits // 8}")
+    tw, th, offs, cnts = t[322][0], t[323][0], t[324], t[325]
+    sx, sy = t[33550][0], t[33550][1]; tp = t[33922]
+    X0, Y0 = tp[3] - tp[0] * sx, tp[4] + tp[1] * sy
+    c0 = max(0, int((xmin - X0) / sx)); c1 = min(W, int((xmax - X0) / sx) + 1)
+    r0 = max(0, int((Y0 - ymax) / sy)); r1 = min(H, int((Y0 - ymin) / sy) + 1)
+    if c1 <= c0 or r1 <= r0: return None
+    per_row = (W + tw - 1) // tw
+    tc0, tc1, tr0, tr1 = c0 // tw, (c1 - 1) // tw, r0 // th, (r1 - 1) // th
+    out = np.zeros(((tr1 - tr0 + 1) * th, (tc1 - tc0 + 1) * tw), dt.newbyteorder("="))
+    for tr in range(tr0, tr1 + 1):
+        ks = [tr * per_row + tc for tc in range(tc0, tc1 + 1)]
+        a0 = min(offs[k] for k in ks if cnts[k]) if any(cnts[k] for k in ks) else None
+        if a0 is None: continue
+        a1 = max(offs[k] + cnts[k] for k in ks if cnts[k])
+        blob = rng(a0, a1)                                   # tiles of one row sit next to each other in a COG
+        for j, k in enumerate(ks):
+            if not cnts[k]: continue
+            raw = blob[offs[k] - a0: offs[k] - a0 + cnts[k]]
+            if comp in (8, 32946): raw = zlib.decompress(raw)
+            a = np.frombuffer(raw, dt)[: th * tw].reshape(th, tw)
+            if pred == 2: a = np.cumsum(a, axis=1, dtype=a.dtype)
+            out[(tr - tr0) * th:(tr - tr0 + 1) * th, j * tw:(j + 1) * tw] = a
+    nodata = float(t[42113]) if 42113 in t else None
+    return out, (X0 + tc0 * tw * sx, sx, Y0 - tr0 * th * sy, -sy), nodata

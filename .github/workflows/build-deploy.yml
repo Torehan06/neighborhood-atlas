@@ -46,8 +46,10 @@ jobs:
       - name: Check stations fall in the right mahalle
         working-directory: pipeline
         run: python3 check_stations.py
+      - name: Build the world-city atlases from committed inputs (data/world/)
+        run: python3 pipeline/world/w_build.py
       - name: Fail if committed outputs are stale
-        run: git diff --exit-code -- data/rail.json site/atlas.json site/elections.json README.md
+        run: git diff --exit-code -- data/rail.json site/atlas.json site/elections.json README.md site/cities.json site/london site/newyork site/tokyo
       - uses: actions/configure-pages@v5
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v3

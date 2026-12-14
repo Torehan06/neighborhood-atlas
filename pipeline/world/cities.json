@@ -1,0 +1,26 @@
+{
+  "london": {
+    "name": "London", "country": "United Kingdom", "epsg": 32630, "lang": "en",
+    "centre": [-0.1276, 51.5073], "centre_name": "Charing Cross",
+    "pbf": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london-latest.osm.pbf",
+    "summer": ["06", "07", "08"],
+    "unit": "neighbourhood (MSOA)", "group": "Borough",
+    "source": "ONS Census 2021 (Nomis), MSOA boundaries (ONS), MSOA names (House of Commons Library)"
+  },
+  "newyork": {
+    "name": "New York", "country": "United States", "epsg": 32618, "lang": "en",
+    "centre": [-73.9772, 40.7527], "centre_name": "Grand Central",
+    "pbf": "https://download.geofabrik.de/north-america/us/new-york-latest.osm.pbf",
+    "summer": ["06", "07", "08"],
+    "unit": "neighbourhood (NTA 2020)", "group": "Borough",
+    "source": "US Census Bureau ACS 2019–23 5-year (via Census Reporter), NYC Planning NTA 2020 boundaries"
+  },
+  "tokyo": {
+    "name": "Tokyo", "country": "Japan", "epsg": 32654, "lang": "ja",
+    "centre": [139.7671, 35.6812], "centre_name": "Tokyo Station",
+    "pbf": "https://download.geofabrik.de/asia/japan/kanto-latest.osm.pbf",
+    "summer": ["07", "08", "09"],
+    "unit": "town (町, 23 wards)", "group": "Ward",
+    "source": "2020 Population Census small-area tables and boundaries (e-Stat, Statistics Bureau of Japan)"
+  }
+}
