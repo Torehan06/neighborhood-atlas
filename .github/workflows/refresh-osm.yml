@@ -1,0 +1,83 @@
+name: Weekly data refresh and redeploy
+
+# Re-queries Overpass and re-pulls the upstream sources on a GitHub runner, rebuilds everything, and commits the new
+# snapshot to main only if the pipeline and the station check pass. Then redeploys.
+on:
+  schedule:
+    - cron: "17 3 * * 1"   # 03:17 UTC every Monday (06:17 in Ankara)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-osm
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+      - run: pip install -r pipeline/requirements.txt
+      - run: bash pipeline/fetch_sources.sh
+      - name: Buildings and admin boundaries from the Turkey extract (same OSM data, as a file)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool >/dev/null
+          pip install -q osmium
+          cd "$RUNNER_TEMP"
+          # Geofabrik first, openstreetmap.fr as a mirror; both are full OSM extracts of Turkey
+          got=""
+          for base in https://download.geofabrik.de/europe https://download.openstreetmap.fr/extracts/asia; do
+            curl -fsSLO --retry 5 --retry-all-errors --retry-delay 20 "$base/turkey-latest.osm.pbf" || continue
+            # checksum where published; otherwise make osmium read the whole file
+            if curl -fsSL --retry 3 -o sum.md5 "$base/turkey-latest.osm.pbf.md5"; then md5sum -c sum.md5 || continue
+            else osmium fileinfo -e turkey-latest.osm.pbf >/dev/null || continue; fi
+            got=$base; break
+          done
+          [ -n "$got" ] || { echo "no Turkey extract could be downloaded"; exit 1; }
+          echo "extract from $got"
+          osmium extract --overwrite -s smart -b 32.23,39.24,33.18,40.22 turkey-latest.osm.pbf -o ankara.osm.pbf
+          cd "$GITHUB_WORKSPACE/pipeline" && python3 fetch_osm.py --only buildings admin --pbf "$RUNNER_TEMP/ankara.osm.pbf"
+      - name: Query Overpass and rebuild
+        working-directory: pipeline
+        run: |
+          python3 01_base.py
+          python3 fetch_osm.py --only routes stations construction aerialway
+          python3 osm_rail.py
+          python3 osm_levels.py
+          python3 02_features.py
+          python3 03_build.py
+          python3 check_stations.py
+      - id: commit
+        name: Commit snapshot if it changed
+        run: |
+          git add data/osm data/rail.json site/atlas.json README.md
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh OSM snapshot ($(date -u +%F))"
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  # pushes made with GITHUB_TOKEN don't trigger other workflows, so deploy explicitly
+  deploy:
+    needs: refresh
+    if: needs.refresh.outputs.changed == 'true'
+    uses: ./.github/workflows/build-deploy.yml
+    with:
+      ref: main
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
