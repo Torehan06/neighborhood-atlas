@@ -1,0 +1,85 @@
+{
+"elements": [
+{
+"bounds": {
+"maxlat": 39.9841177,
+"maxlon": 32.8658943,
+"minlat": 39.9688954,
+"minlon": 32.8657696
+},
+"geometry": [
+{
+"lat": 39.9688954,
+"lon": 32.8657711
+},
+{
+"lat": 39.9689562,
+"lon": 32.8657706
+},
+{
+"lat": 39.9693373,
+"lon": 32.8657696
+},
+{
+"lat": 39.9703234,
+"lon": 32.8657754
+},
+{
+"lat": 39.9721673,
+"lon": 32.8657825
+},
+{
+"lat": 39.9749924,
+"lon": 32.8657942
+},
+{
+"lat": 39.977434,
+"lon": 32.8658126
+},
+{
+"lat": 39.9794541,
+"lon": 32.8658536
+},
+{
+"lat": 39.9812224,
+"lon": 32.8658691
+},
+{
+"lat": 39.9834074,
+"lon": 32.8658943
+},
+{
+"lat": 39.984039,
+"lon": 32.8658926
+},
+{
+"lat": 39.9841177,
+"lon": 32.8658924
+}
+],
+"id": 928969987,
+"tags": {
+"aerialway": "gondola",
+"aerialway:capacity": "384",
+"aerialway:duration": "20",
+"aerialway:occupancy": "8",
+"cabins": "16",
+"length": "1653 m",
+"name": "Keçiören teleferiği",
+"name:en": "Keçiören Gondola",
+"oneway": "no",
+"operator": "Keçiören Belediyesi",
+"station": "2",
+"wikidata": "Q16852513",
+"wikipedia": "tr:Keçiören teleferiği"
+},
+"type": "way"
+}
+],
+"generator": "Overpass API 0.7.62.11 87bfad18",
+"osm3s": {
+"copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+"timestamp_osm_base": "2026-12-14T13:27:42Z"
+},
+"version": 0.6
+}

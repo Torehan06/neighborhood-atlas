@@ -1,12 +1,12 @@
 {
 "endpoints": [
-"https://overpass-api.de/api/interpreter",
-"https://overpass.private.coffee/api/interpreter"
+"https://overpass-api.de/api/interpreter"
 ],
-"fetched": "2026-12-14T13:25:07Z",
-"osm_base": "2026-12-14T13:14:27Z",
+"fetched": "2026-12-14T13:29:28Z",
+"osm_base": "2026-12-14T13:27:42Z",
 "queries": {
 "admin": "[out:json][timeout:600];\n    relation[\"boundary\"=\"administrative\"][\"admin_level\"~\"^(6|7|8|9|10)$\"](39.70,32.45,40.10,33.10);\n    out tags geom;",
+"aerialway": "[out:json][timeout:300];\n    (way[\"aerialway\"~\"^(cable_car|gondola|mixed_lift)$\"](39.70,32.45,40.10,33.10););\n    out tags geom;",
 "buildings": "[out:csv(::type,::id,::lat,::lon,\"building:levels\",::count;true;\",\")][timeout:180][maxsize:1073741824];\n(way[\"building\"]({s},{w},{n},{e});relation[\"building\"]({s},{w},{n},{e}););\nout center;out count;\n-- run per tile of 0.2 degrees over (39.24, 32.23, 40.22, 33.18), split on failure",
 "construction": "[out:json][timeout:300];\n    (way[\"railway\"=\"construction\"](39.70,32.45,40.10,33.10);\n     way[\"construction:railway\"](39.70,32.45,40.10,33.10);\n     way[\"railway\"=\"proposed\"](39.70,32.45,40.10,33.10););\n    out tags geom;",
 "route_candidates": "[out:json][timeout:300];\n    (relation[\"type\"=\"route\"][\"route\"~\"^(subway|light_rail|train|aerialway|monorail|tram)$\"](39.70,32.45,40.10,33.10);\n     relation[\"type\"=\"route_master\"][\"route_master\"~\"^(subway|light_rail|train|aerialway|monorail|tram)$\"](39.70,32.45,40.10,33.10););\n    out tags;",
