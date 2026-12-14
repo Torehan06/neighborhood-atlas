@@ -1,5 +1,5 @@
 {
- "note": "distance from the hand-entered position in the previous data/rail.json",
+ "note": "distance from the hand-entered position in data/rail_hand_entered.json",
  "moves": [
   {
    "line": "A1",

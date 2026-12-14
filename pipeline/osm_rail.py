@@ -4,7 +4,7 @@ Per line: stations in running order (from the route relation's stop members, sna
 OSM station element they serve) and the real track geometry (the relation's way members, merged).
 Service parameters that OSM doesn't carry (colour, speed, headway) are kept from the previous
 data/rail.json. Also writes data/osm/station_moves.json: how far each station moved compared with
-the previous (hand-entered) rail.json, for review.
+the hand-entered positions (data/rail_hand_entered.json, the rail.json this replaced), for review.
 
 Schema (unchanged, plus `geometry`):
   lines[].stations  [[name, lat, lon], ...] in running order
@@ -18,8 +18,10 @@ from common import *
 
 OSM = ROOT / "data" / "osm"
 RAIL = ROOT / "data" / "rail.json"
+HAND = ROOT / "data" / "rail_hand_entered.json"   # frozen baseline, so re-runs keep reporting the same moves
 
 prev = load_json(RAIL)
+hand = load_json(HAND) if HAND.exists() else prev
 routes = load_json(OSM / "rail_routes.json")["elements"]
 st_els = load_json(OSM / "rail_stations.json")["elements"]
 con_els = load_json(OSM / "rail_construction.json")["elements"]
@@ -218,7 +220,7 @@ for L in prev["lines"]:
             sts = stations_along(geom, lid)
     report["lines"][lid] = {"relations": [r["id"] for r in rels], "stations": len(sts), "polylines": len(geom),
                             "track_km": round(sum(LineString([(b, a) for a, b in pl]).length for pl in geom) * 111 * 0.85, 1)}
-    new_lines.append({**{k: v for k, v in L.items() if k not in ("stations", "geometry", "status")},
+    new_lines.append({**{k: v for k, v in L.items() if k not in ("stations", "geometry", "status", "osm")},
                       "status": status,
                       "stations": [[s["name"], round(s["lat"], 6), round(s["lon"], 6)] for s in sts],
                       "geometry": geom,
@@ -257,7 +259,7 @@ for c in clusters:
 
 # ---------------------------------------------------------------- compare with the previous hand-entered positions
 moves = []
-old = {L["id"]: L["stations"] for L in prev["lines"]}
+old = {L["id"]: L["stations"] for L in hand["lines"]}
 BYID = {s["id"]: s for s in STATIONS}
 for L in new_lines:
     for (name, la, lo), sid in zip(L["stations"], L["osm"]["stations"]):
@@ -283,12 +285,14 @@ if missing:
 
 matched_old = {(m["line"], m["old_name"]) for m in moves if m["old_name"]}
 dropped = [{"line": lid, "station": o[0]} for lid, ol in old.items() for o in ol if (lid, o[0]) not in matched_old]
-dump_json({"note": "distance from the hand-entered position in the previous data/rail.json",
+dump_json({"note": "distance from the hand-entered position in data/rail_hand_entered.json",
            "moves": moves, "not_in_osm": dropped},
           OSM / "station_moves.json", indent=1)
 
+_meta = load_json(OSM / "meta.json")
+rail_base = _meta.get("osm_base_by_section", {}).get("routes") or _meta.get("osm_base")
 out = {"_note": "Stations and track from OpenStreetMap (© OpenStreetMap contributors, ODbL), snapshot in data/osm/ "
-                f"(OSM base {load_json(OSM / 'meta.json').get('osm_base')}). Built by pipeline/osm_rail.py; "
+                f"(OSM base {rail_base}). Built by pipeline/osm_rail.py; "
                 "colour, speed and headway are service assumptions kept from the hand-entered version.",
        "lines": new_lines, "transfers": transfers}
 json.dump(out, open(RAIL, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

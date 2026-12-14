@@ -62,7 +62,10 @@ def post(name, ql, fmt="json", tries=6, record=True):
                 j = r.json()
                 if j.get("remark"):
                     raise RuntimeError(f"Overpass remark: {j['remark']}")
-                meta["osm_base"] = j.get("osm3s", {}).get("timestamp_osm_base")
+                ts = j.get("osm3s", {}).get("timestamp_osm_base")
+                meta.setdefault("osm_base_by_section", {})[name] = ts
+                if name != "admin":   # osm_base dates the rail data that rail.json cites
+                    meta["osm_base"] = ts
                 return j
             if not r.text.startswith("@type"):
                 raise RuntimeError(f"not Overpass CSV: {r.text[:60]!r}")
