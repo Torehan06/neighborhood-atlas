@@ -11,6 +11,7 @@ base = {r["id"]: r for r in load_json(BUILD / "base.json")}
 F = load_json(BUILD / "features.json")
 rail = load_json(ROOT / "data" / "rail.json")
 DET = load_json(BUILD / "details.json")
+EL_IDS = load_json(BUILD / "elections.json")["elections"]
 ST = load_json(BUILD / "stations.json")
 SITE = ROOT / "site"; SITE.mkdir(exist_ok=True)
 
@@ -26,16 +27,22 @@ for f in F["features"]:
     s = g.simplify(0.00012, preserve_topology=True)
     gm = mapping(s)
     det = DET[f["id"]]
-    det["pol"] = {k: v for k, v in det["pol"].items() if k != "voters"}   # voter history lives in elections.json
+    vh = det["pol"].get("voters", {})
+    det["vhist"] = [vh.get(e["id"]) for e in EL_IDS]                     # registered voters at every vote, compact
+    det["pol"] = {k: v for k, v in det["pol"].items() if k != "voters"}   # full results live in elections.json
     feats.append({"type": "Feature", "geometry": {"type": gm["type"], "coordinates": rnd(gm["coordinates"])},
                   "properties": {**f, **det}})
+from age import estimate as estimate_age
+from derived import walkability, similar
+props = [f["properties"] for f in feats]
+for i, a in estimate_age(props).items(): next(p for p in props if p["id"] == i)["age"] = a
+WALK, SIM = walkability(props), similar(props)
+for p in props:
+    if p["id"] in WALK: p["walk"] = WALK[p["id"]]
+    if p["id"] in SIM: p["similar"] = SIM[p["id"]]
 from describe import describe_all
 DESC = describe_all([f["properties"] for f in feats])
 for f in feats: f["properties"]["desc"] = DESC[f["properties"]["id"]]
-from age import estimate as estimate_age
-AGE = estimate_age([f["properties"] for f in feats])
-for f in feats:
-    if f["properties"]["id"] in AGE: f["properties"]["age"] = AGE[f["properties"]["id"]]
 dists = []
 for d, gs in by_d.items():
     u = unary_union(gs).buffer(0.0002).buffer(-0.0002).simplify(0.0004)

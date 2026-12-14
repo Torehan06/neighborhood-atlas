@@ -34,13 +34,21 @@ jobs:
       - name: EGO bus stops and building earthquake codes from ABB's GIS
         working-directory: pipeline
         # ABB's servers sometimes refuse foreign runners; keep the committed snapshot if so
-        run: python3 fetch_abb.py || echo "::warning::ABB GIS unreachable; keeping the committed data/abb snapshot"
+        run: |
+          python3 fetch_abb.py || echo "::warning::ABB GIS unreachable; keeping the committed data/abb snapshot"
+          python3 fetch_hazards.py || echo "::warning::ABB hazard layers unreachable; keeping the committed faults and flood callouts"
       - name: Overture places
         working-directory: pipeline
         # needs base.json for the area, so build it first; keep the committed snapshot if Overture is unreachable
         run: |
           python3 01_base.py >/dev/null
           pip install -q overturemaps && python3 fetch_overture.py || echo "::warning::Overture download failed; keeping the committed data/overture snapshot"
+      - name: Terrain (Copernicus DEM) and summer heat (Landsat)
+        working-directory: pipeline
+        # both sample OSM buildings, so they use the committed snapshot; keep the committed CSVs if a download fails
+        run: |
+          python3 fetch_terrain.py || echo "::warning::Copernicus DEM download failed; keeping data/terrain"
+          python3 fetch_heat.py || echo "::warning::Landsat download failed; keeping data/heat"
       - name: Buildings and admin boundaries from the Turkey extract (same OSM data, as a file)
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool >/dev/null
@@ -58,7 +66,7 @@ jobs:
           [ -n "$got" ] || { echo "no Turkey extract could be downloaded"; exit 1; }
           echo "extract from $got"
           osmium extract --overwrite -s smart -b 32.23,39.24,33.18,40.22 turkey-latest.osm.pbf -o ankara.osm.pbf
-          cd "$GITHUB_WORKSPACE/pipeline" && python3 fetch_osm.py --only buildings admin urban --pbf "$RUNNER_TEMP/ankara.osm.pbf"
+          cd "$GITHUB_WORKSPACE/pipeline" && python3 fetch_osm.py --only buildings admin urban roads --pbf "$RUNNER_TEMP/ankara.osm.pbf"
       - name: Query Overpass and rebuild
         working-directory: pipeline
         run: |
@@ -73,7 +81,7 @@ jobs:
       - id: commit
         name: Commit snapshot if it changed
         run: |
-          git add data/osm data/abb data/overture data/rail.json site/atlas.json site/elections.json README.md
+          git add data/osm data/abb data/overture data/terrain data/heat data/rail.json site/atlas.json site/elections.json README.md
           if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

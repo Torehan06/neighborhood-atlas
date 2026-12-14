@@ -46,6 +46,12 @@ The OSM inputs are a committed snapshot in `data/osm/`, the two ABB GIS layers (
 | Floors (homes, tallest) | measured / estimate | OSM `building:levels` median and 90th percentile where a mahalle has ≥ 30 tagged buildings; hand estimate elsewhere (see coverage below) |
 | Commercial floors, era, renewal, wealth, resident mix, vibe | estimate | `data/estimates.psv`, written by hand with per-row confidence. Former villages fall back to a rural default |
 | Median age, share aged 65+ | model | `pipeline/age.py`. District totals are TÜİK ADNKS 2023 (`data/age/tuik_ilce_yas_2023.csv`, via İŞKUR's 2024 Ankara report); within a district, a real age pyramid (Kadıköy 2023, `data/age/kadikoy_single_age_2023.csv`, CC BY 4.0) is tilted to each mahalle's share of residents not on the YSK voter roll. Validated on Kadıköy's 21 mahalle: 65+ mean error 2.8 points vs 4.1 for the district average; Turkey 2023 median 33.5 vs TÜİK 34.0 |
+| Height, slope, relief | measured | Copernicus GLO-30 DEM (30 m), `pipeline/fetch_terrain.py` → `data/terrain/terrain.csv`. Slope on a ~150 m smoothed surface (GLO-30 sees buildings), averaged where people live (OSM residential buildings by footprint) |
+| Summer heat | measured | Landsat 8/9 Collection 2 surface temperature, seven clear July–August passes 2023–25 (path 177), clouds and water masked, via Microsoft Planetary Computer; `pipeline/fetch_heat.py` → `data/heat/heat.csv`. Shown as °C above or below the population-weighted city mean of each pass. Ground, not air, temperature |
+| Flood callouts | measured | Ankara fire brigade flood callouts 2017–25 (ABB GIS `hidroloji_analizi`), placed by recorded position or mahalle name; `pipeline/fetch_hazards.py` |
+| Active faults | measured | MTA active-fault map as served by ABB (`deprem/diriFay`); distance from where people live |
+| Main-road exposure | measured | residents within 100 m of OSM motorway / trunk / primary roads (`fetch_osm.py --only roads`) |
+| Walkability, similar mahalle | derived | `pipeline/derived.py`: walkability = average percentile of intersection density, everyday places within 500 m, essentials within 800 m, bus stop within 300 m and flatness; similar = 5 nearest on 12 standardised measures |
 | Description paragraph | measured | `pipeline/describe.py`, built only from the measured fields above (TÜİK, YSK, ABB, EGO, OSM/Overture, rail). A clause appears only when the mahalle stands out on that measure |
 | Archetype scores | derived | formulas in `02_features.py`, scaled so the 99th percentile = 100 |
 

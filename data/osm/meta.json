@@ -3,7 +3,7 @@
 "endpoints": [
 "https://overpass-api.de/api/interpreter"
 ],
-"fetched": "2026-12-14T16:31:50Z",
+"fetched": "2026-12-14T21:20:30Z",
 "osm_base": "2026-12-14T13:33:50Z",
 "osm_base_by_section": {
 "admin": "2026-12-14T15:12:50Z"

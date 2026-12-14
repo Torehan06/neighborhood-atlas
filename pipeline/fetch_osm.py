@@ -31,7 +31,7 @@ from common import ROOT
 
 OSM = ROOT / "data" / "osm"; OSM.mkdir(parents=True, exist_ok=True)
 ap = argparse.ArgumentParser()
-SECTIONS = ["routes", "stations", "construction", "aerialway", "admin", "buildings", "urban"]
+SECTIONS = ["routes", "stations", "construction", "aerialway", "admin", "buildings", "urban", "roads"]
 ap.add_argument("--only", nargs="+", choices=SECTIONS, default=SECTIONS)
 ap.add_argument("--pbf", help="OSM extract covering BBOX; buildings are read from it instead of Overpass")
 ap.add_argument("--endpoint", action="append",
@@ -306,6 +306,23 @@ def urban_from_pbf(path):
     print("pois:", len(pois), "intersections:", len(inter), "green areas:", len(green))
 
 
+MAJOR = ("motorway", "trunk", "primary")
+
+def roads_from_pbf(path):
+    """data/osm/major_roads.json.gz: motorway, trunk and primary road centrelines (no links), clipped to BBOX."""
+    import osmium
+    s0, w0, n0, e0 = BBOX
+    out = []
+    for w in osmium.FileProcessor(path, osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(osmium.filter.KeyFilter("highway")):
+        if not w.is_way() or w.tags.get("highway") not in MAJOR: continue
+        pts = [[round(n.lon, 5), round(n.lat, 5)] for n in w.nodes if n.location.valid()]
+        if len(pts) >= 2 and any(s0 <= la <= n0 and w0 <= lo <= e0 for lo, la in pts):
+            out.append([w.tags.get("highway"), w.id, pts])
+    out.sort(key=lambda r: r[1])
+    with gzip.GzipFile(OSM / "major_roads.json.gz", "wb", mtime=0) as f:
+        f.write(json.dumps([[k, p] for k, _, p in out], separators=(",", ":")).encode("utf-8"))
+    print("major road ways:", len(out))
+
 def buildings_from_pbf(path):
     import osmium
     s0, w0, n0, e0 = BBOX
@@ -360,6 +377,11 @@ try:
                     print("section urban needs --pbf (an extract); skipped", file=sys.stderr)
                     continue
                 urban_from_pbf(args.pbf)
+            elif sec == "roads":
+                if not args.pbf:
+                    print("section roads needs --pbf (an extract); skipped", file=sys.stderr)
+                    continue
+                roads_from_pbf(args.pbf)
             elif sec == "admin" and args.pbf:
                 admin_from_pbf(args.pbf)
             else:
