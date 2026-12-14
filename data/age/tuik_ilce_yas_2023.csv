@@ -1,0 +1,13 @@
+# TÜİK ADNKS 2023, population by broad age group for the atlas districts.
+# Reprinted in İŞKUR Ankara İl İstihdam ve Mesleki Eğitim Kurulu 2024 Faaliyet Raporu, Tablo 1 (https://www.iskur.gov.tr/medya/kiqiaacl/ankara.pdf)
+# Mamak's printed 15-64 total (513,268) is a typo: its women + men columns give 488,931, which adds up to the district total.
+district,total,age0_14,age15_64,age65plus
+Altındağ,412267,88402,291308,32557
+Çankaya,937546,125711,676247,135588
+Etimesgut,617229,126513,445267,45449
+Gölbaşı,157605,31314,113418,12873
+Keçiören,923404,183802,654265,85337
+Mamak,682279,137087,488931,56261
+Pursaklar,161926,38786,113403,9737
+Sincan,571889,127048,405005,39836
+Yenimahalle,701638,132047,497417,72174

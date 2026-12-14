@@ -32,6 +32,10 @@ for f in F["features"]:
 from describe import describe_all
 DESC = describe_all([f["properties"] for f in feats])
 for f in feats: f["properties"]["desc"] = DESC[f["properties"]["id"]]
+from age import estimate as estimate_age
+AGE = estimate_age([f["properties"] for f in feats])
+for f in feats:
+    if f["properties"]["id"] in AGE: f["properties"]["age"] = AGE[f["properties"]["id"]]
 dists = []
 for d, gs in by_d.items():
     u = unary_union(gs).buffer(0.0002).buffer(-0.0002).simplify(0.0004)

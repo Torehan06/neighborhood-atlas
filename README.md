@@ -45,6 +45,7 @@ The OSM inputs are a committed snapshot in `data/osm/`, the two ABB GIS layers (
 | Rent / sale per m² | model | Emlakjet/Evdeğer district averages (mid-2026), spread by estimated wealth and building era |
 | Floors (homes, tallest) | measured / estimate | OSM `building:levels` median and 90th percentile where a mahalle has ≥ 30 tagged buildings; hand estimate elsewhere (see coverage below) |
 | Commercial floors, era, renewal, wealth, resident mix, vibe | estimate | `data/estimates.psv`, written by hand with per-row confidence. Former villages fall back to a rural default |
+| Median age, share aged 65+ | model | `pipeline/age.py`. District totals are TÜİK ADNKS 2023 (`data/age/tuik_ilce_yas_2023.csv`, via İŞKUR's 2024 Ankara report); within a district, a real age pyramid (Kadıköy 2023, `data/age/kadikoy_single_age_2023.csv`, CC BY 4.0) is tilted to each mahalle's share of residents not on the YSK voter roll. Validated on Kadıköy's 21 mahalle: 65+ mean error 2.8 points vs 4.1 for the district average; Turkey 2023 median 33.5 vs TÜİK 34.0 |
 | Description paragraph | measured | `pipeline/describe.py`, built only from the measured fields above (TÜİK, YSK, ABB, EGO, OSM/Overture, rail). A clause appears only when the mahalle stands out on that measure |
 | Archetype scores | derived | formulas in `02_features.py`, scaled so the 99th percentile = 100 |
 

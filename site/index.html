@@ -95,6 +95,7 @@ aside{border-left:1px solid var(--line);overflow-y:auto;display:flex;flex-direct
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;color:#fff}
 .vibe{font-size:17px;margin:8px 0 0}
+.estt{font-style:normal;display:block;font-size:11px;opacity:.75}
 .desc{font-size:14px;line-height:1.5;margin:8px 0 0;color:var(--ink,#222)}
 .sky{width:100%;height:120px;display:block}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -143,6 +144,7 @@ svg.sc circle{cursor:pointer}svg.sc text{font:11px Inter,sans-serif;fill:var(--m
         <li><b>Population</b>: TÜİK ADNKS, 31 Dec 2023, by mahalle (via furkanipek/turkiye-veritabani). Density is gross: forests, campuses and fields count as area.</li>
         <li><b>Voters and elections</b>: YSK ballot-box data aggregated to mahalle by hamikumbasar/turkiye-secim-haritasi (CC BY-SA 4.0). 2024 is the <i>district</i> mayoral race. Registered voters 2014→2024 stand in for "then vs now", because mahalle population history isn't in the bundle.</li>
         <li><b>Building heights</b>: where a mahalle has at least 30 OpenStreetMap buildings tagged with <code>building:levels</code>, typical floors are their median and "tallest" their 90th percentile (© OpenStreetMap contributors, ODbL). Elsewhere floors stay hand estimates (below). The profile badge says which.</li>
+        <li><b>Median age and share aged 65+ are estimates.</b> No public source gives ages by mahalle for Ankara. Each district's figures add up exactly to TÜİK's official 2023 0–14 / 15–64 / 65+ totals. Within a district, mahalle are spread by the share of residents who are not on the 2023 voter roll (mostly children): each mahalle gets a real age pyramid (Kadıköy 2023, TÜİK, single years) tilted to match that share. Tested where real mahalle data exists: on Kadıköy's 21 mahalle the 65+ estimate is off by 2.8 points on average, against 4.1 for using the district average everywhere. For Turkey as a whole it gives a median age of 33.5 (TÜİK: 34.0). Marked low confidence where under 65% of residents vote here (students, conscripts, non-citizens) or under 1,000 people live; prisons, dorm campuses and workplaces get their district's average.</li>
         <li><b>Under-18 share</b> = 1 − (2023 voters ÷ population). A proxy: foreign residents, prisoners, conscripts and dorm students who vote back home all push it up.</li>
         <li><b>Every vote since 2009</b>: 15 elections and referendums, mahalle by mahalle (YSK via turkiye-secim-haritasi, CC BY-SA 4.0). The local races are the <i>district mayor</i> vote. Alliances decide who runs (in 2019 the opposition candidate was CHP in some districts and İYİ in others), so local results are compared as blocs: the <b>swing</b> is the change in AKP+MHP+BBP share between the 2019 and 2024 district-mayor races. "Erdoğan / Yes" is his share in the 2014, 2018 and 2023 presidential votes and the Yes share in the 2010 and 2017 referendums, which he campaigned for. <b>Party fragmentation</b> is the effective number of parties, 1 ÷ Σ(share²), in the 2023 general election, with the small parties YSK lumps as "Diğer" counted as one. Turnout above 100% (a known YSK data issue) is left blank. Mahalle that were split or renamed since 2009 have gaps in their early history.</li>
         <li><b>Buildings and earthquake codes</b> (ABB building report, official): every mahalle's building count, split by the seismic code in force when each was built. Ankara reports its older stock inconsistently: some mahalle split it at 1998, others don't. So the comparable figures are the share built before the 2007 code and the share built under the 2018 code.</li>
@@ -200,11 +202,15 @@ const TURN={'2019yerel':'2019 local','2023':'2023 general','2023cb2tur':'2023 ru
 const WINS={'2024yerel':'2024 district mayor','2019yerel':'2019 district mayor','2014yerel':'2014 district mayor','2023':'2023 general','2018':'2018 general','2015Kasim':'Nov 2015 general','2015Haziran':'June 2015 general','2011':'2011 general'};
 const per1k=(f,n)=>n!=null&&f.pop2023>=1000?1000*n/f.pop2023:null;
 const pct=v=>Math.round(v)+'%';
+const AGEC={low:', low confidence',district:', district average'};
 const LAYERS=[
  {grp:'People',id:'density',label:'Population density',tag:'measured',v:f=>f.pop2023?f.density:null,fmt:v=>nf(v)+'/km²'},
  {grp:'People',id:'pop',label:'Population (2023)',tag:'measured',v:f=>f.pop2023,fmt:nf},
  {grp:'People',id:'growth',label:'Then vs now: voter growth 2014→24',tag:'measured',v:f=>f.growth_14_24,fmt:v=>(v>0?'+':'')+v+'%',div:[-40,0,150]},
  {grp:'People',id:'newc',label:'Newcomers since 2019 (net voter-roll growth)',tag:'measured',v:f=>f.newcomers,fmt:v=>v+'%',steps:[0,5,10,15,25,40,101]},
+ {grp:'People',id:'medage',label:'Median age (estimated)',tag:'model',v:f=>f.age&&f.age.conf!=='district'?f.age.median:null,fmt:v=>Math.round(v)+' yrs'},
+ {grp:'People',id:'old65',label:'Aged 65+ (estimated)',tag:'model',v:f=>f.age&&f.age.conf!=='district'?f.age.p65:null,fmt:v=>Math.round(v)+'%'},
+ {grp:'People',id:'area',label:'Area (km²)',tag:'measured',v:f=>f.area_km2,fmt:v=>v<10?v.toFixed(2):v.toFixed(0)},
  {grp:'People',id:'kids',label:'Under-18 share (proxy)',tag:'measured',v:f=>f.adult_share==null||f.adult_share<45||f.pop2023<2000?null:100-f.adult_share,fmt:v=>Math.round(v)+'%'},
  {grp:'Transit',id:'resrail',label:'Residents within 800 m of a station',tag:'OSM + TÜİK',v:f=>f.access.rail800,fmt:pct,steps:[0,10,25,50,75,90,100]},
  {grp:'Transit',id:'resrailb',label:'…once Dikimevi–Natoyolu opens',tag:'OSM + TÜİK',v:f=>f.access.rail800_built,fmt:pct,steps:[0,10,25,50,75,90,100]},
@@ -375,7 +381,10 @@ function profile(p){
   <div class="row small" style="margin-top:8px"><span class="est">${esc(p.era_main)}</span><span class="est">estimates: ${CONF[p.conf]||'–'}</span>${p.institutional?'<span class="est">institutional population</span>':''}</div>
   <div class="kpis">
    <div><b>${nf(p.pop2023)}</b><span>people (2023)</span></div>
-   <div><b>${nf(p.density)}</b><span>per km² · ${p.area_km2.toFixed(2)} km²</span></div>
+   <div><b>${p.area_km2<10?p.area_km2.toFixed(2):p.area_km2.toFixed(1)}</b><span>km² in area</span></div>
+   <div><b>${nf(p.density)}</b><span>people per km²</span></div>
+   <div><b>${p.age?'~'+Math.round(p.age.median):'–'}</b><span>median age <i class="estt">estimated${AGEC[p.age?.conf]||''}</i></span></div>
+   <div><b>${p.age?'~'+Math.round(p.age.p65)+'%':'–'}</b><span>aged 65+ <i class="estt">estimated${AGEC[p.age?.conf]||''}</i></span></div>
    <div><b>${p.growth_14_24==null?'–':(p.growth_14_24>0?'+':'')+p.growth_14_24+'%'}</b><span>voters 2014→2024</span></div>
    <div><b>${kids==null?'–':Math.round(kids)+'%'}</b><span>under 18 (proxy)</span></div>
    <div><b>${p.newcomers==null?'–':p.newcomers+'%'}</b><span>of 2024 voters are net newcomers since 2019</span></div>
