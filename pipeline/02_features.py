@@ -23,32 +23,42 @@ rail = load_json(ROOT / "data" / "rail.json")
 
 # ---------------------------------------------------------------- rail graph
 nodes = {}            # (line, station) -> (x, y)
-adj = {}
-def add_edge(a, b, t):
-    adj.setdefault(a, []).append((b, t)); adj.setdefault(b, []).append((a, t))
-open_lines = [L for L in rail["lines"] if L["status"] == "open"]
 for L in rail["lines"]:
     for n, la, lo in L["stations"]:
         nodes[(L["id"], n)] = pt_m(la, lo)
-for L in open_lines:
-    st = L["stations"]
-    for (n1, *_), (n2, *_) in zip(st, st[1:]):
-        a, b = (L["id"], n1), (L["id"], n2)
-        d = math.dist(nodes[a], nodes[b]) * 1.05
-        add_edge(a, b, d / 1000 / L["speed_kmh"] * 60)
 TRANSFER = 4.0
-for tr in rail["transfers"]:
-    name, lines = tr[0], tr[1]
-    alias = tr[2] if len(tr) > 2 else None
-    ids = []
-    for lid in lines:
-        if (lid, name) in nodes: ids.append((lid, name))
-        elif alias and (lid, alias) in nodes: ids.append((lid, alias))
-    for i in range(len(ids)):
-        for j in range(i + 1, len(ids)):
-            add_edge(ids[i], ids[j], TRANSFER)
 headway = {L["id"]: L["headway_min"] for L in rail["lines"]}
 line_of = {L["id"]: L for L in rail["lines"]}
+
+
+def build_adj(lines):
+    """Travel-time graph over the given lines (transfers only between lines in the set)."""
+    adj = {}
+    def add_edge(a, b, t):
+        adj.setdefault(a, []).append((b, t)); adj.setdefault(b, []).append((a, t))
+    ids_in = {L["id"] for L in lines}
+    for L in lines:
+        st = L["stations"]
+        for (n1, *_), (n2, *_) in zip(st, st[1:]):
+            a, b = (L["id"], n1), (L["id"], n2)
+            d = math.dist(nodes[a], nodes[b]) * 1.05
+            add_edge(a, b, d / 1000 / L["speed_kmh"] * 60)
+    for tr in rail["transfers"]:
+        name, lines_ = tr[0], tr[1]
+        alias = tr[2] if len(tr) > 2 else None
+        ids = []
+        for lid in lines_:
+            if lid not in ids_in: continue
+            if (lid, name) in nodes: ids.append((lid, name))
+            elif alias and (lid, alias) in nodes: ids.append((lid, alias))
+        for i in range(len(ids)):
+            for j in range(i + 1, len(ids)):
+                add_edge(ids[i], ids[j], TRANSFER)
+    return adj
+
+
+open_lines = [L for L in rail["lines"] if L["status"] == "open"]
+adj = build_adj(open_lines)
 
 def dijkstra(src_nodes):
     dist = {n: 0.0 for n in src_nodes}
@@ -71,13 +81,23 @@ DESTS = {
 }
 dest_dist = {k: dijkstra(v["nodes"]) for k, v in DESTS.items()}
 
-open_stations = [(lid, n, nodes[(lid, n)]) for L in open_lines for lid, n in [(L["id"], s[0]) for s in L["stations"]]]
-uniq = {}
-for lid, n, xy in open_stations:
-    key = (round(xy[0] / 60), round(xy[1] / 60))   # merge co-located interchange nodes
-    uniq.setdefault(key, {"name": n, "xy": xy, "lines": set()})["lines"].add(lid)
-stations_u = list(uniq.values())
+def unique_stations(lines):
+    uniq = {}
+    for lid, n, xy in [(lid, n, nodes[(lid, n)]) for L in lines for lid, n in [(L["id"], s[0]) for s in L["stations"]]]:
+        key = (round(xy[0] / 60), round(xy[1] / 60))   # merge co-located interchange nodes
+        uniq.setdefault(key, {"name": n, "xy": xy, "lines": set()})["lines"].add(lid)
+    return list(uniq.values())
+stations_u = unique_stations(open_lines)
 st_xy = np.array([s["xy"] for s in stations_u])
+
+# scenario: the same model with lines under construction (Dikimevi–Natoyolu) running
+built_lines = [L for L in rail["lines"] if L["status"] in ("open", "construction")]
+adj_open = adj
+adj = build_adj(built_lines)
+dest_dist_built = {k: dijkstra(v["nodes"]) for k, v in DESTS.items()}
+adj = adj_open
+stations_built = unique_stations(built_lines)
+st_xy_built = np.array([s["xy"] for s in stations_built])
 
 def walk_min(d):   return d * 1.25 / 80.0          # 80 m/min, 25% detour
 def access_min(d):
@@ -115,6 +135,29 @@ RENT_D = {"Çankaya": 400, "Gölbaşı": 420, "Yenimahalle": 305, "Etimesgut": 2
 SALE_D = {"Çankaya": 58000, "Gölbaşı": 72000, "Yenimahalle": 43000, "Etimesgut": 42000, "Keçiören": 34000,
           "Altındağ": 35000, "Mamak": 31000, "Pursaklar": 40000, "Sincan": 29000}
 
+def commute_times(P, stations, med_by_st, order, dd_by_dest):
+    commute = {}
+    for k, dd in DESTS.items():
+        best = 1e9
+        for i in order:
+            s = stations[int(i)]
+            acc = access_min(float(med_by_st[i]))
+            for lid in s["lines"]:
+                n = (lid, s["name"]) if (lid, s["name"]) in nodes else None
+                if n is None:
+                    cand = [nn for nn in nodes if nn[0] == lid and math.dist(nodes[nn], s["xy"]) < 80]
+                    if not cand: continue
+                    n = cand[0]
+                ride = dd_by_dest[k].get(n)
+                if ride is None: continue
+                best = min(best, acc + headway[lid] / 2 + ride + dd["egress"])
+        dx = pt_m(dd["lat"], dd["lon"])
+        direct = float(np.median(np.sqrt(((P - np.array(dx)) ** 2).sum(1))))
+        best = min(best, walk_min(direct) if direct < 3000 else 1e9, 10 + direct * 1.35 / 300 + 5)  # walk, or a direct bus
+        commute[k] = round(best)
+    return commute
+
+
 kiz = pt_m(39.9207, 32.8545)
 OSM_LV = load_json(BUILD / "osm_levels.json") if (BUILD / "osm_levels.json").exists() else {}
 feats = []
@@ -140,26 +183,10 @@ for r in base:
     med_by_st = np.median(D, 0)
     order = np.argsort(med_by_st)[:6]
     ns = stations_u[int(order[0])]
-    # commute times
-    commute = {}
-    for k, dd in DESTS.items():
-        best = 1e9
-        for i in order:
-            s = stations_u[int(i)]
-            acc = access_min(float(med_by_st[i]))
-            for lid in s["lines"]:
-                n = (lid, s["name"]) if (lid, s["name"]) in nodes else None
-                if n is None:
-                    cand = [nn for nn in nodes if nn[0] == lid and math.dist(nodes[nn], s["xy"]) < 80]
-                    if not cand: continue
-                    n = cand[0]
-                ride = dest_dist[k].get(n)
-                if ride is None: continue
-                best = min(best, acc + headway[lid] / 2 + ride + dd["egress"])
-        dx = pt_m(dd["lat"], dd["lon"])
-        direct = float(np.median(np.sqrt(((P - np.array(dx)) ** 2).sum(1))))
-        best = min(best, walk_min(direct) if direct < 3000 else 1e9, 10 + direct * 1.35 / 300 + 5)  # walk, or a direct bus
-        commute[k] = round(best)
+    commute = commute_times(P, stations_u, med_by_st, order, dest_dist)
+    Db = np.sqrt(((P[:, None, :] - st_xy_built[None, :, :]) ** 2).sum(-1))
+    mb = np.median(Db, 0)
+    commute_built = commute_times(P, stations_built, mb, np.argsort(mb)[:6], dest_dist_built)
     dist_kiz = float(np.median(np.sqrt(((P - np.array(kiz)) ** 2).sum(1)))) / 1000
 
     v14, v24, v23 = r.get("voters2014"), r.get("voters2024"), r.get("voters2023")
@@ -219,6 +246,7 @@ for r in base:
         "rail": {"nearest": ns["name"], "lines": sorted(ns["lines"]), "median_m": round(med_near),
                   "share800": round(share800 * 100), "share1500": round(share1500 * 100)},
         "commute": commute, "dist_kizilay_km": round(dist_kiz, 1),
+        "commute_built": {k: v for k, v in commute_built.items() if v < commute[k]},   # only where M5 would help
         "floors": {"typ": e["fl"], "max": e["fmax"], "biz": e["biz"]},
         "era": e["era"], "era_main": ERA_NAMES.get(era1, era1), "renewal": e["renew"], "ses": e["ses"],
         "mix": mix, "vibe": e.get("vibe", ""), "conf": e.get("conf", "l"), "est_src": e.get("src"),

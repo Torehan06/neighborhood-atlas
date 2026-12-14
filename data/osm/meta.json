@@ -3,7 +3,7 @@
 "endpoints": [
 "https://overpass-api.de/api/interpreter"
 ],
-"fetched": "2026-12-14T15:14:39Z",
+"fetched": "2026-12-14T16:31:50Z",
 "osm_base": "2026-12-14T13:33:50Z",
 "osm_base_by_section": {
 "admin": "2026-12-14T15:12:50Z"
@@ -16,5 +16,6 @@
 "route_candidates": "[out:json][timeout:300];\n    (relation[\"type\"=\"route\"][\"route\"~\"^(subway|light_rail|train|aerialway|monorail|tram)$\"](39.70,32.45,40.10,33.10);\n     relation[\"type\"=\"route_master\"][\"route_master\"~\"^(subway|light_rail|train|aerialway|monorail|tram)$\"](39.70,32.45,40.10,33.10););\n    out tags;",
 "routes": "[out:json][timeout:600];relation(id:456693,456707,3604162,7877738,7877769,7877885,7878077,7981706,7981739,7981745,13897686,14118633,14118634,14267026,19917318,19925411,19925414,19925415,19925416,19925417,19925418,19925497);out body geom;",
 "stations": "[out:json][timeout:300];\n    (nwr[\"railway\"=\"station\"](39.70,32.45,40.10,33.10);\n     nwr[\"public_transport\"=\"station\"](39.70,32.45,40.10,33.10);\n     nwr[\"aerialway\"=\"station\"](39.70,32.45,40.10,33.10);\n     nwr[\"construction:railway\"=\"station\"](39.70,32.45,40.10,33.10);\n     nwr[\"railway\"=\"construction\"][\"construction\"=\"station\"](39.70,32.45,40.10,33.10);\n     relation[\"public_transport\"=\"stop_area\"](39.70,32.45,40.10,33.10););\n    out center tags;"
-}
+},
+"urban_source": "Geofabrik extract ankara.osm.pbf (osmium), clipped to (39.24, 32.23, 40.22, 33.18)"
 }

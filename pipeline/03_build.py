@@ -1,4 +1,8 @@
-"""Step 3: simplify geometry and write the site's data file (site/atlas.json)."""
+"""Step 3: simplify geometry and write the site's data files.
+
+site/atlas.json      mahalle polygons with every per-mahalle field (features.json + details.json), rail, stations
+site/elections.json  all 15 votes since 2009 per mahalle, loaded by the page on demand
+"""
 from shapely.geometry import shape, mapping
 from shapely.ops import unary_union
 from common import *
@@ -6,6 +10,8 @@ from common import *
 base = {r["id"]: r for r in load_json(BUILD / "base.json")}
 F = load_json(BUILD / "features.json")
 rail = load_json(ROOT / "data" / "rail.json")
+DET = load_json(BUILD / "details.json")
+ST = load_json(BUILD / "stations.json")
 SITE = ROOT / "site"; SITE.mkdir(exist_ok=True)
 
 def rnd(c):
@@ -19,8 +25,10 @@ for f in F["features"]:
     by_d.setdefault(f["district"], []).append(g)
     s = g.simplify(0.00012, preserve_topology=True)
     gm = mapping(s)
+    det = DET[f["id"]]
+    det["pol"] = {k: v for k, v in det["pol"].items() if k != "voters"}   # voter history lives in elections.json
     feats.append({"type": "Feature", "geometry": {"type": gm["type"], "coordinates": rnd(gm["coordinates"])},
-                  "properties": f})
+                  "properties": {**f, **det}})
 dists = []
 for d, gs in by_d.items():
     u = unary_union(gs).buffer(0.0002).buffer(-0.0002).simplify(0.0004)
@@ -31,7 +39,11 @@ for d, gs in by_d.items():
 
 out = {"mahalle": {"type": "FeatureCollection", "features": feats},
        "districts": {"type": "FeatureCollection", "features": dists},
-       "rail": rail["lines"], "archetypes": F["archetypes"], "eras": F["eras"], "dests": F["dests"],
+       "rail": rail["lines"], "stations": ST["stations"], "lines_pop": ST["lines"], "cover": ST["cover"],
+       "archetypes": F["archetypes"], "eras": F["eras"], "dests": F["dests"],
        "built": "2026-12-14"}
 dump_json(out, SITE / "atlas.json", separators=(",", ":"))
-print("atlas.json", (SITE / "atlas.json").stat().st_size // 1024, "KB")
+EL = load_json(BUILD / "elections.json")
+dump_json(EL, SITE / "elections.json", separators=(",", ":"))
+print("atlas.json", (SITE / "atlas.json").stat().st_size // 1024, "KB;",
+      "elections.json", (SITE / "elections.json").stat().st_size // 1024, "KB")

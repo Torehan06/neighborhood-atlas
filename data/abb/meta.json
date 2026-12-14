@@ -1,0 +1,5 @@
+{
+ "fetched": "2026-12-14T16:31:22Z",
+ "stops": "https://baskentcbs.ankara.bel.tr/server/rest/services/kentrehberi/ego_kent_Rehberi/MapServer/8/query",
+ "buildings": "https://planaski.ankara.bel.tr/webgis/rest/services/deprem/ilceMahalleRapor/MapServer/2/query"
+}
