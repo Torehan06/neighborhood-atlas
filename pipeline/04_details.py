@@ -156,6 +156,10 @@ GROUPS = {
     "health":   lambda k, v: (k == "amenity" and v in ("hospital", "clinic", "doctors", "dentist")) or (k == "healthcare" and v != "pharmacy"),
     "worship":  lambda k, v: k == "amenity" and v == "place_of_worship",
     "culture":  lambda k, v: (k == "amenity" and v in ("library", "theatre", "cinema", "arts_centre", "community_centre")) or (k == "tourism" and v in ("museum", "gallery")),
+    "library":  lambda k, v: k == "amenity" and v == "library",
+    "cinema":   lambda k, v: k == "amenity" and v == "cinema",
+    "theatre":  lambda k, v: k == "amenity" and v == "theatre",
+    "museum":   lambda k, v: k == "tourism" and v == "museum",
     "bank":     lambda k, v: k == "amenity" and v in ("bank", "atm"),
     "sport":    lambda k, v: k == "leisure" and v in ("sports_centre", "fitness_centre", "pitch", "swimming_pool", "stadium", "sports_hall"),
 }
@@ -167,6 +171,40 @@ p_kv = [tuple(r["cat"].split(":", 1)) for r in Pq]
 grp_mask = {g: np.array([fn(k, v) for k, v in p_kv]) for g, fn in GROUPS.items()}
 poi_counts = {g: np.bincount(p_own[(p_own >= 0) & m], minlength=len(base)) for g, m in grp_mask.items()}
 poi_total = np.bincount(p_own[p_own >= 0], minlength=len(base))
+
+# Overture places (fetch_overture.py): far fuller than OSM for shops and services, but noisier. Each group is counted
+# in both sources and the higher count is kept; for distances, places from either source count.
+NOT_GROCERY = {"liquor_store", "tobacco_shop", "vitamin_and_supplement_store"}
+GROCER_EATS = {"bakery", "delicatessen", "cheese_shop"}
+OV_GROUPS = {
+    "food":     lambda r: r["root"] == "food_and_drink" and r["primary"] not in GROCER_EATS,
+    "cafe":     lambda r: r["primary"] in ("cafe", "coffee_shop", "tea_room"),
+    "grocery":  lambda r: (r["basic"] == "food_and_beverage_store" and r["primary"] not in NOT_GROCERY)
+                          or r["basic"] == "convenience_store" or r["primary"] in GROCER_EATS,
+    "shops":    lambda r: r["root"] == "shopping",
+    "pharmacy": lambda r: r["basic"] == "pharmacy_and_drug_store" or r["primary"] == "pharmacy",
+    "school":   lambda r: r["primary"] in ("elementary_school", "school", "preschool", "high_school", "middle_school",
+                                           "private_school", "day_care_preschool", "kindergarten"),
+    "health":   lambda r: r["root"] == "health_care" and r["basic"] != "pharmacy_and_drug_store",
+    "worship":  lambda r: r["basic"].endswith("place_of_worship"),
+    "culture":  lambda r: r["primary"] in ("library", "movie_theater", "drive_in_theater", "theatre_venue", "performing_arts_venue")
+                          or "museum" in r["primary"] or r["basic"] in ("art_gallery", "cultural_center", "community_center"),
+    "library":  lambda r: r["primary"] == "library",
+    "cinema":   lambda r: r["primary"] in ("movie_theater", "drive_in_theater"),
+    "theatre":  lambda r: r["primary"] in ("theatre_venue", "performing_arts_venue"),
+    "museum":   lambda r: "museum" in r["primary"],
+    "bank":     lambda r: r["primary"] in ("atm", "bank", "bank_or_credit_union") or r["basic"] in ("atm", "bank_or_credit_union"),
+    "sport":    lambda r: r["basic"] in ("gym", "fitness_studio", "sport_or_fitness_facility", "stadium_arena", "swimming_pool"),
+}
+assert set(OV_GROUPS) == set(GROUPS)
+with gzip.open(ROOT / "data" / "overture" / "places.csv.gz", "rt", encoding="utf-8") as fh:
+    OV = list(csv.DictReader(fh))
+o_lat = np.array([float(r["lat"]) for r in OV]); o_lon = np.array([float(r["lon"]) for r in OV])
+o_own = owner_of(o_lat, o_lon); o_xy = xy(o_lon, o_lat)
+o_mask = {g: np.array([fn(r) for r in OV]) for g, fn in OV_GROUPS.items()}
+o_any = np.any(np.vstack(list(o_mask.values())), 0)
+o_counts = {g: np.bincount(o_own[(o_own >= 0) & m], minlength=len(base)) for g, m in o_mask.items()}
+o_total = np.bincount(o_own[(o_own >= 0) & o_any], minlength=len(base))
 
 # ---------------------------------------------------------------- green space, streets
 with gzip.open(OSM / "green.json.gz", "rt", encoding="utf-8") as f:
@@ -185,7 +223,7 @@ i_own = owner_of(np.array([float(r["lat"]) for r in I]), np.array([float(r["lon"
 inter_n = np.bincount(i_own[i_own >= 0], minlength=len(base))
 
 # everyday essentials within 800 m: grocery, pharmacy, school, park, and a bus stop or station
-d_ess = {k: nearest_dist(p_xy[grp_mask[k]]) for k in ("grocery", "pharmacy", "school")}
+d_ess = {k: nearest_dist(np.vstack([p_xy[grp_mask[k]], o_xy[o_mask[k]]])) for k in ("grocery", "pharmacy", "school")}
 d_ess["park"] = d_park
 d_ess["transit"] = np.minimum(d_bus, d_rail)
 all_ess = np.max(np.vstack([d_ess[k] for k in d_ess]), 0)
@@ -274,7 +312,7 @@ for i, r in enumerate(base):
     mb = (b_own == i)
     fp_area = b_area[mb].sum()
     green_m2 = shapely.intersection(gm[i], g_union_m).area if g_union_m is not None else 0.0
-    cnt = {g: int(poi_counts[g][i]) for g in GROUPS}
+    cnt = {g: int(max(poi_counts[g][i], o_counts[g][i])) for g in GROUPS}
     other_shops = cnt["shops"] - cnt["grocery"]
     parts = [cnt[g] for g in DIV_GROUPS] + [max(other_shops, 0)]
     tot = sum(parts)
@@ -306,7 +344,7 @@ for i, r in enumerate(base):
             "green_pc": round(green_m2 / P, 1) if P >= 200 else None,
             "bus_stops": int((bs_own == i).sum()), "poi": cnt,
             "pre2007": round(100 * code[i][1] / code[i][0]) if code.get(i, [0])[0] >= 20 else None,
-            "code2018": round(100 * code[i][2] / code[i][0]) if code.get(i, [0])[0] >= 20 else None, "poi_total": int(poi_total[i]), "poi_div": div,
+            "code2018": round(100 * code[i][2] / code[i][0]) if code.get(i, [0])[0] >= 20 else None, "poi_total": int(max(poi_total[i], o_total[i])), "poi_div": div,
         },
         "access": {k: (None if np.isnan(v[i]) else round(float(v[i]))) for k, v in acc.items()},
         "pol": {
@@ -333,4 +371,6 @@ dump_json({"elections": [{"id": a, "label": b, "kind": c} for a, b, c in ELECTIO
 n_el = {eid: sum(1 for m in EL.values() if eid in m) for eid, _, _ in ELECTIONS}
 print("mahalle with results per vote:", n_el)
 print("ABB building-code rows joined:", len(code), "of", len(base), "atlas mahalle")
+print("Overture places:", len(OV), "| amenity totals, OSM vs Overture vs kept:",
+      {g: (int(poi_counts[g].sum()), int(o_counts[g].sum()), int(np.maximum(poi_counts[g], o_counts[g]).sum())) for g in GROUPS})
 print("pois:", len(Pq), " EGO bus stops:", len(S), " intersections:", len(I), " green areas:", len(green))

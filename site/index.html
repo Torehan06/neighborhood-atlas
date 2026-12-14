@@ -146,7 +146,8 @@ svg.sc circle{cursor:pointer}svg.sc text{font:11px Inter,sans-serif;fill:var(--m
         <li><b>Every vote since 2009</b>: 15 elections and referendums, mahalle by mahalle (YSK via turkiye-secim-haritasi, CC BY-SA 4.0). The local races are the <i>district mayor</i> vote. Alliances decide who runs (in 2019 the opposition candidate was CHP in some districts and İYİ in others), so local results are compared as blocs: the <b>swing</b> is the change in AKP+MHP+BBP share between the 2019 and 2024 district-mayor races. "Erdoğan / Yes" is his share in the 2014, 2018 and 2023 presidential votes and the Yes share in the 2010 and 2017 referendums, which he campaigned for. <b>Party fragmentation</b> is the effective number of parties, 1 ÷ Σ(share²), in the 2023 general election, with the small parties YSK lumps as "Diğer" counted as one. Turnout above 100% (a known YSK data issue) is left blank. Mahalle that were split or renamed since 2009 have gaps in their early history.</li>
         <li><b>Buildings and earthquake codes</b> (ABB building report, official): every mahalle's building count, split by the seismic code in force when each was built. Ankara reports its older stock inconsistently: some mahalle split it at 1998, others don't. So the comparable figures are the share built before the 2007 code and the share built under the 2018 code.</li>
         <li><b>Bus stops</b> are EGO's own list of 10,351 stops (ABB city-guide map), not OSM. OSM's stops are thin in Sincan, Etimesgut and Pursaklar.</li>
-        <li><b>Streets and buildings</b> (OpenStreetMap, ODbL): footprint coverage (share of the ground under a building), median footprint, street intersections (nodes where three or more segments of public streets meet, excluding motorways, links, service roads and footpaths) per km², and public green space (parks, gardens, playgrounds and recreation grounds not tagged private). OSM has fewer than half of ABB's buildings in about 200 mahalle (mostly gecekondu and newer edges), so footprint figures are blank where it has under 70%, and the <i>OSM building completeness</i> layer shows where. Its shops, cafés, schools and clinics are what volunteers have mapped: good in the centre, thinner on the edges. Read amenity counts as a lower bound.</li>
+        <li><b>Streets and buildings</b> (OpenStreetMap, ODbL): footprint coverage (share of the ground under a building), median footprint, street intersections (nodes where three or more segments of public streets meet, excluding motorways, links, service roads and footpaths) per km², and public green space (parks, gardens, playgrounds and recreation grounds not tagged private). OSM has fewer than half of ABB's buildings in about 200 mahalle (mostly gecekondu and newer edges), so footprint figures are blank where it has under 70%, and the <i>OSM building completeness</i> layer shows where. </li>
+        <li><b>Amenities</b>: OSM's shops and services are thin in Ankara (about 2,500 places to eat mapped for 5.2 million people), so each group is also counted from <a href="https://overturemaps.org/">Overture Maps</a> places (release 2026-11-18; Meta, Microsoft, Foursquare, AllThePlaces; CDLA-Permissive-2.0, Apache-2.0, CC0), keeping only entries with Overture confidence ≥ 0.5 that aren't marked closed. Each mahalle shows the higher of the two counts, since both undercount. Pharmacies and places of worship are fuller in OSM; restaurants, cafés, shops, banks and ATMs, clinics, cinemas and theatres are fuller in Overture. For the essentials-within-800 m measure, a place in either source counts. Overture has some stale or miscategorised listings. ATMs inside bank branches are often listed only as the bank.</li>
       </ul>
       <h3>Model</h3>
       <ul>
@@ -189,7 +190,7 @@ const mixv=(p,k)=>k in MIX2?(p.mix2?.[k]??null):p.mix[k];
 const MIX={students:'Students',young_pros:'Young pros 25–35',white_collar:'White collar',families_kids:'Families with kids',large_families:'Large families',retirees:'Retirees',affluent:'Affluent',hs_or_less:'High school or less',blue_collar:'Blue collar',migrants:'Migrants / refugees',state_military:'State / military housing',villagers:'Villagers'};
 let D,F=[],A={},byId={},sel=null,lay,railL,distL,map,matchScore={};
 
-const POI_G={food:'Restaurants, cafés & bars',cafe:'Cafés',grocery:'Grocers, bakeries, markets',shops:'All shops',pharmacy:'Pharmacies',school:'Schools & kindergartens',health:'Clinics, doctors, hospitals',worship:'Places of worship',culture:'Libraries, cinemas, theatres, museums',bank:'Banks & ATMs',sport:'Sports facilities'};
+const POI_G={food:'Restaurants, cafés & bars',cafe:'Cafés',grocery:'Grocers, bakeries, markets',shops:'All shops',pharmacy:'Pharmacies',school:'Schools & kindergartens',health:'Clinics, doctors, hospitals',worship:'Places of worship',library:'Libraries',cinema:'Cinemas',theatre:'Theatres',museum:'Museums',bank:'Banks & ATMs',sport:'Sports facilities'};
 const ESS={ess800:'All five essentials',grocery800:'Grocer or bakery',pharmacy800:'Pharmacy',school800:'School',park800:'Park (≥ 0.1 ha)',transit800:'Bus stop or station'};
 const ERD={'2010referandum':'2010 referendum: Yes','2014cb':'2014 presidential: Erdoğan','2017referandum':'2017 referendum: Yes','2018cb':'2018 presidential: Erdoğan','2023cb1tur':'2023 round 1: Erdoğan','2023cb2tur':'2023 runoff: Erdoğan'};
 const LOCALY={'2009':'2009','2014':'2014','2019':'2019','2024':'2024'};
@@ -223,10 +224,10 @@ const LAYERS=[
  {grp:'Streets and buildings',id:'greenpc',label:'Public green space per resident',tag:'OSM + TÜİK',v:f=>f.urban.green_pc,fmt:v=>nf(v)+' m²'},
  {grp:'Streets and buildings',id:'fl',label:'Typical floors (homes)',tag:'OSM / estimate',v:f=>f.floors.typ,fmt:v=>v+' fl',steps:[2,4,6,8,10,13,99]},
  {grp:'Streets and buildings',id:'fmax',label:'Tallest common buildings',tag:'OSM / estimate',v:f=>f.floors.max,fmt:v=>v+' fl',steps:[4,8,12,16,20,30,99]},
- {grp:'Amenities',id:'ess',label:'Everyday essentials within 800 m',tag:'OSM + TÜİK',sub:()=>Object.entries(ESS),v:(f,s)=>f.access[s],fmt:pct,steps:[10,30,50,70,85,95,100]},
- {grp:'Amenities',id:'poi',label:'Amenities per 1,000 residents',tag:'OSM',sub:()=>Object.entries(POI_G),v:(f,s)=>per1k(f,f.urban.poi[s]),fmt:v=>v.toFixed(1)},
- {grp:'Amenities',id:'poikm',label:'Amenities per km²',tag:'OSM',sub:()=>Object.entries(POI_G),v:(f,s)=>f.area_km2>0.05?f.urban.poi[s]/f.area_km2:null,fmt:v=>v.toFixed(1)},
- {grp:'Amenities',id:'div',label:'Amenity mix (diversity 0–1)',tag:'OSM',v:f=>f.urban.poi_div,fmt:v=>v.toFixed(2)},
+ {grp:'Amenities',id:'ess',label:'Everyday essentials within 800 m',tag:'OSM + Overture + TÜİK',sub:()=>Object.entries(ESS),v:(f,s)=>f.access[s],fmt:pct,steps:[10,30,50,70,85,95,100]},
+ {grp:'Amenities',id:'poi',label:'Amenities per 1,000 residents',tag:'OSM + Overture',sub:()=>Object.entries(POI_G),v:(f,s)=>per1k(f,f.urban.poi[s]),fmt:v=>v.toFixed(1)},
+ {grp:'Amenities',id:'poikm',label:'Amenities per km²',tag:'OSM + Overture',sub:()=>Object.entries(POI_G),v:(f,s)=>f.area_km2>0.05?f.urban.poi[s]/f.area_km2:null,fmt:v=>v.toFixed(1)},
+ {grp:'Amenities',id:'div',label:'Amenity mix (diversity 0–1)',tag:'OSM + Overture',v:f=>f.urban.poi_div,fmt:v=>v.toFixed(2)},
  {grp:'Politics',id:'erd',label:'Erdoğan / "Yes" share',tag:'measured',sub:()=>Object.entries(ERD),v:(f,s)=>f.pol.erd[s],fmt:v=>v.toFixed(0)+'%',polE:true},
  {grp:'Politics',id:'cb23',label:'2023 runoff: Kılıçdaroğlu share',tag:'measured',v:f=>f.cb2023_r2?.shares?.['Kemal Kılıçdaroğlu']??null,fmt:v=>v.toFixed(0)+'%',pol:true},
  {grp:'Politics',id:'cumhur',label:'District mayor race: AKP+MHP+BBP share',tag:'measured',sub:()=>Object.entries(LOCALY),v:(f,s)=>f.pol.cumhur[s],fmt:v=>v.toFixed(0)+'%',steps:[20,30,40,50,60,70,101]},
@@ -360,7 +361,7 @@ function urbanBlock(p){const u=p.urban,a=p.access;
   if(u.osm_done<70)h+=`<p class="small mute">OSM has only ${u.osm_done}% of the buildings ABB counts here, so footprint figures are left blank and amenity counts are likely low.</p>`;
   if(p.pop2023>0&&a.ess800!=null)h+=`<h3>Everyday essentials within 800 m <span class="est">share of residents</span></h3>${bars(Object.entries(ESS).map(([k,n])=>[n,a[k],a[k]+'%']),100,1)}`;
   const rows=Object.entries(POI_G).filter(([k])=>k!=='cafe').map(([k,n])=>[n,u.poi[k],nf(u.poi[k])+(p.pop2023>=1000?` · ${(1000*u.poi[k]/p.pop2023).toFixed(1)}/1k`:'')]);
-  h+=`<h3>Amenities mapped in OSM <span class="est">${nf(u.poi_total)} points${u.poi_div!=null?' · mix '+u.poi_div.toFixed(2):''}</span></h3>${bars(rows,Math.max(1,...rows.map(r=>r[1])),0,'w')}`;
+  h+=`<h3>Amenities <span class="est">OSM + Overture · ${nf(u.poi_total)} points${u.poi_div!=null?' · mix '+u.poi_div.toFixed(2):''}</span></h3>${bars(rows,Math.max(1,...rows.map(r=>r[1])),0,'w')}<p class="small mute" style="margin:6px 0 0">Each count is the higher of OpenStreetMap and Overture Maps (business listings from Meta, Microsoft, Foursquare and others). Neither is complete, so read them as a minimum: places just across a mahalle border count for the neighbour.</p>`;
   return h}
 function profile(p){
   const arch=D.archetypes.map(a=>[a.name,p.arch[a.id]]).sort((a,b)=>b[1]-a[1]);
@@ -541,7 +542,7 @@ function buildExplore(){
     <h3>Every station <span class="est">residents ≤ 800 m / ≤ 1.5 km</span></h3><ol class="lst" id="stl">${S.map((s,i)=>`<li><button data-st="${i}"><b>${i+1}</b><span>${esc(s.n)} ${chipsFor(s.l)}${s.s!=='open'?' <span class="est">under construction</span>':''}<br><span class="mute small">${esc(byId[s.m]?.p.name||'')}</span></span><span>${nf(s.p800)}<br><span class="mute small">${nf(s.p1500)}</span></span></button></li>`).join('')}</ol>`;
     STL=S;
   } else {
-    h+=`<p>Everything on this page, free to reuse with credit (see <i>Data & honesty</i> for sources and licences: ODbL for OSM-derived fields, CC BY-SA 4.0 for election data).</p>
+    h+=`<p>Everything on this page, free to reuse with credit (see <i>Data & honesty</i> for sources and licences: ODbL for OSM-derived fields, CC BY-SA 4.0 for election data, CDLA-Permissive-2.0 and others for Overture places).</p>
     <div class="row"><button id="dcsv">Table (CSV)</button><button id="dgeo">Map (GeoJSON)</button></div>
     <ul class="small"><li><a href="atlas.json">atlas.json</a>: everything the page uses</li><li><a href="elections.json">elections.json</a>: all 15 votes since 2009, per mahalle (turnout, registered voters, shares)</li><li>The pipeline that rebuilds it: <a href="https://github.com/Torehan06/neighborhood-atlas">github.com/Torehan06/neighborhood-atlas</a></li></ul>`;
   }
@@ -589,7 +590,7 @@ load().then(data=>{
   D=data;$('#load').remove();
   const dark=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark';
   map=L.map('map',{zoomControl:false,zoomSnap:.25,preferCanvas:true,attributionControl:true}).setView([39.93,32.82],11);
-  L.control.zoom({position:'topright'}).addTo(map);map.attributionControl.setPrefix('').addAttribution('© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL) · ABB Şeffaf Ankara · TÜİK · YSK/turkiye-secim-haritasi');
+  L.control.zoom({position:'topright'}).addTo(map);map.attributionControl.setPrefix('').addAttribution('© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL) · Overture Maps · ABB Şeffaf Ankara · TÜİK · YSK/turkiye-secim-haritasi');
   // Touch screens get no hover tooltips: iOS Safari treats a tap that opens or moves one as a "hover" and drops the click
   const HOVER=matchMedia('(hover: hover)').matches;
   lay=L.geoJSON(D.mahalle,{style,onEachFeature:(ft,l)=>{const p=ft.properties;F.push({p,layer:l});byId[p.id]={p,layer:l};
