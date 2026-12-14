@@ -17,6 +17,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
     steps:
@@ -34,7 +35,7 @@ jobs:
         working-directory: pipeline
         run: |
           python3 01_base.py
-          python3 fetch_osm.py
+          python3 fetch_osm.py --endpoint https://overpass-api.de/api/interpreter --endpoint https://overpass.private.coffee/api/interpreter
           python3 osm_rail.py
           python3 osm_levels.py
           python3 02_features.py
