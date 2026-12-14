@@ -1,0 +1,595 @@
+{
+ "note": "distance from the hand-entered position in the previous data/rail.json",
+ "moves": [
+  {
+   "line": "A1",
+   "station": "AŞTİ",
+   "old_name": "AŞTİ",
+   "moved_m": 289
+  },
+  {
+   "line": "A1",
+   "station": "Emek",
+   "old_name": "Emek",
+   "moved_m": 446
+  },
+  {
+   "line": "A1",
+   "station": "Bahçelievler",
+   "old_name": "Bahçelievler",
+   "moved_m": 1151
+  },
+  {
+   "line": "A1",
+   "station": "Beşevler",
+   "old_name": "Beşevler",
+   "moved_m": 989
+  },
+  {
+   "line": "A1",
+   "station": "Anadolu/Anıtkabir",
+   "old_name": "Anadolu/Anıtkabir",
+   "moved_m": 1021
+  },
+  {
+   "line": "A1",
+   "station": "Maltepe",
+   "old_name": "Maltepe",
+   "moved_m": 931
+  },
+  {
+   "line": "A1",
+   "station": "Demirtepe",
+   "old_name": "Demirtepe",
+   "moved_m": 451
+  },
+  {
+   "line": "A1",
+   "station": "Kızılay",
+   "old_name": "Kızılay",
+   "moved_m": 50
+  },
+  {
+   "line": "A1",
+   "station": "Kolej",
+   "old_name": "Kolej",
+   "moved_m": 47
+  },
+  {
+   "line": "A1",
+   "station": "Kurtuluş",
+   "old_name": "Kurtuluş",
+   "moved_m": 283
+  },
+  {
+   "line": "A1",
+   "station": "Dikimevi",
+   "old_name": "Dikimevi",
+   "moved_m": 401
+  },
+  {
+   "line": "M1",
+   "station": "Kızılay",
+   "old_name": "Kızılay",
+   "moved_m": 50
+  },
+  {
+   "line": "M1",
+   "station": "Sıhhiye",
+   "old_name": "Sıhhiye",
+   "moved_m": 243
+  },
+  {
+   "line": "M1",
+   "station": "Ulus",
+   "old_name": "Ulus",
+   "moved_m": 454
+  },
+  {
+   "line": "M1",
+   "station": "Atatürk Kültür Merkezi",
+   "old_name": "AKM",
+   "moved_m": 163
+  },
+  {
+   "line": "M1",
+   "station": "Akköprü",
+   "old_name": "Akköprü",
+   "moved_m": 198
+  },
+  {
+   "line": "M1",
+   "station": "İvedik",
+   "old_name": "İvedik",
+   "moved_m": 613
+  },
+  {
+   "line": "M1",
+   "station": "Yenimahalle",
+   "old_name": "Yenimahalle",
+   "moved_m": 598
+  },
+  {
+   "line": "M1",
+   "station": "Demetevler",
+   "old_name": "Demetevler",
+   "moved_m": 526
+  },
+  {
+   "line": "M1",
+   "station": "Hastane",
+   "old_name": "Hastane",
+   "moved_m": 465
+  },
+  {
+   "line": "M1",
+   "station": "Macunköy",
+   "old_name": "Macunköy",
+   "moved_m": 904
+  },
+  {
+   "line": "M1",
+   "station": "OSTİM",
+   "old_name": "OSTİM",
+   "moved_m": 1648
+  },
+  {
+   "line": "M1",
+   "station": "Batıkent",
+   "old_name": "Batıkent",
+   "moved_m": 407
+  },
+  {
+   "line": "M2",
+   "station": "Kızılay",
+   "old_name": "Kızılay",
+   "moved_m": 50
+  },
+  {
+   "line": "M2",
+   "station": "Necatibey",
+   "old_name": "Necatibey",
+   "moved_m": 488
+  },
+  {
+   "line": "M2",
+   "station": "Millî Kütüphane",
+   "old_name": "Milli Kütüphane",
+   "moved_m": 542
+  },
+  {
+   "line": "M2",
+   "station": "Söğütözü",
+   "old_name": "Söğütözü",
+   "moved_m": 161
+  },
+  {
+   "line": "M2",
+   "station": "MTA",
+   "old_name": "MTA",
+   "moved_m": 402
+  },
+  {
+   "line": "M2",
+   "station": "ODTÜ",
+   "old_name": "ODTÜ",
+   "moved_m": 894
+  },
+  {
+   "line": "M2",
+   "station": "Bilkent",
+   "old_name": "Bilkent",
+   "moved_m": 1365
+  },
+  {
+   "line": "M2",
+   "station": "Tarım Bakanlığı-Danıştay",
+   "old_name": "Tarım Bakanlığı–Danıştay",
+   "moved_m": 1900
+  },
+  {
+   "line": "M2",
+   "station": "Beytepe",
+   "old_name": "Beytepe",
+   "moved_m": 2168
+  },
+  {
+   "line": "M2",
+   "station": "Ümitköy",
+   "old_name": "Ümitköy",
+   "moved_m": 1436
+  },
+  {
+   "line": "M2",
+   "station": "Çayyolu",
+   "old_name": "Çayyolu",
+   "moved_m": 1003
+  },
+  {
+   "line": "M2",
+   "station": "Koru",
+   "old_name": "Koru",
+   "moved_m": 561
+  },
+  {
+   "line": "M3",
+   "station": "Batıkent",
+   "old_name": "Batıkent",
+   "moved_m": 407
+  },
+  {
+   "line": "M3",
+   "station": "Batı Merkez",
+   "old_name": "Batı Merkez",
+   "moved_m": 1143
+  },
+  {
+   "line": "M3",
+   "station": "Mesa",
+   "old_name": "Mesa",
+   "moved_m": 982
+  },
+  {
+   "line": "M3",
+   "station": "Botanik",
+   "old_name": "Botanik",
+   "moved_m": 1104
+  },
+  {
+   "line": "M3",
+   "station": "İstanbul Yolu",
+   "old_name": "İstanbul Yolu",
+   "moved_m": 2615
+  },
+  {
+   "line": "M3",
+   "station": "Eryaman 1-2",
+   "old_name": "Eryaman 1-2",
+   "moved_m": 2518
+  },
+  {
+   "line": "M3",
+   "station": "Eryaman 5",
+   "old_name": "Eryaman 5",
+   "moved_m": 2791
+  },
+  {
+   "line": "M3",
+   "station": "Devlet Mahallesi/1910 Ankaragücü",
+   "old_name": "Devlet Mahallesi",
+   "moved_m": 2612
+  },
+  {
+   "line": "M3",
+   "station": "Harikalar Diyarı",
+   "old_name": "Harikalar Diyarı",
+   "moved_m": 2329
+  },
+  {
+   "line": "M3",
+   "station": "Fatih",
+   "old_name": "Fatih",
+   "moved_m": 2272
+  },
+  {
+   "line": "M3",
+   "station": "GOP",
+   "old_name": "GOP",
+   "moved_m": 1955
+  },
+  {
+   "line": "M3",
+   "station": "OSB-Törekent",
+   "old_name": "OSB–Törekent",
+   "moved_m": 1713
+  },
+  {
+   "line": "M4",
+   "station": "Kızılay",
+   "old_name": "Kızılay",
+   "moved_m": 50
+  },
+  {
+   "line": "M4",
+   "station": "Adliye",
+   "old_name": "Adliye",
+   "moved_m": 254
+  },
+  {
+   "line": "M4",
+   "station": "Gar",
+   "old_name": "Gar",
+   "moved_m": 286
+  },
+  {
+   "line": "M4",
+   "station": "Atatürk Kültür Merkezi",
+   "old_name": "AKM",
+   "moved_m": 163
+  },
+  {
+   "line": "M4",
+   "station": "ASKİ",
+   "old_name": "ASKİ",
+   "moved_m": 493
+  },
+  {
+   "line": "M4",
+   "station": "Dışkapı",
+   "old_name": "Dışkapı",
+   "moved_m": 140
+  },
+  {
+   "line": "M4",
+   "station": "Meteoroloji",
+   "old_name": "Meteoroloji",
+   "moved_m": 569
+  },
+  {
+   "line": "M4",
+   "station": "Belediye",
+   "old_name": "Belediye",
+   "moved_m": 1177
+  },
+  {
+   "line": "M4",
+   "station": "Mecidiye",
+   "old_name": "Mecidiye",
+   "moved_m": 1467
+  },
+  {
+   "line": "M4",
+   "station": "Kuyubaşı",
+   "old_name": "Kuyubaşı",
+   "moved_m": 1689
+  },
+  {
+   "line": "M4",
+   "station": "Dutluk",
+   "old_name": "Dutluk",
+   "moved_m": 1860
+  },
+  {
+   "line": "M4",
+   "station": "Şehitler",
+   "old_name": "Şehitler",
+   "moved_m": 673
+  },
+  {
+   "line": "B",
+   "station": "Kayaş",
+   "old_name": "Kayaş",
+   "moved_m": 1314
+  },
+  {
+   "line": "B",
+   "station": "Köstence",
+   "old_name": "Köstence",
+   "moved_m": 484
+  },
+  {
+   "line": "B",
+   "station": "Üreğil",
+   "old_name": "Üreğil",
+   "moved_m": 784
+  },
+  {
+   "line": "B",
+   "station": "Bağderesi",
+   "old_name": "Bağderesi",
+   "moved_m": 300
+  },
+  {
+   "line": "B",
+   "station": "Mamak",
+   "old_name": "Mamak",
+   "moved_m": 280
+  },
+  {
+   "line": "B",
+   "station": "Saimekadın",
+   "old_name": "Saimekadın",
+   "moved_m": 957
+  },
+  {
+   "line": "B",
+   "station": "Demirlibahçe",
+   "old_name": null,
+   "moved_m": null
+  },
+  {
+   "line": "B",
+   "station": "Cebeci",
+   "old_name": "Cebeci",
+   "moved_m": 568
+  },
+  {
+   "line": "B",
+   "station": "Kurtuluş",
+   "old_name": "Kurtuluş",
+   "moved_m": 223
+  },
+  {
+   "line": "B",
+   "station": "Yenişehir",
+   "old_name": "Yenişehir",
+   "moved_m": 188
+  },
+  {
+   "line": "B",
+   "station": "Gar",
+   "old_name": "Ankara Gar",
+   "moved_m": 71
+  },
+  {
+   "line": "B",
+   "station": "Hipodrom",
+   "old_name": "Hipodrom",
+   "moved_m": 742
+  },
+  {
+   "line": "B",
+   "station": "Gazi Mahallesi",
+   "old_name": null,
+   "moved_m": null
+  },
+  {
+   "line": "B",
+   "station": "Gazi",
+   "old_name": "Gazimuhtarpaşa",
+   "moved_m": 283
+  },
+  {
+   "line": "B",
+   "station": "Motor Durağı",
+   "old_name": null,
+   "moved_m": null
+  },
+  {
+   "line": "B",
+   "station": "Behiçbey",
+   "old_name": "Behiçbey",
+   "moved_m": 1937
+  },
+  {
+   "line": "B",
+   "station": "Yıldırım",
+   "old_name": null,
+   "moved_m": null
+  },
+  {
+   "line": "B",
+   "station": "Hava Durağı",
+   "old_name": "Havadurağı",
+   "moved_m": 1269
+  },
+  {
+   "line": "B",
+   "station": "Etimesgut",
+   "old_name": "Etimesgut",
+   "moved_m": 829
+  },
+  {
+   "line": "B",
+   "station": "Özgüneş",
+   "old_name": "Özgüneş",
+   "moved_m": 580
+  },
+  {
+   "line": "B",
+   "station": "Eryaman YHT",
+   "old_name": "Eryaman YHT",
+   "moved_m": 826
+  },
+  {
+   "line": "B",
+   "station": "Elvankent",
+   "old_name": "Elvankent",
+   "moved_m": 744
+  },
+  {
+   "line": "B",
+   "station": "Lale",
+   "old_name": "Lale",
+   "moved_m": 157
+  },
+  {
+   "line": "B",
+   "station": "Sincan",
+   "old_name": "Sincan",
+   "moved_m": 390
+  },
+  {
+   "line": "T",
+   "station": "Yenimahalle",
+   "old_name": "Yenimahalle",
+   "moved_m": 683
+  },
+  {
+   "line": "T",
+   "station": "Yunus Emre",
+   "old_name": "Yunus Emre",
+   "moved_m": 426
+  },
+  {
+   "line": "T",
+   "station": "TRT Seyir",
+   "old_name": null,
+   "moved_m": null
+  },
+  {
+   "line": "T",
+   "station": "Şentepe",
+   "old_name": "Şentepe",
+   "moved_m": 1455
+  },
+  {
+   "line": "M5",
+   "station": "Dikimevi",
+   "old_name": "Dikimevi",
+   "moved_m": 401
+  },
+  {
+   "line": "M5",
+   "station": "Abidin Paşa",
+   "old_name": "Abidinpaşa",
+   "moved_m": 440
+  },
+  {
+   "line": "M5",
+   "station": "Aşık Veysel",
+   "old_name": null,
+   "moved_m": null
+  },
+  {
+   "line": "M5",
+   "station": "Tuzluçayır",
+   "old_name": "Tuzluçayır",
+   "moved_m": 1331
+  },
+  {
+   "line": "M5",
+   "station": "General Zeki Doğan",
+   "old_name": null,
+   "moved_m": null
+  },
+  {
+   "line": "M5",
+   "station": "Fahri Korutürk",
+   "old_name": null,
+   "moved_m": null
+  },
+  {
+   "line": "M5",
+   "station": "Cengizhan",
+   "old_name": null,
+   "moved_m": null
+  },
+  {
+   "line": "M5",
+   "station": "Akşemsettin",
+   "old_name": null,
+   "moved_m": null
+  },
+  {
+   "line": "M5",
+   "station": "Natoyolu",
+   "old_name": "Natoyolu",
+   "moved_m": 5752
+  }
+ ],
+ "not_in_osm": [
+  {
+   "line": "B",
+   "station": "Marşandiz"
+  },
+  {
+   "line": "T",
+   "station": "Anadolu"
+  },
+  {
+   "line": "M5",
+   "station": "Şirintepe"
+  }
+ ]
+}

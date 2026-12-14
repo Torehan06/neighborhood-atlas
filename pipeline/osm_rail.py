@@ -117,7 +117,8 @@ def track(rels):
             pts = [(g["lon"], g["lat"]) for g in m["geometry"] if g]
             if len(pts) >= 2: lines.append(LineString(pts))
     if not lines: return []
-    merged = linemerge(unary_union(lines))
+    u = unary_union(lines)
+    merged = linemerge(u) if isinstance(u, MultiLineString) else u   # a single line needs no merging
     parts = list(merged.geoms) if isinstance(merged, MultiLineString) else [merged]
     out = []
     for g in parts:
