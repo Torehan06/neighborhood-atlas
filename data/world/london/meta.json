@@ -1,0 +1,51 @@
+{
+ "census": "ONS Census 2021, usual residents",
+ "fields": [
+  [
+   "median_age",
+   "Median age",
+   "age"
+  ],
+  [
+   "p65",
+   "Aged 65+",
+   "pct"
+  ],
+  [
+   "u15",
+   "Under 15",
+   "pct"
+  ],
+  [
+   "degree",
+   "Degree-level qualification (Level 4+, of 16+)",
+   "pct"
+  ],
+  [
+   "owner",
+   "Households owning their home",
+   "pct"
+  ],
+  [
+   "social_rent",
+   "Social renters (council / housing association)",
+   "pct"
+  ],
+  [
+   "private_rent",
+   "Private renters",
+   "pct"
+  ],
+  [
+   "foreign_born",
+   "Born outside the UK",
+   "pct"
+  ],
+  [
+   "no_car",
+   "Households without a car",
+   "pct"
+  ]
+ ],
+ "source": "ONS Census 2021 (Nomis), MSOA boundaries (ONS), MSOA names (House of Commons Library)"
+}

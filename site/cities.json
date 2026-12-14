@@ -1,0 +1,39 @@
+{
+ "cities": [
+  {
+   "slug": "london",
+   "name": "London",
+   "country": "United Kingdom",
+   "units": 1002,
+   "pop": 8799742
+  },
+  {
+   "slug": "newyork",
+   "name": "New York",
+   "country": "United States",
+   "units": 262,
+   "pop": 8483844
+  },
+  {
+   "slug": "tokyo",
+   "name": "Tokyo",
+   "country": "Japan",
+   "units": 939,
+   "pop": 9733271
+  },
+  {
+   "slug": "ankara",
+   "name": "Ankara",
+   "country": "Türkiye",
+   "units": 497,
+   "pop": null,
+   "href": "../"
+  }
+ ],
+ "names": {
+  "ankara": "Ankara",
+  "london": "London",
+  "newyork": "New York",
+  "tokyo": "Tokyo"
+ }
+}
