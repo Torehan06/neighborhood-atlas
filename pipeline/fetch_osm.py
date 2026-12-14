@@ -16,18 +16,22 @@ Writes:
                                 (same OSM data, as a file) instead; without --pbf it falls back to tiled
                                 Overpass queries.
   data/osm/meta.json            Overpass endpoint, OSM base timestamp, query text
+  With --pbf, section "urban" also writes (all clipped to BBOX, read from the extract):
+  data/osm/pois.csv.gz          amenity / shop / leisure / tourism / healthcare points (areas as centroids)
+  data/osm/intersections.csv.gz street nodes where three or more street segments meet
+  data/osm/green.json.gz        public green polygons (parks, gardens, playgrounds, recreation grounds)
 
 Usage: python3 fetch_osm.py [--only SECTION ...] [--endpoint URL ...] [--pbf ankara.osm.pbf]
-Sections: routes stations construction aerialway admin buildings (default: all).
+Sections: routes stations construction aerialway admin buildings urban (default: all; urban needs --pbf).
 With several endpoints, a failed request moves on to the next one.
 """
-import argparse, csv, gzip, io, json, pathlib, sys, time
+import argparse, csv, gzip, io, json, math, pathlib, sys, time
 import requests
 from common import ROOT
 
 OSM = ROOT / "data" / "osm"; OSM.mkdir(parents=True, exist_ok=True)
 ap = argparse.ArgumentParser()
-SECTIONS = ["routes", "stations", "construction", "aerialway", "admin", "buildings"]
+SECTIONS = ["routes", "stations", "construction", "aerialway", "admin", "buildings", "urban"]
 ap.add_argument("--only", nargs="+", choices=SECTIONS, default=SECTIONS)
 ap.add_argument("--pbf", help="OSM extract covering BBOX; buildings are read from it instead of Overpass")
 ap.add_argument("--endpoint", action="append",
@@ -180,9 +184,11 @@ def tile(s, w, n, e, out, depth=0):
 
 def write_buildings(out):
     buf = io.StringIO(); w = csv.writer(buf, lineterminator="\n")
-    w.writerow(["type", "id", "lat", "lon", "levels"])
-    for (t, i), (la, lo, lv) in sorted(out.items()):
-        w.writerow([t, i, f"{float(la):.5f}", f"{float(lo):.5f}", lv])
+    w.writerow(["type", "id", "lat", "lon", "levels", "area", "building"])
+    for (t, i), v in sorted(out.items()):
+        la, lo, lv = v[:3]
+        area, kind = (v[3], v[4]) if len(v) > 4 else ("", "")   # footprint m² and building=*; extract only
+        w.writerow([t, i, f"{float(la):.5f}", f"{float(lo):.5f}", lv, area, kind])
     with gzip.GzipFile(OSM / "buildings.csv.gz", "wb", mtime=0) as f:
         f.write(buf.getvalue().encode("utf-8"))
     print("buildings:", len(out), "with building:levels:", sum(1 for v in out.values() if v[2]))
@@ -214,6 +220,92 @@ def admin_from_pbf(path):
     print("admin relations:", len(els))
 
 
+def ring_area_m2(ring):
+    """Shoelace area of an osmium ring in m² (local equirectangular projection; fine for buildings)."""
+    pts = [(nd.lon, nd.lat) for nd in ring if nd.location.valid()]
+    if len(pts) < 3:
+        return 0.0
+    k = math.cos(math.radians(pts[0][1])) * 111320.0
+    a = 0.0
+    for (x1, y1), (x2, y2) in zip(pts, pts[1:] + pts[:1]):
+        a += (x1 * k) * (y2 * 110540.0) - (x2 * k) * (y1 * 110540.0)
+    return abs(a) / 2
+
+
+POI_KEYS = ("amenity", "shop", "leisure", "tourism", "healthcare")
+GREEN = {("leisure", "park"), ("leisure", "garden"), ("leisure", "playground"), ("leisure", "recreation_ground"),
+         ("leisure", "dog_park"), ("landuse", "recreation_ground"), ("landuse", "village_green")}
+STREETS = {"trunk", "primary", "secondary", "tertiary", "unclassified", "residential", "living_street", "pedestrian"}
+
+
+def urban_from_pbf(path):
+    """POIs, public green and street intersections from the extract (one file each). Bus stops come from EGO (fetch_abb.py)."""
+    import osmium
+    from shapely.geometry import shape
+    s0, w0, n0, e0 = BBOX
+    inside = lambda la, lo: s0 <= la <= n0 and w0 <= lo <= e0
+    gj = osmium.geom.GeoJSONFactory()
+    pois, green = {}, []
+    keys = osmium.filter.KeyFilter(*POI_KEYS, "landuse")
+    for o in osmium.FileProcessor(path).with_areas().with_filter(keys):
+        t = o.tags
+        if isinstance(o, osmium.osm.Node):
+            if not o.location.valid(): continue
+            la, lo, oid = o.location.lat, o.location.lon, f"n{o.id}"
+        elif isinstance(o, osmium.osm.Area):
+            xs = ys = n = 0
+            for ring in o.outer_rings():
+                for nd in ring:
+                    if nd.location.valid(): xs += nd.lon; ys += nd.lat; n += 1
+            if not n: continue
+            la, lo, oid = ys / n, xs / n, f"{'w' if o.from_way() else 'r'}{o.orig_id()}"
+        else:
+            continue
+        if not inside(la, lo): continue
+        for k in POI_KEYS:
+            v = t.get(k)
+            if v and v not in ("no", "yes", "vacant"):
+                pois[oid] = (la, lo, f"{k}:{v}")
+                break
+        if isinstance(o, osmium.osm.Area) and t.get("access") not in ("private", "no") and \
+                any((k, t.get(k)) in GREEN for k in ("leisure", "landuse")):
+            try:
+                g = shape(json.loads(gj.create_multipolygon(o))).simplify(0.00003, preserve_topology=True)
+            except Exception:
+                continue
+            if not g.is_empty:
+                kind = next(f"{k}:{t.get(k)}" for k in ("leisure", "landuse") if (k, t.get(k)) in GREEN)
+                green.append({"type": "Feature", "properties": {"id": oid, "kind": kind, "name": t.get("name", "")},
+                              "geometry": json.loads(json.dumps(g.__geo_interface__))})
+    # street intersections: count how many street segments end at or pass through each node
+    deg, loc = {}, {}
+    # nodes must be read so the location cache fills; the filter only applies to what the loop sees
+    for w in osmium.FileProcessor(path, osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(osmium.filter.KeyFilter("highway")):
+        if not w.is_way() or w.tags.get("highway") not in STREETS or w.tags.get("area") == "yes": continue
+        nds = list(w.nodes)
+        for i, nd in enumerate(nds):
+            deg[nd.ref] = deg.get(nd.ref, 0) + (1 if i in (0, len(nds) - 1) else 2)
+            if deg[nd.ref] >= 3 and nd.ref not in loc and nd.location.valid():
+                loc[nd.ref] = (nd.lat, nd.lon)
+    inter = sorted((nid, la, lo, deg[nid]) for nid, (la, lo) in loc.items() if inside(la, lo))
+
+    def csv_gz(name, header, rows):
+        buf = io.StringIO(); wr = csv.writer(buf, lineterminator="\n"); wr.writerow(header); wr.writerows(rows)
+        with gzip.GzipFile(OSM / name, "wb", mtime=0) as f:
+            f.write(buf.getvalue().encode("utf-8"))
+    csv_gz("pois.csv.gz", ["id", "lat", "lon", "cat"],
+           [(i, f"{la:.5f}", f"{lo:.5f}", c) for i, (la, lo, c) in sorted(pois.items())])
+    csv_gz("intersections.csv.gz", ["id", "lat", "lon", "degree"], [(i, f"{la:.5f}", f"{lo:.5f}", d) for i, la, lo, d in inter])
+    green.sort(key=lambda f: f["properties"]["id"])
+    def rnd(c): return [round(c[0], 5), round(c[1], 5)] if isinstance(c[0], (int, float)) else [rnd(x) for x in c]
+    for f in green: f["geometry"]["coordinates"] = rnd(f["geometry"]["coordinates"])
+    with gzip.GzipFile(OSM / "green.json.gz", "wb", mtime=0) as f:
+        f.write(json.dumps({"type": "FeatureCollection", "features": green}, ensure_ascii=False,
+                           separators=(",", ":")).encode("utf-8"))
+    meta["urban_source"] = f"Geofabrik extract {pathlib.Path(path).name} (osmium), clipped to {BBOX}"
+    print("pois:", len(pois), "intersections:", len(inter), "green areas:", len(green))
+
+
 def buildings_from_pbf(path):
     import osmium
     s0, w0, n0, e0 = BBOX
@@ -223,16 +315,21 @@ def buildings_from_pbf(path):
         if not isinstance(o, osmium.osm.Area) or not o.tags.get("building") or o.tags.get("building") == "no":
             continue
         xs = ys = n = 0
+        area = 0.0
         for ring in o.outer_rings():
             for nd in ring:
                 if nd.location.valid():
                     xs += nd.lon; ys += nd.lat; n += 1
+            area += ring_area_m2(ring)
+            for inner in o.inner_rings(ring):
+                area -= ring_area_m2(inner)
         if not n:
             continue
         la, lo = ys / n, xs / n
         if not (s0 <= la <= n0 and w0 <= lo <= e0):
             continue
-        out[("w" if o.from_way() else "r", o.orig_id())] = (la, lo, o.tags.get("building:levels", ""))
+        out[("w" if o.from_way() else "r", o.orig_id())] = (la, lo, o.tags.get("building:levels", ""), round(max(area, 0)),
+                                                         o.tags.get("building", ""))
     meta["buildings_source"] = f"Geofabrik extract {pathlib.Path(path).name} (osmium), clipped to {BBOX}"
     write_buildings(out)
 
@@ -258,6 +355,11 @@ try:
         try:
             if sec == "buildings":
                 buildings_from_pbf(args.pbf) if args.pbf else fetch_buildings()
+            elif sec == "urban":
+                if not args.pbf:
+                    print("section urban needs --pbf (an extract); skipped", file=sys.stderr)
+                    continue
+                urban_from_pbf(args.pbf)
             elif sec == "admin" and args.pbf:
                 admin_from_pbf(args.pbf)
             else:

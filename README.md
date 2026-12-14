@@ -2,6 +2,8 @@
 
 An interactive map of all 497 mahalle in Ankara's nine central districts (Çankaya, Altındağ, Keçiören, Mamak, Yenimahalle, Etimesgut, Sincan, Pursaklar, Gölbaşı). Each mahalle gets a full profile and a 0–100 score on 16 urban archetypes. You can rank them against your own priorities and compare any two.
 
+Beyond the profile, there are about 60 map layers. They cover every vote since 2009 (blocs, swing, turnout, fragmentation, the pro-Kurdish vote), transit access measured on where people actually live (rail and bus catchments, what Dikimevi–Natoyolu will change), and urban form (ABB's building counts by earthquake code, plus footprint coverage, street intersections, public green space, amenities and everyday essentials within 800 m from OpenStreetMap). An Explore tab plots any metric against any other, ranks mahalle, compares districts, lists every station's catchment, and downloads everything as CSV or GeoJSON.
+
 `site/` is a static page (Leaflet + one `atlas.json`), deployed to GitHub Pages by `.github/workflows/build-deploy.yml` on every push to `main`. Locally: `python3 -m http.server -d site`.
 
 ## Rebuild
@@ -13,12 +15,13 @@ cd pipeline
 python3 01_base.py                 # polygons + TÜİK population + YSK voters/elections → data/build/base.json
 python3 osm_rail.py                # data/osm/ snapshot → data/rail.json (stations + track geometry)
 python3 osm_levels.py              # data/osm/ snapshot → per-mahalle building:levels, README coverage table
-python3 02_features.py             # rail access, commute model, estimates, archetype scores
-python3 03_build.py                # → site/atlas.json
+python3 02_features.py             # rail access, commute model (+ Dikimevi–Natoyolu scenario), estimates, archetype scores
+python3 04_details.py              # politics 2009–2024, residents near rail / bus / essentials, urban form, station catchments
+python3 03_build.py                # → site/atlas.json, site/elections.json
 python3 check_stations.py          # every station inside an official mahalle polygon; OSM disagreements listed
 ```
 
-The OSM inputs are a committed snapshot in `data/osm/`, so builds never hit Overpass. To refresh it, run `python3 fetch_osm.py` (needs Overpass access), or let `.github/workflows/refresh-osm.yml` do it: it runs every Monday (or on demand), rebuilds, runs the station check, and commits and redeploys only if everything passes.
+The OSM inputs are a committed snapshot in `data/osm/`, and the two ABB GIS layers (EGO bus stops; buildings by earthquake code) one in `data/abb/` (refresh with `python3 fetch_abb.py`), so builds never hit Overpass or ABB. To refresh it, run `python3 fetch_osm.py` (needs Overpass access) and `python3 fetch_osm.py --only buildings urban --pbf ankara.osm.pbf` on a Geofabrik Turkey extract cut with `osmium extract -s smart -b 32.23,39.24,33.18,40.22`, or let `.github/workflows/refresh-osm.yml` do it: it runs every Monday (or on demand), rebuilds, runs the station check, and commits and redeploys only if everything passes.
 
 ## What's measured, modelled and estimated
 
@@ -26,7 +29,15 @@ The OSM inputs are a committed snapshot in `data/osm/`, so builds never hit Over
 |---|---|---|
 | Boundaries | measured | [ABB Şeffaf Ankara](https://seffaf.ankara.bel.tr/) MAKS mahalle layer (CC BY 4.0), via the [ttezer/turkiye-harita-verisi](https://github.com/ttezer/turkiye-harita-verisi/tree/HEAD/source/yayinlanabilir/municipal/06-ankara/mahalle) copy |
 | Population, density | measured | TÜİK ADNKS 31.12.2023 via furkanipek/turkiye-veritabani |
-| Registered voters 2014–2024, election results | measured | YSK ballot boxes aggregated by hamikumbasar/turkiye-secim-haritasi (CC BY-SA 4.0) |
+| Registered voters, turnout and results of all 15 votes since 2009 | measured | YSK ballot boxes aggregated to mahalle by hamikumbasar/turkiye-secim-haritasi (CC BY-SA 4.0). Local races are the district mayor vote, compared as blocs (AKP+MHP+BBP) because alliances decide who runs |
+| Newcomers since 2019 | derived | net growth of the voter roll 2019→2024 as a share of 2024 voters |
+| University degree, graduate degree, middle-aged, civil servants | estimate | indices (99th percentile = 100) built from the wealth level, building era, the measured adult share, white-collar and state-housing tags and distance to a university. TÜİK publishes no education, age or occupation figures per mahalle. Graduate degree and civil servants are low confidence |
+| Swing, fragmentation, Erdoğan / "Yes" share | derived | 2019→24 change in the AKP+MHP+BBP district-mayor share; effective number of parties 1/Σs² (2023 general); Erdoğan's share in 2014, 2018 and 2023 and the Yes share in the 2010 and 2017 referendums |
+| Building count; share built before the 2007 and under the 2018 earthquake code | measured | ABB building report (planaski `deprem/ilceMahalleRapor`), snapshot in `data/abb/bina_donemi.csv`. Older stock is reported inconsistently (some mahalle split at 1998), so only the 2007/2018 splits are compared |
+| Bus stops | measured | EGO's 10,351 stops from ABB's city-guide map (baskentcbs `ego_kent_Rehberi`, layer 8), snapshot in `data/abb/ego_stops.csv.gz`. OSM's stops were too thin in Sincan, Etimesgut and Pursaklar to use |
+| Footprint coverage, street intersections, public green space, amenities | measured | OpenStreetMap via the Geofabrik extract (`data/osm/buildings.csv.gz`, `pois.csv.gz`, `intersections.csv.gz`, `green.json.gz`). OSM has under half of ABB's buildings in about 200 mahalle; footprint figures are blank where it has under 70%. Amenity counts are what volunteers have mapped: a lower bound, thinner on the edges |
+| Residents near rail / bus / everyday essentials, station catchments | derived | TÜİK population spread over each mahalle's residential-looking OSM buildings by footprint area, with the share living in buildings OSM lacks (by ABB's count) spread evenly over the mahalle; straight-line distances (800 m rail, 300 m bus, 800 m to a grocer, pharmacy, school, park ≥ 0.1 ha and a stop) |
+| Dikimevi–Natoyolu scenario | model | the commute model re-run with the line in service at its assumed speed and headway |
 | Under-18 share | proxy | 1 − voters₂₀₂₃ / population (skewed by foreigners, prisons, dorms) |
 | Rail stations and track | measured | OpenStreetMap route relations for M1–M4, Ankaray (A1), Başkentray and the Yenimahalle–Şentepe cable car; Dikimevi–Natoyolu marked under construction. Built into `data/rail.json` by `osm_rail.py` |
 | Commute times | model | walk/feeder bus + half headway + ride time + 4 min per transfer |
@@ -66,4 +77,6 @@ Known gaps. Each was checked against all the sources (ABB, TÜİK, YSK and OSM);
 
 Code: MIT.
 
-Rail stations, track geometry, building heights and the admin boundaries used by the station check are © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the [Open Database Licence (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/). The snapshot in `data/osm/` and the data derived from it (`data/rail.json`, the floor and rail fields in `site/atlas.json`) are shared under the ODbL. The derived `site/atlas.json` contains election data under CC BY-SA 4.0, so share it alike, and credit [ABB Şeffaf Ankara](https://seffaf.ankara.bel.tr/) (CC BY 4.0) and TÜİK.
+Rail stations, track geometry, building heights, footprints, streets, amenities, green space and the admin boundaries used by the station check are © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the [Open Database Licence (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/). The snapshot in `data/osm/` and the data derived from it (`data/rail.json`, the floor and rail fields in `site/atlas.json`) are shared under the ODbL. The derived `site/atlas.json` and `site/elections.json` contain election data under CC BY-SA 4.0, so share them alike, and credit [ABB Şeffaf Ankara](https://seffaf.ankara.bel.tr/) (CC BY 4.0) and TÜİK.
+
+The EGO bus stops and the building-by-earthquake-code counts in `data/abb/` come from Ankara Büyükşehir Belediyesi's public GIS services (baskentcbs.ankara.bel.tr, planaski.ankara.bel.tr). Those services state no licence; the data is credited to ABB and EGO and redistributed here as published.
