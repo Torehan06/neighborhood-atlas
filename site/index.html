@@ -128,17 +128,18 @@ table.cmp td:first-child,table.cmp th:first-child{text-align:left;color:var(--mu
         <li><b>Boundaries</b>: Ankara Büyükşehir Belediyesi, Şeffaf Ankara MAKS mahalle layer (CC BY 4.0), via ttezer/turkiye-harita-verisi. 497 polygons including 8 OSBs; Çankaya's Namık Kemal has no population record.</li>
         <li><b>Population</b>: TÜİK ADNKS, 31 Dec 2023, by mahalle (via furkanipek/turkiye-veritabani). Density is gross: forests, campuses and fields count as area.</li>
         <li><b>Voters and elections</b>: YSK ballot-box data aggregated to mahalle by hamikumbasar/turkiye-secim-haritasi (CC BY-SA 4.0). 2024 is the <i>district</i> mayoral race. Registered voters 2014→2024 stand in for "then vs now", because mahalle population history isn't in the bundle.</li>
+        <li><b>Building heights</b>: where a mahalle has at least 30 OpenStreetMap buildings tagged with <code>building:levels</code>, typical floors are their median and "tallest" their 90th percentile (© OpenStreetMap contributors, ODbL). Elsewhere floors stay hand estimates (below). The profile badge says which.</li>
         <li><b>Under-18 share</b> = 1 − (2023 voters ÷ population). A proxy: foreign residents, prisoners, conscripts and dorm students who vote back home all push it up.</li>
       </ul>
       <h3>Model</h3>
       <ul>
-        <li><b>Rail</b>: station positions entered by hand (±300 m) and lines drawn station to station, not along the real track. Walk distance is the median over points spread evenly across the polygon, × 1.25 for street detours.</li>
+        <li><b>Rail</b>: stations and track come from OpenStreetMap route relations (© OpenStreetMap contributors, ODbL), snapshot in <code>data/osm/</code>. Dikimevi–Natoyolu is drawn dashed: under construction. Walk distance is the median over points spread evenly across the polygon, × 1.25 for street detours.</li>
         <li><b>Commute</b>: walk (80 m/min) or a feeder bus beyond ~1.2 km, plus half a headway, plus ride time at average line speed, plus 4 min per transfer. Car-free, off-peak, no traffic. Buses that go straight to the destination aren't modelled, except as a rough direct-bus fallback.</li>
         <li><b>Rent and sale per m²</b>: district averages (Emlakjet/Evdeğer, mid-2026, nudged forward to late 2026) spread across mahalle by my wealth estimate and building age. Use it for ranking, not budgeting.</li>
       </ul>
       <h3>Estimate (written by Claude)</h3>
       <ul>
-        <li><b>Floors, building era, renewal, wealth (1–5), resident mix and the one-line vibe</b> were written by hand for about 380 mahalle. Former villages got a rural default. Each row carries a confidence level (shown in the profile). Well-known places such as Kavaklıdere, Çukurambar, Eryaman and Tuzluçayır are solid. Many interchangeable Dikmen, Keçiören and Sincan blocks are educated guesses.</li>
+        <li><b>Floors where OSM coverage is thin, building era, renewal, wealth (1–5), resident mix and the one-line vibe</b> were written by hand for about 380 mahalle. Former villages got a rural default. Each row carries a confidence level (shown in the profile). Well-known places such as Kavaklıdere, Çukurambar, Eryaman and Tuzluçayır are solid. Many interchangeable Dikmen, Keçiören and Sincan blocks are educated guesses.</li>
         <li><b>Resident mix</b> blends those hand tags (60%) with the measured under-18 and adult shares (40%).</li>
         <li><b>Archetype scores</b> are formulas over all of the above, scaled so the 99th percentile = 100. They're relative: 100 means "among the most X in this set".</li>
       </ul>
@@ -170,8 +171,8 @@ const LAYERS=[
  {id:'rail',label:'Area within 800 m of rail',tag:'model',v:f=>f.pop2023||f.rail.share800?f.rail.share800:null,fmt:v=>v+'%'},
  {id:'walk',label:'Walk to nearest station',tag:'model',v:f=>f.rail.median_m,fmt:v=>v>=1000?(v/1000).toFixed(1)+' km':v+' m'},
  {id:'commute',label:'Commute time, no car',tag:'model',sub:()=>Object.entries(D.dests),v:(f,s)=>f.commute[s],fmt:v=>v+' min'},
- {id:'fl',label:'Typical floors (homes)',tag:'estimate',v:f=>f.floors.typ,fmt:v=>v+' fl',steps:[2,4,6,8,10,13,99]},
- {id:'fmax',label:'Tallest common buildings',tag:'estimate',v:f=>f.floors.max,fmt:v=>v+' fl',steps:[4,8,12,16,20,30,99]},
+ {id:'fl',label:'Typical floors (homes)',tag:'OSM / estimate',v:f=>f.floors.typ,fmt:v=>v+' fl',steps:[2,4,6,8,10,13,99]},
+ {id:'fmax',label:'Tallest common buildings',tag:'OSM / estimate',v:f=>f.floors.max,fmt:v=>v+' fl',steps:[4,8,12,16,20,30,99]},
  {id:'biz',label:'Typical commercial floors',tag:'estimate',v:f=>f.floors.biz,fmt:v=>v+' fl',steps:[1,2,3,5,7,12,99]},
  {id:'era',label:'Dominant building era',tag:'estimate',cat:f=>f.era.split('/')[0],cats:()=>Object.entries(D.eras).map(([k,n])=>[k,n,ERA_C[k]])},
  {id:'renew',label:'Urban renewal intensity',tag:'estimate',cat:f=>String(f.renewal),cats:()=>[['0','None','#e9e4d8'],['1','Some','#f2b14f'],['2','Major','#c7161f']]},
@@ -258,7 +259,7 @@ function profile(p){
    <div><b>${p.growth_14_24==null?'–':(p.growth_14_24>0?'+':'')+p.growth_14_24+'%'}</b><span>voters 2014→2024</span></div>
    <div><b>${kids==null?'–':Math.round(kids)+'%'}</b><span>under 18 (proxy)</span></div>
   </div>
-  <h3>Building heights <span class="est">estimate</span></h3>${sky(p)}
+  <h3>Building heights <span class="est">${p.est_src?.includes('osm')?'OSM, homes + tallest':'estimate'}</span></h3>${sky(p)}
   <p class="small mute">${esc(D.eras[p.era.split('/')[0]])}${p.era.includes('/')?' with '+esc(D.eras[p.era.split('/')[1]]).toLowerCase():''}. Urban renewal: ${['none','some','major'][p.renewal]}. Wealth level ${p.ses}/5.</p>
   <h3>Rail and commute <span class="est">model</span></h3>
   <p class="small">Nearest station <b>${esc(p.rail.nearest)}</b> ${chipsFor(p.rail.lines)} · typical walk ${p.rail.median_m>=1000?(p.rail.median_m/1000).toFixed(1)+' km':p.rail.median_m+' m'} · ${p.rail.share800}% of the area within 800 m</p>
@@ -365,7 +366,7 @@ load().then(data=>{
   D=data;$('#load').remove();
   const dark=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark';
   map=L.map('map',{zoomControl:false,zoomSnap:.25,preferCanvas:true,attributionControl:true}).setView([39.93,32.82],11);
-  L.control.zoom({position:'topright'}).addTo(map);map.attributionControl.setPrefix('').addAttribution('ABB Şeffaf Ankara · TÜİK · YSK/turkiye-secim-haritasi');
+  L.control.zoom({position:'topright'}).addTo(map);map.attributionControl.setPrefix('').addAttribution('© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL) · ABB Şeffaf Ankara · TÜİK · YSK/turkiye-secim-haritasi');
   lay=L.geoJSON(D.mahalle,{style,onEachFeature:(ft,l)=>{const p=ft.properties;F.push({p,layer:l});byId[p.id]={p,layer:l};
     l.bindTooltip(()=>{const Ly=current();const v=Ly.cat?(Ly.cats().find(c=>c[0]===Ly.cat(p))?.[1]??'–'):(Ly.v(p,cur.sub)==null?'–':Ly.fmt(Ly.v(p,cur.sub)));return `<b>${esc(p.name)}</b> · ${esc(p.district)}<br>${esc(v)}`},{sticky:true});
     l.on('click',()=>select(p.id,false))}}).addTo(map);

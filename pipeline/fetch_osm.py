@@ -1,7 +1,7 @@
 """Snapshot the OpenStreetMap data the atlas uses into data/osm/ (committed, ODbL).
 
-Run this by hand when you want fresher OSM data; CI never calls Overpass and builds
-from the committed snapshot instead.
+Run by hand, or monthly by .github/workflows/refresh-osm.yml. Normal builds never call
+Overpass; they use the committed snapshot.
 
 Writes:
   data/osm/rail_routes.json     route / route_master relations for Ankara rail + cable car, with member geometry

@@ -46,7 +46,7 @@ jobs:
         working-directory: pipeline
         run: python3 check_stations.py
       - name: Fail if committed outputs are stale
-        run: git diff --exit-code -- data/rail.json site/atlas.json
+        run: git diff --exit-code -- data/rail.json site/atlas.json README.md
       - uses: actions/configure-pages@v5
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v3

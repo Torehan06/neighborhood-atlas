@@ -56,3 +56,11 @@ for dname in DISTRICTS:
 lines.append(f"| **Total** | **{tot['mah']}** | **{tot['used']}** | **{tot['n']:,}** | **{tot['tagged']:,}** | **{100 * tot['tagged'] / max(tot['n'], 1):.0f}%** |")
 (OSM / "coverage.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 print("\n".join(lines))
+
+# keep the README table in step with the data
+readme = ROOT / "README.md"
+txt = readme.read_text(encoding="utf-8")
+a, b = "<!-- coverage:start -->", "<!-- coverage:end -->"
+if a in txt and b in txt:
+    head, rest = txt.split(a, 1); tail = rest.split(b, 1)[1]
+    readme.write_text(f"{head}{a}\n" + "\n".join(lines) + f"\n{b}{tail}", encoding="utf-8")
