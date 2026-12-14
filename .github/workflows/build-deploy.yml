@@ -1,0 +1,60 @@
+name: Build atlas and deploy to Pages
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+      - name: Install dependencies
+        run: pip install -r pipeline/requirements.txt
+      - name: Fetch raw inputs (GitHub clones, not committed)
+        run: bash pipeline/fetch_sources.sh
+      - name: Run pipeline (uses committed OSM snapshot in data/osm/, no Overpass calls)
+        working-directory: pipeline
+        run: |
+          python3 01_base.py
+          python3 osm_rail.py
+          python3 osm_levels.py
+          python3 02_features.py
+          python3 03_build.py
+      - name: Check stations fall in the right mahalle
+        working-directory: pipeline
+        run: python3 check_stations.py
+      - name: Fail if committed outputs are stale
+        run: git diff --exit-code -- data/rail.json site/atlas.json
+      - uses: actions/configure-pages@v5
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
