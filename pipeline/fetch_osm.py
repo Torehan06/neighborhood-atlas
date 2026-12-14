@@ -127,8 +127,8 @@ def fetch_construction():
 
 def fetch_aerialway():
     aw = post("aerialway", f"""[out:json][timeout:300];
-    (way["aerialway"~"^(cable_car|gondola|mixed_lift)$"]({RAIL_BBOX}););
-    out tags geom;""")
+    (way[~"aerialway"~"^(cable_car|gondola|mixed_lift)$"]({RAIL_BBOX}););
+    out tags geom;""")   # any key with "aerialway" in it: lifecycle-prefixed lines included
     save(aw, "rail_aerialway.json")
     print("aerialway ways:", len(aw["elements"]))
 
@@ -137,7 +137,7 @@ def fetch_admin():
     # 4. OSM's own admin boundaries around the rail network: an independent source for check_stations.py
     adm = post("admin", f"""[out:json][timeout:600];
     relation["boundary"="administrative"]["admin_level"~"^(6|7|8|9|10)$"]({RAIL_BBOX});
-    out tags geom;""")
+    out geom;""")   # not "out tags geom": for relations that drops the members, and with them the shapes
     with gzip.GzipFile(OSM / "admin_boundaries.json.gz", "wb", mtime=0) as f:
         f.write(json.dumps(adm, ensure_ascii=False, sort_keys=True).encode("utf-8"))
     print("admin relations:", len(adm["elements"]))
