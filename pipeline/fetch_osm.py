@@ -8,7 +8,8 @@ Writes:
   data/osm/rail_stations.json   station nodes/ways (railway|public_transport|aerialway=station, + construction)
   data/osm/rail_construction.json  railway=construction ways (lines being built)
   data/osm/rail_aerialway.json  aerialway ways (cable car track; the Şentepe line has no route relation)
-  data/osm/admin_boundaries.json.gz  OSM admin_level 6-10 boundaries near the rail network (for the station check)
+  data/osm/admin_boundaries.json.gz  OSM admin_level 6-10 boundaries (for the station check); from the
+                                extract with --pbf, else from Overpass
   data/osm/buildings.csv.gz     one row per building way/relation: lat,lon,building:levels (centre point).
                                 Whole-area building queries overload the public Overpass server (and its
                                 usage policy asks you not to), so with --pbf this reads a Geofabrik extract
@@ -184,6 +185,32 @@ def write_buildings(out):
     print("buildings:", len(out), "with building:levels:", sum(1 for v in out.values() if v[2]))
 
 
+def admin_from_pbf(path):
+    """Admin boundaries (levels 6-10) as GeoJSON polygons, from an extract made with
+    `osmium extract -s smart` so boundary relations crossing the bbox stay complete."""
+    import osmium
+    gj = osmium.geom.GeoJSONFactory()
+    els = []
+    fp = osmium.FileProcessor(path).with_areas().with_filter(osmium.filter.TagFilter(("boundary", "administrative")))
+    for o in fp:
+        if not isinstance(o, osmium.osm.Area) or o.from_way():
+            continue
+        lvl = o.tags.get("admin_level")
+        if lvl not in ("6", "7", "8", "9", "10"):
+            continue
+        try:
+            geom = json.loads(gj.create_multipolygon(o))
+        except Exception as ex:   # broken boundary relation in OSM: skip it, say so
+            print(f"  admin relation {o.orig_id()} ({o.tags.get('name')}): {ex}", file=sys.stderr)
+            continue
+        els.append({"type": "relation", "id": o.orig_id(), "tags": dict(o.tags), "geojson": geom})
+    els.sort(key=lambda e: e["id"])
+    with gzip.GzipFile(OSM / "admin_boundaries.json.gz", "wb", mtime=0) as f:
+        f.write(json.dumps({"elements": els}, ensure_ascii=False, sort_keys=True).encode("utf-8"))
+    meta["admin_source"] = f"extract {pathlib.Path(path).name} (osmium areas)"
+    print("admin relations:", len(els))
+
+
 def buildings_from_pbf(path):
     import osmium
     s0, w0, n0, e0 = BBOX
@@ -228,6 +255,8 @@ try:
         try:
             if sec == "buildings":
                 buildings_from_pbf(args.pbf) if args.pbf else fetch_buildings()
+            elif sec == "admin" and args.pbf:
+                admin_from_pbf(args.pbf)
             else:
                 globals()[f"fetch_{sec}"]()
         except Failed as ex:
