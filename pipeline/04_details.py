@@ -206,6 +206,41 @@ o_any = np.any(np.vstack(list(o_mask.values())), 0)
 o_counts = {g: np.bincount(o_own[(o_own >= 0) & m], minlength=len(base)) for g, m in o_mask.items()}
 o_total = np.bincount(o_own[(o_own >= 0) & o_any], minlength=len(base))
 
+# Rarer places are merged across the two sources: every OSM place counts, and an Overture place counts unless one of
+# the same kind (from OSM, or an Overture place already kept) is within MERGE_M metres. Dense kinds (food, shops, banks, clinics...) sit a few metres apart on
+# commercial streets, where merging would fuse real neighbours, so those keep the higher of the two counts.
+MERGE_M = {"worship": 60, "school": 50, "pharmacy": 20, "library": 40, "cinema": 60, "theatre": 40, "museum": 40}
+NEAR_M = 500
+near_tree = STRtree([g.buffer(NEAR_M) for g in gm])       # each mahalle plus 500 m around it, in metres
+
+def count_near(pts_xy):
+    if not len(pts_xy): return np.zeros(len(base), int)
+    pi, gi = near_tree.query(shapely.points(pts_xy[:, 0], pts_xy[:, 1]), predicate="within")
+    return np.bincount(gi, minlength=len(base))
+
+def merged(g):
+    cand = np.vstack([p_xy[grp_mask[g]], o_xy[o_mask[g]]])          # OSM first, so its position wins
+    own = np.concatenate([p_own[grp_mask[g]], o_own[o_mask[g]]])
+    n_osm = int(grp_mask[g].sum())
+    keep = list(range(n_osm))
+    for k in range(n_osm, len(cand)):
+        x, y = cand[k]
+        if keep:
+            kx = cand[keep]
+            if (((kx[:, 0] - x) ** 2 + (kx[:, 1] - y) ** 2) < MERGE_M[g] ** 2).any(): continue
+        keep.append(k)
+    keep = np.array(keep, int)
+    return np.bincount(own[keep][own[keep] >= 0], minlength=len(base)), count_near(cand[keep]), len(keep)
+
+amen_in, amen_near, merged_tot = {}, {}, {}
+for g in GROUPS:
+    if g in MERGE_M:
+        amen_in[g], amen_near[g], merged_tot[g] = merged(g)
+    else:
+        amen_in[g] = np.maximum(poi_counts[g], o_counts[g])
+        amen_near[g] = np.maximum(count_near(p_xy[grp_mask[g]]), count_near(o_xy[o_mask[g]]))
+print("merged rare amenities (OSM, Overture, merged):", {g: (int(grp_mask[g].sum()), int(o_mask[g].sum()), merged_tot[g]) for g in MERGE_M})
+
 # ---------------------------------------------------------------- green space, streets
 with gzip.open(OSM / "green.json.gz", "rt", encoding="utf-8") as f:
     green = json.load(f)["features"]
@@ -312,7 +347,7 @@ for i, r in enumerate(base):
     mb = (b_own == i)
     fp_area = b_area[mb].sum()
     green_m2 = shapely.intersection(gm[i], g_union_m).area if g_union_m is not None else 0.0
-    cnt = {g: int(max(poi_counts[g][i], o_counts[g][i])) for g in GROUPS}
+    cnt = {g: int(amen_in[g][i]) for g in GROUPS}
     other_shops = cnt["shops"] - cnt["grocery"]
     parts = [cnt[g] for g in DIV_GROUPS] + [max(other_shops, 0)]
     tot = sum(parts)
@@ -342,7 +377,7 @@ for i, r in enumerate(base):
             "inter_km2": round(inter_n[i] / a, 1) if a else None,
             "green_pct": round(100 * green_m2 / (a * 1e6), 1) if a else None,
             "green_pc": round(green_m2 / P, 1) if P >= 200 else None,
-            "bus_stops": int((bs_own == i).sum()), "poi": cnt,
+            "bus_stops": int((bs_own == i).sum()), "poi": cnt, "poi_near": {g: int(amen_near[g][i]) for g in GROUPS},
             "pre2007": round(100 * code[i][1] / code[i][0]) if code.get(i, [0])[0] >= 20 else None,
             "code2018": round(100 * code[i][2] / code[i][0]) if code.get(i, [0])[0] >= 20 else None, "poi_total": int(max(poi_total[i], o_total[i])), "poi_div": div,
         },

@@ -45,6 +45,7 @@ The OSM inputs are a committed snapshot in `data/osm/`, the two ABB GIS layers (
 | Rent / sale per m² | model | Emlakjet/Evdeğer district averages (mid-2026), spread by estimated wealth and building era |
 | Floors (homes, tallest) | measured / estimate | OSM `building:levels` median and 90th percentile where a mahalle has ≥ 30 tagged buildings; hand estimate elsewhere (see coverage below) |
 | Commercial floors, era, renewal, wealth, resident mix, vibe | estimate | `data/estimates.psv`, written by hand with per-row confidence. Former villages fall back to a rural default |
+| Description paragraph | measured | `pipeline/describe.py`, built only from the measured fields above (TÜİK, YSK, ABB, EGO, OSM/Overture, rail). A clause appears only when the mahalle stands out on that measure |
 | Archetype scores | derived | formulas in `02_features.py`, scaled so the 99th percentile = 100 |
 
 ### OSM building-height coverage

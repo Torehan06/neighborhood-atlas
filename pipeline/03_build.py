@@ -29,6 +29,9 @@ for f in F["features"]:
     det["pol"] = {k: v for k, v in det["pol"].items() if k != "voters"}   # voter history lives in elections.json
     feats.append({"type": "Feature", "geometry": {"type": gm["type"], "coordinates": rnd(gm["coordinates"])},
                   "properties": {**f, **det}})
+from describe import describe_all
+DESC = describe_all([f["properties"] for f in feats])
+for f in feats: f["properties"]["desc"] = DESC[f["properties"]["id"]]
 dists = []
 for d, gs in by_d.items():
     u = unary_union(gs).buffer(0.0002).buffer(-0.0002).simplify(0.0004)

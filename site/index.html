@@ -95,6 +95,7 @@ aside{border-left:1px solid var(--line);overflow-y:auto;display:flex;flex-direct
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;color:#fff}
 .vibe{font-size:17px;margin:8px 0 0}
+.desc{font-size:14px;line-height:1.5;margin:8px 0 0;color:var(--ink,#222)}
 .sky{width:100%;height:120px;display:block}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .lst{list-style:none;margin:0;padding:0}.lst li{border-bottom:1px solid var(--line)}
@@ -107,7 +108,7 @@ table.cmp td,table.cmp th{padding:6px 4px;border-bottom:1px solid var(--line);te
 table.cmp td:first-child,table.cmp th:first-child{text-align:left;color:var(--mute)}
 .win{font-weight:700;color:var(--acc)}
 .about p,.about li{font-size:14px}
-.bars.w .bar{grid-template-columns:9.5em minmax(0,1fr) 7.2em}
+.bars.w .bar{grid-template-columns:9em minmax(0,1fr) 8.8em}
 .chart{width:100%;display:block;overflow:visible}
 .chart text{font:11px Inter,sans-serif;fill:var(--mute)}
 .leg{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:12px;margin-top:4px}.leg span{display:inline-flex;gap:5px;align-items:center}.leg i{width:14px;height:3px;border-radius:2px;display:inline-block}
@@ -361,8 +362,8 @@ function urbanBlock(p){const u=p.urban,a=p.access;
    <div><b>${u.green_pc==null?'–':nf(u.green_pc)+' m²'}</b><span>public green space per resident</span></div></div>`;
   if(u.osm_done<70)h+=`<p class="small mute">OSM has only ${u.osm_done}% of the buildings ABB counts here, so footprint figures are left blank and amenity counts are likely low.</p>`;
   if(p.pop2023>0&&a.ess800!=null)h+=`<h3>Everyday essentials within 800 m <span class="est">share of residents</span></h3>${bars(Object.entries(ESS).map(([k,n])=>[n,a[k],a[k]+'%']),100,1)}`;
-  const rows=Object.entries(POI_G).filter(([k])=>k!=='cafe').map(([k,n])=>[n,u.poi[k]??0,nf(u.poi[k])+(u.poi[k]!=null&&p.pop2023>=1000?` · ${(1000*u.poi[k]/p.pop2023).toFixed(1)}/1k`:'')]);
-  h+=`<h3>Amenities <span class="est">OSM + Overture · ${nf(u.poi_total)} points${u.poi_div!=null?' · mix '+u.poi_div.toFixed(2):''}</span></h3>${bars(rows,Math.max(1,...rows.map(r=>r[1])),0,'w')}<p class="small mute" style="margin:6px 0 0">Each count is the higher of OpenStreetMap and Overture Maps (business listings from Meta, Microsoft, Foursquare and others). Neither is complete, so read them as a minimum: places just across a mahalle border count for the neighbour.</p>`;
+  const rows=Object.entries(POI_G).filter(([k])=>k!=='cafe').map(([k,n])=>[n,u.poi[k]??0,nf(u.poi[k])+(u.poi_near?.[k]!=null?` · ${nf(u.poi_near[k])} ≤500 m`:'')]);
+  h+=`<h3>Amenities <span class="est">OSM + Overture · ${nf(u.poi_total)} points${u.poi_div!=null?' · mix '+u.poi_div.toFixed(2):''}</span></h3>${bars(rows,Math.max(1,...rows.map(r=>r[1])),0,'w')}<p class="small mute" style="margin:6px 0 0">First number: inside this mahalle's official border. Second: inside or within 500 m of it, since a mosque or pharmacy across the street serves people here too. Sources are OpenStreetMap and Overture Maps (business listings from Meta, Microsoft, Foursquare and others). Mosques, schools, pharmacies and cultural venues are merged from both; for restaurants, shops and banks the higher count is used. Neither source is complete, so read these as minimums.</p>`;
   return h}
 function profile(p){
   const arch=D.archetypes.map(a=>[a.name,p.arch[a.id]]).sort((a,b)=>b[1]-a[1]);
@@ -370,7 +371,7 @@ function profile(p){
   const v=p.voters,vmax=Math.max(...Object.values(v).filter(Boolean),1);
   const el=p.el2024,cb=p.cb2023_r2;
   const kids=p.adult_share!=null&&p.adult_share>=45&&p.pop2023>=2000?100-p.adult_share:null;
-  let h=`<p class="mute small">${esc(p.district)}</p><h2>${esc(p.name)}</h2>${p.vibe?`<p class="vibe">${esc(p.vibe)}</p>`:''}
+  let h=`<p class="mute small">${esc(p.district)}</p><h2>${esc(p.name)}</h2>${p.vibe&&p.vibe.split(' ').length>=4?`<p class="vibe">${esc(p.vibe)}</p>`:''}${p.desc?`<p class="desc">${esc(p.desc)}</p>`:''}
   <div class="row small" style="margin-top:8px"><span class="est">${esc(p.era_main)}</span><span class="est">estimates: ${CONF[p.conf]||'–'}</span>${p.institutional?'<span class="est">institutional population</span>':''}</div>
   <div class="kpis">
    <div><b>${nf(p.pop2023)}</b><span>people (2023)</span></div>
