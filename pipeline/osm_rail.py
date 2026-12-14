@@ -201,6 +201,9 @@ for L in prev["lines"]:
         if not geom:
             sys.exit("T: no cable-car ways near Şentepe in data/osm/rail_aerialway.json (run fetch_osm.py --only aerialway)")
         sts = stations_along(geom, lid, max_off=120)
+        # OSM lifecycle tags decide whether it runs: aerialway=* open, disused:aerialway=* not
+        if not any(w.get("tags", {}).get("aerialway") for w in chain):
+            status = "disused"
         if sts and sts[0]["name"].startswith("Şentepe"): sts = sts[::-1]   # run Yenimahalle → Şentepe
         rels = []
     else:

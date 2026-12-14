@@ -46,7 +46,7 @@ for e in adm["elements"]:
     lvl = t.get("admin_level")
     if lvl not in (MAH_LEVEL, DIST_LEVEL):
         continue
-    g = osm_polygons(e)
+    g = shape(e["geojson"]) if "geojson" in e else osm_polygons(e)
     if g is None or g.is_empty:
         continue
     (mah if lvl == MAH_LEVEL else dist).append((t.get("name", ""), g))

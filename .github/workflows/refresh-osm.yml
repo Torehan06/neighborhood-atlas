@@ -31,7 +31,7 @@ jobs:
           cache-dependency-path: pipeline/requirements.txt
       - run: pip install -r pipeline/requirements.txt
       - run: bash pipeline/fetch_sources.sh
-      - name: Buildings from the Geofabrik Turkey extract (same OSM data, as a file)
+      - name: Buildings and admin boundaries from the Turkey extract (same OSM data, as a file)
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool >/dev/null
           pip install -q osmium
@@ -47,13 +47,13 @@ jobs:
           done
           [ -n "$got" ] || { echo "no Turkey extract could be downloaded"; exit 1; }
           echo "extract from $got"
-          osmium extract --overwrite -b 32.23,39.24,33.18,40.22 turkey-latest.osm.pbf -o ankara.osm.pbf
-          cd "$GITHUB_WORKSPACE/pipeline" && python3 fetch_osm.py --only buildings --pbf "$RUNNER_TEMP/ankara.osm.pbf"
+          osmium extract --overwrite -s smart -b 32.23,39.24,33.18,40.22 turkey-latest.osm.pbf -o ankara.osm.pbf
+          cd "$GITHUB_WORKSPACE/pipeline" && python3 fetch_osm.py --only buildings admin --pbf "$RUNNER_TEMP/ankara.osm.pbf"
       - name: Query Overpass and rebuild
         working-directory: pipeline
         run: |
           python3 01_base.py
-          python3 fetch_osm.py --only routes stations construction aerialway admin
+          python3 fetch_osm.py --only routes stations construction aerialway
           python3 osm_rail.py
           python3 osm_levels.py
           python3 02_features.py
