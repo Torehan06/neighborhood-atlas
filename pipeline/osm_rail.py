@@ -206,6 +206,16 @@ for L in new_lines:
             o = None
         moves.append({"line": L["id"], "station": name, "old_name": o[0] if o else None,
                       "moved_m": round(m_dist((la, lo), (o[1], o[2]))) if o else None})
+# 02_features.py routes commutes to these (line, station) nodes; they must survive the rename
+NEEDED = [("M1", "Kızılay"), ("M2", "Kızılay"), ("A1", "Kızılay"), ("M1", "Ulus"), ("M2", "Söğütözü"),
+          ("M2", "ODTÜ"), ("M2", "Bilkent")]
+have = {(L["id"], s[0]) for L in new_lines for s in L["stations"]}
+missing = [n for n in NEEDED if n not in have]
+if missing:
+    for lid, nm in missing:
+        print(f"  {lid} has no '{nm}'; its stations:", [s[0] for s in byid[lid]["stations"]], file=sys.stderr)
+    sys.exit(f"commute destinations missing from the OSM build: {missing}")
+
 dump_json({"note": "distance from the hand-entered position in the previous data/rail.json", "moves": moves},
           OSM / "station_moves.json", indent=1)
 

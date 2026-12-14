@@ -1,10 +1,10 @@
-name: Refresh OSM snapshot
+name: Weekly data refresh and redeploy
 
-# Re-queries Overpass from a GitHub runner, rebuilds everything, and commits the new
+# Re-queries Overpass and re-pulls the upstream sources on a GitHub runner, rebuilds everything, and commits the new
 # snapshot to main only if the pipeline and the station check pass. Then redeploys.
 on:
   schedule:
-    - cron: "17 3 1 * *"   # 03:17 UTC on the 1st of each month
+    - cron: "17 3 * * 1"   # 03:17 UTC every Monday (06:17 in Ankara)
   workflow_dispatch:
 
 permissions:
@@ -31,11 +31,20 @@ jobs:
           cache-dependency-path: pipeline/requirements.txt
       - run: pip install -r pipeline/requirements.txt
       - run: bash pipeline/fetch_sources.sh
+      - name: Buildings from the Geofabrik Turkey extract (same OSM data, as a file)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool >/dev/null
+          pip install -q osmium
+          cd "$RUNNER_TEMP"
+          curl -fsSLO https://download.geofabrik.de/europe/turkey-latest.osm.pbf
+          curl -fsSL https://download.geofabrik.de/europe/turkey-latest.osm.pbf.md5 | md5sum -c -
+          osmium extract --overwrite -b 32.23,39.24,33.18,40.22 turkey-latest.osm.pbf -o ankara.osm.pbf
+          cd "$GITHUB_WORKSPACE/pipeline" && python3 fetch_osm.py --only buildings --pbf "$RUNNER_TEMP/ankara.osm.pbf"
       - name: Query Overpass and rebuild
         working-directory: pipeline
         run: |
           python3 01_base.py
-          python3 fetch_osm.py --endpoint https://overpass-api.de/api/interpreter --endpoint https://overpass.private.coffee/api/interpreter
+          python3 fetch_osm.py --only routes stations construction aerialway admin
           python3 osm_rail.py
           python3 osm_levels.py
           python3 02_features.py

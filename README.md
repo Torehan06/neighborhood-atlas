@@ -18,7 +18,7 @@ python3 03_build.py                # → site/atlas.json
 python3 check_stations.py          # every station inside the right mahalle (vs OSM admin boundaries)
 ```
 
-The OSM inputs are a committed snapshot in `data/osm/`, so builds never hit Overpass. To refresh it, run `python3 fetch_osm.py` (needs Overpass access), or let `.github/workflows/refresh-osm.yml` do it: it runs on the 1st of every month (or on demand), rebuilds, runs the station check, and commits and redeploys only if everything passes.
+The OSM inputs are a committed snapshot in `data/osm/`, so builds never hit Overpass. To refresh it, run `python3 fetch_osm.py` (needs Overpass access), or let `.github/workflows/refresh-osm.yml` do it: it runs every Monday (or on demand), rebuilds, runs the station check, and commits and redeploys only if everything passes.
 
 ## What's measured, modelled and estimated
 
