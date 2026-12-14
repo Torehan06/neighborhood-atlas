@@ -2,7 +2,7 @@ name: Build atlas and deploy to Pages
 
 on:
   push:
-    paths-ignore: ["**.md"]
+    paths-ignore: ["**.md", ".github/workflows/fetch-osm-bootstrap.yml", "pipeline/fetch_osm.py"]
   pull_request:
   workflow_dispatch:
   workflow_call:   # refresh-osm.yml calls this after committing a new snapshot

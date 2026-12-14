@@ -7,6 +7,7 @@ Writes:
   data/osm/rail_routes.json     route / route_master relations for Ankara rail + cable car, with member geometry
   data/osm/rail_stations.json   station nodes/ways (railway|public_transport|aerialway=station, + construction)
   data/osm/rail_construction.json  railway=construction ways (lines being built)
+  data/osm/admin_boundaries.json.gz  OSM admin_level 6-10 boundaries near the rail network (for the station check)
   data/osm/buildings.csv.gz     one row per building way/relation: lat,lon,building:levels (centre point)
   data/osm/meta.json            Overpass endpoint, OSM base timestamp, query text
 
@@ -93,7 +94,15 @@ out tags geom;""")
 save(con, "rail_construction.json")
 print("construction ways:", len(con["elements"]))
 
-# 4. buildings: centre point + building:levels, as compact gzipped CSV
+# 4. OSM's own admin boundaries around the rail network: an independent source for check_stations.py
+adm = post("admin", f"""[out:json][timeout:600];
+relation["boundary"="administrative"]["admin_level"~"^(6|7|8|9|10)$"]({RAIL_BBOX});
+out tags geom;""")
+with gzip.GzipFile(OSM / "admin_boundaries.json.gz", "wb", mtime=0) as f:
+    f.write(json.dumps(adm, ensure_ascii=False, sort_keys=True).encode("utf-8"))
+print("admin relations:", len(adm["elements"]))
+
+# 5. buildings: centre point + building:levels, as compact gzipped CSV
 txt = post("buildings", f"""[out:csv(::type,::id,::lat,::lon,"building:levels";true;",")][timeout:900][maxsize:2000000000];
 (way["building"]({BBOX});relation["building"]({BBOX}););
 out center;""", fmt="csv")
