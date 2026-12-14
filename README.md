@@ -24,7 +24,7 @@ The OSM inputs are a committed snapshot in `data/osm/`, so builds never hit Over
 
 | Layer | Status | Source |
 |---|---|---|
-| Boundaries | measured | ABB Şeffaf Ankara MAKS mahalle layer (CC BY 4.0) via ttezer/turkiye-harita-verisi |
+| Boundaries | measured | [ABB Şeffaf Ankara](https://seffaf.ankara.bel.tr/) MAKS mahalle layer (CC BY 4.0), via the [ttezer/turkiye-harita-verisi](https://github.com/ttezer/turkiye-harita-verisi/tree/HEAD/source/yayinlanabilir/municipal/06-ankara/mahalle) copy |
 | Population, density | measured | TÜİK ADNKS 31.12.2023 via furkanipek/turkiye-veritabani |
 | Registered voters 2014–2024, election results | measured | YSK ballot boxes aggregated by hamikumbasar/turkiye-secim-haritasi (CC BY-SA 4.0) |
 | Under-18 share | proxy | 1 − voters₂₀₂₃ / population (skewed by foreigners, prisons, dorms) |
@@ -60,4 +60,4 @@ Known gaps: Çankaya/Namık Kemal has no population record. Altındağ/Gicik has
 
 Code: MIT.
 
-Rail stations, track geometry, building heights and the admin boundaries used by the station check are © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the [Open Database Licence (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/). The snapshot in `data/osm/` and the data derived from it (`data/rail.json`, the floor and rail fields in `site/atlas.json`) are shared under the ODbL. The derived `site/atlas.json` contains election data under CC BY-SA 4.0, so share it alike, and credit ABB Şeffaf Ankara (CC BY 4.0) and TÜİK.
+Rail stations, track geometry, building heights and the admin boundaries used by the station check are © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the [Open Database Licence (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/). The snapshot in `data/osm/` and the data derived from it (`data/rail.json`, the floor and rail fields in `site/atlas.json`) are shared under the ODbL. The derived `site/atlas.json` contains election data under CC BY-SA 4.0, so share it alike, and credit [ABB Şeffaf Ankara](https://seffaf.ankara.bel.tr/) (CC BY 4.0) and TÜİK.
