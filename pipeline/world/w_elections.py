@@ -194,7 +194,160 @@ def us_dc(c, raw):
     return out
 
 
-US_EXTRA = {"CA": us_ca, "IL": us_il, "DC": us_dc}
+def us_pa(c, raw):
+    """Philadelphia: the city's official division-level results (City of Philadelphia, Election_Results service),
+    2016-2024 general elections, on the division boundaries in force at each election (OpenDataPhilly)."""
+    import io, zipfile, urllib.parse
+    from collections import defaultdict
+    from adapters import read_shp
+    from wcommon import get
+    d = raw / "philly"; d.mkdir(exist_ok=True); A = {"User-Agent": "neighborhood-atlas data pipeline"}
+    B = "https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services"
+    def vintage(v):                                  # loose shapefile parts in the OpenDataPhilly repo -> one zip
+        zp = d / f"divisions_{v}.zip"
+        if not zp.exists():
+            buf = io.BytesIO(); z = zipfile.ZipFile(buf, "w")
+            for ext in ("shp", "shx", "dbf", "prj"):
+                u = f"https://raw.githubusercontent.com/opendataphilly/odp-data-storage/master/philadelphia-wards-divisions/{v}/{v}-ward-divisions.{ext}"
+                try: z.writestr(f"div.{ext}", get(u, d / f"div_{v}.{ext}", headers=A).read_bytes())
+                except Exception: pass
+            z.close(); zp.write_bytes(buf.getvalue())
+        zb = zp.read_bytes(); recs = shp_4326(zb, read_shp(zb, enc="latin-1"))
+        k = next(f for f in recs[0][0] if f.upper() in ("DIVISION_N", "DIVISION_NUM", "WARD_DIVSN", "DIV_NUM"))
+        return {str(r[k]).zfill(4): g for r, g in recs}
+    def current():
+        out, off = {}, 0
+        while True:
+            q = urllib.parse.urlencode({"where": "1=1", "outFields": "division_num", "outSR": 4326, "f": "geojson", "resultOffset": off, "resultRecordCount": 2000})
+            fs = json.loads(get(f"{B}/Political_Divisions/FeatureServer/0/query?{q}", d / f"divisions_current_{off}.json", headers=A).read_text())["features"]
+            from shapely.geometry import shape
+            import shapely
+            for f in fs: out[str(f["properties"]["division_num"]).zfill(4)] = shapely.make_valid(shape(f["geometry"]))
+            off += len(fs)
+            if len(fs) < 2000: break
+        return out
+    def office(cn):
+        u = cn.upper()
+        if "SPECIAL" in u: return None
+        if u.startswith("PRESIDENT AND VICE"): return "PRE"
+        if u.startswith("UNITED STATES SENATOR"): return "USS"
+        if u.startswith("GOVERNOR AND LIEUT"): return "GOV"
+        if u.startswith("REPRESENTATIVE IN CONGRESS"): return "HOU"
+        return None
+    out = []
+    for y in (2016, 2018, 2020, 2022, 2024):
+        rows, off = [], 0
+        where = f"election_name='{y} General' and (contest_name like 'PRESIDENT%' or contest_name like 'UNITED STATES SENATOR%' or contest_name like 'GOVERNOR%' or contest_name like 'REPRESENTATIVE IN CONGRESS%')"
+        while True:
+            q = urllib.parse.urlencode({"where": where, "outFields": "precinct_code,contest_name,candidate_name,candidate_party,total_votes", "returnGeometry": "false",
+                                        "f": "json", "resultOffset": off, "resultRecordCount": 2000, "orderByFields": "objectid"})
+            J = json.loads(get(f"{B}/Election_Results/FeatureServer/0/query?{q}", d / f"results_{y}_{off}.json", headers=A).read_text())
+            fs = [f["attributes"] for f in J.get("features", [])]; rows += fs; off += len(fs)
+            if not fs or not (J.get("exceededTransferLimit") or len(fs) == 2000): break
+        shapes = vintage("2016") if y == 2016 else vintage("2018-08") if y == 2018 else current()
+        acc = defaultdict(lambda: defaultdict(lambda: defaultdict(float)))
+        for r in rows:
+            o = office(r["contest_name"])
+            if not o or (r["candidate_name"] or "").upper().replace(" ", "") in ("WRITE-IN", "WRITEIN", "OVERVOTES", "UNDERVOTES"): continue
+            pty = (r["candidate_party"] or "").upper()
+            party = "Democratic" if pty.startswith("DEM") else "Republican" if pty.startswith("REP") else "Other"
+            acc[o][r["precinct_code"].zfill(4)][party] += float(r["total_votes"] or 0)
+        for o, pre in acc.items():
+            recs = [(shapes[k], v) for k, v in pre.items() if k in shapes and v.get("Democratic", 0) > 0 and (o != "HOU" or v.get("Republican", 0) > 0)]
+            print(f"    philadelphia {y} {o}: {len(recs)} of {len(pre)} divisions matched")
+            out.append(((y, o), recs, "City of Philadelphia division results on OpenDataPhilly division boundaries"))
+    return out
+
+
+def us_ma(c, raw):
+    """Boston: Massachusetts Secretary of the Commonwealth precinct results (electionstats.state.ma.us), 2016-2024,
+    on the city's precinct boundaries (2017 precincts up to 2020, 2022 precincts after; City of Boston ArcGIS)."""
+    import csv, io, re, urllib.parse
+    from collections import defaultdict
+    from wcommon import get
+    d = raw / "ma"; d.mkdir(exist_ok=True); A = {"User-Agent": "neighborhood-atlas data pipeline"}
+    def shapes(svc, fld):
+        q = urllib.parse.urlencode({"where": "1=1", "outFields": fld, "outSR": 4326, "f": "geojson"})
+        return geo_shapes(get(f"https://services.arcgis.com/sFnw0xNflSi8J0uh/arcgis/rest/services/{svc}/FeatureServer/0/query?{q}", d / f"{svc}.geojson", headers=A),
+                          lambda p: str(p[fld]).zfill(4))
+    old, new = shapes("Precincts_2017", "WARD_PRECINCT"), shapes("Boston_Precinct_Boundaries", "WDPCT")
+    OFF = {1: "PRE", 3: "GOV", 5: "HOU", 6: "USS"}; out = []
+    for y in (2016, 2018, 2020, 2022, 2024):
+        sh = old if y <= 2020 else new
+        for oid, off in OFF.items():
+            page = get(f"https://electionstats.state.ma.us/elections/search/year_from:{y}/year_to:{y}/office_id:{oid}/stage:General", d / f"search_{y}_{oid}.html", headers=A).read_text()
+            acc = defaultdict(lambda: defaultdict(float))
+            for eid in sorted(set(re.findall(r"elections/view/(\d+)", page))):
+                t = get(f"https://electionstats.state.ma.us/elections/download/{eid}/precincts_include:1/", d / f"{eid}.csv", headers=A).read_text(encoding="utf-8-sig")
+                rows = list(csv.reader(io.StringIO(t)))
+                if len(rows) < 3 or not any(r and r[0] == "Boston" for r in rows): continue
+                names, parties = rows[0], rows[1] + [""] * len(rows[0])
+                for r in rows[2:]:
+                    if not r or r[0] != "Boston": continue
+                    k = f"{int(re.match(r'\d+', r[1]).group()):02d}{int(re.match(r'\d+', r[2]).group()):02d}"   # "2A" sub-precincts -> 2
+                    for j in range(3, len(names)):
+                        if names[j] in ("Blanks", "Total Votes Cast", "All Others"): continue
+                        pty = parties[j]
+                        party = "Democratic" if pty.startswith("Democ") else "Republican" if pty.startswith("Republ") else "Other"
+                        acc[k][party] += float((r[j] or "0").replace(",", ""))
+            recs = [(sh[k], v) for k, v in acc.items() if k in sh and v.get("Democratic", 0) > 0 and (off != "HOU" or v.get("Republican", 0) > 0)]
+            if recs and any(v.get("Republican", 0) > 0 for _, v in recs):
+                print(f"    boston {y} {off}: {len(recs)} of {len(acc)} precincts matched")
+                out.append(((y, off), recs, "Massachusetts election statistics (precinct results) on City of Boston precinct boundaries"))
+    return out
+
+
+def us_ny(c, raw):
+    """New York City: Board of Elections results by election district (vote.nyc, ED-level files), 2016-2024, on the
+    Department of City Planning election-district boundaries of each election. Fusion ballot lines are summed under
+    each candidate's main party."""
+    import csv, io, re, urllib.parse
+    from collections import defaultdict
+    from adapters import read_shp
+    from wcommon import get
+    d = raw / "nyc"; d.mkdir(exist_ok=True); A = {"User-Agent": "neighborhood-atlas data pipeline"}
+    VIN = {2016: "https://www1.nyc.gov/assets/planning/download/zip/data-maps/open-data/nyed_16d.zip",
+           2018: "https://www1.nyc.gov/assets/planning/download/zip/data-maps/open-data/nyed_18d.zip",
+           2020: "https://www1.nyc.gov/assets/planning/download/zip/data-maps/open-data/nyed_20d.zip",
+           2022: "https://s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/election-districts/nyed_22c.zip",
+           2024: "https://s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/election-districts/nyed_24c.zip"}
+    SKIP = {"public counter", "manually counted emergency", "absentee / military", "federal", "affidavit", "scattered",
+            "absentee/military", "emergency", "special presidential"}
+    out = []
+    for y, url in VIN.items():
+        zb = get(url, d / url.rsplit("/", 1)[1], headers=A).read_bytes()
+        sh = {int(r["ElectDist"]): g for r, g in shp_4326(zb, read_shp(zb, enc="latin-1"))}
+        page = get(f"https://www.vote.nyc/page/election-results-summary-{y}", d / f"summary_{y}.html", headers=A).read_text()
+        links = sorted(set(urllib.parse.unquote(l) for l in re.findall(r'href="([^"]*EDLevel\.csv)"', page) if "General" in l))
+        files = {}
+        for l in links:
+            name = l.rsplit("/", 1)[1]
+            if re.search(r"Citywide (President|United States Senator|Governor)", name): off = "PRE" if "President" in name else "USS" if "Senator" in name else "GOV"
+            elif "Representative in Congress" in name and not re.search(r"\d(Crossover|Citywide) ", name): off = "HOU"
+            else: continue
+            files.setdefault(off, []).append(l)
+        for off, ls in files.items():
+            acc = defaultdict(lambda: defaultdict(float))
+            for l in ls:
+                u = "https://www.vote.nyc" + urllib.parse.quote(l)
+                rows = list(csv.reader(io.StringIO(get(u, d / f"{y}_{re.sub(r'[^\w.]+', '_', l.rsplit('/', 1)[1])}", headers=A).read_text(encoding="utf-8-sig", errors="replace"))))
+                cand = defaultdict(set); recs = []
+                for r in rows:
+                    if len(r) < 11: continue
+                    r = r[-11:]                          # newer files repeat the header in front of every row
+                    if r[0] == "AD": continue
+                    unit = r[9]; m = re.match(r"(.+?) \((.+)\)$", unit)
+                    if not m or unit.lower() in SKIP: continue
+                    cand[m.group(1)].add(m.group(2)); recs.append((int(r[0]) * 1000 + int(r[1]), m.group(1), float(r[10].replace(",", "") or 0)))
+                main = {k: "Democratic" if "Democratic" in v else "Republican" if "Republican" in v else "Other" for k, v in cand.items()}
+                for ed, who, v in recs: acc[ed][main[who]] += v
+            recs = [(sh[k], v) for k, v in acc.items() if k in sh and v.get("Democratic", 0) > 0 and (off != "HOU" or v.get("Republican", 0) > 0)]
+            print(f"    newyork {y} {off}: {len(recs)} of {len(acc)} EDs matched ({len(ls)} files)")
+            if recs: out.append(((y, off), recs, "NYC Board of Elections results by election district on City Planning election-district boundaries"))
+    return out
+
+
+US_EXTRA = {"CA": us_ca, "IL": us_il, "DC": us_dc, "PA": us_pa, "MA": us_ma, "NY": us_ny}
 
 
 def usa(c, U):
