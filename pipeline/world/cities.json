@@ -324,6 +324,7 @@
   "group": "Stadsdeel",
   "source": "CBS Kerncijfers wijken en buurten (via PDOK)",
   "adapter": "cbs",
+  "elections": "netherlands",
   "nl": {
    "gm": "GM0363",
    "year": 2023,
@@ -405,6 +406,7 @@
   "group": "Municipality",
   "source": "Statistics Sweden (SCB): RegSO population, household, income and education statistics; RegSO 2025 boundaries",
   "adapter": "scb",
+  "elections": "sweden",
   "se": {
    "kommuner": [
     "0180",
