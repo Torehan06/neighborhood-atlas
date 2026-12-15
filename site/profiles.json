@@ -994,6 +994,10 @@
       "DolyBegum",
       "Q54862573"
     ],
+    "en:Donovan Richards": [
+      "DRichardsQNS",
+      "us-local"
+    ],
     "en:Doug Ford": [
       "fordnation",
       "Q5300478"
@@ -1422,6 +1426,10 @@
       "PasternakTO",
       "Q6140988"
     ],
+    "en:James Slater (British politician)": [
+      "JamesLabour",
+      "uk-local"
+    ],
     "en:Jan Paternotte": [
       "jpaternotte",
       "Q16912128"
@@ -1489,6 +1497,10 @@
     "en:Jerry Nadler": [
       "RepJerryNadler",
       "Q505598"
+    ],
+    "en:Jess Wilson": [
+      "JessWilsonMP",
+      "au-premier"
     ],
     "en:Jesse Gabriel": [
       "jessegabrielca",
@@ -2945,6 +2957,10 @@
       "NunezFeijoo",
       "Q2457783"
     ],
+    "es:Aleida Alavez Ruiz": [
+      "ALEIDAALAVEZ",
+      "mx-alcalde"
+    ],
     "es:Alejandro Sánchez Pérez": [
       "alesanper",
       "Q5665536"
@@ -3009,6 +3025,14 @@
       "EmilioDelgadoOr",
       "Q47512830"
     ],
+    "es:Evelyn Parra Álvarez": [
+      "evelyn_parraA",
+      "mx-alcalde"
+    ],
+    "es:Fernando Mercado Guaida": [
+      "Fer_MercadoG",
+      "mx-alcalde"
+    ],
     "es:Francesc-Marc Álvaro": [
       "fmarcalvaro",
       "Q11922691"
@@ -3025,6 +3049,10 @@
       "G_Pisarello",
       "Q19936193"
     ],
+    "es:Giovani Gutiérrez Aguilar": [
+      "giogutierrezag",
+      "mx-alcalde"
+    ],
     "es:Ione Belarra": [
       "ionebelarra",
       "Q24524789"
@@ -3036,6 +3064,10 @@
     "es:Isaura Leal Fernández": [
       "isauralealf",
       "Q63862217"
+    ],
+    "es:Javier López Casarín": [
+      "LopezCasarinJ",
+      "mx-alcalde"
     ],
     "es:Javier Ortega Smith": [
       "Ortega_Smith",
@@ -3061,6 +3093,10 @@
       "lidiaguinart",
       "Q22337905"
     ],
+    "es:Luis Mendoza Acevedo": [
+      "LuisMendozaBJ",
+      "mx-alcalde"
+    ],
     "es:Mar Espinar": [
       "espinar_mar",
       "Q59392964"
@@ -3077,6 +3113,10 @@
       "MariMarBlanco_",
       "Q26822207"
     ],
+    "es:Mauricio Tabe Echartea": [
+      "mauriciotabe",
+      "mx-alcalde"
+    ],
     "es:Mercè Perea": [
       "MercePerea",
       "Q22337927"
@@ -3088,6 +3128,10 @@
     "es:Nacho Martín Blanco": [
       "nmartinblanco",
       "Q28708135"
+    ],
+    "es:Nancy Marlene Núñez Reséndiz": [
+      "NancyNunezmx",
+      "mx-alcalde"
     ],
     "es:Pedro María Corral Corral": [
       "corralcpedro",
@@ -4200,6 +4244,9 @@
     "izmir": {
       "Behice Yıldız İşçimenler Ünsal": "tr:Behice Yıldız Ünsal"
     },
+    "mexicocity": {
+      "José Fernando Mercado Guaida": "es:Fernando Mercado Guaida"
+    },
     "milan": {
       "Giulia Pastorella": "it:Giulia Pastorella",
       "Graziano Musella": "it:Graziano Musella",
@@ -4238,6 +4285,9 @@
     },
     "stockholm": {
       "Åsa Westlund": "sv:Åsa Westlund"
+    },
+    "tokyo": {
+      "近藤 やよい": "ja:近藤弥生"
     }
   },
   "institutions": {
@@ -4325,6 +4375,9 @@
       "Onur Yiğit": "onurygtbalcova",
       "Ünal Işık": "unalisikchp",
       "İrfan Önal": "irfanonal"
+    },
+    "mexicocity": {
+      "Ricardo Janecarlo Lozano Reynoso": "yancolozano"
     },
     "newyork": {
       "Al Taylor": "assemblymanalt1",
@@ -4471,6 +4524,7 @@
     "en:Dan Goldman": "RepDanGoldman",
     "en:Dave McCormick": "SenMcCormickPA",
     "en:Dick Durbin": "SenatorDurbin",
+    "en:Donovan Richards": "QnsBPRichards",
     "en:Ed Markey": "SenMarkey",
     "en:Elizabeth Warren": "SenWarren",
     "en:Gavin Newsom": "govpressoffice",
@@ -4488,6 +4542,7 @@
     "en:Luz Rivas": "RepLuzRivas",
     "en:Madeleine Dean": "RepDean",
     "en:Malcolm Kenyatta": "RepKenyatta",
+    "en:Margaret Gardner": "VicGovernor",
     "en:Maxine Waters": "RepMaxineWaters",
     "en:Muriel Bowser": "MayorBowser",
     "en:Nicole Malliotakis": "RepNicole",
@@ -4499,6 +4554,7 @@
     "en:Tammy Duckworth": "SenDuckworth",
     "en:Ted Lieu": "RepTedLieu",
     "en:Tom Suozzi": "RepTomSuozzi",
+    "en:Vito Fossella": "SIBPVito",
     "en:Yvette Clarke": "RepYvetteClarke",
     "en:Zohran Mamdani": "NYCMayor",
     "ja:岸本聡子": "satokokishi2022",
