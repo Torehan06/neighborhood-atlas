@@ -191,13 +191,25 @@ const Directory = (() => {
       choices.map(([name,v])=>`<tr><td>${text(name)}</td>${counts?'<td>'+counts.votes[name].toLocaleString()+'</td>':''}<td>${v.toFixed(counts?2:1)}%</td></tr>`).join('')+
       '</tbody></table>';
   }
-  const cityNames = {boston:'Boston', london:'London', amsterdam:'Amsterdam', berlin:'Berlin', astana:'Astana', almaty:'Almaty', shymkent:'Shymkent'};
+  const cityNames = {
+    boston:'Boston', chicago:'Chicago', losangeles:'Los Angeles', newyork:'New York City',
+    philadelphia:'Philadelphia', sanfrancisco:'San Francisco', washington:'Washington, D.C.',
+    london:'London', amsterdam:'Amsterdam', berlin:'Berlin', astana:'Astana', almaty:'Almaty', shymkent:'Shymkent',
+  };
+  const cityNotes = {
+    boston:'Massachusetts Election Statistics. Shares exclude blanks.',
+    chicago:'Official citywide mayoral returns (1991–2023).',
+    losangeles:'Official citywide mayoral returns (1993–2022).',
+    newyork:'Official citywide mayoral (1993–2013) and five-borough U.S. presidential (1992–2012) returns.',
+    philadelphia:'Official citywide mayoral (1991–2011) and U.S. presidential (1992–2012) returns.',
+    sanfrancisco:'Official citywide mayoral (1991–2019) and U.S. presidential (1992–2000) returns.',
+    washington:'Official District of Columbia mayoral (1990–2014) and U.S. presidential (1992–2012) returns.',
+    london:'Greater London regional totals covering UK General Elections and London Borough Council elections.',
+    amsterdam:'Dutch Electoral Council (Kiesraad) municipal totals for 1990–2005.',
+    berlin:'Berlin state-level historical election and referendum totals (1990–2014).',
+  };
   function cityArchive(box, events, slug) {
-    const note = slug==='boston' ? 'Massachusetts Election Statistics. Shares exclude blanks.'
-      : slug==='london' ? 'Greater London regional totals covering UK General Elections and London Borough Council elections.'
-      : slug==='amsterdam' ? 'Dutch Electoral Council (Kiesraad) municipal totals for 1990–2005.'
-      : slug==='berlin' ? 'Berlin state-level historical election and referendum totals (1990–2014).'
-      : 'Election commission returns. Shares use the sum of listed choices, including “Against all” where published. Majilis and Maslikhat returns cover party lists only.';
+    const note = cityNotes[slug] || 'Election commission returns. Shares use the sum of listed choices, including “Against all” where published. Majilis and Maslikhat returns cover party lists only.';
     box.innerHTML = `<p>${cityNames[slug]} citywide totals. These figures cover the whole city. ${note}</p>`+
       '<label>Election<select aria-label="Citywide election">'+events.map((e,i)=>`<option value="${i}">${text(e.label)}</option>`).reverse().join('')+'</select></label><div aria-live="polite"></div>';
     const select = box.querySelector('select');
