@@ -1,6 +1,7 @@
 """Cache public roster inputs in data/raw/directory. Review changes before updating snapshots."""
 import argparse
 from wcommon import ROOT, get
+from local_seats import URLS
 
 RAW = ROOT/'data/raw/directory'
 CANKAYA = 'https://www.cankaya.bel.tr'
@@ -54,7 +55,7 @@ def sources():
     for i in range(33):
         uk[f'uk{i}.json'] = ('https://members-api.parliament.uk/api/Members/Search'
                              f'?House=1&IsCurrentMember=true&skip={20*i}&take=20')
-    return {'us':us, 'tr':tr, 'uk':uk, 'fr':{
+    return {'councils':URLS, 'us':us, 'tr':tr, 'uk':uk, 'fr':{
         'fr.csv':FR+'deputes-actifs-de-lassemblee-nationale-informations-et-statistiques/20261116-020518/deputes-active.csv',
         'fr.geojson':FR+'contours-geographiques-des-circonscriptions-legislatives/20240613-191520/circonscriptions-legislatives-p10.geojson'},
         'ca':{'canada.xml':'https://www.ourcommons.ca/members/en/search/xml?caucusId=all&province=ON&gender=all',

@@ -12008,12 +12008,30 @@
  "melbourne": {
   "city": [
    {
+    "name": "Jacinta Allan",
+    "party": "Australian Labor Party",
+    "role": "Premier · Victoria",
+    "url": "https://www.premier.vic.gov.au/",
+    "wiki": "en:Jacinta Allan"
+   },
+   {
     "name": "Margaret Gardner",
     "party": null,
     "role": "Governor · Victoria",
     "url": "https://www.governor.vic.gov.au/",
     "wiki": "en:Margaret Gardner"
    }
+  ],
+  "seats": true,
+  "sources": [
+   [
+    "AEC 2025 federal electorates",
+    "https://www.aec.gov.au/Electorates/files/2025/AUS-March-2025-esri.zip"
+   ],
+   [
+    "OpenAustralia",
+    "https://www.openaustralia.org.au/"
+   ]
   ]
  },
  "mexicocity": {
@@ -12369,12 +12387,30 @@
  "sydney": {
   "city": [
    {
+    "name": "Chris Minns",
+    "party": "Australian Labor Party",
+    "role": "Premier · New South Wales",
+    "url": "https://www.nsw.gov.au/nsw-government/premier-of-nsw",
+    "wiki": "en:Chris Minns"
+   },
+   {
     "name": "Margaret Beazley",
     "party": null,
     "role": "Governor · New South Wales",
     "url": "https://www.governor.nsw.gov.au/",
     "wiki": "en:Margaret Beazley"
    }
+  ],
+  "seats": true,
+  "sources": [
+   [
+    "AEC 2025 federal electorates",
+    "https://www.aec.gov.au/Electorates/files/2025/AUS-March-2025-esri.zip"
+   ],
+   [
+    "OpenAustralia",
+    "https://www.openaustralia.org.au/"
+   ]
   ]
  },
  "tokyo": {

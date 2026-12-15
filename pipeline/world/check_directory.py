@@ -29,6 +29,7 @@ def check():
         if data.get('seats'):
             directory = read(folder/'seats.json')
             assert directory['units'].keys() == rows.keys(), slug
+            assert all(directory['seats'].values()), (slug, [k for k,v in directory['seats'].items() if not v])
             for matches in directory['units'].values():
                 assert matches and len({k for k,_ in matches}) == len(matches)
                 assert all(k in directory['seats'] and 0 <= share <= 100 for k,share in matches)
