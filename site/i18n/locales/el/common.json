@@ -1,0 +1,23 @@
+{
+ "common.brand": "Άτλας γειτονιών",
+ "common.language": "Γλώσσα",
+ "common.language.search": "Αναζήτηση γλωσσών",
+ "common.language.none": "Δεν ταιριάζει καμία γλώσσα",
+ "common.language.menu": "Επιλογή γλώσσας",
+ "common.theme.dark": "Σκούρο θέμα",
+ "common.theme.title": "Ενεργοποίηση ή απενεργοποίηση σκούρου θέματος",
+ "common.skip": "Μετάβαση στο περιεχόμενο",
+ "common.loading": "Φόρτωση…",
+ "common.error.load": "Δεν ήταν δυνατή η φόρτωση του άτλαντα: {message}",
+ "common.close": "Κλείσιμο",
+ "common.footer.data": "Ανοιχτά δεδομένα: OpenStreetMap, Overture Maps, Copernicus DEM, Landsat και η στατιστική υπηρεσία κάθε χώρας.",
+ "common.footer.code": "Κώδικας: {link}.",
+ "common.footer.classic": "Μετάβαση στην κλασική εμφάνιση",
+ "common.footer.new": "Μετάβαση στη νέα εμφάνιση",
+ "common.footer.classic.note": "Η νέα εμφάνιση μπορεί να απενεργοποιηθεί ανά πάσα στιγμή· τίποτα άλλο δεν αλλάζει.",
+ "common.unit.pp": "{v} π.μ.",
+ "common.unit.m2": "{v} m²",
+ "common.unit.km2": "{v} km²",
+ "common.unit.per_km2": "{v}/km²",
+ "common.unit.fl": "{v} ορ."
+}

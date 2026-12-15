@@ -4,19 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neighbourhood atlas: every city</title>
-<script>
-/* Dark by default; a stored choice (shared by every page of the atlas) wins. Runs before first paint. */
-(()=>{const d=document.documentElement,K='atlas-theme';let t=null;try{t=localStorage.getItem(K)}catch(e){}
-d.dataset.theme=t==='light'?'light':'dark';
-const sync=()=>{for(const b of document.querySelectorAll('.theme'))b.setAttribute('aria-pressed',String(d.dataset.theme==='dark'))};
-const set=(t,save)=>{d.dataset.theme=t;if(save)try{localStorage.setItem(K,t)}catch(e){}sync();dispatchEvent(new Event('atlas-theme'))};
-document.addEventListener('DOMContentLoaded',sync);
-document.addEventListener('click',e=>{if(e.target.closest('.theme'))set(d.dataset.theme==='dark'?'light':'dark',1)});
-addEventListener('storage',e=>{if(e.key===K)set(e.newValue==='light'?'light':'dark')})})();
-</script>
+<meta name="description" content="Compare neighbourhoods across cities, measured the same way everywhere: population, transit, streets, green space, summer heat and more.">
+<script src="ui/boot.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
 /* One neutral palette, dark first. Blue is the only accent: links, focus, bars. */
 :root{color-scheme:dark;--bg:#141619;--ink:#e6e8ea;--mute:#9da3aa;--line:#2f3338;--soft:#1f2226;--map:#1c1f23;--acc:#8ab4f8;--data:#7fa2c8;--sel:#ffffff;--edge:rgba(0,0,0,.45);--nodata:rgba(255,255,255,.3);--casing:#141619;--f:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -39,14 +31,15 @@ a:hover{text-decoration-color:currentColor}
 @media(min-width:901px){select,input[type=search],input[type=number]{font-size:14px}}
 main{max-width:880px;margin:0 auto;padding:24px 16px 48px}
 .top{display:flex;gap:16px;align-items:center;justify-content:space-between}
-h1{font-size:24px}
+.top .hb{display:flex;gap:8px;align-items:center}
+h1,.h1-classic{font-size:24px;font-weight:600;line-height:1.25;margin:0}
 p{color:var(--mute);max-width:68ch}
 .ctl{display:flex;flex-wrap:wrap;gap:8px 16px;margin:24px 0 0;align-items:center}
 .ctl input{flex:1 1 240px}
 .ctl label{font-size:12px;color:var(--mute);display:flex;gap:8px;align-items:center}
 #count{font-size:12px;margin:16px 0 4px}
 table{width:100%;border-collapse:collapse}
-th,td{padding:8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:baseline}
+th,td{padding:8px;text-align:start;border-bottom:1px solid var(--line);vertical-align:baseline}
 th{padding:0;border-bottom-color:var(--ink);font-size:12px;font-weight:600;white-space:nowrap}
 th button{all:unset;box-sizing:border-box;display:block;width:100%;padding:8px;cursor:pointer;color:var(--mute)}
 th button:hover,th[aria-sort] button{color:var(--ink)}
@@ -56,9 +49,9 @@ th button::after,th.n button::before{content:"";display:inline-block;width:1em;t
 th.n button::after{content:none}
 th[aria-sort=ascending] button::after{content:"\2191"}th[aria-sort=descending]:not(.n) button::after{content:"\2193"}
 th.n[aria-sort=descending] button::before{content:"\2193"}
-th.n,td.n{text-align:right}th.n button{text-align:right}
-th.u{padding:8px 8px 8px 16px}td.u{padding-left:16px}
-td:first-child,th:first-child button{padding-left:4px}td:last-child,th:last-child button{padding-right:4px}
+th.n,td.n{text-align:end}th.n button{text-align:end}
+th.u{padding:8px 8px 8px 16px}td.u{padding-inline-start:16px}
+td:first-child,th:first-child button{padding-inline-start:4px}td:last-child,th:last-child button{padding-inline-end:4px}
 td:first-child a{font-weight:600;text-decoration:none}
 td.u{color:var(--mute);font-size:12px}
 tbody tr{cursor:pointer}tbody tr:hover{background:var(--soft)}
@@ -66,42 +59,241 @@ tbody tr:hover td:first-child a{text-decoration:underline}
 tr[hidden]{display:none}
 .foot{margin-top:24px;font-size:12px}
 @media(max-width:600px){main{padding:16px 12px 40px}.u{display:none}th,td{padding:8px 4px}.ctl label{flex:1 1 140px}.ctl label select{flex:1}}
+
+/* ---------- new look (html[data-ui="2"]) ---------- */
+html[data-ui="2"] body{background:var(--bg);overflow-x:clip}
+html[data-ui="2"] body::before{content:"";position:absolute;inset:0 0 auto 0;height:720px;pointer-events:none;background:radial-gradient(60% 70% at 78% 0%,var(--glow),transparent 70%),radial-gradient(40% 50% at 8% 10%,color-mix(in srgb,var(--acc2) 9%,transparent),transparent 70%)}
+html[data-ui="2"] main{max-width:1160px;padding:0 24px 64px;position:relative}
+html[data-ui="2"] p{max-width:62ch}
+.site-h{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px) saturate(1.4);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.site-h .in{max-width:1160px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font:700 17px/1 var(--fd,var(--f));letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+.brand svg{width:28px;height:28px;flex:none}
+.site-h nav{display:flex;gap:4px;margin-inline-start:12px}
+.site-h nav a{padding:7px 12px;border-radius:999px;text-decoration:none;font-size:13px;color:var(--mute)}
+.site-h nav a:hover{color:var(--ink);background:var(--soft)}
+.site-h .sp{flex:1}
+.site-h .hb{display:flex;gap:8px;align-items:center}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:center;padding:56px 0 32px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:color-mix(in srgb,var(--panel) 70%,transparent);margin:0 0 20px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc2);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc2) 25%,transparent)}
+.hero h1{font:700 clamp(38px,5.6vw,72px)/1.02 var(--fd,var(--f));letter-spacing:-.03em;margin:0 0 20px;text-wrap:balance}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lede{font-size:17px;line-height:1.6;color:var(--mute);margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;border-radius:999px;font-size:15px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.btn.pri{background:linear-gradient(100deg,var(--acc),color-mix(in srgb,var(--acc) 55%,var(--acc2)));color:#0a0d18;border-color:transparent}
+html[data-ui="2"][data-theme=light] .btn.pri{color:#fff}
+.btn.pri:hover{filter:brightness(1.1)}
+.globe{margin:0;position:relative}
+.globe svg{width:100%;height:auto;display:block;overflow:visible}
+.globe .grat{stroke:var(--line);stroke-width:.6;fill:none}
+.globe .eq{stroke:color-mix(in srgb,var(--acc) 35%,var(--line));stroke-width:.8;stroke-dasharray:2 5}
+.globe .arc{fill:none;stroke:var(--acc);stroke-width:1;opacity:0;transition:opacity .2s}
+.globe .arc.on{opacity:.55}
+.globe a{cursor:pointer}
+.globe .dot{fill:var(--acc2);transition:r .15s,fill .15s}
+.globe .halo{fill:var(--acc2);opacity:.18;transform-box:fill-box;transform-origin:center;animation:pulse 3.2s ease-in-out infinite}
+.globe a:hover .dot,.globe a.on .dot{fill:var(--ink)}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.18}50%{transform:scale(2.1);opacity:0}}
+.gtip{position:absolute;pointer-events:none;z-index:3;padding:6px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-size:12px;line-height:1.35;white-space:nowrap;transform:translate(-50%,-130%);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.gtip b{display:block;font-size:13px}
+.how{padding:28px 0 8px}
+.how h2,.sec h2{font:700 clamp(24px,3vw,34px)/1.15 var(--fd,var(--f));letter-spacing:-.02em;margin:0 0 20px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s;list-style:none;margin:0;padding:0}
+.steps li{counter-increment:s;border:1px solid var(--line);border-radius:18px;padding:22px 22px 24px;background:linear-gradient(160deg,color-mix(in srgb,var(--panel) 92%,var(--acc) 8%),var(--panel))}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font:700 15px var(--fd,var(--f));color:#0a0d18;background:linear-gradient(135deg,var(--acc),var(--acc2));margin-bottom:14px}
+html[data-ui="2"][data-theme=light] .steps li::before{color:#fff}
+.steps h3{font:700 19px/1.2 var(--fd,var(--f));margin:0 0 6px}
+.steps p{margin:0;font-size:14px;line-height:1.55}
+.sec{padding:40px 0 0}
+html[data-ui="2"] .ctl{margin:0;gap:10px 12px}
+html[data-ui="2"] .ctl input{flex:1 1 280px;height:46px;border-radius:999px;padding:0 20px;font-size:16px}
+html[data-ui="2"] .ctl select{height:auto;min-height:46px;line-height:22px;border-radius:999px;padding:11px 14px}
+html[data-ui="2"] .ctl label{font-size:13px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--panel)}
+.seg button{border:0;height:38px;border-radius:999px;background:none;padding:0 16px;color:var(--mute);font-size:13px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 45%,var(--line))}
+html[data-ui="2"] #count{margin:18px 0 12px;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{position:relative;display:flex;flex-direction:column;gap:14px;padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--panel);text-decoration:none;color:var(--ink);overflow:hidden;transition:border-color .2s,transform .2s,box-shadow .2s}
+.card::after{content:"";position:absolute;inset:auto -30% -60% -30%;height:70%;background:radial-gradient(closest-side,var(--glow),transparent);opacity:0;transition:opacity .25s}
+.card:hover,.card:focus-visible{border-color:color-mix(in srgb,var(--acc) 65%,var(--line));transform:translateY(-3px);box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.card:hover::after{opacity:1}
+.card[hidden]{display:none}
+.card h3{font:700 22px/1.15 var(--fd,var(--f));letter-spacing:-.015em}
+.card .c{font-size:13px;color:var(--mute);margin-top:3px}
+.card .big{font:700 30px/1 var(--fd,var(--f));letter-spacing:-.02em}
+.card .big small{display:block;font:400 12px var(--f);color:var(--mute);letter-spacing:0;margin-top:4px}
+.card .bar{height:4px;border-radius:4px;background:var(--soft);overflow:hidden}.card .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:4px}
+.card .m{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mute)}
+.card .go{position:absolute;inset-inline-end:16px;top:18px;opacity:.0;transition:opacity .2s,transform .2s;color:var(--acc)}
+.card:hover .go{opacity:1;transform:translateX(3px)}[dir=rtl] .card:hover .go{transform:translateX(-3px) scaleX(-1)}[dir=rtl] .card .go{transform:scaleX(-1)}
+.none{padding:32px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:18px}
+.tbl-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+html[data-ui="2"][data-view=cards] .tbl-wrap,html[data-ui="2"]:not([data-view]) .tbl-wrap{display:none}
+html[data-ui="2"][data-view=table] #cards{display:none}
+html[data-ui="2"] .tbl-wrap{background:var(--panel);border-radius:18px;border:1px solid var(--line)}
+html[data-ui="2"] table{background:transparent;border:0;border-radius:0}
+html[data-ui="2"] th{border-bottom-color:var(--line);background:color-mix(in srgb,var(--soft) 60%,transparent)}
+html[data-ui="2"] th button{background:transparent;border-radius:0;padding:10px 8px}
+html[data-ui="2"] td{padding:12px 8px}
+html[data-ui="2"] th:first-child button,html[data-ui="2"] td:first-child{padding-inline-start:14px}
+html[data-ui="2"] th:last-child button,html[data-ui="2"] td:last-child{padding-inline-end:14px}
+.data{margin-top:56px;padding:32px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--panel) 85%,var(--acc) 15%),var(--panel));display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.data h2{font:700 clamp(22px,2.6vw,30px)/1.15 var(--fd,var(--f));margin:0 0 8px;letter-spacing:-.02em}
+.data p{margin:0}
+html[data-ui="2"] .foot{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;max-width:none}
+.foot p{margin:0}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:32px}.globe{order:-1;max-width:520px}.steps{grid-template-columns:1fr}.site-h nav{display:none}.data{grid-template-columns:1fr}}
+@media(max-width:600px){html[data-ui="2"] main{padding:0 14px 48px}.site-h .in{padding:8px 14px}.brand span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.cards{grid-template-columns:1fr 1fr}.card{padding:14px;border-radius:14px}.card h3{font-size:18px}.card .big{font-size:22px}.theme span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.theme{width:36px;padding:0;justify-content:center}html[data-ui="2"] table{font-size:13px}html[data-ui="2"] th button,html[data-ui="2"] td{padding:10px 4px}html[data-ui="2"] th:first-child button,html[data-ui="2"] td:first-child{padding-inline-start:10px}html[data-ui="2"] th:last-child button,html[data-ui="2"] td:last-child{padding-inline-end:10px}}
+@media(max-width:380px){.cards{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="ui/ui.css">
 <script>if(location.hash.length>1)location.replace('ankara/'+location.hash)</script>
 </head>
 <body>
+<a class="skip v2only" href="#cities" data-i18n="common.skip">Skip to content</a>
+<header class="site-h v2only"><div class="in">
+  <a class="brand" href="./" aria-label="Neighbourhood atlas" data-i18n-attr="aria-label:common.brand"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--acc)"/><stop offset="1" stop-color="var(--acc2)"/></linearGradient></defs><path d="M16 2l11.3 6.5v13L16 28 4.7 21.5v-13z" fill="none" stroke="url(#lg)" stroke-width="2"/><path d="M16 9l5.2 3v6L16 21l-5.2-3v-6z" fill="url(#lg)"/></svg><span data-i18n="common.brand">Neighbourhood atlas</span></a>
+  <nav aria-label="Sections"><a href="#cities" data-i18n="home.nav.cities">Cities</a><a href="#how" data-i18n="home.nav.how">How it works</a><a href="#data" data-i18n="home.nav.data">Open data</a></nav>
+  <span class="sp"></span>
+  <div class="hb"><div data-lang-menu></div><button type="button" class="theme" aria-pressed="true" aria-label="Dark mode" title="Dark mode on or off" data-i18n-attr="aria-label:common.theme.dark;title:common.theme.title"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="currentColor"/></svg><span data-i18n="common.theme.dark">Dark mode</span></button></div>
+</div></header>
 <main>
-<div class="top"><h1>Neighbourhood atlas</h1><button type="button" class="theme" aria-pressed="true" aria-label="Dark mode" title="Dark mode on or off"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="currentColor"/></svg><span>Dark mode</span></button></div>
-<p><!--N--> cities, neighbourhood by neighbourhood. Each city's population and census figures are official; buildings, streets, amenities, transit access, slope and summer heat are measured the same way everywhere, so every neighbourhood has twins in the other cities.</p>
+<div class="top classic-only"><div class="h1-classic" role="heading" aria-level="1" data-i18n="common.brand">Neighbourhood atlas</div><div class="hb"><div data-lang-menu></div><button type="button" class="theme" aria-pressed="true" aria-label="Dark mode" title="Dark mode on or off" data-i18n-attr="aria-label:common.theme.dark;title:common.theme.title"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="currentColor"/></svg><span data-i18n="common.theme.dark">Dark mode</span></button></div></div>
+<p class="classic-only" id="lede-classic"><!--N--> cities, neighbourhood by neighbourhood. Each city's population and census figures are official; buildings, streets, amenities, transit access, slope and summer heat are measured the same way everywhere, so every neighbourhood has twins in the other cities.</p>
+
+<section class="hero v2only">
+  <div>
+    <p class="eyebrow" id="eyebrow"><!--N--> cities, neighbourhood by neighbourhood</p>
+    <h1 id="hero-title">Every neighbourhood, <em>side by side.</em></h1>
+    <p class="lede" data-i18n="home.hero.lede">Population, transit, streets, green space, summer heat and more, neighbourhood by neighbourhood. Each city's population and census figures are official; buildings, streets, amenities, transit access, slope and heat are measured the same way everywhere, so every neighbourhood has twins in the other cities.</p>
+    <div class="cta"><a class="btn pri" href="#cities" data-i18n="home.hero.browse">Browse the cities</a><button type="button" class="btn" id="surprise" data-i18n="home.hero.surprise">Surprise me</button></div>
+  </div>
+  <figure class="globe" id="globe" role="img" aria-label="Map of the cities in the atlas" data-i18n-attr="aria-label:home.map.label"></figure>
+</section>
+
+<section class="how v2only" id="how">
+  <h2 data-i18n="home.how.title">How it works</h2>
+  <ol class="steps">
+    <li><h3 data-i18n="home.how.1.title">Pick a city</h3><p data-i18n="home.how.1.text">Search the list or click a dot on the map. Each city is split into its official neighbourhoods.</p></li>
+    <li><h3 data-i18n="home.how.2.title">Paint the map</h3><p data-i18n="home.how.2.text">Choose a layer, from population density to rail access, summer heat or election results. Every layer has a plain-language definition.</p></li>
+    <li><h3 data-i18n="home.how.3.title">Open a neighbourhood</h3><p data-i18n="home.how.3.text">Tap any area for its profile, a written summary, similar areas in the same city and its twins in other cities.</p></li>
+  </ol>
+</section>
+
+<section class="sec" id="cities" aria-labelledby="cities-h">
+<h2 id="cities-h" class="v2only" data-i18n="home.cities.title">Cities</h2>
 <div class="ctl" role="search">
-<input id="q" type="search" placeholder="Search cities or countries" aria-label="Search cities or countries" autocomplete="off">
-<label>Country <select id="country"><option value="">All</option></select></label>
+<input id="q" type="search" placeholder="Search cities or countries" aria-label="Search cities or countries" autocomplete="off" data-i18n-attr="placeholder:home.search;aria-label:home.search">
+<label><span data-i18n="home.country">Country</span> <select id="country"><option value="" data-i18n="home.country.all">All</option></select></label>
+<label class="v2only"><span data-i18n="home.sort">Sort by</span> <select id="sort"><option value="pop" data-i18n="home.sort.pop">Population</option><option value="name" data-i18n="home.sort.name">City</option><option value="country" data-i18n="home.sort.country">Country</option><option value="units" data-i18n="home.sort.units">Areas</option></select></label>
+<div class="seg v2only" role="group" aria-label="View" data-i18n-attr="aria-label:home.view.label"><button type="button" data-view="cards" data-i18n="home.view.cards">Cards</button><button type="button" data-view="table" data-i18n="home.view.table">Table</button></div>
 </div>
 <p id="count" aria-live="polite"></p>
-<table>
-<thead><tr><th data-k="name"><button type="button">City</button></th><th data-k="country"><button type="button">Country</button></th><th data-k="units" class="n"><button type="button">Areas</button></th><th class="u">Unit</th><th data-k="pop" class="n"><button type="button">Population</button></th></tr></thead>
+<div class="cards v2only" id="cards"></div>
+<p class="none v2only" id="none" hidden data-i18n="home.none"></p>
+<div class="tbl-wrap"><table id="tbl">
+<thead><tr><th data-k="name"><button type="button" data-i18n="home.col.city">City</button></th><th data-k="country"><button type="button" data-i18n="home.col.country">Country</button></th><th data-k="units" class="n"><button type="button" data-i18n="home.col.areas">Areas</button></th><th class="u" data-i18n="home.col.unit">Unit</th><th data-k="pop" class="n"><button type="button" data-i18n="home.col.pop">Population</button></th></tr></thead>
 <tbody id="list"><!--ROWS--></tbody>
-</table>
-<p class="foot">Open data: OpenStreetMap, Overture Maps, Copernicus DEM, Landsat, and each country's statistics office. Code: <a href="https://github.com/Torehan06/neighborhood-atlas">github.com/Torehan06/neighborhood-atlas</a>.</p>
+</table></div>
+</section>
+
+<section class="data v2only" id="data">
+  <div><h2 data-i18n="home.data.title">Open data, open method</h2><p data-i18n="home.data.text">Every number on every page can be downloaded as CSV or GeoJSON, and the pipeline that rebuilds it is on GitHub. Each layer says whether it is measured, modelled or estimated.</p></div>
+  <a class="btn" href="https://github.com/Torehan06/neighborhood-atlas" data-i18n="home.data.link">Source code and method</a>
+</section>
+
+<footer class="foot">
+<p class="small mute"><span data-i18n="common.footer.data">Open data: OpenStreetMap, Overture Maps, Copernicus DEM, Landsat, and each country's statistics office.</span> <span id="codeline"></span></p>
+<p class="small"><span data-ui-switch></span></p>
+</footer>
 </main>
+<script src="i18n/i18n.js"></script>
+<script src="ui/ui.js"></script>
 <script>
-const L=document.getElementById('list'),R=[...L.children],q=document.getElementById('q'),cs=document.getElementById('country'),ct=document.getElementById('count'),H=[...document.querySelectorAll('th[data-k]')];
-const fold=t=>t.toLocaleLowerCase('en').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
-[...new Set(R.map(r=>r.dataset.c))].sort((a,b)=>a.localeCompare(b)).forEach(c=>cs.add(new Option(`${c} (${R.filter(r=>r.dataset.c===c).length})`,c)));
-const CMP={pop:(a,b)=>b.dataset.p-a.dataset.p,name:(a,b)=>a.dataset.n.localeCompare(b.dataset.n),
-  country:(a,b)=>a.dataset.c.localeCompare(b.dataset.c)||a.dataset.n.localeCompare(b.dataset.n),units:(a,b)=>b.dataset.u-a.dataset.u};
-const P=new URLSearchParams(location.search);let k=CMP[P.get('sort')]?P.get('sort'):'pop';q.value=P.get('q')||'';cs.value=P.get('country')||'';
-function draw(){
-  const t=fold(q.value.trim()),c=cs.value;
-  let n=0;R.sort(CMP[k]).forEach(r=>{const ok=(!c||r.dataset.c===c)&&(!t||fold(r.dataset.n+' '+r.dataset.c).includes(t));r.hidden=!ok;n+=ok;L.appendChild(r)});
-  H.forEach(h=>h.dataset.k===k?h.setAttribute('aria-sort',k==='pop'||k==='units'?'descending':'ascending'):h.removeAttribute('aria-sort'));
-  ct.textContent=n===R.length?`${n} cities`:`${n} of ${R.length} cities`;
-  const u=new URLSearchParams();if(q.value)u.set('q',q.value);if(c)u.set('country',c);if(k!=='pop')u.set('sort',k);
-  history.replaceState(null,'',(u.toString()?'?'+u:location.pathname));
+(async()=>{
+const I=window.I18n,$=s=>document.querySelector(s);
+await I.load(['common','home','cities']);
+const L=$('#list'),R=[...L.children],q=$('#q'),cs=$('#country'),srt=$('#sort'),ct=$('#count'),H=[...document.querySelectorAll('th[data-k]')],cards=$('#cards'),root=document.documentElement;
+/* what the server rendered is the source of truth: slug, official names, codes, numbers, coordinates */
+const rows=R.map(r=>({el:r,slug:r.dataset.slug,en:r.dataset.n,country:r.dataset.c,cc:r.dataset.cc,pop:+r.dataset.p,units:+r.dataset.u,unit:r.dataset.unit,lat:+r.dataset.lat,lon:+r.dataset.lon,a:r.querySelector('a')}));
+const name=r=>I.has('city.'+r.slug)?I.t('city.'+r.slug):r.en;
+const ctry=r=>r.cc?I.region(r.cc):r.country;
+const unit=r=>I.has('cityunit.'+r.slug)?I.t('cityunit.'+r.slug):r.unit;
+const P=new URLSearchParams(location.search);
+let key=['pop','name','country','units'].includes(P.get('sort'))?P.get('sort'):'pop';q.value=P.get('q')||'';
+let view=(AtlasBoot.get('atlas-home-view')==='table')?'table':'cards';root.dataset.view=view;
+const CMP={pop:(a,b)=>b.pop-a.pop,units:(a,b)=>b.units-a.units,name:(a,b)=>I.collator().compare(name(a),name(b)),country:(a,b)=>I.collator().compare(ctry(a),ctry(b))||I.collator().compare(name(a),name(b))};
+const maxPop=Math.max(...rows.map(r=>r.pop));
+const ARROW='<svg class="go" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+let cardMap=new Map();
+function fillCountry(){const keep=cs.value||P.get('country')||'';const cc=[...new Set(rows.map(r=>r.country))].map(c=>({c,l:ctry(rows.find(r=>r.country===c)),n:rows.filter(r=>r.country===c).length})).sort((a,b)=>I.collator().compare(a.l,b.l));
+  cs.innerHTML=`<option value="">${I.esc(I.t('home.country.all'))}</option>`+cc.map(x=>`<option value="${I.esc(x.c)}">${I.esc(x.l)} (${I.n(x.n)})</option>`).join('');cs.value=keep}
+function build(){cards.innerHTML='';cardMap=new Map();for(const r of rows){const a=document.createElement('a');a.className='card';a.href=r.slug+'/';a.dataset.slug=r.slug;
+  a.innerHTML=`<div><h3></h3><div class="c"></div></div>${ARROW}<div class="big"><span class="p"></span><small class="pl"></small></div><div class="bar" aria-hidden="true"><i style="width:${Math.max(3,100*Math.log10(r.pop/1e5+1)/Math.log10(maxPop/1e5+1)).toFixed(1)}%"></i></div><div class="m"><span class="u"></span><span class="a"></span></div>`;
+  cards.append(a);cardMap.set(r,a)}}
+function label(){
+  document.title=I.t('home.title');document.querySelector('meta[name=description]').content=I.t('home.meta',{cities:rows.length});
+  $('#lede-classic').textContent=I.t('home.hero.lede');
+  const tp=rows.reduce((a,r)=>a+r.pop,0),tu=rows.reduce((a,r)=>a+r.units,0);
+  $('#eyebrow').textContent=I.t('home.eyebrow',{cities:rows.length,units:I.compact(tu,1),pop:I.compact(tp,1)});
+  const ht=I.t('home.hero.title');const m=ht.match(/^(.*?)([^,.،、。]+[.。!]?)$/);$('#hero-title').innerHTML=m&&m[1]?`${I.esc(m[1])}<em>${I.esc(m[2])}</em>`:I.esc(ht);
+  $('#codeline').innerHTML=I.th('common.footer.code',{link:'github.com/Torehan06/neighborhood-atlas'}).replace('github.com/Torehan06/neighborhood-atlas','<a href="https://github.com/Torehan06/neighborhood-atlas">github.com/Torehan06/neighborhood-atlas</a>');
+  for(const r of rows){const nm=name(r),c=ctry(r);r.a.textContent=nm;
+    const tds=r.el.children;tds[1].textContent=c;tds[2].textContent=I.n(r.units);tds[3].textContent=unit(r);tds[4].textContent=I.n(r.pop);
+    const k=cardMap.get(r);if(k){k.querySelector('h3').textContent=nm;k.querySelector('.c').textContent=c;k.querySelector('.p').textContent=I.compact(r.pop,1);k.querySelector('.pl').textContent=I.t('home.card.people',{pop:I.n(r.pop)});k.querySelector('.u').textContent=unit(r);k.querySelector('.a').textContent=I.t('home.card.areas',{n:r.units});k.setAttribute('aria-label',`${nm}, ${c}`)}}
+  $('#surprise').disabled=false;
 }
-q.oninput=cs.onchange=draw;H.forEach(h=>h.querySelector('button').onclick=()=>{k=h.dataset.k;draw()});draw();
-q.onkeydown=e=>{if(e.key==='Enter'){const f=R.find(r=>!r.hidden);if(f)location.href=f.querySelector('a').href}};
+function draw(){
+  const t=I.fold(q.value.trim()),c=cs.value;let n=0;
+  const ok=r=>(!c||r.country===c)&&(!t||I.fold(r.en+' '+name(r)+' '+r.country+' '+ctry(r)).includes(t));
+  rows.sort(CMP[key]);
+  for(const r of rows){const m=ok(r);r.el.hidden=!m;const k=cardMap.get(r);if(k)k.hidden=!m;n+=m;L.appendChild(r.el);if(k)cards.appendChild(k)}
+  H.forEach(h=>h.dataset.k===key?h.setAttribute('aria-sort',key==='pop'||key==='units'?'descending':'ascending'):h.removeAttribute('aria-sort'));
+  srt.value=key;
+  ct.textContent=n===rows.length?I.t('home.count.all',{n}):I.t('home.count.some',{n:I.n(n),total:rows.length});
+  $('#none').hidden=n>0;
+  const u=new URLSearchParams(location.search);['q','country','sort'].forEach(k=>u.delete(k));if(q.value)u.set('q',q.value);if(c)u.set('country',c);if(key!=='pop')u.set('sort',key);
+  history.replaceState(null,'',u.toString()?'?'+u:location.pathname);
+  globeMark(ok);
+}
+/* a star map of the atlas: every city at its real position; hover one and arcs reach the others */
+const W=1000,Ht=360,LAT0=72,LAT1=-48,X=lon=>(lon+180)/360*W,Y=lat=>(LAT0-lat)/(LAT0-LAT1)*Ht;
+function globe(){let g='';
+  for(let lon=-180;lon<=180;lon+=30)g+=`<path class="grat" d="M${X(lon)} 0V${Ht}"/>`;
+  for(let lat=LAT0-12;lat>LAT1;lat-=24)g+=`<path class="grat${lat===0?' eq':''}" d="M0 ${Y(lat)}H${W}"/>`;
+  g+=`<path class="grat eq" d="M0 ${Y(0)}H${W}"/>`;
+  const by=rows.slice().sort((a,b)=>b.pop-a.pop);
+  g+=by.map(r=>`<path class="arc" data-s="${r.slug}" d=""/>`).join('');
+  g+=by.map(r=>{const x=X(r.lon),y=Y(r.lat),rad=3.2+1.9*Math.log10(r.pop/2e5+1);return `<a href="${r.slug}/" data-slug="${r.slug}" tabindex="-1" aria-hidden="true"><circle class="halo" cx="${x}" cy="${y}" r="${rad}" style="animation-delay:${(r.pop%3000)/1000}s"/><circle class="dot" cx="${x}" cy="${y}" r="${rad}"/><circle cx="${x}" cy="${y}" r="${rad+4}" fill="transparent"/></a>`}).join('');
+  $('#globe').innerHTML=`<svg viewBox="0 0 ${W} ${Ht}" aria-hidden="true" focusable="false">${g}</svg><div class="gtip" hidden></div>`;
+  const svg=$('#globe svg'),tip=$('#globe .gtip');
+  const arcs=Object.fromEntries([...svg.querySelectorAll('.arc')].map(a=>[a.dataset.s,a]));
+  const show=(slug)=>{const s=rows.find(r=>r.slug===slug);const x0=X(s.lon),y0=Y(s.lat);
+    for(const r of rows){if(r===s)continue;const x1=X(r.lon),y1=Y(r.lat),mx=(x0+x1)/2,my=Math.min(y0,y1)-Math.hypot(x1-x0,y1-y0)*.28;const a=arcs[r.slug];a.setAttribute('d',`M${x0} ${y0}Q${mx} ${my} ${x1} ${y1}`);a.classList.add('on')}
+    svg.querySelector(`a[data-slug=${slug}]`).classList.add('on');
+    tip.innerHTML=`<b></b><span></span>`;tip.firstChild.textContent=name(s);tip.lastChild.textContent=ctry(s)+' · '+I.t('home.card.areas',{n:s.units});tip.hidden=false;
+    const box=svg.getBoundingClientRect(),p=$('#globe').getBoundingClientRect();tip.style.left=(box.left-p.left+x0/W*box.width)+'px';tip.style.top=(box.top-p.top+y0/Ht*box.height)+'px'};
+  const hide=()=>{svg.querySelectorAll('.arc.on,a.on').forEach(e=>e.classList.remove('on'));tip.hidden=true};
+  svg.addEventListener('pointerover',e=>{const a=e.target.closest('a[data-slug]');hide();if(a)show(a.dataset.slug)});
+  svg.addEventListener('pointerleave',hide);
+}
+function globeMark(ok){const svg=$('#globe svg');if(!svg)return;for(const r of rows){const a=svg.querySelector(`a[data-slug=${r.slug}]`);if(a)a.style.opacity=ok(r)?1:.18}}
+fillCountry();build();label();globe();
+/* view and sort controls */
+const setView=v=>{view=v;root.dataset.view=v;AtlasBoot.put('atlas-home-view',v);document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===v)))};setView(view);
+document.querySelector('.seg').onclick=e=>{const b=e.target.closest('button');if(b)setView(b.dataset.view)};
+q.oninput=cs.onchange=draw;srt.onchange=()=>{key=srt.value;draw()};
+H.forEach(h=>h.querySelector('button').onclick=()=>{key=h.dataset.k;draw()});
+q.onkeydown=e=>{if(e.key==='Enter'){const f=rows.find(r=>!r.el.hidden);if(f)location.href=f.a.href}};
 L.onclick=e=>{if(e.target.closest('a'))return;const r=e.target.closest('tr');if(r&&!getSelection().toString())location.href=r.querySelector('a').href};
+$('#surprise').onclick=()=>{const v=rows.filter(r=>!r.el.hidden);const r=v[Math.floor(Math.random()*v.length)];if(r)location.href=r.slug+'/'};
+draw();
+addEventListener('atlas-lang',()=>{fillCountry();label();globe();draw();I.apply()});
+I.apply();
+})();
 </script>
 </body>
 </html>

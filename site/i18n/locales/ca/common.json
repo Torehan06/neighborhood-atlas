@@ -1,0 +1,23 @@
+{
+ "common.brand": "Atles de barris",
+ "common.language": "Idioma",
+ "common.language.search": "Cerca idiomes",
+ "common.language.none": "Cap idioma coincideix",
+ "common.language.menu": "Tria l'idioma",
+ "common.theme.dark": "Mode fosc",
+ "common.theme.title": "Activa o desactiva el mode fosc",
+ "common.skip": "Salta al contingut",
+ "common.loading": "S'està carregant…",
+ "common.error.load": "No s'ha pogut carregar l'atles: {message}",
+ "common.close": "Tanca",
+ "common.footer.data": "Dades obertes: OpenStreetMap, Overture Maps, Copernicus DEM, Landsat i els instituts d'estadística de cada país.",
+ "common.footer.code": "Codi: {link}.",
+ "common.footer.classic": "Canvia a l'aspecte clàssic",
+ "common.footer.new": "Canvia al nou aspecte",
+ "common.footer.classic.note": "El nou aspecte es pot desactivar en qualsevol moment; no canvia res més.",
+ "common.unit.pp": "{v} pp",
+ "common.unit.m2": "{v} m²",
+ "common.unit.km2": "{v} km²",
+ "common.unit.per_km2": "{v}/km²",
+ "common.unit.fl": "{v} pl."
+}

@@ -1,0 +1,23 @@
+{
+ "common.brand": "Városrész-atlasz",
+ "common.language": "Nyelv",
+ "common.language.search": "Nyelvek keresése",
+ "common.language.none": "Nincs egyező nyelv",
+ "common.language.menu": "Nyelv kiválasztása",
+ "common.theme.dark": "Sötét mód",
+ "common.theme.title": "Sötét mód be- vagy kikapcsolása",
+ "common.skip": "Ugrás a tartalomhoz",
+ "common.loading": "Betöltés…",
+ "common.error.load": "Nem sikerült betölteni az atlaszt: {message}",
+ "common.close": "Bezárás",
+ "common.footer.data": "Nyílt adatok: OpenStreetMap, Overture Maps, Copernicus DEM, Landsat és az egyes országok statisztikai hivatalai.",
+ "common.footer.code": "Kód: {link}.",
+ "common.footer.classic": "Váltás a klasszikus kinézetre",
+ "common.footer.new": "Váltás az új kinézetre",
+ "common.footer.classic.note": "Az új kinézet bármikor kikapcsolható; semmi más nem változik.",
+ "common.unit.pp": "{v} százalékpont",
+ "common.unit.m2": "{v} m²",
+ "common.unit.km2": "{v} km²",
+ "common.unit.per_km2": "{v}/km²",
+ "common.unit.fl": "{v} emelet"
+}

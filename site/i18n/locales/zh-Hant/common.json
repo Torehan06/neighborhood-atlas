@@ -1,0 +1,23 @@
+{
+ "common.brand": "鄰里地圖集",
+ "common.language": "語言",
+ "common.language.search": "搜尋語言",
+ "common.language.none": "找不到符合的語言",
+ "common.language.menu": "選擇語言",
+ "common.theme.dark": "深色模式",
+ "common.theme.title": "開啟或關閉深色模式",
+ "common.skip": "跳至主要內容",
+ "common.loading": "載入中…",
+ "common.error.load": "無法載入地圖集:{message}",
+ "common.close": "關閉",
+ "common.footer.data": "開放資料:OpenStreetMap、Overture Maps、Copernicus DEM、Landsat,以及各國統計機構。",
+ "common.footer.code": "原始碼:{link}。",
+ "common.footer.classic": "切換至經典版面",
+ "common.footer.new": "切換至新版面",
+ "common.footer.classic.note": "隨時都可以關閉新版面,其他設定不會有任何變動。",
+ "common.unit.pp": "{v} 個百分點",
+ "common.unit.m2": "{v} m²",
+ "common.unit.km2": "{v} km²",
+ "common.unit.per_km2": "{v}/km²",
+ "common.unit.fl": "{v} 層樓"
+}

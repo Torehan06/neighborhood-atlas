@@ -1,0 +1,23 @@
+{
+ "common.brand": "اطلس محله‌ها",
+ "common.language": "زبان",
+ "common.language.search": "جست‌وجوی زبان‌ها",
+ "common.language.none": "هیچ زبانی مطابقت ندارد",
+ "common.language.menu": "انتخاب زبان",
+ "common.theme.dark": "حالت تیره",
+ "common.theme.title": "روشن یا خاموش کردن حالت تیره",
+ "common.skip": "پرش به محتوا",
+ "common.loading": "در حال بارگذاری…",
+ "common.error.load": "بارگذاری اطلس ممکن نشد: {message}",
+ "common.close": "بستن",
+ "common.footer.data": "داده‌های باز: OpenStreetMap، Overture Maps، Copernicus DEM، Landsat و مرکز آمار هر کشور.",
+ "common.footer.code": "کد: {link}.",
+ "common.footer.classic": "تغییر به نمای کلاسیک",
+ "common.footer.new": "تغییر به نمای جدید",
+ "common.footer.classic.note": "نمای جدید را هر زمان می‌توانید خاموش کنید؛ هیچ چیز دیگری تغییر نمی‌کند.",
+ "common.unit.pp": "{v} واحد درصد",
+ "common.unit.m2": "{v} متر مربع",
+ "common.unit.km2": "{v} کیلومتر مربع",
+ "common.unit.per_km2": "{v} در کیلومتر مربع",
+ "common.unit.fl": "{v} طبقه"
+}

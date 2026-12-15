@@ -1,0 +1,23 @@
+{
+ "common.brand": "Nachbarschaftsatlas",
+ "common.language": "Sprache",
+ "common.language.search": "Sprachen durchsuchen",
+ "common.language.none": "Keine passende Sprache gefunden",
+ "common.language.menu": "Sprache auswählen",
+ "common.theme.dark": "Dunkelmodus",
+ "common.theme.title": "Dunkelmodus ein- oder ausschalten",
+ "common.skip": "Zum Inhalt springen",
+ "common.loading": "Wird geladen …",
+ "common.error.load": "Der Atlas konnte nicht geladen werden: {message}",
+ "common.close": "Schließen",
+ "common.footer.data": "Offene Daten: OpenStreetMap, Overture Maps, Copernicus DEM, Landsat und die Statistikämter der jeweiligen Länder.",
+ "common.footer.code": "Code: {link}.",
+ "common.footer.classic": "Zur klassischen Ansicht wechseln",
+ "common.footer.new": "Zur neuen Ansicht wechseln",
+ "common.footer.classic.note": "Die neue Ansicht lässt sich jederzeit wieder ausschalten; sonst ändert sich nichts.",
+ "common.unit.pp": "{v} Pp.",
+ "common.unit.m2": "{v} m²",
+ "common.unit.km2": "{v} km²",
+ "common.unit.per_km2": "{v}/km²",
+ "common.unit.fl": "{v} Gesch."
+}

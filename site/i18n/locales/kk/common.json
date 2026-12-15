@@ -1,0 +1,23 @@
+{
+ "common.brand": "Mahalle атласы",
+ "common.language": "Тіл",
+ "common.language.search": "Тілдерді іздеу",
+ "common.language.none": "Сәйкес келетін тіл жоқ",
+ "common.language.menu": "Тілді таңдау",
+ "common.theme.dark": "Қараңғы режим",
+ "common.theme.title": "Қараңғы режимді қосу немесе өшіру",
+ "common.skip": "Мазмұнға өту",
+ "common.loading": "Жүктелуде…",
+ "common.error.load": "Атласты жүктеу мүмкін болмады: {message}",
+ "common.close": "Жабу",
+ "common.footer.data": "Ашық деректер: OpenStreetMap, Overture Maps, Copernicus DEM, Landsat және әр елдің статистика органдары.",
+ "common.footer.code": "Код: {link}.",
+ "common.footer.classic": "Классикалық дизайнға ауысу",
+ "common.footer.new": "Жаңа дизайнға ауысу",
+ "common.footer.classic.note": "Жаңа дизайнды кез келген уақытта өшіруге болады; басқа ештеңе өзгермейді.",
+ "common.unit.pp": "{v} п.т.",
+ "common.unit.m2": "{v} м²",
+ "common.unit.km2": "{v} км²",
+ "common.unit.per_km2": "{v}/км²",
+ "common.unit.fl": "{v} қаб."
+}

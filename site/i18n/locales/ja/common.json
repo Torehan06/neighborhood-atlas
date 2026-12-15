@@ -1,0 +1,23 @@
+{
+ "common.brand": "Neighbourhood atlas",
+ "common.language": "言語",
+ "common.language.search": "言語を検索",
+ "common.language.none": "一致する言語がありません",
+ "common.language.menu": "言語を選択",
+ "common.theme.dark": "ダークモード",
+ "common.theme.title": "ダークモードのオン/オフ",
+ "common.skip": "本文へスキップ",
+ "common.loading": "読み込み中…",
+ "common.error.load": "アトラスを読み込めませんでした: {message}",
+ "common.close": "閉じる",
+ "common.footer.data": "オープンデータ: OpenStreetMap、Overture Maps、Copernicus DEM、Landsat、各国の統計機関。",
+ "common.footer.code": "コード: {link}。",
+ "common.footer.classic": "従来のデザインに切り替える",
+ "common.footer.new": "新しいデザインに切り替える",
+ "common.footer.classic.note": "新しいデザインはいつでもオフにできます。ほかの設定は変わりません。",
+ "common.unit.pp": "{v}ポイント",
+ "common.unit.m2": "{v} m²",
+ "common.unit.km2": "{v} km²",
+ "common.unit.per_km2": "{v}/km²",
+ "common.unit.fl": "{v}階"
+}

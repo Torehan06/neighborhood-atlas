@@ -1,0 +1,23 @@
+{
+ "common.brand": "Atlas kawasan",
+ "common.language": "Bahasa",
+ "common.language.search": "Cari bahasa",
+ "common.language.none": "Tidak ada bahasa yang cocok",
+ "common.language.menu": "Pilih bahasa",
+ "common.theme.dark": "Mode gelap",
+ "common.theme.title": "Aktifkan atau nonaktifkan mode gelap",
+ "common.skip": "Langsung ke konten",
+ "common.loading": "Memuat…",
+ "common.error.load": "Tidak dapat memuat atlas: {message}",
+ "common.close": "Tutup",
+ "common.footer.data": "Data terbuka: OpenStreetMap, Overture Maps, Copernicus DEM, Landsat, dan badan statistik masing-masing negara.",
+ "common.footer.code": "Kode: {link}.",
+ "common.footer.classic": "Beralih ke tampilan klasik",
+ "common.footer.new": "Beralih ke tampilan baru",
+ "common.footer.classic.note": "Tampilan baru dapat dinonaktifkan kapan saja; tidak ada hal lain yang berubah.",
+ "common.unit.pp": "{v} pp",
+ "common.unit.m2": "{v} m²",
+ "common.unit.km2": "{v} km²",
+ "common.unit.per_km2": "{v}/km²",
+ "common.unit.fl": "{v} lantai"
+}

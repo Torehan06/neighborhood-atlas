@@ -1,0 +1,23 @@
+{
+ "common.brand": "Atlas des quartiers",
+ "common.language": "Langue",
+ "common.language.search": "Rechercher une langue",
+ "common.language.none": "Aucune langue ne correspond",
+ "common.language.menu": "Choisir la langue",
+ "common.theme.dark": "Mode sombre",
+ "common.theme.title": "Activer ou désactiver le mode sombre",
+ "common.skip": "Aller au contenu",
+ "common.loading": "Chargement…",
+ "common.error.load": "Impossible de charger l’atlas : {message}",
+ "common.close": "Fermer",
+ "common.footer.data": "Données ouvertes : OpenStreetMap, Overture Maps, Copernicus DEM, Landsat et les instituts statistiques de chaque pays.",
+ "common.footer.code": "Code : {link}.",
+ "common.footer.classic": "Revenir à l’affichage classique",
+ "common.footer.new": "Passer au nouvel affichage",
+ "common.footer.classic.note": "Le nouvel affichage peut être désactivé à tout moment ; rien d’autre ne change.",
+ "common.unit.pp": "{v} pts",
+ "common.unit.m2": "{v} m²",
+ "common.unit.km2": "{v} km²",
+ "common.unit.per_km2": "{v}/km²",
+ "common.unit.fl": "{v} ét."
+}

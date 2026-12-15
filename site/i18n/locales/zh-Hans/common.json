@@ -1,0 +1,23 @@
+{
+ "common.brand": "邻里图集",
+ "common.language": "语言",
+ "common.language.search": "搜索语言",
+ "common.language.none": "没有匹配的语言",
+ "common.language.menu": "选择语言",
+ "common.theme.dark": "深色模式",
+ "common.theme.title": "开启或关闭深色模式",
+ "common.skip": "跳到正文",
+ "common.loading": "正在加载…",
+ "common.error.load": "无法加载图集:{message}",
+ "common.close": "关闭",
+ "common.footer.data": "开放数据:OpenStreetMap、Overture Maps、Copernicus DEM、Landsat 以及各国统计机构。",
+ "common.footer.code": "代码:{link}。",
+ "common.footer.classic": "切换到经典版",
+ "common.footer.new": "切换到新版",
+ "common.footer.classic.note": "新版可随时关闭,其他内容不会改变。",
+ "common.unit.pp": "{v} 个百分点",
+ "common.unit.m2": "{v} m²",
+ "common.unit.km2": "{v} km²",
+ "common.unit.per_km2": "{v}/km²",
+ "common.unit.fl": "{v} 层"
+}

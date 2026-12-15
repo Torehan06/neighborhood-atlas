@@ -1,0 +1,23 @@
+{
+ "common.brand": "Buurtenatlas",
+ "common.language": "Taal",
+ "common.language.search": "Talen zoeken",
+ "common.language.none": "Geen taal gevonden",
+ "common.language.menu": "Kies een taal",
+ "common.theme.dark": "Donkere modus",
+ "common.theme.title": "Donkere modus aan of uit",
+ "common.skip": "Naar de inhoud",
+ "common.loading": "Laden…",
+ "common.error.load": "De atlas kon niet worden geladen: {message}",
+ "common.close": "Sluiten",
+ "common.footer.data": "Open data: OpenStreetMap, Overture Maps, Copernicus DEM, Landsat en de statistiekbureaus van elk land.",
+ "common.footer.code": "Code: {link}.",
+ "common.footer.classic": "Overschakelen naar de klassieke weergave",
+ "common.footer.new": "Overschakelen naar de nieuwe weergave",
+ "common.footer.classic.note": "De nieuwe weergave kan op elk moment worden uitgeschakeld; verder verandert er niets.",
+ "common.unit.pp": "{v} %-punt",
+ "common.unit.m2": "{v} m²",
+ "common.unit.km2": "{v} km²",
+ "common.unit.per_km2": "{v}/km²",
+ "common.unit.fl": "{v} verd."
+}

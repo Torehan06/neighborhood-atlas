@@ -1,0 +1,23 @@
+{
+ "common.brand": "أطلس الأحياء",
+ "common.language": "اللغة",
+ "common.language.search": "ابحث عن لغة",
+ "common.language.none": "لا توجد لغة مطابقة",
+ "common.language.menu": "اختر اللغة",
+ "common.theme.dark": "الوضع الداكن",
+ "common.theme.title": "تفعيل الوضع الداكن أو إيقافه",
+ "common.skip": "الانتقال إلى المحتوى",
+ "common.loading": "جارٍ التحميل…",
+ "common.error.load": "تعذّر تحميل الأطلس: {message}",
+ "common.close": "إغلاق",
+ "common.footer.data": "بيانات مفتوحة: OpenStreetMap وOverture Maps وCopernicus DEM وLandsat ومكاتب الإحصاء الوطنية في كل بلد.",
+ "common.footer.code": "الشيفرة البرمجية: {link}.",
+ "common.footer.classic": "التبديل إلى المظهر الكلاسيكي",
+ "common.footer.new": "التبديل إلى المظهر الجديد",
+ "common.footer.classic.note": "يمكن إيقاف المظهر الجديد في أي وقت، ولا يتغيّر أي شيء آخر.",
+ "common.unit.pp": "{v} نقطة مئوية",
+ "common.unit.m2": "{v} م²",
+ "common.unit.km2": "{v} كم²",
+ "common.unit.per_km2": "{v}/كم²",
+ "common.unit.fl": "{v} طابق"
+}

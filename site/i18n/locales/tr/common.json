@@ -1,0 +1,23 @@
+{
+ "common.brand": "Neighbourhood atlas",
+ "common.language": "Dil",
+ "common.language.search": "Dil ara",
+ "common.language.none": "Eşleşen dil yok",
+ "common.language.menu": "Dil seçin",
+ "common.theme.dark": "Karanlık mod",
+ "common.theme.title": "Karanlık modu aç veya kapat",
+ "common.skip": "İçeriğe geç",
+ "common.loading": "Yükleniyor…",
+ "common.error.load": "Atlas yüklenemedi: {message}",
+ "common.close": "Kapat",
+ "common.footer.data": "Açık veri: OpenStreetMap, Overture Maps, Copernicus DEM, Landsat ve her ülkenin istatistik kurumu.",
+ "common.footer.code": "Kod: {link}.",
+ "common.footer.classic": "Klasik görünüme geç",
+ "common.footer.new": "Yeni görünüme geç",
+ "common.footer.classic.note": "Yeni görünüm istediğiniz zaman kapatılabilir; başka hiçbir şey değişmez.",
+ "common.unit.pp": "{v} yüzde puan",
+ "common.unit.m2": "{v} m²",
+ "common.unit.km2": "{v} km²",
+ "common.unit.per_km2": "{v}/km²",
+ "common.unit.fl": "{v} kat"
+}

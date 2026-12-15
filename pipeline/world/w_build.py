@@ -33,6 +33,9 @@ def rank(vals):
     return [None if v is None else 100 * (bisect_left(xs, v) + bisect_right(xs, v)) / 2 / len(xs) for v in vals]
 
 
+# ISO 3166-1 alpha-2 codes, so the site can name each country in the visitor's language (Intl.DisplayNames)
+COUNTRY_CODE = {"Australia": "AU", "Canada": "CA", "France": "FR", "Germany": "DE", "Italy": "IT", "Japan": "JP", "Kazakhstan": "KZ",
+                "Mexico": "MX", "Netherlands": "NL", "Spain": "ES", "Sweden": "SE", "Türkiye": "TR", "United Kingdom": "GB", "United States": "US"}
 STOREY = 3.3      # metres per floor, only to say roughly how many floors a GHSL height is
 
 
@@ -293,15 +296,16 @@ def main():
         for extra in ("rail.json", "elections.json"):
             if (data_dir(s) / extra).exists(): shutil.copyfile(data_dir(s) / extra, out / extra)
         tp = sum(p["pop"] for p in props)
-        summary.append({"slug": s, "name": c["name"], "country": c["country"], "units": len(props), "pop": tp, "unit": c["unit"]})
+        summary.append({"slug": s, "name": c["name"], "country": c["country"], "cc": COUNTRY_CODE[c["country"]], "units": len(props), "pop": tp, "unit": c["unit"],
+                        "lon": round(c["centre"][0], 3), "lat": round(c["centre"][1], 3)})
         print(f"{s}: {len(props)} units, {tp:,} residents, atlas {(out / 'atlas.json').stat().st_size // 1024} KB")
     summary.sort(key=lambda x: x["name"])
-    summary.append({"slug": "ankara", "name": "Ankara", "country": "Türkiye", "units": 497, "pop": 5157000, "unit": "mahalle", "href": "../ankara/"})
+    summary.append({"slug": "ankara", "name": "Ankara", "country": "Türkiye", "cc": "TR", "units": 497, "pop": 5157000, "unit": "mahalle", "lon": 32.86, "lat": 39.93, "href": "../ankara/"})
     names = {"ankara": "Ankara", **{s: CITIES[s]["name"] for s in cities}}
     (SITE / "cities.json").write_text(json.dumps({"cities": summary, "names": names}, ensure_ascii=False, indent=1), encoding="utf-8")
     (SITE / "cities").mkdir(exist_ok=True)
     esc = lambda t: t.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
-    rows = "".join(f'<tr data-n="{esc(x["name"])}" data-c="{esc(x["country"])}" data-p="{x["pop"]}" data-u="{x["units"]}"><td><a href="{x["slug"]}/">{esc(x["name"])}</a></td><td>{esc(x["country"])}</td><td class="n">{x["units"]:,}</td><td class="u">{esc(x["unit"])}</td><td class="n">{x["pop"]:,}</td></tr>' for x in sorted(summary, key=lambda x: (x["country"], x["name"])))
+    rows = "".join(f'<tr data-slug="{x["slug"]}" data-n="{esc(x["name"])}" data-c="{esc(x["country"])}" data-cc="{x["cc"]}" data-p="{x["pop"]}" data-u="{x["units"]}" data-unit="{esc(x["unit"])}" data-lat="{x["lat"]}" data-lon="{x["lon"]}"><td><a href="{x["slug"]}/">{esc(x["name"])}</a></td><td>{esc(x["country"])}</td><td class="n">{x["units"]:,}</td><td class="u">{esc(x["unit"])}</td><td class="n">{x["pop"]:,}</td></tr>' for x in sorted(summary, key=lambda x: (x["country"], x["name"])))
     # the city list is the home page; /cities/ (the old address) forwards to it
     (SITE / "index.html").write_text((HERE / "index_cities.html").read_text().replace("<!--ROWS-->", rows).replace("<!--N-->", str(len(summary))), encoding="utf-8")
     (SITE / "cities" / "index.html").write_text('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Neighbourhood atlas</title>'
