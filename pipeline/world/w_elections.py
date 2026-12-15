@@ -173,6 +173,121 @@ def usa(c, U):
                        "midterms are missing: no precinct results with boundaries have been published for them, and VEST lacks some state-years.")}
 
 
+AU_EV = {2019: 24310, 2022: 27966, 2025: 31496}
+
+
+def au_party(nm):
+    n = (nm or "").lower()
+    if n in ("informal",): return None
+    if "labor" in n: return "Labor"
+    if "green" in n: return "Greens"
+    if "one nation" in n: return "One Nation"
+    if n.startswith("independent") or n == "": return "Independents"
+    if ("liberal" in n and "democrat" not in n) or "national" in n or n == "country liberals (nt)": return "Coalition"
+    return "Other"
+
+
+def australia(c, U):
+    """AEC House of Representatives results: first preferences and two-party preferred by polling place, spread over
+    SA1s with the AEC's votes-by-SA1 tables (how many of each SA1's voters voted where), then summed into SA2s.
+    Declaration votes (absent, postal, pre-poll declaration, provisional) get the division's ordinary-vote shares."""
+    import csv, io, zipfile, urllib.parse
+    from collections import defaultdict
+    import shapely
+    from shapely.geometry import shape
+    from wcommon import get
+    st = c["au_state"]; raw = ROOT / "data" / "raw" / "world" / "au_votes"; A = "neighborhood-atlas data pipeline"
+    ids = {u["id"] for u in U}; ug = [u["geometry"] for u in U]; uid = [u["id"] for u in U]; tree = shapely.STRtree(ug)
+    x0, y0, x1, y1 = shapely.total_bounds(ug)
+    def sa1(ed):                                     # SA1s inside the city box: 7-digit code -> SA2 2021 unit
+        out, off = {}, 0
+        f7 = "sa1_7digitcode_2016" if ed == 2016 else "sa1_code_2021"
+        while True:
+            q = urllib.parse.urlencode({"where": "1=1", "geometry": f"{x0},{y0},{x1},{y1}", "geometryType": "esriGeometryEnvelope", "inSR": 4326,
+                                        "spatialRel": "esriSpatialRelIntersects", "outFields": f7 + (",sa2_code_2021" if ed == 2021 else ""),
+                                        "returnGeometry": "true" if ed == 2016 else "false", "outSR": 4326, "geometryPrecision": 5,
+                                        "f": "geojson", "resultOffset": off, "resultRecordCount": 2000})
+            J = json.loads(get(f"https://geo.abs.gov.au/arcgis/rest/services/ASGS{ed}/SA1/MapServer/0/query?{q}", raw / f"{c['slug']}_sa1_{ed}_{off}.json").read_text())
+            fs = J["features"]; more = J.get("exceededTransferLimit") or (J.get("properties") or {}).get("exceededTransferLimit")
+            for f in fs:
+                pr = f["properties"]
+                if ed == 2021:
+                    code = pr["sa1_code_2021"]
+                    if pr["sa2_code_2021"] in ids: out[code[0] + code[5:]] = pr["sa2_code_2021"]
+                elif f["geometry"]:
+                    pt = shapely.make_valid(shape(f["geometry"])).representative_point()
+                    hit = tree.query(pt, predicate="within")
+                    if len(hit): out[pr["sa1_7digitcode_2016"]] = uid[hit[0]]
+            off += len(fs)
+            if not fs or not (more or len(fs) == 2000): break
+        return out
+    S = {2016: sa1(2016), 2021: sa1(2021)}
+    def rows(y):
+        if y == 2025:
+            z = zipfile.ZipFile(raw / "sa1_2025_states.zip")
+            return csv.DictReader(io.TextIOWrapper(z.open(f"2025-federal-election-votes-sa1-{st.lower()}.csv"), encoding="utf-8-sig"))
+        return csv.DictReader(open(raw / ("sa1_2022.csv" if y == 2022 else "sa1_2019.csv"), encoding="utf-8-sig"))
+    def table(url, path):
+        t = get(url, path, headers={"User-Agent": A}).read_text(encoding="utf-8-sig").splitlines()
+        return csv.DictReader(t[1:])                 # the first line is a title
+    E, M = [], defaultdict(dict)
+    for y, ev in AU_EV.items():
+        fp = defaultdict(lambda: defaultdict(float)); tpp = {}
+        for r in table(f"https://results.aec.gov.au/{ev}/Website/Downloads/HouseStateFirstPrefsByPollingPlaceDownload-{ev}-{st}.csv", raw / f"fp_{ev}_{st}.csv"):
+            g = au_party(r["PartyNm"]) if r["Surname"] != "Informal" else None
+            if g: fp[(r["DivisionNm"], r["PollingPlaceID"])][g] += float(r["OrdinaryVotes"] or 0)
+        for r in table(f"https://results.aec.gov.au/{ev}/Website/Downloads/HouseTppByPollingPlaceDownload-{ev}.csv", raw / f"tpp_pp_{ev}.csv"):
+            if r["StateAb"] == st:
+                tpp[(r["DivisionNm"], r["PollingPlaceID"])] = (float(r["Australian Labor Party Votes"] or 0), float(r["Liberal/National Coalition Votes"] or 0))
+        def share(d):
+            t = sum(d.values()); return {k: v / t for k, v in d.items()} if t else None
+        dfp, dtp = defaultdict(lambda: defaultdict(float)), defaultdict(lambda: [0.0, 0.0])
+        for (dv, _), d in fp.items():
+            for k, v in d.items(): dfp[dv][k] += v
+        for (dv, _), (a, b) in tpp.items(): dtp[dv][0] += a; dtp[dv][1] += b
+        pfp = {k: share(d) for k, d in fp.items()}; pfd = {k: share(d) for k, d in dfp.items()}
+        ptp = {k: a / (a + b) for k, (a, b) in tpp.items() if a + b}; pdt = {k: a / (a + b) for k, (a, b) in dtp.items() if a + b}
+        code = S[2021] if y == 2025 else S[2016]
+        acc = defaultdict(lambda: defaultdict(float)); tp = defaultdict(lambda: [0.0, 0.0]); hit = tot = 0
+        for r in rows(y):
+            if r.get("state_ab") != st: continue
+            u = code.get(r.get("ccd_id") or r.get("SA1_id"))
+            if u is None: continue
+            v = float(r["votes"]); key = (r["div_nm"], r["pp_id"]); tot += v
+            sh = pfp.get(key); t2 = ptp.get(key)
+            if sh is None: sh = pfd.get(r["div_nm"]); t2 = pdt.get(r["div_nm"])
+            else: hit += v
+            if sh:
+                for k, x in sh.items(): acc[u][k] += v * x
+            if t2 is not None: tp[u][0] += v * t2; tp[u][1] += v
+        print(f"  {y}: {tot:,.0f} votes in the city's SA1s, {100 * hit / max(tot, 1):.0f}% cast at polling places with results")
+        eid = f"{y}fp"; E.append({"id": eid, "label": f"{y} House, first preferences", "kind": "fp", "date": y + {2019: 0.38, 2022: 0.39, 2025: 0.34}[y]})
+        for u, d in acc.items():
+            t = sum(d.values())
+            if t >= 50:
+                M[u][eid] = [None, None, {k: round(100 * x / t, 1) for k, x in d.items()}]   # vote counts here are apportioned, not a roll
+                if tp[u][1]: M[u][eid].append(round(100 * tp[u][0] / tp[u][1], 1))
+    tpp_of = lambda m, e: m[e][3] if e in m and len(m[e]) > 3 else None
+    D = {u: {"tpp25": tpp_of(m, "2025fp"),
+             "swing": round(tpp_of(m, "2025fp") - tpp_of(m, "2022fp"), 1) if tpp_of(m, "2025fp") is not None and tpp_of(m, "2022fp") is not None else None}
+         for u, m in M.items()}
+    for m in M.values():
+        for e in m: m[e] = m[e][:3]
+    ids_ = [e["id"] for e in E]
+    return {"elections": E, "colors": {"Labor": "#d6232e", "Coalition": "#1c4f9c", "Greens": "#10a34a", "Independents": "#14b8a6",
+                                       "One Nation": "#f28c28", "Other": "#999999"},
+            "series": [{"n": k, "c": col, "ids": ids_, "parties": [k]} for k, col in
+                       (("Labor", "#d6232e"), ("Coalition", "#1c4f9c"), ("Greens", "#10a34a"), ("Independents", "#14b8a6"))],
+            "series_note": "first-preference share",
+            "derived": [{"id": "tpp25", "label": "Labor two-party-preferred vote, 2025", "fmt": "pct"},
+                        {"id": "swing", "label": "Two-party swing to Labor, 2022→25", "fmt": "pp", "div": 10}],
+            "m": dict(M), "d": D,
+            "source": "Australian Electoral Commission (CC BY 4.0): House of Representatives first preferences and two-party-preferred results by "
+                      "polling place, spread over SA1s with the AEC's votes-by-SA1 tables and summed into SA2s. About a fifth of votes are "
+                      "declaration votes (absent, postal, provisional, some pre-poll) that are not counted by polling place; they get their "
+                      "division's ordinary-vote shares. No turnout: enrolment is not published by SA1."}
+
+
 def main(slug):
     c = city(slug); U = load_units(slug)
     out = globals()[c["elections"]](c, U)

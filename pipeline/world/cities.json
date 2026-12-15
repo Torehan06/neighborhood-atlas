@@ -505,7 +505,9 @@
   "adapter": "abs_au",
   "notes": [
    "Only SA2 areas that fall wholly inside the OpenStreetMap extract are included, which covers the inner and middle suburbs but not the outer ring."
-  ]
+  ],
+  "elections": "australia",
+  "au_state": "NSW"
  },
  "melbourne": {
   "name": "Melbourne",
@@ -523,7 +525,9 @@
   "adapter": "abs_au",
   "notes": [
    "Only SA2 areas that fall wholly inside the OpenStreetMap extract are included, which covers the inner and middle suburbs but not the outer ring. Summer is December to February."
-  ]
+  ],
+  "elections": "australia",
+  "au_state": "VIC"
  },
  "mexicocity": {
   "name": "Mexico City",
