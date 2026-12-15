@@ -435,6 +435,7 @@
   "group": "Distrito",
   "source": "INE Atlas de distribución de renta de los hogares; INE census section boundaries; OpenStreetMap barrio names",
   "adapter": "ine_es",
+  "elections": "spain",
   "es": {
    "mun": "28079",
    "tables": [
@@ -461,6 +462,7 @@
   "group": "Districte",
   "source": "INE Atlas de distribución de renta de los hogares; INE census section boundaries; OpenStreetMap barri names",
   "adapter": "ine_es",
+  "elections": "spain",
   "es": {
    "mun": "08019",
    "tables": [
