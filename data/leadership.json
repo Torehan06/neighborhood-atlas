@@ -7,6 +7,82 @@
     "url": "https://www.london.gov.uk/mayor",
     "wiki": "en:Sadiq Khan",
     "role": "Mayor"
+   },
+   {
+    "role": "London Assembly · Londonwide",
+    "party": "City Hall Conservatives",
+    "name": "Shaun Bailey",
+    "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/shaun-bailey",
+    "wiki": "en:Shaun Bailey, Baron Bailey of Paddington"
+   },
+   {
+    "role": "London Assembly · Londonwide",
+    "party": "Labour Group",
+    "name": "Elly Baker",
+    "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/elly-baker",
+    "wiki": "en:Elly Baker"
+   },
+   {
+    "role": "London Assembly · Londonwide",
+    "party": "City Hall Conservatives",
+    "name": "Emma Best",
+    "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/emma-best",
+    "wiki": "en:Emma Best (politician)"
+   },
+   {
+    "role": "London Assembly · Londonwide",
+    "party": "Independent",
+    "name": "Andrew Boff",
+    "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/andrew-boff",
+    "wiki": "en:Andrew Boff"
+   },
+   {
+    "role": "London Assembly · Londonwide",
+    "party": "Liberal Democrat",
+    "name": "Hina Bokhari",
+    "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/hina-bokhari-obe",
+    "wiki": "en:Hina Bokhari"
+   },
+   {
+    "role": "London Assembly · Londonwide",
+    "party": "City Hall Conservatives",
+    "name": "Alessandro Georgiou",
+    "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/alessandro-georgiou",
+    "wiki": "en:Alessandro Georgiou"
+   },
+   {
+    "role": "London Assembly · Londonwide",
+    "party": "City Hall Conservatives",
+    "name": "Susan Hall",
+    "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/susan-hall",
+    "wiki": "en:Susan Hall"
+   },
+   {
+    "role": "London Assembly · Londonwide",
+    "party": "City Hall Greens",
+    "name": "Benali Hamdache",
+    "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/benali-hamdache",
+    "wiki": "en:Benali Hamdache"
+   },
+   {
+    "role": "London Assembly · Londonwide",
+    "party": "City Hall Greens",
+    "name": "Zack Polanski",
+    "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/zack-polanski",
+    "wiki": "en:Zack Polanski"
+   },
+   {
+    "role": "London Assembly · Londonwide",
+    "party": "City Hall Greens",
+    "name": "Caroline Russell",
+    "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/caroline-russell",
+    "wiki": "en:Caroline Russell"
+   },
+   {
+    "role": "London Assembly · Londonwide",
+    "party": "Reform UK",
+    "name": "Alex Wilson",
+    "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/alex-wilson"
    }
   ],
   "seats": true,
@@ -19,7 +95,306 @@
     "UK Parliament",
     "https://members.parliament.uk/"
    ]
-  ]
+  ],
+  "groups": {
+   "Lambeth": [
+    {
+     "role": "London Assembly · Lambeth and Southwark",
+     "party": "Labour Group",
+     "name": "Marina Ahmad",
+     "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/marina-ahmad",
+     "wiki": "en:Marina Ahmad"
+    }
+   ],
+   "Southwark": [
+    {
+     "role": "London Assembly · Lambeth and Southwark",
+     "party": "Labour Group",
+     "name": "Marina Ahmad",
+     "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/marina-ahmad",
+     "wiki": "en:Marina Ahmad"
+    }
+   ],
+   "Barnet": [
+    {
+     "role": "London Assembly · Barnet and Camden",
+     "party": "Labour Group",
+     "name": "Anne Clarke",
+     "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/anne-clarke",
+     "wiki": "en:Anne Clarke (politician)"
+    }
+   ],
+   "Camden": [
+    {
+     "role": "London Assembly · Barnet and Camden",
+     "party": "Labour Group",
+     "name": "Anne Clarke",
+     "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/anne-clarke",
+     "wiki": "en:Anne Clarke (politician)"
+    }
+   ],
+   "Merton": [
+    {
+     "role": "London Assembly · Merton and Wandsworth",
+     "party": "Labour Group",
+     "name": "Leonie Cooper",
+     "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/leonie-cooper",
+     "wiki": "en:Leonie Cooper"
+    }
+   ],
+   "Wandsworth": [
+    {
+     "role": "London Assembly · Merton and Wandsworth",
+     "party": "Labour Group",
+     "name": "Leonie Cooper",
+     "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/leonie-cooper",
+     "wiki": "en:Leonie Cooper"
+    }
+   ],
+   "City of London": [
+    {
+     "role": "London Assembly · Barking & Dagenham, City of London, Newham, Tower Hamlets",
+     "party": "Labour Group",
+     "name": "Unmesh Desai",
+     "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/unmesh-desai",
+     "wiki": "en:Unmesh Desai"
+    }
+   ],
+   "Tower Hamlets": [
+    {
+     "role": "London Assembly · Barking & Dagenham, City of London, Newham, Tower Hamlets",
+     "party": "Labour Group",
+     "name": "Unmesh Desai",
+     "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/unmesh-desai",
+     "wiki": "en:Unmesh Desai"
+    }
+   ],
+   "Newham": [
+    {
+     "role": "London Assembly · Barking & Dagenham, City of London, Newham, Tower Hamlets",
+     "party": "Labour Group",
+     "name": "Unmesh Desai",
+     "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/unmesh-desai",
+     "wiki": "en:Unmesh Desai"
+    }
+   ],
+   "Barking and Dagenham": [
+    {
+     "role": "London Assembly · Barking & Dagenham, City of London, Newham, Tower Hamlets",
+     "party": "Labour Group",
+     "name": "Unmesh Desai",
+     "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/unmesh-desai",
+     "wiki": "en:Unmesh Desai"
+    }
+   ],
+   "Greenwich": [
+    {
+     "role": "London Assembly · Greenwich and Lewisham",
+     "party": "Labour Group",
+     "name": "Len Duvall",
+     "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/lord-duvall-woolwich-obe-am",
+     "wiki": "en:Len Duvall, Baron Duvall"
+    }
+   ],
+   "Lewisham": [
+    {
+     "role": "London Assembly · Greenwich and Lewisham",
+     "party": "Labour Group",
+     "name": "Len Duvall",
+     "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/lord-duvall-woolwich-obe-am",
+     "wiki": "en:Len Duvall, Baron Duvall"
+    }
+   ],
+   "Croydon": [
+    {
+     "role": "London Assembly · Croydon and Sutton",
+     "party": "City Hall Conservatives",
+     "name": "Neil Garratt",
+     "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/neil-garratt",
+     "wiki": "en:Neil Garratt"
+    }
+   ],
+   "Sutton": [
+    {
+     "role": "London Assembly · Croydon and Sutton",
+     "party": "City Hall Conservatives",
+     "name": "Neil Garratt",
+     "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/neil-garratt",
+     "wiki": "en:Neil Garratt"
+    }
+   ],
+   "Harrow": [
+    {
+     "role": "London Assembly · Brent and Harrow",
+     "party": "Labour Group",
+     "name": "Krupesh Hirani",
+     "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/krupesh-hirani",
+     "wiki": "en:Krupesh Hirani"
+    }
+   ],
+   "Brent": [
+    {
+     "role": "London Assembly · Brent and Harrow",
+     "party": "Labour Group",
+     "name": "Krupesh Hirani",
+     "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/krupesh-hirani",
+     "wiki": "en:Krupesh Hirani"
+    }
+   ],
+   "Hillingdon": [
+    {
+     "role": "London Assembly · Ealing and Hillingdon",
+     "party": "Labour Group",
+     "name": "Bassam Mahfouz",
+     "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/bassam-mahfouz",
+     "wiki": "en:Bassam Mahfouz"
+    }
+   ],
+   "Ealing": [
+    {
+     "role": "London Assembly · Ealing and Hillingdon",
+     "party": "Labour Group",
+     "name": "Bassam Mahfouz",
+     "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/bassam-mahfouz",
+     "wiki": "en:Bassam Mahfouz"
+    }
+   ],
+   "Enfield": [
+    {
+     "role": "London Assembly · Enfield and Haringey",
+     "party": "Labour Group",
+     "name": "Joanne McCartney",
+     "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/joanne-mccartney",
+     "wiki": "en:Joanne McCartney"
+    }
+   ],
+   "Haringey": [
+    {
+     "role": "London Assembly · Enfield and Haringey",
+     "party": "Labour Group",
+     "name": "Joanne McCartney",
+     "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/joanne-mccartney",
+     "wiki": "en:Joanne McCartney"
+    }
+   ],
+   "Waltham Forest": [
+    {
+     "role": "London Assembly · Hackney, Islington and Waltham Forest",
+     "party": "Labour Group",
+     "name": "Sem Moema",
+     "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/sem-moema",
+     "wiki": "en:Sem Moema"
+    }
+   ],
+   "Hackney": [
+    {
+     "role": "London Assembly · Hackney, Islington and Waltham Forest",
+     "party": "Labour Group",
+     "name": "Sem Moema",
+     "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/sem-moema",
+     "wiki": "en:Sem Moema"
+    }
+   ],
+   "Islington": [
+    {
+     "role": "London Assembly · Hackney, Islington and Waltham Forest",
+     "party": "Labour Group",
+     "name": "Sem Moema",
+     "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/sem-moema",
+     "wiki": "en:Sem Moema"
+    }
+   ],
+   "Havering": [
+    {
+     "role": "London Assembly · Havering and Redbridge",
+     "party": "Reform UK",
+     "name": "Keith Prince",
+     "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/keith-prince",
+     "wiki": "en:Keith Prince"
+    }
+   ],
+   "Redbridge": [
+    {
+     "role": "London Assembly · Havering and Redbridge",
+     "party": "Reform UK",
+     "name": "Keith Prince",
+     "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/keith-prince",
+     "wiki": "en:Keith Prince"
+    }
+   ],
+   "Kingston upon Thames": [
+    {
+     "role": "London Assembly · Hounslow, Kingston upon Thames and Richmond upon Thames",
+     "party": "Liberal Democrat",
+     "name": "Gareth Roberts",
+     "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/gareth-roberts",
+     "wiki": "en:Gareth Roberts (politician)"
+    }
+   ],
+   "Hounslow": [
+    {
+     "role": "London Assembly · Hounslow, Kingston upon Thames and Richmond upon Thames",
+     "party": "Liberal Democrat",
+     "name": "Gareth Roberts",
+     "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/gareth-roberts",
+     "wiki": "en:Gareth Roberts (politician)"
+    }
+   ],
+   "Richmond upon Thames": [
+    {
+     "role": "London Assembly · Hounslow, Kingston upon Thames and Richmond upon Thames",
+     "party": "Liberal Democrat",
+     "name": "Gareth Roberts",
+     "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/gareth-roberts",
+     "wiki": "en:Gareth Roberts (politician)"
+    }
+   ],
+   "Hammersmith and Fulham": [
+    {
+     "role": "London Assembly · Hammersmith & Fulham, Kensington and Chelsea, City of Westminster",
+     "party": "Labour Group",
+     "name": "James Small-Edwards",
+     "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/james-small-edwards",
+     "wiki": "en:James Small-Edwards"
+    }
+   ],
+   "Kensington and Chelsea": [
+    {
+     "role": "London Assembly · Hammersmith & Fulham, Kensington and Chelsea, City of Westminster",
+     "party": "Labour Group",
+     "name": "James Small-Edwards",
+     "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/james-small-edwards",
+     "wiki": "en:James Small-Edwards"
+    }
+   ],
+   "Westminster": [
+    {
+     "role": "London Assembly · Hammersmith & Fulham, Kensington and Chelsea, City of Westminster",
+     "party": "Labour Group",
+     "name": "James Small-Edwards",
+     "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/james-small-edwards",
+     "wiki": "en:James Small-Edwards"
+    }
+   ],
+   "Bexley": [
+    {
+     "role": "London Assembly · Bexley and Bromley",
+     "party": "City Hall Conservatives",
+     "name": "Thomas Turrell",
+     "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/thomas-turrell",
+     "wiki": "en:Thomas Turrell"
+    }
+   ],
+   "Bromley": [
+    {
+     "role": "London Assembly · Bexley and Bromley",
+     "party": "City Hall Conservatives",
+     "name": "Thomas Turrell",
+     "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/thomas-turrell",
+     "wiki": "en:Thomas Turrell"
+    }
+   ]
+  }
  },
  "newyork": {
   "city": [
@@ -1176,6 +1551,1398 @@
     "party": "VVD",
     "url": "https://www.noord-holland.nl/Bestuur/Commissaris_van_de_Koning",
     "wiki": "en:Arthur van Dijk"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Ismail el Abassi",
+    "party": "DENK",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/abassi-i-el-denk",
+    "wiki": "nl:Ismail el Abassi"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Fatihya Abdi",
+    "party": "PRO",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/abdi-f-pro",
+    "wiki": "nl:Fatihya Abdi"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Elles van Ark",
+    "party": "CDA",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/ark-afj-van-cda",
+    "wiki": "nl:Elles van Ark"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Etkin Armut",
+    "party": "CDA",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/armut-e-cda",
+    "wiki": "nl:Etkin Armut"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Robert van Asten",
+    "party": "D66",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/asten-rj-van-d66",
+    "wiki": "nl:Robert van Asten"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Stephan van Baarle",
+    "party": "DENK",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/baarle-srt-van-denk",
+    "wiki": "nl:Stephan van Baarle"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Mpanzu Bamenga",
+    "party": "D66",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/bamenga-p-d66",
+    "wiki": "nl:Mpanzu Bamenga"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Sandra Beckerman",
+    "party": "SP",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/beckerman-sm-sp",
+    "wiki": "nl:Sandra Beckerman"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Martin de Beer",
+    "party": "VVD",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/beer-mee-de-vvd-0",
+    "wiki": "nl:Martin de Beer"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Fatimazhra Belhirch",
+    "party": "D66",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/belhirch-f-d66",
+    "wiki": "nl:Fatimazhra Belhirch"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Daniël van den Berg",
+    "party": "JA21",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/berg-dj-van-den-ja21",
+    "wiki": "nl:Daniël van den Berg"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Anouschka Biekman",
+    "party": "D66",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/biekman-d66",
+    "wiki": "nl:Anouschka Biekman"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Mirjam Bikker",
+    "party": "ChristenUnie",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/bikker-mh-christenunie",
+    "wiki": "nl:Mirjam Bikker"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Bart Bikkers",
+    "party": "VVD",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/bikkers-bt-vvd-0",
+    "wiki": "nl:Bart Bikkers"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Luciënne Boelsma-Hoekstra",
+    "party": "CDA",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/boelsma-hoekstra-l-cda",
+    "wiki": "nl:Luciënne Boelsma-Hoekstra"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Wimar Bolhuis",
+    "party": "PRO",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/bolhuis-wd-pro",
+    "wiki": "nl:Wimar Bolhuis"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Henri Bontenbal",
+    "party": "CDA",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/bontenbal-h-cda",
+    "wiki": "nl:Henri Bontenbal"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Diederik Boomsma",
+    "party": "JA21",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/boomsma-dt-ja21",
+    "wiki": "nl:Diederik Boomsma"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Maikel Boon",
+    "party": "PVV",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/boon-mch-pvv",
+    "wiki": "nl:Maikel Boon"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Martin Bosma",
+    "party": "PVV",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/bosma-m-pvv",
+    "wiki": "nl:Martin Bosma"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Sarah El Boujdaini",
+    "party": "D66",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/boujdaini-s-el-d66",
+    "wiki": "nl:Sarah El Boujdaini"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Ruben Brekelmans",
+    "party": "VVD",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/brekelmans-rp-vvd",
+    "wiki": "nl:Ruben Brekelmans"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Corrie van Brenk",
+    "party": "50PLUS",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/brenk-cm-van-50plus",
+    "wiki": "nl:Corrie van Brenk"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Tijs van den Brink",
+    "party": "CDA",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/brink-ta-van-den-cda",
+    "wiki": "nl:Tijs van den Brink"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Laura Bromet",
+    "party": "PRO",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/bromet-l-pro",
+    "wiki": "nl:Laura Bromet"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Judith Bühler",
+    "party": "CDA",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/buhler-jglm-cda",
+    "wiki": "nl:Judith Bühler"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Julian Bushoff",
+    "party": "PRO",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/bushoff-tj-pro",
+    "wiki": "nl:Julian Bushoff"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Thom van Campen",
+    "party": "VVD",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/campen-aah-van-vvd",
+    "wiki": "nl:Thom van Campen"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Don Ceder",
+    "party": "ChristenUnie",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/ceder-dgm-christenunie",
+    "wiki": "nl:Don Ceder"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Simon Ceulemans",
+    "party": "JA21",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/ceulemans-s-ja21",
+    "wiki": "nl:Simon Ceulemans"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "René Claassen",
+    "party": "Groep Markuszower",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/claassen-rab-groep-markuszower",
+    "wiki": "nl:René Claassen"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Ranjith Clemminck",
+    "party": "JA21",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/clemminck-drf-ja21",
+    "wiki": "nl:Ranjith Clemminck"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Ingrid Coenradie",
+    "party": "JA21",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/coenradie-i-ja21",
+    "wiki": "nl:Ingrid Coenradie"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Laurens Dassen",
+    "party": "Volt",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/dassen-lajm-volt",
+    "wiki": "nl:Laurens Dassen"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Ralf Dekker",
+    "party": "FVD",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/dekker-rj-fvd",
+    "wiki": "nl:Ralf Dekker"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Tony van Dijck",
+    "party": "PVV",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/dijck-apc-van-pvv"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Jimmy Dijk",
+    "party": "SP",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/dijk-jp-sp",
+    "wiki": "nl:Jimmy Dijk"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Diederik van Dijk",
+    "party": "SGP",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/dijk-djh-van-sgp",
+    "wiki": "nl:Diederik van Dijk"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Heera Dijk",
+    "party": "D66",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/dijk-hlo-d66",
+    "wiki": "nl:Heera Dijk"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Inge van Dijk",
+    "party": "CDA",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/dijk-i-van-cda",
+    "wiki": "nl:Inge van Dijk"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Emiel van Dijk",
+    "party": "PVV",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/dijk-e-van-pvv"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Sarah Dobbe",
+    "party": "SP",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/dobbe-sem-sp",
+    "wiki": "nl:Sarah Dobbe"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Peter van Duijvenvoorde",
+    "party": "FVD",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/duijvenvoorde-p-van-fvd",
+    "wiki": "nl:Peter van Duijvenvoorde"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Joost Eerdmans",
+    "party": "JA21",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/eerdmans-bj-ja21",
+    "wiki": "nl:Joost Eerdmans"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Wendy van Eijk",
+    "party": "VVD",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/eijk-wpj-van-vvd"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Ulysse Ellian",
+    "party": "VVD",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/ellian-u-vvd"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Doğukan Ergin",
+    "party": "DENK",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/ergin-da-denk"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Marjolein Faber",
+    "party": "PVV",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/faber-mhm-pvv"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "André Flach",
+    "party": "SGP",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/flach-aj-sgp"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Maarten Goudzwaard",
+    "party": "JA21",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/goudzwaard-m-ja21"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Dion Graus",
+    "party": "PVV",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/graus-djg-pvv"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Pieter Grinwis",
+    "party": "ChristenUnie",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/grinwis-pa-christenunie"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Dieke van Groningen",
+    "party": "VVD",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/groningen-da-van-vvd"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Peter de Groot",
+    "party": "VVD",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/groot-pc-de-vvd"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Sarath Hamstra",
+    "party": "CDA",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/hamstra-s-cda"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Hidde Heutink",
+    "party": "Groep Markuszower",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/heutink-hd-groep-markuszower"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Renate den Hollander",
+    "party": "VVD",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/hollander-r-den-vvd"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Michiel Hoogeveen",
+    "party": "JA21",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/hoogeveen-mp-ja21"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Habtamu de Hoop",
+    "party": "PRO",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/hoop-he-de-pro"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Pepijn van Houwelingen",
+    "party": "FVD",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/houwelingen-p-van-fvd"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Tamara ten Hove",
+    "party": "Groep Markuszower",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/hove-t-ten-groep-markuszower"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Dion Huidekooper",
+    "party": "D66",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/huidekooper-dj-d66"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Renilde Huizenga",
+    "party": "D66",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/huizenga-ra-d66"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Michelle Jagtenberg",
+    "party": "D66",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/jagtenberg-mh-d66"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Chris Jansen",
+    "party": "PVV",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/jansen-ca-pvv"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Henk Jumelet",
+    "party": "CDA",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/jumelet-hg-cda"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Barbara Kathmann",
+    "party": "PRO",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/kathmann-bc-pro"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Mona Keijzer",
+    "party": "Lid Keijzer",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/keijzer-mcg-lid-keijzer"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Arend Kisteman",
+    "party": "VVD",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/kisteman-vvd"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Jesse Klaver",
+    "party": "PRO",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/klaver-jf-pro"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Felix Klos",
+    "party": "D66",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/klos-fco-d66"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Jan Arie Koorevaar",
+    "party": "CDA",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/koorevaar-jc-cda"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Alexander Kops",
+    "party": "PVV",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/kops-pvv"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Daan de Kort",
+    "party": "VVD",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/kort-ahj-de-vvd"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Ulaş Köse",
+    "party": "D66",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/kose-ui-d66"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Ines Kostić",
+    "party": "PvdD",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/kostic-i-pvdd"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Suzanne Kröger",
+    "party": "PRO",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/kroger-sc-pro"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Harmen Krul",
+    "party": "CDA",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/krul-hm-cda"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Annelotte Lammers",
+    "party": "Groep Markuszower",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/lammers-groep-markuszower"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Maes van Lanschot",
+    "party": "CDA",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/lanschot-mrh-van-cda"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Tom van der Lee",
+    "party": "PRO",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/lee-tmt-van-der-pro"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Robin van Leijen",
+    "party": "D66",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/leijen-rm-van-d66"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Joris Lohman",
+    "party": "CDA",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/lohman-jb-cda"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Erik van der Maas",
+    "party": "VVD",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/maas-ej-van-der-vvd"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Vicky Maeijer",
+    "party": "PVV",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/maeijer-v-pvv"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Nicole Maes",
+    "party": "VVD",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/maes-ncj-vvd"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Gidi Markuszower",
+    "party": "Groep Markuszower",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/markuszower-g-groep-markuszower"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Claire Martens-America",
+    "party": "VVD",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/martens-america-c-vvd"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Debbie Mathijsen",
+    "party": "PvdD",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/mathijsen-dd-pvdd"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Mahjoub Mathlouti",
+    "party": "D66",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/mathlouti-m-d66"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Rachel van Meetelen",
+    "party": "PVV",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/meetelen-rf-van-pvv"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Gideon van Meijeren",
+    "party": "FVD",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/meijeren-gfc-van-fvd"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Wim Meulenkamp",
+    "party": "VVD",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/meulenkamp-wjh-vvd-0"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Ingrid Michon-Derkzen",
+    "party": "VVD",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/michon-derkzen-ijm-vvd"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Mohammed Mohandis",
+    "party": "PRO",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/mohandis-m-pro"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Nicole Moinat",
+    "party": "Groep Markuszower",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/moinat-n-groep-markuszower"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Jeremy Mooiman",
+    "party": "PVV",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/mooiman-j-pvv"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Marjolein Moorman",
+    "party": "PRO",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/moorman-m-pro"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Edgar Mulder",
+    "party": "PVV",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/mulder-e-pvv"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Alisha Müller",
+    "party": "VVD",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/muller-vvd"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Songül Mutluer",
+    "party": "PRO",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/mutluer-s-pro"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Annabel Nanninga",
+    "party": "JA21",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/nanninga-ja21"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Stephan Neijenhuis",
+    "party": "D66",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/neijenhuis-sj-d66"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Jurgen Nobel",
+    "party": "VVD",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/nobel-jnj-vvd"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Sjoukje van Oosterhout",
+    "party": "PRO",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/oosterhout-van-pro"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Henk-Jan Oosterhuis",
+    "party": "D66",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/oosterhuis-h-d66"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Ouafa Oualhadj",
+    "party": "D66",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/oualhadj-d66"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Esther Ouwehand",
+    "party": "PvdD",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/ouwehand-e-pvdd"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Jan Paternotte",
+    "party": "D66",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/paternotte-jm-d66"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Mariëtte Patijn",
+    "party": "PRO",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/patijn-mh-pro"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Wieke Paulusma",
+    "party": "D66",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/paulusma-w-d66"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Kati Piri",
+    "party": "PRO",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/piri-kp-pro"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Caroline van der Plas",
+    "party": "BBB",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/plas-cam-van-der-bbb"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Anne-Marijke Podt",
+    "party": "D66",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/podt-d66"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "André Poortman",
+    "party": "CDA",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/poortman-cda"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Erwin Prickaertz",
+    "party": "PVV",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/prickaertz-ec-pvv"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Annette Raijer",
+    "party": "PVV",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/raijer-aj-pvv"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Queeny Rajkowski",
+    "party": "VVD",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/rajkowski-qm-vvd-0"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Ilana Rooderkerk",
+    "party": "D66",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/rooderkerk-i-d66-0"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Raymond de Roon",
+    "party": "PVV",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/roon-r-de-pvv"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Tom Russcher",
+    "party": "FVD",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/russcher-tk-fvd"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Milan Schenk",
+    "party": "FVD",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/schenk-m-fvd"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Shanna Schilder",
+    "party": "Groep Markuszower",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/schilder-jmm-groep-markuszower"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Jan Schoonis",
+    "party": "D66",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/schoonis-j-d66"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Björn Schutz",
+    "party": "VVD",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/schutz-ba-vvd"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Joost Sneller",
+    "party": "D66",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/sneller-jc-d66"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Hanneke Steen",
+    "party": "CDA",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/steen-hs-cda"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Chris Stoffer",
+    "party": "SGP",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/stoffer-c-sgp"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Sebastiaan Stöteler",
+    "party": "PVV",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/stoteler-tsm-pvv"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Jeltje Straatman",
+    "party": "CDA",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/straatman-jcg-cda"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Jan Struijs",
+    "party": "50PLUS",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/struijs-ja-50plus"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Luc Stultiens",
+    "party": "PRO",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/stultiens-lcj-pro"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Marijke Synhaeve",
+    "party": "D66",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/synhaeve-m-d66"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Eveline Tijmstra",
+    "party": "CDA",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/tijmstra-es-cda"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Mikal Tseggai",
+    "party": "PRO",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/tseggai-m-pro"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Marieke Vellinga-Beemsterboer",
+    "party": "D66",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/vellinga-beemsterboer-mca-d66"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Ruud Verkuijlen",
+    "party": "VVD",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/verkuijlen-r-vvd-1"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Henk Vermeer",
+    "party": "BBB",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/vermeer-h-bbb"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Marc Vervuurt",
+    "party": "D66",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/vervuurt-m-d66"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Lisa Vliegenthart",
+    "party": "PRO",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/vliegenthart-l-pro"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Elmar Vlottes",
+    "party": "PVV",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/vlottes-e-pvv-0"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Marina Vondeling",
+    "party": "PVV",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/vondeling-m-pvv"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Lidewij de Vos",
+    "party": "FVD",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/vos-lg-de-fvd-0"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Hilde Wendel",
+    "party": "VVD",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/wendel-h-vvd"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Hanneke van der Werf",
+    "party": "D66",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/werf-jj-van-der-d66-0"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Lisa Westerveld",
+    "party": "PRO",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/westerveld-em-pro"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Femke Wiersma",
+    "party": "BBB",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/wiersma-fm-bbb"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Geert Wilders",
+    "party": "PVV",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/wilders-g-pvv"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Ani Zalinyan",
+    "party": "PRO",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/zalinyan-pro"
+   },
+   {
+    "role": "Tweede Kamer · national",
+    "name": "Jantine Zwinkels",
+    "party": "CDA",
+    "url": "https://www.tweedekamer.nl/kamerleden_en_commissies/alle_kamerleden/zwinkels-jm-cda"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "R. van Aelst-den Uijl MA",
+    "party": "SP",
+    "url": "https://www.eerstekamer.nl/persoon/r_van_aelst_den_uijl_ma_sp"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "prof. dr. E.B. van Apeldoorn",
+    "party": "SP",
+    "url": "https://www.eerstekamer.nl/persoon/prof_dr_e_b_van_apeldoorn_sp"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "dr. mr. J. Bakker-Klein",
+    "party": "CDA",
+    "url": "https://www.eerstekamer.nl/persoon/dr_mr_j_bakker_klein_cda"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "W.T. van Ballekom",
+    "party": "VVD",
+    "url": "https://www.eerstekamer.nl/persoon/w_t_van_ballekom_vvd"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "dr. R. Baumgarten",
+    "party": "JA21",
+    "url": "https://www.eerstekamer.nl/persoon/dr_r_baumgarten_ja21"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "Bgen (b.d.) drs. A.J.A. Beukering",
+    "party": "Fractie-Beukering",
+    "url": "https://www.eerstekamer.nl/persoon/bgen_b_d_drs_a_j_a_beukering"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "mr. I.A. Bezaan",
+    "party": "PVV",
+    "url": "https://www.eerstekamer.nl/persoon/mr_i_a_bezaan_pvv"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "mr. K. van Bijsterveld",
+    "party": "JA21",
+    "url": "https://www.eerstekamer.nl/persoon/mr_k_van_bijsterveld_ja21"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "drs. T.J.F.M. Bovens",
+    "party": "CDA",
+    "url": "https://www.eerstekamer.nl/persoon/drs_t_j_f_m_bovens_cda"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "mr. R.S. Croll",
+    "party": "D66",
+    "url": "https://www.eerstekamer.nl/persoon/mr_r_s_croll_d66"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "drs. F.J.M. Crone",
+    "party": "PRO",
+    "url": "https://www.eerstekamer.nl/persoon/drs_f_j_m_crone_pro"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "J. Dessing",
+    "party": "FVD",
+    "url": "https://www.eerstekamer.nl/persoon/j_dessing_fvd"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "mr. B.O. Dittrich",
+    "party": "D66",
+    "url": "https://www.eerstekamer.nl/persoon/mr_b_o_dittrich_d66"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "mr. drs. H. Doornhof",
+    "party": "CDA",
+    "url": "https://www.eerstekamer.nl/persoon/mr_drs_h_doornhof_cda"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "drs. M.C.T. Fiers",
+    "party": "PRO",
+    "url": "https://www.eerstekamer.nl/persoon/drs_m_c_t_fiers_pro"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "mr. R.M.J. van Gasteren LLM",
+    "party": "Fractie-Van Gasteren",
+    "url": "https://www.eerstekamer.nl/persoon/mr_r_m_j_van_gasteren_llm_fractie"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "ing. M.J.L. Goossen",
+    "party": "BBB",
+    "url": "https://www.eerstekamer.nl/persoon/ing_m_j_l_goossen_bbb"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "drs. A.Sj. van der Goot",
+    "party": "OPNL",
+    "url": "https://www.eerstekamer.nl/persoon/drs_a_sj_van_der_goot_opnl"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "drs. A. Griffioen",
+    "party": "D66",
+    "url": "https://www.eerstekamer.nl/persoon/drs_a_griffioen_d66"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "drs. R. van Gurp",
+    "party": "PRO",
+    "url": "https://www.eerstekamer.nl/persoon/drs_r_van_gurp_pro"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "E.W. Hartog",
+    "party": "Volt",
+    "url": "https://www.eerstekamer.nl/persoon/e_w_hartog_volt"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "A.W.J.A. van Hattem",
+    "party": "PVV",
+    "url": "https://www.eerstekamer.nl/persoon/a_w_j_a_van_hattem_pvv"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "drs. F.W.J. Holterhues",
+    "party": "ChristenUnie",
+    "url": "https://www.eerstekamer.nl/persoon/drs_f_w_j_holterhues_christenunie"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "J.C. Huizinga-Heringa",
+    "party": "ChristenUnie",
+    "url": "https://www.eerstekamer.nl/persoon/j_c_huizinga_heringa_christenunie"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "mr. R.A. Janssen",
+    "party": "SP",
+    "url": "https://www.eerstekamer.nl/persoon/mr_r_a_janssen_sp"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "drs. H.A.M. Janssen-van Helvoort",
+    "party": "PRO",
+    "url": "https://www.eerstekamer.nl/persoon/drs_h_a_m_janssen_van_helvoort_pro"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "W.C.P.H. Jaspers",
+    "party": "BBB",
+    "url": "https://www.eerstekamer.nl/persoon/w_c_p_h_jaspers_bbb"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "dr. M.J. Kaljouw",
+    "party": "VVD",
+    "url": "https://www.eerstekamer.nl/persoon/dr_m_j_kaljouw_vvd"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "A. Kanis",
+    "party": "D66",
+    "url": "https://www.eerstekamer.nl/persoon/a_kanis_d66"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "M. Karaaslan MMC",
+    "party": "D66",
+    "url": "https://www.eerstekamer.nl/persoon/m_karaaslan_mmc_d66"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "F. Karimi",
+    "party": "PRO",
+    "url": "https://www.eerstekamer.nl/persoon/f_karimi_pro"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "drs. E. Kemperman MBA",
+    "party": "FVD",
+    "url": "https://www.eerstekamer.nl/persoon/drs_e_kemperman_mba_fvd"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "A.J.M. van Kesteren",
+    "party": "PVV",
+    "url": "https://www.eerstekamer.nl/persoon/a_j_m_van_kesteren_pvv"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "drs. T. Klip-Martin",
+    "party": "VVD",
+    "url": "https://www.eerstekamer.nl/persoon/drs_t_klip_martin_vvd"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "drs. S.M. Kluit",
+    "party": "PRO",
+    "url": "https://www.eerstekamer.nl/persoon/drs_s_m_kluit_pro"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "em. prof. dr. F. van Knapen",
+    "party": "BBB",
+    "url": "https://www.eerstekamer.nl/persoon/em_prof_dr_f_van_knapen_bbb"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "drs. N.K. Koffeman",
+    "party": "PvdD",
+    "url": "https://www.eerstekamer.nl/persoon/drs_n_k_koffeman_pvdd"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "drs. ing. B. Kroon",
+    "party": "BBB",
+    "url": "https://www.eerstekamer.nl/persoon/drs_ing_b_kroon_bbb"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "I.M. Lagas MDR",
+    "party": "BBB",
+    "url": "https://www.eerstekamer.nl/persoon/i_m_lagas_mdr_bbb"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "drs. A. van Langen-Visbeek",
+    "party": "BBB",
+    "url": "https://www.eerstekamer.nl/persoon/drs_a_van_langen_visbeek_bbb"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "R. Lievense",
+    "party": "BBB",
+    "url": "https://www.eerstekamer.nl/persoon/r_lievense_bbb"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "mr. M.N.J. van der Linden",
+    "party": "VVD",
+    "url": "https://www.eerstekamer.nl/persoon/mr_m_n_j_van_der_linden_vvd"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "mr. H.A. Marquart Scholtz",
+    "party": "BBB",
+    "url": "https://www.eerstekamer.nl/persoon/mr_h_a_marquart_scholtz_bbb"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "R.O. Martens MSc",
+    "party": "PRO",
+    "url": "https://www.eerstekamer.nl/persoon/r_o_martens_msc_pro"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "drs. P.H. van Meenen",
+    "party": "D66",
+    "url": "https://www.eerstekamer.nl/persoon/drs_p_h_van_meenen_d66"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "drs. H.J. Meijer",
+    "party": "VVD",
+    "url": "https://www.eerstekamer.nl/persoon/drs_h_j_meijer_vvd"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "Ir. ing. C.P.M. Moonen",
+    "party": "D66",
+    "url": "https://www.eerstekamer.nl/persoon/ir_ing_c_p_m_moonen_d66"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "S.T. Musa",
+    "party": "VVD",
+    "url": "https://www.eerstekamer.nl/persoon/s_t_musa_vvd"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "prof. mr. P. Nicolaï",
+    "party": "PvdD",
+    "url": "https://www.eerstekamer.nl/persoon/prof_mr_p_nicolai_pvdd"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "J.C.M. van den Oetelaar",
+    "party": "FVD",
+    "url": "https://www.eerstekamer.nl/persoon/j_c_m_van_den_oetelaar_fvd"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "G.J. Oplaat",
+    "party": "BBB",
+    "url": "https://www.eerstekamer.nl/persoon/g_j_oplaat_bbb"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "drs. ing. T. Panman",
+    "party": "BBB",
+    "url": "https://www.eerstekamer.nl/persoon/drs_ing_t_panman_bbb"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "G.K. Perin-Gopie MSc",
+    "party": "Volt",
+    "url": "https://www.eerstekamer.nl/persoon/g_k_perin_gopie_msc_volt"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "drs. K. Petersen",
+    "party": "VVD",
+    "url": "https://www.eerstekamer.nl/persoon/drs_k_petersen_vvd"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "mr. dr. A. Ramsodit",
+    "party": "PRO",
+    "url": "https://www.eerstekamer.nl/persoon/mr_dr_a_ramsodit_pro"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "mr. J. Recourt",
+    "party": "PRO",
+    "url": "https://www.eerstekamer.nl/persoon/mr_j_recourt_pro"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "drs. Th.W. Rietkerk",
+    "party": "CDA",
+    "url": "https://www.eerstekamer.nl/persoon/drs_th_w_rietkerk_cda"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "drs. M.J. van Rooijen",
+    "party": "50PLUS",
+    "url": "https://www.eerstekamer.nl/persoon/drs_m_j_van_rooijen_50plus"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "dr. D.M.G. Roovers",
+    "party": "PRO",
+    "url": "https://www.eerstekamer.nl/persoon/dr_d_m_g_roovers_pro"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "P. Rosenmöller",
+    "party": "PRO",
+    "url": "https://www.eerstekamer.nl/persoon/p_rosenmoller_pro"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "mr. C.A.H. van de Sanden LL.M.",
+    "party": "Fractie-Van de Sanden",
+    "url": "https://www.eerstekamer.nl/persoon/mr_c_a_h_van_de_sanden_ll_m"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "P. Schalk",
+    "party": "SGP",
+    "url": "https://www.eerstekamer.nl/persoon/p_schalk_sgp"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "mr. drs. J.P.M. Steenkamp",
+    "party": "CDA",
+    "url": "https://www.eerstekamer.nl/persoon/mr_drs_j_p_m_steenkamp_cda"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "drs. K.C.J. Straus",
+    "party": "VVD",
+    "url": "https://www.eerstekamer.nl/persoon/drs_k_c_j_straus_vvd"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "ir. drs. G.A. van Strien",
+    "party": "PVV",
+    "url": "https://www.eerstekamer.nl/persoon/ir_drs_g_a_van_strien_pvv"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "mr. H.J.J. Talsma",
+    "party": "ChristenUnie",
+    "url": "https://www.eerstekamer.nl/persoon/mr_h_j_j_talsma_christenunie"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "dr. N.C. Thijssen",
+    "party": "PRO",
+    "url": "https://www.eerstekamer.nl/persoon/dr_n_c_thijssen_pro"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "dr. M.M. van Toorenburg",
+    "party": "CDA",
+    "url": "https://www.eerstekamer.nl/persoon/dr_m_m_van_toorenburg_cda"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "mr. G.V.M. Veldhoen",
+    "party": "PRO",
+    "url": "https://www.eerstekamer.nl/persoon/mr_g_v_m_veldhoen_pro"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "prof. dr. I.J. Visseren-Hamakers",
+    "party": "Fractie-Visseren-Hamakers",
+    "url": "https://www.eerstekamer.nl/persoon/prof_dr_i_j_visseren_hamakers"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "mr. H.W. Vogels",
+    "party": "VVD",
+    "url": "https://www.eerstekamer.nl/persoon/mr_h_w_vogels_vvd"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "dr. M.L. Vos",
+    "party": "PRO",
+    "url": "https://www.eerstekamer.nl/persoon/dr_m_l_vos_pro"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "prof.dr. M.J. de Vries",
+    "party": "SGP",
+    "url": "https://www.eerstekamer.nl/persoon/prof_dr_m_j_de_vries_sgp"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "drs. P.V.A. Walenkamp MA",
+    "party": "Fractie-Walenkamp",
+    "url": "https://www.eerstekamer.nl/persoon/drs_p_v_a_walenkamp_ma_fractie"
+   },
+   {
+    "role": "Eerste Kamer · national",
+    "name": "A.P.M. van Wijk",
+    "party": "BBB",
+    "url": "https://www.eerstekamer.nl/persoon/a_p_m_van_wijk_bbb"
    }
   ]
  },
@@ -2620,6 +4387,978 @@
     "url": "https://www.berlin.de/rbmskzl/aktuelles/termine/",
     "wiki": "en:Kai Wegner",
     "role": "Governing mayor"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Julian Adrat",
+    "party": "AfD-Fraktion",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/julian-adrat?groupStrategy=nachnamen",
+    "wiki": "de:Julian Adrat"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Gollaleh Ahmadi",
+    "party": "Fraktion Bündnis 90/Die Grünen",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/gollaleh-ahmadi?groupStrategy=nachnamen",
+    "wiki": "de:Gollaleh Ahmadi"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Ender Atakul",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/ender-atakul?groupStrategy=nachnamen",
+    "wiki": "de:Ender Atakul"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Sebahat Atli",
+    "party": "Fraktion der SPD",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/sebahat-atli?groupStrategy=nachnamen",
+    "wiki": "de:Sebahat Atli"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Jeannette Auricht",
+    "party": "AfD-Fraktion",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/jeannette-auricht?groupStrategy=nachnamen",
+    "wiki": "de:Jeannette Auricht"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Sevim Aydin",
+    "party": "Fraktion der SPD",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/sevim-aydin?groupStrategy=nachnamen",
+    "wiki": "de:Sevim Aydin"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Dr. Felor Badenberg",
+    "party": "Fraktion der CDU",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/felor-badenberg?groupStrategy=nachnamen",
+    "wiki": "de:Felor Badenberg"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Dr. Julia Behrens",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/julia-behrens?groupStrategy=nachnamen",
+    "wiki": "de:Julia Behrens"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Marc Bernicke",
+    "party": "AfD-Fraktion",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/marc-bernicke?groupStrategy=nachnamen",
+    "wiki": "de:Marc Bernicke"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Alexander Bertram",
+    "party": "AfD-Fraktion",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/alexander-bertram?groupStrategy=nachnamen",
+    "wiki": "de:Alexander Bertram"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Dr. Ann-Kathrin Biewener",
+    "party": "Fraktion der SPD",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/ann-kathrin-biewener?groupStrategy=nachnamen",
+    "wiki": "de:Ann-Kathrin Biewener"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Sarah Bigall",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/sarah-bigall?groupStrategy=nachnamen",
+    "wiki": "de:Sarah Bigall"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Maria Bigos",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/maria-bigos?groupStrategy=nachnamen",
+    "wiki": "de:Maria Bigos"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Daniela Billig",
+    "party": "Fraktion Bündnis 90/Die Grünen",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/daniela-billig?groupStrategy=nachnamen",
+    "wiki": "de:Daniela Billig"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Lars Bocian",
+    "party": "Fraktion der CDU",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/lars-bocian?groupStrategy=nachnamen",
+    "wiki": "de:Lars Bocian"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Sarah Bremer",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/sarah-bremer?groupStrategy=nachnamen",
+    "wiki": "de:Sarah Bremer"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Dr. Kristin Brinker",
+    "party": "AfD-Fraktion",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/kristin-brinker?groupStrategy=nachnamen",
+    "wiki": "de:Kristin Brinker"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Dr. Hugh Bronson",
+    "party": "AfD-Fraktion",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/hugh-bronson?groupStrategy=nachnamen",
+    "wiki": "de:Hugh Bronson"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Franziska Brychcy",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/franziska-brychcy?groupStrategy=nachnamen",
+    "wiki": "de:Franziska Brychcy"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Dennis Buchner",
+    "party": "Fraktion der SPD",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/dennis-buchner-1?groupStrategy=nachnamen",
+    "wiki": "de:Dennis Buchner"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Pilar Caballero Alvarez",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/pilar-caballero-alvarez?groupStrategy=nachnamen",
+    "wiki": "de:Pilar Caballero Alvarez"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Ruby Cichon",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/ruby-cichon?groupStrategy=nachnamen",
+    "wiki": "de:Ruby Cichon"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Dr. Ralf-Günther Conradi",
+    "party": "AfD-Fraktion",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/ralf-gunther-conradi?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Tom Cywinski",
+    "party": "Fraktion der CDU",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/tom-jan-filip-cywinski?groupStrategy=nachnamen",
+    "wiki": "de:Tom Cywinski"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Dr. Ina Czyborra",
+    "party": "Fraktion der SPD",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/ina-czyborra?groupStrategy=nachnamen",
+    "wiki": "de:Ina Czyborra"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Derya Çağlar",
+    "party": "Fraktion der SPD",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/derya-caglar?groupStrategy=nachnamen",
+    "wiki": "de:Derya Çağlar"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Philipp-Martin Dehne",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/philipp-martin-dehne?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Leonard Diederich",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/leonard-diederich?groupStrategy=nachnamen",
+    "wiki": "de:Leonard Diederich"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Julia Dittmar",
+    "party": "Fraktion der SPD",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/julia-dittmar?groupStrategy=nachnamen",
+    "wiki": "de:Julia Dittmar"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Florian Dörstelmann",
+    "party": "Fraktion der SPD",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/florian-dorstelmann?groupStrategy=nachnamen",
+    "wiki": "de:Florian Dörstelmann"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Anneliese Dummer",
+    "party": "AfD-Fraktion",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/anneliese-dummer?groupStrategy=nachnamen",
+    "wiki": "de:Anneliese Dummer"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Lars Düsterhöft",
+    "party": "Fraktion der SPD",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/lars-dusterhoft?groupStrategy=nachnamen",
+    "wiki": "de:Lars Düsterhöft"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Ario Ebrahimpour Mirzaie",
+    "party": "Fraktion Bündnis 90/Die Grünen",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/ario-ebrahimpour-mirzaie?groupStrategy=nachnamen",
+    "wiki": "de:Ario Ebrahimpour Mirzaie"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "David Christopher Eckert",
+    "party": "AfD-Fraktion",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/david-christopher-eckert?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Dr. Michael Efler",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/michael-efler?groupStrategy=nachnamen",
+    "wiki": "de:Michael Efler"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Daniela Ehlers",
+    "party": "Fraktion Bündnis 90/Die Grünen",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/daniela-ehlers?groupStrategy=nachnamen",
+    "wiki": "de:Daniela Ehlers"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Vanessa Emde",
+    "party": "fraktionslos",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/vanessa-emde?groupStrategy=nachnamen",
+    "wiki": "de:Vanessa Emde"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Claudia Engelmann",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/claudia-engelmann?groupStrategy=nachnamen",
+    "wiki": "de:Claudia Engelmann"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Elif Eralp",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/elif-eralp?groupStrategy=nachnamen",
+    "wiki": "de:Elif Eralp"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Robert Eschricht",
+    "party": "AfD-Fraktion",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/robert-eschricht?groupStrategy=nachnamen",
+    "wiki": "de:Robert Eschricht"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Stefan Evers",
+    "party": "Fraktion der CDU",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/stefan-evers?groupStrategy=nachnamen",
+    "wiki": "de:Stefan Evers"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Christopher Förster",
+    "party": "Fraktion der CDU",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/christopher-forster?groupStrategy=nachnamen",
+    "wiki": "de:Christopher Förster"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Danny Freymark",
+    "party": "Fraktion der CDU",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/danny-freymark?groupStrategy=nachnamen",
+    "wiki": "de:Danny Freymark"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Richard Gamp",
+    "party": "Fraktion der CDU",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/richard-gamp?groupStrategy=nachnamen",
+    "wiki": "de:Richard Gamp"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Silke Gebel",
+    "party": "Fraktion Bündnis 90/Die Grünen",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/silke-gebel?groupStrategy=nachnamen",
+    "wiki": "de:Silke Gebel"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Jörn Geißler",
+    "party": "AfD-Fraktion",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/jorn-geissler?groupStrategy=nachnamen",
+    "wiki": "de:Jörn Geißler"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Jessica Gerke",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/jessica-gerke?groupStrategy=nachnamen",
+    "wiki": "de:Jessica Gerke"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Dr. Philmon Ghirmai",
+    "party": "Fraktion Bündnis 90/Die Grünen",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/philmon-ghirmai?groupStrategy=nachnamen",
+    "wiki": "de:Philmon Ghirmai"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Werner Sebastian Graf",
+    "party": "Fraktion Bündnis 90/Die Grünen",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/werner-sebastian-graf?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Niklas Graßelt",
+    "party": "Fraktion der CDU",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/niklas-grasselt?groupStrategy=nachnamen",
+    "wiki": "de:Niklas Graßelt"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Sarah-Emanuela Gröber",
+    "party": "AfD-Fraktion",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/sarah-emanuela-grober?groupStrategy=nachnamen",
+    "wiki": "de:Sarah-Emanuela Gröber"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Pascal Grothe",
+    "party": "Fraktion Bündnis 90/Die Grünen",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/pascal-grothe?groupStrategy=nachnamen",
+    "wiki": "de:Pascal Grothe"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Katharina Günther-Wünsch",
+    "party": "Fraktion der CDU",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/katharina-gunther-wunsch?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Maxi Häber",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/maxi-haber?groupStrategy=nachnamen",
+    "wiki": "de:Maxi Häber"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Ariturel Hack",
+    "party": "Fraktion der CDU",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/ariturel-hack?groupStrategy=nachnamen",
+    "wiki": "de:Ariturel Hack"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Dr. Bahar Haghanipour",
+    "party": "Fraktion Bündnis 90/Die Grünen",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/bahar-haghanipour?groupStrategy=nachnamen",
+    "wiki": "de:Bahar Haghanipour"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Marco Hahnfeld",
+    "party": "Fraktion der CDU",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/marco-hahnfeld?groupStrategy=nachnamen",
+    "wiki": "de:Marco Hahnfeld"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Frank-Christian Hansel",
+    "party": "AfD-Fraktion",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/frank-christian-hansel?groupStrategy=nachnamen",
+    "wiki": "de:Frank-Christian Hansel"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Denis Henkel",
+    "party": "AfD-Fraktion",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/denis-henkel?groupStrategy=nachnamen",
+    "wiki": "de:Denis Henkel"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Alexander Herrmann",
+    "party": "Fraktion der CDU",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/alexander-herrmann?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Jens Hoffmann",
+    "party": "Fraktion der CDU",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/jens-hoffmann?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Marcel Hopp",
+    "party": "Fraktion der SPD",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/marcel-hopp?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Deike Janssen",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/deike-janssen?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Bettina Jarasch",
+    "party": "Fraktion Bündnis 90/Die Grünen",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/bettina-jarasch?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Dr. Robbin Juhnke",
+    "party": "Fraktion der CDU",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/robbin-juhnke?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Antje Kapek",
+    "party": "Fraktion Bündnis 90/Die Grünen",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/antje-kapek?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Sandra Khalatbari",
+    "party": "Fraktion der CDU",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/sandra-khalatbari?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Martha Kleedörfer",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/martha-kleedorfer?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Hendrikje Klein",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/hendrikje-klein?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Tomasz Klon",
+    "party": "Fraktion der CDU",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/tomasz-klon?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Stephan Knaute",
+    "party": "AfD-Fraktion",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/stephan-knaute?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Martin Koblischke",
+    "party": "AfD-Fraktion",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/martin-koblischke?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Martin Kohler",
+    "party": "AfD-Fraktion",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/martin-kohler?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Johannes Kolleck",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/johannes-kolleck?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Bettina König",
+    "party": "Fraktion der SPD",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/bettina-konig?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Scott Körber",
+    "party": "Fraktion der CDU",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/scott-korber?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Steffen Krach",
+    "party": "Fraktion der SPD",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/steffen-krach?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Johannes Kraft",
+    "party": "Fraktion der CDU",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/johannes-kraft?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Dr. Hans Kromrey",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/hans-kromrey?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Daniel Krüger",
+    "party": "AfD-Fraktion",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/daniel-kruger?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Taylan Kurt",
+    "party": "Fraktion Bündnis 90/Die Grünen",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/taylan-kurt?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Dr. Maja Lasić",
+    "party": "Fraktion der SPD",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/Maja-Lasi%C4%87?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Antonio Leonhardt",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/antonio-leonhardt?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Gunnar Lindemann",
+    "party": "AfD-Fraktion",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/gunnar-lindemann?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Tamara Lüdke",
+    "party": "Fraktion der SPD",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/tamara-ludke?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Katharina Marg",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/katharina-marg?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Heiko Melzer",
+    "party": "Fraktion der CDU",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/heiko-melzer?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Sven Meyer",
+    "party": "Fraktion der SPD",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/sven-meyer?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Herbert Mohr",
+    "party": "AfD-Fraktion",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/herbert-mohr?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Wiebke Neumann",
+    "party": "Fraktion der SPD",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/wiebke-neumann?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Aldona Maria Niemczyk",
+    "party": "Fraktion der CDU",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/aldona-maria-niemczyk?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Jian Omar",
+    "party": "Fraktion Bündnis 90/Die Grünen",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/jian-omar?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Steffen Ostehr",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/steffen-ostehr?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Andreas Otti",
+    "party": "AfD-Fraktion",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/andreas-otti?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Marcus Dirk Otto",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/marcus-dirk-otto?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Orkan Özdemir",
+    "party": "Fraktion der SPD",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/orkan-ozdemir?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Prof. Dr. Martin Pätzold",
+    "party": "Fraktion der CDU",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/martin-patzold?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Hendrik Pauli",
+    "party": "AfD-Fraktion",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/hendrik-pauli?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Maik Penn",
+    "party": "Fraktion der CDU",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/maik-penn?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Lisa Pfitzmann",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/lisa-pfitzmann?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Dr. Sonja Radde",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/sonja-radde?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Sven Rissmann",
+    "party": "Fraktion der CDU",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/sven-rissmann?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Raed Saleh",
+    "party": "Fraktion der SPD",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/raed-saleh?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Lucas Schaal",
+    "party": "Fraktion der CDU",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/lucas-schaal?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Klara Schedlich",
+    "party": "Fraktion Bündnis 90/Die Grünen",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/klara-schedlich?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Frank Scheermesser",
+    "party": "AfD-Fraktion",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/frank-scheermesser?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Olaf Schenk",
+    "party": "Fraktion der CDU",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/olaf-schenk?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Niklas Schenker",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/niklas-schenker?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Maximilian Schirmer",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/maximilian-schirmer?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Bogusz Schmidt",
+    "party": "Fraktion Bündnis 90/Die Grünen",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/bogusz-schmidt?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Felix Schönebeck",
+    "party": "Fraktion der CDU",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/felix-schonebeck?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Niklas Schrader",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/niklas-schrader?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Mathias Schulz",
+    "party": "Fraktion der SPD",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/mathias-schulz?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Tobias Schulze",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/tobias-schulze?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "André Schulze",
+    "party": "Fraktion Bündnis 90/Die Grünen",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/andre-schulze?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Elina Schumacher",
+    "party": "Fraktion Bündnis 90/Die Grünen",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/elina-schumacher?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Cornelia Seibeld",
+    "party": "Fraktion der CDU",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/cornelia-seibeld-1?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Roman Simon",
+    "party": "Fraktion der CDU",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/roman-simon?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Ekkehard Spiegel",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/ekkehard-spiegel?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Iris Spranger",
+    "party": "Fraktion der SPD",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/iris-spranger?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Enja Springob",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/enja-springob?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Stephan Standfuß",
+    "party": "Fraktion der CDU",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/stephan-standfuss?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Elisabeth Staudt",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/elisabeth-staudt?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Charlotte Steinmetz",
+    "party": "Fraktion Bündnis 90/Die Grünen",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/charlotte-steinmetz?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Christoph Störmer",
+    "party": "Fraktion Bündnis 90/Die Grünen",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/christoph-stormer?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Jan-Philip Streeck",
+    "party": "AfD-Fraktion",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/jan-philip-streeck?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Asya Șenyüz",
+    "party": "fraktionslos",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/asya-senyuz?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Tommy Tabor",
+    "party": "AfD-Fraktion",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/tommy-tabor?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Rouzbeh Taheri",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/rouzbeh-taheri?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Eda Terkan",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/eda-terkan?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Björn Tielebein",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/bjorn-tielebein?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Rona Tietje",
+    "party": "Fraktion der SPD",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/rona-tietje?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Martin Trefzer",
+    "party": "AfD-Fraktion",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/martin-trefzer?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Carsten Ubbelohde",
+    "party": "AfD-Fraktion",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/Carsten-Ubbelohde?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Dr. Andreas Umgelter",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/andreas-umgelter?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Damiano Valgolio",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/damiano-valgolio?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Marc Vallendar",
+    "party": "AfD-Fraktion",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/marc-vallendar?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Dr. Petra Vandrey",
+    "party": "Fraktion Bündnis 90/Die Grünen",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/petra-vandrey?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Sebastian Walter",
+    "party": "Fraktion Bündnis 90/Die Grünen",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/sebastian-walter?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Kurt Wansner",
+    "party": "Fraktion der CDU",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/kurt-wansner?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Christoph Wapler",
+    "party": "Fraktion Bündnis 90/Die Grünen",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/christoph-wapler?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Moritz Warnke",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/moritz-warnke?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Christoph Wegener",
+    "party": "Fraktion der CDU",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/christoph-wegener?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Kai Wegner",
+    "party": "Fraktion der CDU",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/kai-wegner?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Rolf Wiedenhaupt",
+    "party": "AfD-Fraktion",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/rolf-wiedenhaupt?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Tonka Wojahn",
+    "party": "Fraktion Bündnis 90/Die Grünen",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/tonka-wojahn?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Kerstin Wolter-Ehling",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/kerstin-wolter-ehling?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Thomas Wulfes",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/thomas-wulfes?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Betül Havva Yilmaz-Bergk",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/betul-havva-yilmaz-bergk?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Christian Zander",
+    "party": "Fraktion der CDU",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/christian-zander?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Martina Zander-Rade",
+    "party": "Fraktion Bündnis 90/Die Grünen",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/martina-zander-rade?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Christian Zebisch",
+    "party": "Fraktion Die Linke",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/christian-zebisch?groupStrategy=nachnamen"
+   },
+   {
+    "role": "Abgeordnetenhaus · Berlin",
+    "name": "Jakob Zimmer",
+    "party": "Fraktion Bündnis 90/Die Grünen",
+    "url": "https://www.parlament-berlin.de/Abgeordnete/jakob-zimmer?groupStrategy=nachnamen"
    }
   ],
   "groups": {
@@ -2734,15 +5473,885 @@
   }
  },
  "stockholm": {
-  "city": [
-   {
-    "name": "Emilia Bjuggren",
-    "party": "Socialdemokraterna",
-    "url": "https://start.stockholm/aktuellt/nyheter/2026/10/nytt-politiskt-styre-i-stockholms-stad/",
-    "wiki": "sv:Emilia Bjuggren",
-    "role": "Finansborgarråd"
-   }
-  ]
+  "city": [],
+  "groups": {
+   "Stockholm": [
+    {
+     "name": "Emilia Bjuggren",
+     "party": "Socialdemokraterna",
+     "url": "https://start.stockholm/aktuellt/nyheter/2026/10/nytt-politiskt-styre-i-stockholms-stad/",
+     "wiki": "sv:Emilia Bjuggren",
+     "role": "Finansborgarråd"
+    },
+    {
+     "role": "Riksdag · Stockholms kommun",
+     "name": "Carl Nordblom",
+     "party": "M",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0723133822026/",
+     "position": "Tjänstgörande riksdagsledamot",
+     "wiki": "sv:Carl Nordblom"
+    },
+    {
+     "role": "Riksdag · Stockholms kommun",
+     "name": "Kristina Axén Olin",
+     "party": "M",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0502490570219/",
+     "position": "Tjänstgörande riksdagsledamot",
+     "wiki": "sv:Kristina Axén Olin"
+    },
+    {
+     "role": "Riksdag · Stockholms kommun",
+     "name": "Talla Alkurdi",
+     "party": "S",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0613869444326/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms kommun",
+     "name": "Birgitta Ohlsson",
+     "party": "C",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0404025497421/",
+     "position": "Tjänstgörande riksdagsledamot",
+     "wiki": "sv:Birgitta Ohlsson"
+    },
+    {
+     "role": "Riksdag · Stockholms kommun",
+     "name": "Lawen Redar",
+     "party": "S",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_037561614928/",
+     "position": "Tjänstgörande riksdagsledamot",
+     "wiki": "sv:Lawen Redar"
+    },
+    {
+     "role": "Riksdag · Stockholms kommun",
+     "name": "Kadir Kasirga",
+     "party": "S",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0425115010020/",
+     "position": "Tjänstgörande riksdagsledamot",
+     "wiki": "sv:Kadir Kasirga"
+    },
+    {
+     "role": "Riksdag · Stockholms kommun",
+     "name": "Jytte Guteland",
+     "party": "S",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0229627943828/",
+     "position": "Tjänstgörande riksdagsledamot",
+     "wiki": "sv:Jytte Guteland"
+    },
+    {
+     "role": "Riksdag · Stockholms kommun",
+     "name": "Åsa Lindhagen",
+     "party": "MP",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_062367962120/",
+     "position": "Tjänstgörande riksdagsledamot",
+     "wiki": "sv:Åsa Lindhagen"
+    },
+    {
+     "role": "Riksdag · Stockholms kommun",
+     "name": "Gurgin Bakircioglu",
+     "party": "MP",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_083699632927/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms kommun",
+     "name": "Ulrika Westerlund",
+     "party": "MP",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0469084171710/",
+     "position": "Tjänstgörande riksdagsledamot",
+     "wiki": "sv:Ulrika Westerlund"
+    },
+    {
+     "role": "Riksdag · Stockholms kommun",
+     "name": "Andreas Lennkvist Manriquez",
+     "party": "V",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0146133946627/",
+     "position": "Tjänstgörande riksdagsledamot",
+     "wiki": "sv:Andreas Lennkvist Manriquez"
+    },
+    {
+     "role": "Riksdag · Stockholms kommun",
+     "name": "Mirja Räihä",
+     "party": "S",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0783069490115/",
+     "position": "Tjänstgörande riksdagsledamot",
+     "wiki": "sv:Mirja Räihä"
+    },
+    {
+     "role": "Riksdag · Stockholms kommun",
+     "name": "Ida Gabrielsson",
+     "party": "V",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_025158809026/",
+     "position": "Tjänstgörande riksdagsledamot",
+     "wiki": "sv:Ida Gabrielsson"
+    },
+    {
+     "role": "Riksdag · Stockholms kommun",
+     "name": "Daniel Vencu Öhrlund Castro",
+     "party": "S",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0245113256029/",
+     "position": "Tjänstgörande riksdagsledamot",
+     "wiki": "sv:Daniel Vencu Öhrlund Castro"
+    },
+    {
+     "role": "Riksdag · Stockholms kommun",
+     "name": "Markus Kallifatides",
+     "party": "S",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0283284978818/",
+     "position": "Tjänstgörande riksdagsledamot",
+     "wiki": "sv:Markus Kallifatides"
+    },
+    {
+     "role": "Riksdag · Stockholms kommun",
+     "name": "Daniel Helldén",
+     "party": "MP",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0504851635310/",
+     "position": "Tjänstgörande riksdagsledamot",
+     "wiki": "sv:Daniel Helldén"
+    },
+    {
+     "role": "Riksdag · Stockholms kommun",
+     "name": "Malin Björk",
+     "party": "V",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0651284526718/",
+     "position": "Tjänstgörande riksdagsledamot",
+     "wiki": "sv:Malin Björk"
+    },
+    {
+     "role": "Riksdag · Stockholms kommun",
+     "name": "Nila Vikhe Patil",
+     "party": "MP",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0560529926022/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms kommun",
+     "name": "Johan Tireland",
+     "party": "SD",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0915390084323/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms kommun",
+     "name": "Henrik Vinge",
+     "party": "SD",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0406831930624/",
+     "position": "Tjänstgörande riksdagsledamot",
+     "wiki": "sv:Henrik Vinge"
+    },
+    {
+     "role": "Riksdag · Stockholms kommun",
+     "name": "Mattias Vepsä",
+     "party": "S",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0911067396229/",
+     "position": "Tjänstgörande riksdagsledamot",
+     "wiki": "sv:Mattias Vepsä"
+    },
+    {
+     "role": "Riksdag · Stockholms kommun",
+     "name": "Sophia Granswed Baat",
+     "party": "M",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0261500266924/",
+     "position": "Tjänstgörande statsrådsersättare"
+    },
+    {
+     "role": "Riksdag · Stockholms kommun",
+     "name": "Charlotte Broberg",
+     "party": "M",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0575282798912/",
+     "position": "Tjänstgörande statsrådsersättare",
+     "wiki": "sv:Charlotte Broberg"
+    },
+    {
+     "role": "Riksdag · Stockholms kommun",
+     "name": "Merit Frost Lindberg",
+     "party": "M",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0533104339313/",
+     "position": "Tjänstgörande statsrådsersättare",
+     "wiki": "sv:Merit Frost Lindberg"
+    },
+    {
+     "role": "Riksdag · Stockholms kommun",
+     "name": "Lotta Högström",
+     "party": "M",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0248070824217/",
+     "position": "Tjänstgörande statsrådsersättare"
+    },
+    {
+     "role": "Riksdag · Stockholms kommun",
+     "name": "Arin Karapet",
+     "party": "SD",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0522240580423/",
+     "position": "Tjänstgörande riksdagsledamot",
+     "wiki": "sv:Arin Karapet"
+    },
+    {
+     "role": "Riksdag · Stockholms kommun",
+     "name": "Camilla Brodin",
+     "party": "KD",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0378597308227/",
+     "position": "Tjänstgörande riksdagsledamot",
+     "wiki": "sv:Camilla Brodin"
+    },
+    {
+     "role": "Riksdag · Stockholms kommun",
+     "name": "Martin Ådahl",
+     "party": "C",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0494843794418/",
+     "position": "Tjänstgörande riksdagsledamot",
+     "wiki": "sv:Martin Ådahl"
+    },
+    {
+     "role": "Riksdag · Stockholms kommun",
+     "name": "Patrick Amofah",
+     "party": "C",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0391856545522/",
+     "position": "Tjänstgörande statsrådsersättare"
+    },
+    {
+     "role": "Riksdag · Stockholms kommun",
+     "name": "Elin Hjelmestam",
+     "party": "L",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_076855336638/",
+     "position": "Tjänstgörande statsrådsersättare",
+     "wiki": "sv:Elin Hjelmestam"
+    },
+    {
+     "role": "Riksdag · Stockholms kommun",
+     "name": "Martin Melin",
+     "party": "L",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0576122429317/",
+     "position": "Tjänstgörande statsrådsersättare"
+    },
+    {
+     "role": "Riksdag · Stockholms kommun",
+     "name": "Ilyas Hassan",
+     "party": "V",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0995202822028/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms kommun",
+     "name": "Anders Ygeman",
+     "party": "S",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0744993950910/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms kommun",
+     "name": "Joar Forssell",
+     "party": "L",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0980092192122/",
+     "position": "Tjänstgörande riksdagsledamot"
+    }
+   ],
+   "Solna": [
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Åsa Westlund",
+     "party": "S",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0802546764724/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Fredrik Kärrholm",
+     "party": "M",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0600069352021/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Mathias Tegnér",
+     "party": "S",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0613297818326/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Ida Drougge",
+     "party": "M",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0604811710522/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Sarkis Khatchadourian",
+     "party": "S",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0242094381121/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Emil Högberg",
+     "party": "S",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0525766480025/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Katarina Berggren",
+     "party": "S",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0400092969612/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Andrea Kronvall",
+     "party": "SD",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0109529900621/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Ludvig Aspling",
+     "party": "SD",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0526748040023/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Andrine Winther",
+     "party": "S",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_088326858427/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Joanna Lewerentz",
+     "party": "M",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0750092881021/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Leif Nysmed",
+     "party": "S",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0376353897112/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Rasmus Elfström",
+     "party": "C",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0877144786628/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Mikael Damberg",
+     "party": "S",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_014744660015/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Erik Ottoson",
+     "party": "M",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0832311880029/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Jonas Lindberg",
+     "party": "V",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0842088470022/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Andrea Andersson Tay",
+     "party": "V",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0802091197024/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Ajda Asgari",
+     "party": "MP",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0948821964428/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Sandra Sönnergren",
+     "party": "V",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0898131508523/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Nooshi Dadgostar",
+     "party": "V",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0721509806321/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Amanda Lind",
+     "party": "MP",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0888807074321/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Markus Selin",
+     "party": "S",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0497217816024/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Fredrik Lindahl",
+     "party": "SD",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0557180142229/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Martin Kinnunen",
+     "party": "SD",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0294138886823/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Anna Lasses",
+     "party": "C",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0985426914829/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Adam Reuterskiöld",
+     "party": "M",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_04571388712/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Josefin Malmqvist",
+     "party": "M",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_019430605328/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Kerstin Lundgren",
+     "party": "C",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0155487380917/",
+     "position": "Tredje vice talman (tjänstgörande riksdagsledamot)"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Karin Enström",
+     "party": "M",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0607691439013/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Alexandra Anstrell",
+     "party": "M",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0866055333028/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Martin Westmont",
+     "party": "SD",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0678597762924/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Alexandra Völker",
+     "party": "S",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0496341906327/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Annika Hirvonen",
+     "party": "MP",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0819601620927/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Maria Stockhaus",
+     "party": "M",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0932000030511/",
+     "position": "Tjänstgörande ersättare"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Leif Gripestam",
+     "party": "M",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0265240520811/",
+     "position": "Tjänstgörande statsrådsersättare"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Magdalena Andersson",
+     "party": "S",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_098412828516/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Azadeh Rojhan",
+     "party": "S",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0474290584024/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Karin Teljstedt",
+     "party": "KD",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0195666418121/",
+     "position": "Tjänstgörande statsrådsersättare"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Yusuf Aydin",
+     "party": "KD",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0245468368228/",
+     "position": "Tjänstgörande ersättare"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Nina Larsson",
+     "party": "L",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0125036219125/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Johan Britz",
+     "party": "L",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0397205342021/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Anders Ekegren",
+     "party": "L",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0714968014016/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Julia Kronlid",
+     "party": "SD",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0638497389621/",
+     "position": "Andre vice talman (tjänstgörande riksdagsledamot)"
+    }
+   ],
+   "Sundbyberg": [
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Åsa Westlund",
+     "party": "S",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0802546764724/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Fredrik Kärrholm",
+     "party": "M",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0600069352021/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Mathias Tegnér",
+     "party": "S",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0613297818326/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Ida Drougge",
+     "party": "M",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0604811710522/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Sarkis Khatchadourian",
+     "party": "S",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0242094381121/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Emil Högberg",
+     "party": "S",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0525766480025/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Katarina Berggren",
+     "party": "S",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0400092969612/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Andrea Kronvall",
+     "party": "SD",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0109529900621/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Ludvig Aspling",
+     "party": "SD",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0526748040023/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Andrine Winther",
+     "party": "S",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_088326858427/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Joanna Lewerentz",
+     "party": "M",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0750092881021/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Leif Nysmed",
+     "party": "S",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0376353897112/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Rasmus Elfström",
+     "party": "C",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0877144786628/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Mikael Damberg",
+     "party": "S",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_014744660015/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Erik Ottoson",
+     "party": "M",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0832311880029/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Jonas Lindberg",
+     "party": "V",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0842088470022/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Andrea Andersson Tay",
+     "party": "V",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0802091197024/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Ajda Asgari",
+     "party": "MP",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0948821964428/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Sandra Sönnergren",
+     "party": "V",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0898131508523/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Nooshi Dadgostar",
+     "party": "V",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0721509806321/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Amanda Lind",
+     "party": "MP",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0888807074321/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Markus Selin",
+     "party": "S",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0497217816024/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Fredrik Lindahl",
+     "party": "SD",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0557180142229/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Martin Kinnunen",
+     "party": "SD",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0294138886823/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Anna Lasses",
+     "party": "C",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0985426914829/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Adam Reuterskiöld",
+     "party": "M",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_04571388712/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Josefin Malmqvist",
+     "party": "M",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_019430605328/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Kerstin Lundgren",
+     "party": "C",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0155487380917/",
+     "position": "Tredje vice talman (tjänstgörande riksdagsledamot)"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Karin Enström",
+     "party": "M",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0607691439013/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Alexandra Anstrell",
+     "party": "M",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0866055333028/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Martin Westmont",
+     "party": "SD",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0678597762924/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Alexandra Völker",
+     "party": "S",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0496341906327/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Annika Hirvonen",
+     "party": "MP",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0819601620927/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Maria Stockhaus",
+     "party": "M",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0932000030511/",
+     "position": "Tjänstgörande ersättare"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Leif Gripestam",
+     "party": "M",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0265240520811/",
+     "position": "Tjänstgörande statsrådsersättare"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Magdalena Andersson",
+     "party": "S",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_098412828516/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Azadeh Rojhan",
+     "party": "S",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0474290584024/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Karin Teljstedt",
+     "party": "KD",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0195666418121/",
+     "position": "Tjänstgörande statsrådsersättare"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Yusuf Aydin",
+     "party": "KD",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0245468368228/",
+     "position": "Tjänstgörande ersättare"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Nina Larsson",
+     "party": "L",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0125036219125/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Johan Britz",
+     "party": "L",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0397205342021/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Anders Ekegren",
+     "party": "L",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0714968014016/",
+     "position": "Tjänstgörande riksdagsledamot"
+    },
+    {
+     "role": "Riksdag · Stockholms län",
+     "name": "Julia Kronlid",
+     "party": "SD",
+     "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0638497389621/",
+     "position": "Andre vice talman (tjänstgörande riksdagsledamot)"
+    }
+   ]
+  }
  },
  "madrid": {
   "city": [
@@ -2777,6 +6386,520 @@
     "party": "PSC",
     "url": "https://govern.cat/",
     "wiki": "en:Salvador Illa"
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "José Ignacio Aparicio Ciria",
+    "party": "Grup Parlamentari Socialistes i Units per Avançar",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2519&p_legislatura=",
+    "wiki": "ca:José Ignacio Aparicio Ciria"
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Sabrin Araibi Marachi",
+    "party": "Grup Parlamentari Socialistes i Units per Avançar",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2526&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Eva Candela López",
+    "party": "Grup Parlamentari Socialistes i Units per Avançar",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2248&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Ernesto Carrión Sablich",
+    "party": "Grup Parlamentari Socialistes i Units per Avançar",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2469&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Elena Díaz Torrevejano",
+    "party": "Grup Parlamentari Socialistes i Units per Avançar",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2256&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Ramon Espadaler Parcerisas",
+    "party": "Grup Parlamentari Socialistes i Units per Avançar",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=117&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Natàlia Fabian Corbacho",
+    "party": "Grup Parlamentari Socialistes i Units per Avançar",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2530&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Imma Ferret Raventós",
+    "party": "Grup Parlamentari Socialistes i Units per Avançar",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2522&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Rocio Garcia Pérez",
+    "party": "Grup Parlamentari Socialistes i Units per Avançar",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2250&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Mario García Gómez",
+    "party": "Grup Parlamentari Socialistes i Units per Avançar",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2249&p_legislatura=",
+    "wiki": "ca:Mario García Gómez"
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Cristòfol Gimeno Iglesias",
+    "party": "Grup Parlamentari Socialistes i Units per Avançar",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=1691&p_legislatura=",
+    "wiki": "ca:Cristòfol Gimeno Iglesias"
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "David González Chanca",
+    "party": "Grup Parlamentari Socialistes i Units per Avançar",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2270&p_legislatura=",
+    "wiki": "ca:David González Chanca"
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Salvador Illa Roca",
+    "party": "Grup Parlamentari Socialistes i Units per Avançar",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2255&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Sara Jaurrieta Guarner",
+    "party": "Grup Parlamentari Socialistes i Units per Avançar",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2532&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Conchi Jiménez Cruz",
+    "party": "Grup Parlamentari Socialistes i Units per Avançar",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2521&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Susana Martínez Heredia",
+    "party": "Grup Parlamentari Socialistes i Units per Avançar",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2533&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Guillem Mateo Sellas",
+    "party": "Grup Parlamentari Socialistes i Units per Avançar",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2582&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Eva M. Menor Cantador",
+    "party": "Grup Parlamentari Socialistes i Units per Avançar",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2523&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Gisela Navarro Fuster",
+    "party": "Grup Parlamentari Socialistes i Units per Avançar",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2583&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Esther Niubó Cidoncha",
+    "party": "Grup Parlamentari Socialistes i Units per Avançar",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=1877&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Ferran Pedret i Santos",
+    "party": "Grup Parlamentari Socialistes i Units per Avançar",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=1602&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Antoni Poyato Rodríguez",
+    "party": "Grup Parlamentari Socialistes i Units per Avançar",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2525&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "David Pérez Ibáñez",
+    "party": "Grup Parlamentari Socialistes i Units per Avançar",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=756&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Jordi Riba Colom",
+    "party": "Grup Parlamentari Socialistes i Units per Avançar",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2252&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Alícia Romero Llano",
+    "party": "Grup Parlamentari Socialistes i Units per Avançar",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=1603&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Beatriz Silva Gallardo",
+    "party": "Grup Parlamentari Socialistes i Units per Avançar",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2015&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Guillem Sánchez Prat",
+    "party": "Grup Parlamentari Socialistes i Units per Avançar",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2535&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Andrea Zapata Alfonso",
+    "party": "Grup Parlamentari Socialistes i Units per Avançar",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2537&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Albert Batet i Canadell",
+    "party": "Grup Parlamentari de Junts",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=1573&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Joan Canadell i Bruguera",
+    "party": "Grup Parlamentari de Junts",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2228&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Toni Castellà i Clavé",
+    "party": "Grup Parlamentari de Junts",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=720&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Agustí Colomines i Companys",
+    "party": "Grup Parlamentari de Junts",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2538&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Francesc de Dalmases i Thió",
+    "party": "Grup Parlamentari de Junts",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2031&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Ennatu Domingo i Soler",
+    "party": "Grup Parlamentari de Junts",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2548&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Anna Erra i Solà",
+    "party": "Grup Parlamentari de Junts",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2125&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Mercè Esteve i Pi",
+    "party": "Grup Parlamentari de Junts",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2231&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Glòria Freixa i Vilardell",
+    "party": "Grup Parlamentari de Junts",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2187&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Mònica Gallardo Montornès",
+    "party": "Grup Parlamentari de Junts",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2699&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Laura Martínez Portell",
+    "party": "Grup Parlamentari de Junts",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2651&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Montse Ortiz i Martí",
+    "party": "Grup Parlamentari de Junts",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=1640&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Lluís Puig Gordi",
+    "party": "Grup Parlamentari de Junts",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=1961&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Carles Puigdemont i Casamajó",
+    "party": "Grup Parlamentari de Junts",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=1176&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Josep Rius i Alcaraz",
+    "party": "Grup Parlamentari de Junts",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2040&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Josep Rull i Andreu",
+    "party": "Grup Parlamentari de Junts",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=683&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Judith Toronjo i Nofuentes",
+    "party": "Grup Parlamentari de Junts",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2232&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Ariadna Urroz Segura",
+    "party": "Grup Parlamentari de Junts",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2458&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Jordi Albert i Caballero",
+    "party": "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=1971&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Ana Balsera i Marín",
+    "party": "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2241&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Mar Besses Casanovas",
+    "party": "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2518&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Alba Camps i Roca",
+    "party": "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2312&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Carles Campuzano i Canadés",
+    "party": "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=92&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Ester Capella i Farré",
+    "party": "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=1669&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Najat Driouech Ben Moussa",
+    "party": "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=1976&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Joan Ignasi Elena Garcia",
+    "party": "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=115&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Juli Fernàndez Olivares",
+    "party": "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2240&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Josep M. Jové Lladó",
+    "party": "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=1985&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Lluïsa Llop Fernàndez",
+    "party": "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2127&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Oriol López Mayolas",
+    "party": "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2655&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Míriam Casanova Domènech",
+    "party": "Grup Parlamentari del Partit Popular de Catalunya",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2554&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Cristian Escribano Ramírez",
+    "party": "Grup Parlamentari del Partit Popular de Catalunya",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2558&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Àngels Esteller Ruedas",
+    "party": "Grup Parlamentari del Partit Popular de Catalunya",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=725&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Juan Fernández Benítez",
+    "party": "Grup Parlamentari del Partit Popular de Catalunya",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2557&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Alejandro Fernández Álvarez",
+    "party": "Grup Parlamentari del Partit Popular de Catalunya",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=1061&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Pau Ferran Navarro",
+    "party": "Grup Parlamentari del Partit Popular de Catalunya",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2565&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Eva García Rodríguez",
+    "party": "Grup Parlamentari del Partit Popular de Catalunya",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=937&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Hugo Manchón García",
+    "party": "Grup Parlamentari del Partit Popular de Catalunya",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2559&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "M. Belén Pajares Ribas",
+    "party": "Grup Parlamentari del Partit Popular de Catalunya",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=965&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Manuel Reyes López",
+    "party": "Grup Parlamentari del Partit Popular de Catalunya",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=1644&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Alberto Villagrasa Gil",
+    "party": "Grup Parlamentari del Partit Popular de Catalunya",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=1891&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Manuel Jesús Acosta Elías",
+    "party": "Grup Parlamentari de VOX en Cataluña",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2279&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Andrés Bello Sanz",
+    "party": "Grup Parlamentari de VOX en Cataluña",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2278&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Júlia Calvet Puig",
+    "party": "Grup Parlamentari de VOX en Cataluña",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2551&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "María Elisa García Fuster",
+    "party": "Grup Parlamentari de VOX en Cataluña",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2276&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Joan Garriga Doménech",
+    "party": "Grup Parlamentari de VOX en Cataluña",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2275&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Ignacio Garriga Vaz de Concicao",
+    "party": "Grup Parlamentari de VOX en Cataluña",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2274&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Mónica Lora Cisquer",
+    "party": "Grup Parlamentari de VOX en Cataluña",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2277&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Jéssica Albiach Satorres",
+    "party": "Grup Parlamentari Comuns",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=1850&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "David Cid Colomer",
+    "party": "Grup Parlamentari Comuns",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=1078&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Andrés Garcia Berrio",
+    "party": "Grup Parlamentari Comuns",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2512&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Núria Lozano Montoya",
+    "party": "Grup Parlamentari Comuns",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2447&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Lluís Mijoler Martínez",
+    "party": "Grup Parlamentari Comuns",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2511&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Susanna Segovia Sánchez",
+    "party": "Grup Parlamentari Comuns",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2012&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Maria Pilar Castillejo Medina",
+    "party": "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=1921&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Laura Fernández Vega",
+    "party": "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2485&p_legislatura="
+   },
+   {
+    "role": "Parlament de Catalunya · Barcelona",
+    "name": "Xavier Pellicer Pareja",
+    "party": "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra",
+    "url": "https://www.parlament.cat/web/composicio/diputats-fitxa/index.html?p_codi=2262&p_legislatura="
    }
   ]
  },

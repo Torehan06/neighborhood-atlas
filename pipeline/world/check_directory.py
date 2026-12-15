@@ -106,6 +106,28 @@ def check():
                         assert set(counts['votes']) == set(shares)
                         assert all(round(100*n/counts['valid'],1) == shares[k] for k,n in counts['votes'].items())
             results += len(elections['m'])
+        if slug in ('astana','almaty','shymkent'):
+            citywide = read(folder/'city_elections.json')
+            assert len(citywide) == {'astana':7,'almaty':8,'shymkent':5}[slug]
+            assert all(sum(e['votes'].values()) == e['listed'] > 0 and e['url'].startswith('https://www.')
+                       for e in citywide)
+            assert {2019,2021,2022,2023} <= {e['year'] for e in citywide}
+        chambers = {'amsterdam': [('Tweede Kamer',150), ('Eerste Kamer',75)],
+                    'berlin': [('Abgeordnetenhaus',153)], 'barcelona': [('Parlament de Catalunya',85)]}
+        for role, expected in chambers.get(slug, []):
+            members = [p for p in data['city'] if p['role'].startswith(role)]
+            assert len(members) == len({p['url'] for p in members}) == expected
+            assert all(p['party'] and p['name'] for p in members)
+        if slug == 'stockholm':
+            assert not data['city']
+            for town, size in [('Stockholm',34),('Solna',43),('Sundbyberg',43)]:
+                records = data['groups'][town]
+                assert sum(p['role'].startswith('Riksdag') for p in records) == size
+                assert any(p['role']=='Finansborgarråd' for p in records) == (town=='Stockholm')
+        if slug == 'london':
+            assert len([p for p in data['city'] if p['role']=='London Assembly · Londonwide']) == 11
+            assert set(data['groups']) == groups
+            assert len({row[0]['url'] for row in data['groups'].values()}) == 14
         if slug in ('madrid','barcelona'):
             catalog = read(ROOT/'pipeline/world/section_sources.json')[slug]
             for district in {uid[5:7] for uid in rows}:
