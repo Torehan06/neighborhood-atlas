@@ -247,7 +247,7 @@ def check():
             places += len(items)
         named += len(listings)
         total += len(rows)
-    for slug, minimum in [('ankara',427), ('adana',163), ('istanbul',71), ('bursa',230), ('izmir',386)]:
+    for slug, minimum in [('ankara',427), ('adana',163), ('istanbul',771), ('bursa',230), ('izmir',386)]:
         muhtars = officials[slug]['units']
         assert len(muhtars) >= minimum, (slug, len(muhtars))
         for records in muhtars.values():
