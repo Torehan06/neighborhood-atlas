@@ -175,6 +175,13 @@ def check():
             assert all(p['party'] and p['name'] for p in members)
         if slug == 'madrid':
             assert len([p for p in data['city'] if p['role'].startswith('Congreso de los Diputados')]) >= 35
+            assert len([p for p in data['city'] if p['role'] == 'Asamblea de Madrid']) == 135
+        if slug == 'toronto':
+            assert len([p for p in data['city'] if p['role'].startswith('Legislative Assembly of Ontario')]) == 25
+        if slug == 'sydney':
+            assert len([p for p in data['city'] if p['role'].startswith('NSW Legislative Assembly')]) == 93
+        if slug == 'melbourne':
+            assert len([p for p in data['city'] if p['role'].startswith('Victorian Legislative Assembly')]) == 88
         if slug == 'barcelona':
             assert len([p for p in data['city'] if p['role'].startswith('Congreso de los Diputados')]) >= 30
         if slug == 'milan':

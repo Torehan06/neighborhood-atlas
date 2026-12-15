@@ -1,10 +1,14 @@
-"""Import additional European parliamentary and municipal rosters into data/leadership.json.
+"""Import additional parliamentary, regional assembly, and municipal rosters into data/leadership.json.
 
 Covers:
-- Madrid & Barcelona: Congreso de los Diputados (XV Legislatura)
+- Madrid: Congreso de los Diputados (XV Legislatura) & Asamblea de Madrid (XIII Legislatura)
+- Barcelona: Congreso de los Diputados (XV Legislatura)
 - Milan: Consiglio Comunale di Milano (Comune di Milano open data)
 - Berlin: Deutscher Bundestag (21. Wahlperiode) citywide & Wahlkreis winners
 - Paris: Sénat (senat.fr API) for Paris (75), Hauts-de-Seine (92), Seine-Saint-Denis (93), Val-de-Marne (94)
+- Toronto: Legislative Assembly of Ontario (44th Parliament, 25 City of Toronto ridings)
+- Sydney: New South Wales Legislative Assembly (58th Parliament)
+- Melbourne: Victorian Legislative Assembly (61st Parliament, Nov 2026–2030)
 
 Run turkish_rosters.py afterwards to rebuild site/officials.json.
 """
@@ -82,9 +86,145 @@ def wiki_tag_from_uri(uri, lang):
 
 
 def clean_text(s):
-    s = re.sub(r"\[\s*\d+\s*\]", "", s)
+    s = re.sub(r"\[[^\]]*\]", "", s)
     s = s.replace("\u200b", "").replace("\xa0", " ")
     return re.sub(r"\s+", " ", s).strip()
+
+
+TORONTO_ONTARIO_RIDINGS = {
+    "beaches-east york", "davenport", "don valley east", "don valley north", "don valley west",
+    "eglinton-lawrence", "etobicoke centre", "etobicoke-lakeshore", "etobicoke north",
+    "humber river-black creek", "parkdale-high park", "scarborough-agincourt",
+    "scarborough centre", "scarborough-guildwood", "scarborough north",
+    "scarborough-rouge park", "scarborough southwest", "spadina-fort york",
+    "toronto centre", "toronto-danforth", "toronto-st. paul's",
+    "university-rosedale", "willowdale", "york centre", "york south-weston",
+}
+
+MADRID_PARTIES = {
+    "PP": "Partido Popular",
+    "MM-VQ": "Más Madrid",
+    "MM": "Más Madrid",
+    "PSOE-M": "PSOE",
+    "PSOE": "PSOE",
+    "Vox": "Vox",
+    "VOX": "Vox",
+}
+
+
+def add_madrid_asamblea(data):
+    page = "Anexo:Diputados_de_la_XIII_legislatura_de_la_Comunidad_de_Madrid"
+    parsed = fetch_json(
+        "https://es.wikipedia.org/w/api.php",
+        params={"action": "parse", "page": page, "redirects": 1, "prop": "text", "format": "json"},
+        cache_name="eswiki_asamblea_madrid_xiii.json",
+    )
+    soup = BeautifulSoup(parsed["parse"]["text"]["*"], "html.parser")
+    table = soup.select("table.wikitable")[1]
+    ref_url = "https://www.asambleamadrid.es/organizacion/diputados"
+    deputies = []
+    for tr in table.select("tr")[1:]:
+        tds = tr.select("td")
+        if len(tds) < 5:
+            continue
+        baja = clean_text(tds[-1].get_text(" ", strip=True))
+        if baja not in ("—", "-", ""):
+            continue
+        raw_name = clean_text(tds[0].get_text(" ", strip=True))
+        if "," in raw_name:
+            surname, given = [x.strip() for x in raw_name.split(",", 1)]
+            name = f"{given} {surname}"
+        else:
+            name = raw_name
+        party_code = clean_text(tds[2].get_text(" ", strip=True))
+        party = MADRID_PARTIES.get(party_code, party_code)
+        wiki = wiki_tag_from_anchor(tds[0].select_one("a[href^='/wiki/']"), "es")
+        rec = {
+            "role": "Asamblea de Madrid",
+            "name": name,
+            "party": party,
+            "url": f"https://es.wikipedia.org/wiki/{wiki.split(':', 1)[1].replace(' ', '_')}" if wiki else ref_url,
+        }
+        if wiki:
+            rec["wiki"] = wiki
+        deputies.append(rec)
+
+    assert len(deputies) == 135, f"Expected 135 active Asamblea de Madrid deputies, got {len(deputies)}"
+    replace_roles(data["madrid"]["city"], deputies, ("Asamblea de Madrid",))
+    print(f"Madrid Asamblea: {len(deputies)} active deputies")
+
+
+def add_toronto_ontario(data):
+    page = "44th_Parliament_of_Ontario"
+    parsed = fetch_json(
+        "https://en.wikipedia.org/w/api.php",
+        params={"action": "parse", "page": page, "redirects": 1, "prop": "text", "format": "json"},
+        cache_name="enwiki_ontario_44.json",
+    )
+    soup = BeautifulSoup(parsed["parse"]["text"]["*"], "html.parser")
+    table = soup.select("table.wikitable")[2]
+    ref_url = "https://www.ola.org/en/members/current"
+    mpps = []
+    for tr in table.select("tr")[1:]:
+        tds = tr.select("th,td")
+        if len(tds) < 4:
+            continue
+        dist = clean_text(tds[1].get_text(" ", strip=True))
+        norm = re.sub(r"[—–-]+", "-", dist.lower())
+        if norm not in TORONTO_ONTARIO_RIDINGS:
+            continue
+        name = clean_text(tds[2].get_text(" ", strip=True))
+        party = clean_text(tds[3].get_text(" ", strip=True))
+        wiki = wiki_tag_from_anchor(tds[2].select_one("a[href^='/wiki/']"), "en")
+        rec = {
+            "role": f"Legislative Assembly of Ontario · {dist}",
+            "name": name,
+            "party": party,
+            "url": ref_url,
+        }
+        if wiki:
+            rec["wiki"] = wiki
+        mpps.append(rec)
+
+    assert len(mpps) == 25, f"Expected 25 Toronto MPPs, got {len(mpps)}"
+    replace_roles(data["toronto"]["city"], mpps, ("Legislative Assembly of Ontario",))
+    print(f"Toronto Ontario MPPs: {len(mpps)}")
+
+
+def add_australian_state_assembly(data, slug, page, role_prefix, url, cache_name, col_map):
+    parsed = fetch_json(
+        "https://en.wikipedia.org/w/api.php",
+        params={"action": "parse", "page": page, "redirects": 1, "prop": "text", "format": "json"},
+        cache_name=cache_name,
+    )
+    soup = BeautifulSoup(parsed["parse"]["text"]["*"], "html.parser")
+    table = soup.select("table.wikitable")[0]
+    mps = []
+    for tr in table.select("tr")[1:]:
+        tds = tr.select("th,td")
+        if len(tds) <= max(col_map.values()):
+            continue
+        term = clean_text(tds[col_map["term"]].get_text(" ", strip=True))
+        if not any(k in term.lower() for k in ("present", "current")):
+            continue
+        raw_name = clean_text(tds[col_map["name"]].get_text(" ", strip=True))
+        name = re.sub(r"\s*\(born[^)]*\)", "", raw_name).strip()
+        party = clean_text(tds[col_map["party"]].get_text(" ", strip=True))
+        electorate = clean_text(tds[col_map["electorate"]].get_text(" ", strip=True))
+        wiki = wiki_tag_from_anchor(tds[col_map["name"]].select_one("a[href^='/wiki/']"), "en")
+        rec = {
+            "role": f"{role_prefix} · {electorate}",
+            "name": name,
+            "party": party,
+            "url": url,
+        }
+        if wiki:
+            rec["wiki"] = wiki
+        mps.append(rec)
+
+    assert len(mps) >= 85, f"Expected full active assembly for {slug}, got {len(mps)}"
+    replace_roles(data[slug]["city"], mps, (role_prefix,))
+    print(f"{slug} {role_prefix}: {len(mps)} active MPs")
 
 
 def add_spain_congress(data):
@@ -289,9 +429,29 @@ def build():
     path = ROOT / "data/leadership.json"
     data = json.loads(path.read_text(encoding="utf-8"))
     add_spain_congress(data)
+    add_madrid_asamblea(data)
     add_milan_council(data)
     add_berlin_bundestag(data)
     add_paris_senate(data)
+    add_toronto_ontario(data)
+    add_australian_state_assembly(
+        data,
+        "sydney",
+        "Members_of_the_New_South_Wales_Legislative_Assembly,_2023–2027",
+        "NSW Legislative Assembly",
+        "https://www.parliament.nsw.gov.au/members/pages/all-members.aspx",
+        "enwiki_nsw_la_2023.json",
+        {"name": 1, "party": 3, "electorate": 4, "term": 5},
+    )
+    add_australian_state_assembly(
+        data,
+        "melbourne",
+        "Members_of_the_Victorian_Legislative_Assembly,_2026–2030",
+        "Victorian Legislative Assembly",
+        "https://www.parliament.vic.gov.au/members/",
+        "enwiki_vic_la_2026.json",
+        {"name": 1, "party": 3, "electorate": 4, "term": 5},
+    )
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
