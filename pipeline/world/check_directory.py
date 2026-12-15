@@ -76,6 +76,10 @@ def check():
         for records in muhtars.values():
             assert len(records)==1 and records[0]['role']=='Muhtar'
             assert records[0]['url'].startswith('https://') and not any(c.isdigit() for c in records[0]['name'])
+    assert len([p for p in officials['istanbul']['city'] if p['role']=='Provincial chair']) >= 10
+    assert len([p for p in officials['ankara']['city'] if p['role']=='Provincial chair']) >= 10
+    assert len([p for p in officials['istanbul']['groups']['Kadıköy'] if p['role']=='Kadıköy · District chair']) >= 6
+    assert len([p for p in officials['ankara']['groups']['Çankaya'] if p['role']=='Çankaya · District chair']) >= 6
     assert len([p for p in officials['ankara']['groups']['Çankaya'] if p['role']=='TBMM · Ankara 1. Bölge']) == 13
     assert len([p for p in officials['istanbul']['groups']['Kadıköy'] if p['role']=='TBMM · İstanbul 1. Bölge']) >= 30
     assert len([p for p in officials['izmir']['groups']['Konak'] if p['role']=='TBMM · İzmir 1. Bölge']) >= 12

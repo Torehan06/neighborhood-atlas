@@ -125,6 +125,54 @@
     "role": "TBMM · Adana",
     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-da07-037b-e050-007f01005610",
     "wiki": "tr:Tülay Hatimoğulları"
+   },
+   {
+    "name": "Hakan Yıldırım",
+    "party": "MHP",
+    "role": "Provincial chair",
+    "url": "https://www.mhp.org.tr/htmldocs/kadrolar/il/mhp/Il_Baskanliklari.html"
+   },
+   {
+    "name": "Özkut Özdemir",
+    "party": "Yeniden Refah",
+    "role": "Provincial chair",
+    "url": "https://yenidenrefahpartisi.org.tr/page/il-baskanlari/26"
+   },
+   {
+    "name": "Mustafa Özkan",
+    "party": "AK Parti",
+    "role": "Provincial chair",
+    "url": "https://www.akparti.org.tr/"
+   },
+   {
+    "name": "Hasan Batur Eroğlu",
+    "party": "İYİ Parti",
+    "role": "Provincial chair",
+    "url": "https://www.iyiparti.org.tr/"
+   },
+   {
+    "name": "Helin Kaya",
+    "party": "DEM Parti",
+    "role": "Provincial chair",
+    "url": "https://www.demparti.org.tr/"
+   },
+   {
+    "name": "Yakup Ataş",
+    "party": "DEM Parti",
+    "role": "Provincial chair",
+    "url": "https://www.demparti.org.tr/"
+   },
+   {
+    "name": "Gürbüz Çiğdemoğlu",
+    "party": "Zafer Partisi",
+    "role": "Provincial chair",
+    "url": "https://zaferpartisi.org.tr/"
+   },
+   {
+    "name": "Muhammet Çelebi Keyhıdır",
+    "party": "Saadet Partisi",
+    "role": "Provincial chair",
+    "url": "https://saadet.org.tr/"
    }
   ],
   "groups": {
@@ -140,6 +188,12 @@
      "party": "MHP",
      "role": "Sarıçam · District mayor",
      "url": "https://www.saricam.bel.tr/"
+    },
+    {
+     "name": "Alper Kılıç",
+     "party": "Anahtar Parti",
+     "role": "Sarıçam · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
     }
    ],
    "Seyhan": [
@@ -170,6 +224,12 @@
      "role": "Yüreğir · District mayor",
      "url": "https://www.yuregir.bel.tr/",
      "wiki": "tr:Ali Demirçalı"
+    },
+    {
+     "name": "Gökhan Ören",
+     "party": "Anahtar Parti",
+     "role": "Yüreğir · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
     }
    ],
    "Çukurova": [
@@ -184,6 +244,12 @@
      "party": "Yeni Parti",
      "role": "Çukurova · District mayor",
      "url": "https://www.cukurova.bel.tr/"
+    },
+    {
+     "name": "Umut Şimşir",
+     "party": "Anahtar Parti",
+     "role": "Çukurova · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
     }
    ]
   }
@@ -238,6 +304,84 @@
     "party": "CHP",
     "role": "Provincial chair",
     "url": "https://ankara.chp.org.tr/il-yonetimi"
+   },
+   {
+    "name": "Alparslan Doğan",
+    "party": "MHP",
+    "role": "Provincial chair",
+    "url": "https://www.mhp.org.tr/htmldocs/kadrolar/il/mhp/Il_Baskanliklari.html"
+   },
+   {
+    "name": "Melih Güner",
+    "party": "Yeniden Refah",
+    "role": "Provincial chair",
+    "url": "https://yenidenrefahpartisi.org.tr/page/il-baskanlari/26"
+   },
+   {
+    "name": "Hakan Han Özcan",
+    "party": "AK Parti",
+    "role": "Provincial chair",
+    "url": "https://www.akparti.org.tr/"
+   },
+   {
+    "name": "Yener Yıldırım",
+    "party": "İYİ Parti",
+    "role": "Provincial chair",
+    "url": "https://iyipartiankara.org.tr/il-baskani/index.php"
+   },
+   {
+    "name": "Yılmaz Yıldırımcı",
+    "party": "DEM Parti",
+    "role": "Provincial chair",
+    "url": "https://www.demparti.org.tr/"
+   },
+   {
+    "name": "Gülbahar Gündüz",
+    "party": "DEM Parti",
+    "role": "Provincial chair",
+    "url": "https://www.demparti.org.tr/"
+   },
+   {
+    "name": "Alperen Akbaş",
+    "party": "Zafer Partisi",
+    "role": "Provincial chair",
+    "url": "https://zaferpartisi.org.tr/"
+   },
+   {
+    "name": "İbrahim Karaca",
+    "party": "Yeni Parti",
+    "role": "Provincial chair",
+    "url": "https://ankahaber.net/"
+   },
+   {
+    "name": "Fırat Çoban",
+    "party": "TİP",
+    "role": "Provincial chair",
+    "url": "https://tip.org.tr/"
+   },
+   {
+    "name": "Ahmet Yazıcı",
+    "party": "Saadet Partisi",
+    "role": "Provincial chair",
+    "url": "https://saadet.org.tr/"
+   },
+   {
+    "name": "Hamza Kurt",
+    "party": "BBP",
+    "role": "Provincial chair",
+    "url": "https://www.bbp.org.tr/"
+   },
+   {
+    "name": "Fatma Elçin Gülören",
+    "party": "DEVA Partisi",
+    "role": "Provincial chair",
+    "url": "https://devapartisi.org/"
+   },
+   {
+    "name": "Hakan Tokaç",
+    "party": "Gelecek Partisi",
+    "role": "Provincial chair",
+    "url": "https://gelecekpartisi.org.tr/"
    }
   ],
   "groups": {
@@ -571,6 +715,18 @@
      "party": null,
      "role": "Altındağ · District council",
      "url": "https://www.altindag.bel.tr/tr/meclis-uyeleri"
+    },
+    {
+     "name": "Muammer Güler",
+     "party": "Anahtar Parti",
+     "role": "Altındağ · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Sinan Okdemir",
+     "party": "İYİ Parti",
+     "role": "Altındağ · District chair",
+     "url": "https://iyipartiankara.org.tr/ilceler/altindag/index.php"
     }
    ],
    "Etimesgut": [
@@ -976,6 +1132,18 @@
      "party": "Bağımsız",
      "role": "Etimesgut · District council",
      "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Adem Uzel",
+     "party": "Anahtar Parti",
+     "role": "Etimesgut · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Mehmet Kılıç",
+     "party": "İYİ Parti",
+     "role": "Etimesgut · District chair",
+     "url": "https://iyipartiankara.org.tr/ilceler/etimesgut/index.php"
     }
    ],
    "Gölbaşı": [
@@ -1111,6 +1279,18 @@
      "party": "Bağımsız Meclis Üyeleri",
      "role": "Gölbaşı · Metropolitan council",
      "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "Abdullah Erdemir",
+     "party": "Anahtar Parti",
+     "role": "Gölbaşı · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Mahmut Aksoy",
+     "party": "İYİ Parti",
+     "role": "Gölbaşı · District chair",
+     "url": "https://iyipartiankara.org.tr/ilceler/golbasi/index.php"
     }
    ],
    "Keçiören": [
@@ -1521,6 +1701,18 @@
      "party": "Yeni Parti",
      "role": "Keçiören · District council",
      "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Hamza Serhat Yeniçeri",
+     "party": "Anahtar Parti",
+     "role": "Keçiören · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Haluk Baran",
+     "party": "İYİ Parti",
+     "role": "Keçiören · District chair",
+     "url": "https://iyipartiankara.org.tr/ilceler/kecioren/index.php"
     }
    ],
    "Mamak": [
@@ -1668,6 +1860,18 @@
      "party": "Milliyetçi Hareket Partisi",
      "role": "Mamak · Metropolitan council",
      "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "Cihan Uygur",
+     "party": "Anahtar Parti",
+     "role": "Mamak · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Bülent Aşılıoğlu",
+     "party": "İYİ Parti",
+     "role": "Mamak · District chair",
+     "url": "https://iyipartiankara.org.tr/ilceler/mamak/index.php"
     }
    ],
    "Pursaklar": [
@@ -1783,6 +1987,18 @@
      "party": "Milliyetçi Hareket Partisi",
      "role": "Pursaklar · Metropolitan council",
      "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "Sakıp Algül",
+     "party": "Anahtar Parti",
+     "role": "Pursaklar · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Cihanur Öncar",
+     "party": "İYİ Parti",
+     "role": "Pursaklar · District chair",
+     "url": "https://iyipartiankara.org.tr/ilceler/pursaklar/index.php"
     }
    ],
    "Sincan": [
@@ -1918,6 +2134,18 @@
      "party": "Adalet ve Kalkınma Partisi",
      "role": "Sincan · Metropolitan council",
      "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "İsmail Özlek",
+     "party": "Anahtar Parti",
+     "role": "Sincan · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Ergül Akdemir",
+     "party": "İYİ Parti",
+     "role": "Sincan · District chair",
+     "url": "https://iyipartiankara.org.tr/ilceler/sincan/index.php"
     }
    ],
    "Yenimahalle": [
@@ -2070,6 +2298,18 @@
      "party": "Cumhuriyet Halk Partisi",
      "role": "Yenimahalle · Metropolitan council",
      "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "Selman Alpaydın",
+     "party": "Anahtar Parti",
+     "role": "Yenimahalle · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Sevgi Yalav",
+     "party": "İYİ Parti",
+     "role": "Yenimahalle · District chair",
+     "url": "https://iyipartiankara.org.tr/ilceler/yenimahalle/index.php"
     }
    ],
    "Çankaya": [
@@ -2475,6 +2715,42 @@
      "party": "YENİ PARTİ",
      "role": "Çankaya · District council",
      "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/zehra-eric"
+    },
+    {
+     "name": "Ersel Saçan",
+     "party": "Anahtar Parti",
+     "role": "Çankaya · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Özge Özbelen",
+     "party": "İYİ Parti",
+     "role": "Çankaya · District chair",
+     "url": "https://iyipartiankara.org.tr/ilceler/cankaya/index.php"
+    },
+    {
+     "name": "Muhammed Baran Karaduman",
+     "party": "AK Parti",
+     "role": "Çankaya · District chair",
+     "url": "https://www.akparticankaya.org.tr/"
+    },
+    {
+     "name": "Ozan Özdemir",
+     "party": "MHP",
+     "role": "Çankaya · District chair",
+     "url": "https://www.mhpankara.org.tr/"
+    },
+    {
+     "name": "Bekir Kaplan",
+     "party": "Yeniden Refah",
+     "role": "Çankaya · District chair",
+     "url": "https://yenidenrefahpartisi.org.tr/"
+    },
+    {
+     "name": "Ercan Başal",
+     "party": "Yeni Parti",
+     "role": "Çankaya · District chair",
+     "url": "https://ankahaber.net/"
     }
    ]
   },
@@ -6029,6 +6305,48 @@
     "party": "CHP",
     "role": "Provincial chair",
     "url": "https://bursa.chp.org.tr/il-yonetimi"
+   },
+   {
+    "name": "Av. Ahmet Gök",
+    "party": "Yeniden Refah",
+    "role": "Provincial chair",
+    "url": "https://yenidenrefahpartisi.org.tr/page/il-baskanlari/26"
+   },
+   {
+    "name": "Davut Gürkan",
+    "party": "AK Parti",
+    "role": "Provincial chair",
+    "url": "https://www.akparti.org.tr/"
+   },
+   {
+    "name": "Mehmet Emin Özcanbaz",
+    "party": "MHP",
+    "role": "Provincial chair",
+    "url": "https://www.mhp.org.tr/"
+   },
+   {
+    "name": "Mehmet Deniz Büyük",
+    "party": "DEM Parti",
+    "role": "Provincial chair",
+    "url": "https://www.demparti.org.tr/"
+   },
+   {
+    "name": "Rabia Toktaş",
+    "party": "DEM Parti",
+    "role": "Provincial chair",
+    "url": "https://www.demparti.org.tr/"
+   },
+   {
+    "name": "Hamza Gürsel",
+    "party": "Saadet Partisi",
+    "role": "Provincial chair",
+    "url": "https://saadet.org.tr/"
+   },
+   {
+    "name": "Nihat Yeşiltaş",
+    "party": "Yeni Parti",
+    "role": "Provincial chair",
+    "url": "https://www.bursamuhalif.com/"
    }
   ],
   "groups": {
@@ -6114,6 +6432,12 @@
      "party": "AK Parti",
      "role": "Gürsu · District mayor",
      "url": "https://www.gursu.bel.tr/"
+    },
+    {
+     "name": "Süleyman Ağırman",
+     "party": "Anahtar Parti",
+     "role": "Gürsu · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
     }
    ],
    "Kestel": [
@@ -6198,6 +6522,12 @@
      "party": "AK Parti",
      "role": "Kestel · District mayor",
      "url": "https://www.kestel.bel.tr/"
+    },
+    {
+     "name": "Serhan Aşar",
+     "party": "Anahtar Parti",
+     "role": "Kestel · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
     }
    ],
    "Nilüfer": [
@@ -6283,6 +6613,12 @@
      "role": "Nilüfer · District mayor",
      "url": "https://www.nilufer.bel.tr/",
      "wiki": "tr:Şadi Özdemir"
+    },
+    {
+     "name": "Öner Sevinç",
+     "party": "Anahtar Parti",
+     "role": "Nilüfer · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
     }
    ],
    "Osmangazi": [
@@ -6368,6 +6704,12 @@
      "role": "Osmangazi · District mayor",
      "url": "https://www.osmangazi.bel.tr/",
      "wiki": "tr:Erkan Aydın"
+    },
+    {
+     "name": "İsmail Demir",
+     "party": "Anahtar Parti",
+     "role": "Osmangazi · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
     }
    ],
    "Yıldırım": [
@@ -6452,6 +6794,12 @@
      "party": "AK Parti",
      "role": "Yıldırım · District mayor",
      "url": "https://www.yildirim.bel.tr/"
+    },
+    {
+     "name": "Tayfun Yıldırım",
+     "party": "Anahtar Parti",
+     "role": "Yıldırım · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
     }
    ]
   },
@@ -8372,6 +8720,72 @@
     "party": "AK Parti",
     "role": "Provincial chair",
     "url": "https://akpartiistanbul.com/"
+   },
+   {
+    "name": "Volkan Yılmaz",
+    "party": "MHP",
+    "role": "Provincial chair",
+    "url": "https://www.mhp.org.tr/htmldocs/kadrolar/il/mhp/Il_Baskanliklari.html"
+   },
+   {
+    "name": "Yunus Emre Taşçı",
+    "party": "Yeniden Refah",
+    "role": "Provincial chair",
+    "url": "https://yenidenrefahpartisi.org.tr/page/il-baskanlari/26"
+   },
+   {
+    "name": "Yücel Coşkun",
+    "party": "İYİ Parti",
+    "role": "Provincial chair",
+    "url": "https://iyipartiistanbul.org.tr/il-baskanimiz/"
+   },
+   {
+    "name": "Mustafa Hakan Akşit",
+    "party": "Zafer Partisi",
+    "role": "Provincial chair",
+    "url": "https://istanbulzaferpartisi.com/istanbul-il-divani/"
+   },
+   {
+    "name": "Arife Çınar",
+    "party": "DEM Parti",
+    "role": "Provincial chair",
+    "url": "https://www.demparti.org.tr/"
+   },
+   {
+    "name": "Vedat Çınar Altan",
+    "party": "DEM Parti",
+    "role": "Provincial chair",
+    "url": "https://www.demparti.org.tr/"
+   },
+   {
+    "name": "Özgür Çelik",
+    "party": "Yeni Parti",
+    "role": "Provincial chair",
+    "url": "https://t24.com.tr/"
+   },
+   {
+    "name": "Tuğrul Yalçınkaya",
+    "party": "Saadet Partisi",
+    "role": "Provincial chair",
+    "url": "https://saadet.org.tr/"
+   },
+   {
+    "name": "Sultan Selim Şimşek",
+    "party": "BBP",
+    "role": "Provincial chair",
+    "url": "https://www.bbpistanbul.org.tr/"
+   },
+   {
+    "name": "Ali Hakan Ağaoğlu",
+    "party": "DEVA Partisi",
+    "role": "Provincial chair",
+    "url": "https://devapartisi.org/"
+   },
+   {
+    "name": "Mehmet Bekhan",
+    "party": "Gelecek Partisi",
+    "role": "Provincial chair",
+    "url": "https://gelecekpartisi.org.tr/"
    }
   ],
   "groups": {
@@ -8624,6 +9038,18 @@
      "party": "AK Parti",
      "role": "Adalar · District mayor",
      "url": "https://www.adalar.bel.tr/"
+    },
+    {
+     "name": "Rıza Murat Batmas",
+     "party": "MHP",
+     "role": "Adalar · District chair",
+     "url": "https://www.mhpistanbul.org.tr/ilce-baskanliklari"
+    },
+    {
+     "name": "Ayşe Şakir",
+     "party": "İYİ Parti",
+     "role": "Adalar · District chair",
+     "url": "https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/"
     }
    ],
    "Arnavutköy": [
@@ -8896,6 +9322,24 @@
      "party": "AK Parti",
      "role": "Arnavutköy · District mayor",
      "url": "https://www.arnavutkoy.bel.tr/"
+    },
+    {
+     "name": "Yaşar Reyhani Bedir",
+     "party": "Anahtar Parti",
+     "role": "Arnavutköy · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Cihan Barut",
+     "party": "MHP",
+     "role": "Arnavutköy · District chair",
+     "url": "https://www.mhpistanbul.org.tr/ilce-baskanliklari"
+    },
+    {
+     "name": "Selahattin Tezcan",
+     "party": "İYİ Parti",
+     "role": "Arnavutköy · District chair",
+     "url": "https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/"
     }
    ],
    "Ataşehir": [
@@ -9148,6 +9592,24 @@
      "role": "Ataşehir · District mayor",
      "url": "https://www.atasehir.bel.tr/",
      "wiki": "tr:Onursal Adıgüzel"
+    },
+    {
+     "name": "Tuğba Talu",
+     "party": "Anahtar Parti",
+     "role": "Ataşehir · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Hakan Arıkaya",
+     "party": "MHP",
+     "role": "Ataşehir · District chair",
+     "url": "https://www.mhpistanbul.org.tr/ilce-baskanliklari"
+    },
+    {
+     "name": "Cevdet Güneş",
+     "party": "İYİ Parti",
+     "role": "Ataşehir · District chair",
+     "url": "https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/"
     }
    ],
    "Avcılar": [
@@ -9420,6 +9882,24 @@
      "party": "CHP",
      "role": "Avcılar · District mayor",
      "url": "https://www.avcilar.bel.tr/"
+    },
+    {
+     "name": "Eren Aydın",
+     "party": "Anahtar Parti",
+     "role": "Avcılar · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Erhan Bulaca",
+     "party": "MHP",
+     "role": "Avcılar · District chair",
+     "url": "https://www.mhpistanbul.org.tr/ilce-baskanliklari"
+    },
+    {
+     "name": "Gürkan Ağyel",
+     "party": "İYİ Parti",
+     "role": "Avcılar · District chair",
+     "url": "https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/"
     }
    ],
    "Bahçelievler": [
@@ -9692,6 +10172,24 @@
      "party": "AK Parti",
      "role": "Bahçelievler · District mayor",
      "url": "https://www.bahcelievler.bel.tr/"
+    },
+    {
+     "name": "Mustafa Öztürk",
+     "party": "Anahtar Parti",
+     "role": "Bahçelievler · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Muammer Fettahoğlu",
+     "party": "MHP",
+     "role": "Bahçelievler · District chair",
+     "url": "https://www.mhpistanbul.org.tr/ilce-baskanliklari"
+    },
+    {
+     "name": "Şule Ağaçayak Ersoy",
+     "party": "İYİ Parti",
+     "role": "Bahçelievler · District chair",
+     "url": "https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/"
     }
    ],
    "Bakırköy": [
@@ -9964,6 +10462,24 @@
      "party": "Yeni Parti",
      "role": "Bakırköy · District mayor",
      "url": "https://www.bakirkoy.bel.tr/"
+    },
+    {
+     "name": "Ersin Aydoğan",
+     "party": "Anahtar Parti",
+     "role": "Bakırköy · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Turgut İnan",
+     "party": "MHP",
+     "role": "Bakırköy · District chair",
+     "url": "https://www.mhpistanbul.org.tr/ilce-baskanliklari"
+    },
+    {
+     "name": "Yasemin Toraman",
+     "party": "İYİ Parti",
+     "role": "Bakırköy · District chair",
+     "url": "https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/"
     }
    ],
    "Bayrampaşa": [
@@ -10173,6 +10689,24 @@
      "party": "CHP",
      "role": "Bayrampaşa · District mayor",
      "url": "https://www.bayrampasa.bel.tr/"
+    },
+    {
+     "name": "İsa Sipahiler",
+     "party": "Anahtar Parti",
+     "role": "Bayrampaşa · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "İbrahim Yeşil",
+     "party": "MHP",
+     "role": "Bayrampaşa · District chair",
+     "url": "https://www.mhpistanbul.org.tr/ilce-baskanliklari"
+    },
+    {
+     "name": "Erdal Uğur Acar",
+     "party": "İYİ Parti",
+     "role": "Bayrampaşa · District chair",
+     "url": "https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/"
     }
    ],
    "Bağcılar": [
@@ -10445,6 +10979,18 @@
      "party": "AK Parti",
      "role": "Bağcılar · District mayor",
      "url": "https://www.bagcilar.bel.tr/"
+    },
+    {
+     "name": "Mehmet Emre Dağcı",
+     "party": "MHP",
+     "role": "Bağcılar · District chair",
+     "url": "https://www.mhpistanbul.org.tr/ilce-baskanliklari"
+    },
+    {
+     "name": "Erdem Berkcan",
+     "party": "İYİ Parti",
+     "role": "Bağcılar · District chair",
+     "url": "https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/"
     }
    ],
    "Başakşehir": [
@@ -10718,6 +11264,24 @@
      "role": "Başakşehir · District mayor",
      "url": "https://www.basaksehir.bel.tr/",
      "wiki": "tr:Yasin Kartoğlu"
+    },
+    {
+     "name": "Ahmet Serdar",
+     "party": "Anahtar Parti",
+     "role": "Başakşehir · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Recep Gülbahar",
+     "party": "MHP",
+     "role": "Başakşehir · District chair",
+     "url": "https://www.mhpistanbul.org.tr/ilce-baskanliklari"
+    },
+    {
+     "name": "Ali Sevencan",
+     "party": "İYİ Parti",
+     "role": "Başakşehir · District chair",
+     "url": "https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/"
     }
    ],
    "Beykoz": [
@@ -10970,6 +11534,24 @@
      "role": "Beykoz · District mayor",
      "url": "https://www.beykoz.bel.tr/",
      "wiki": "tr:Alaattin Köseler"
+    },
+    {
+     "name": "Onur Kaya",
+     "party": "Anahtar Parti",
+     "role": "Beykoz · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Mehmet Gündoğdu",
+     "party": "MHP",
+     "role": "Beykoz · District chair",
+     "url": "https://www.mhpistanbul.org.tr/ilce-baskanliklari"
+    },
+    {
+     "name": "Akif Taşdemir",
+     "party": "İYİ Parti",
+     "role": "Beykoz · District chair",
+     "url": "https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/"
     }
    ],
    "Beylikdüzü": [
@@ -11243,6 +11825,24 @@
      "role": "Beylikdüzü · District mayor",
      "url": "https://www.beylikduzu.bel.tr/",
      "wiki": "tr:Mehmet Murat Çalık"
+    },
+    {
+     "name": "Zafer Darakcı",
+     "party": "Anahtar Parti",
+     "role": "Beylikdüzü · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Özkan Eremsayın",
+     "party": "MHP",
+     "role": "Beylikdüzü · District chair",
+     "url": "https://www.mhpistanbul.org.tr/ilce-baskanliklari"
+    },
+    {
+     "name": "Mehmet Abdioğlu",
+     "party": "İYİ Parti",
+     "role": "Beylikdüzü · District chair",
+     "url": "https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/"
     }
    ],
    "Beyoğlu": [
@@ -11453,6 +12053,24 @@
      "role": "Beyoğlu · District mayor",
      "url": "https://www.beyoglu.bel.tr/",
      "wiki": "tr:İnan Güney"
+    },
+    {
+     "name": "Yılmaz Bozyokuş",
+     "party": "Anahtar Parti",
+     "role": "Beyoğlu · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Rızvan Akçay",
+     "party": "MHP",
+     "role": "Beyoğlu · District chair",
+     "url": "https://www.mhpistanbul.org.tr/ilce-baskanliklari"
+    },
+    {
+     "name": "İsmail Hakkı Çavuşoğlu",
+     "party": "İYİ Parti",
+     "role": "Beyoğlu · District chair",
+     "url": "https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/"
     }
    ],
    "Beşiktaş": [
@@ -11663,6 +12281,24 @@
      "role": "Beşiktaş · District mayor",
      "url": "https://www.besiktas.bel.tr/",
      "wiki": "tr:Rıza Akpolat"
+    },
+    {
+     "name": "İlker Aydoğan",
+     "party": "Anahtar Parti",
+     "role": "Beşiktaş · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Saffet Demirbaş",
+     "party": "MHP",
+     "role": "Beşiktaş · District chair",
+     "url": "https://www.mhpistanbul.org.tr/ilce-baskanliklari"
+    },
+    {
+     "name": "Mustafa Kemal Yılmaz",
+     "party": "İYİ Parti",
+     "role": "Beşiktaş · District chair",
+     "url": "https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/"
     }
    ],
    "Büyükçekmece": [
@@ -11936,6 +12572,24 @@
      "role": "Büyükçekmece · District mayor",
      "url": "https://www.buyukcekmece.bel.tr/",
      "wiki": "tr:Hasan Akgün"
+    },
+    {
+     "name": "Mehmet Taflan",
+     "party": "Anahtar Parti",
+     "role": "Büyükçekmece · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Nesri Hacı",
+     "party": "MHP",
+     "role": "Büyükçekmece · District chair",
+     "url": "https://www.mhpistanbul.org.tr/ilce-baskanliklari"
+    },
+    {
+     "name": "Muhammet Bayraktar",
+     "party": "İYİ Parti",
+     "role": "Büyükçekmece · District chair",
+     "url": "https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/"
     }
    ],
    "Esenler": [
@@ -12146,6 +12800,24 @@
      "role": "Esenler · District mayor",
      "url": "https://www.esenler.bel.tr/",
      "wiki": "tr:Tevfik Göksu"
+    },
+    {
+     "name": "Selçuk Şahin",
+     "party": "Anahtar Parti",
+     "role": "Esenler · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Alican Erdoğan",
+     "party": "MHP",
+     "role": "Esenler · District chair",
+     "url": "https://www.mhpistanbul.org.tr/ilce-baskanliklari"
+    },
+    {
+     "name": "Hakan Turan",
+     "party": "İYİ Parti",
+     "role": "Esenler · District chair",
+     "url": "https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/"
     }
    ],
    "Esenyurt": [
@@ -12419,6 +13091,24 @@
      "role": "Esenyurt · District mayor",
      "url": "https://www.esenyurt.bel.tr/",
      "wiki": "tr:Ahmet Özer"
+    },
+    {
+     "name": "Mehmet Serçe",
+     "party": "Anahtar Parti",
+     "role": "Esenyurt · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Alparslan Erdoğan",
+     "party": "MHP",
+     "role": "Esenyurt · District chair",
+     "url": "https://www.mhpistanbul.org.tr/ilce-baskanliklari"
+    },
+    {
+     "name": "Bülent Ural",
+     "party": "İYİ Parti",
+     "role": "Esenyurt · District chair",
+     "url": "https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/"
     }
    ],
    "Eyüpsultan": [
@@ -12628,6 +13318,24 @@
      "party": "CHP",
      "role": "Eyüpsultan · District mayor",
      "url": "https://www.eyupsultan.bel.tr/"
+    },
+    {
+     "name": "Erkan Civan",
+     "party": "Anahtar Parti",
+     "role": "Eyüpsultan · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Yenal Yığrık",
+     "party": "MHP",
+     "role": "Eyüpsultan · District chair",
+     "url": "https://www.mhpistanbul.org.tr/ilce-baskanliklari"
+    },
+    {
+     "name": "Cem Sevindi",
+     "party": "İYİ Parti",
+     "role": "Eyüpsultan · District chair",
+     "url": "https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/"
     }
    ],
    "Fatih": [
@@ -12838,6 +13546,24 @@
      "role": "Fatih · District mayor",
      "url": "https://www.fatih.bel.tr/",
      "wiki": "tr:Mehmet Ergün Turan"
+    },
+    {
+     "name": "Umut Halil Çelik",
+     "party": "Anahtar Parti",
+     "role": "Fatih · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Muharrem Caymaz",
+     "party": "MHP",
+     "role": "Fatih · District chair",
+     "url": "https://www.mhpistanbul.org.tr/ilce-baskanliklari"
+    },
+    {
+     "name": "–",
+     "party": "İYİ Parti",
+     "role": "Fatih · District chair",
+     "url": "https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/"
     }
    ],
    "Gaziosmanpaşa": [
@@ -13047,6 +13773,24 @@
      "party": "CHP",
      "role": "Gaziosmanpaşa · District mayor",
      "url": "https://www.gaziosmanpasa.bel.tr/"
+    },
+    {
+     "name": "Mahmut Şahintürk",
+     "party": "Anahtar Parti",
+     "role": "Gaziosmanpaşa · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Ahmet Özen",
+     "party": "MHP",
+     "role": "Gaziosmanpaşa · District chair",
+     "url": "https://www.mhpistanbul.org.tr/ilce-baskanliklari"
+    },
+    {
+     "name": "Harun Çapur",
+     "party": "İYİ Parti",
+     "role": "Gaziosmanpaşa · District chair",
+     "url": "https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/"
     }
    ],
    "Güngören": [
@@ -13319,6 +14063,24 @@
      "party": "AK Parti",
      "role": "Güngören · District mayor",
      "url": "https://www.gungoren.bel.tr/"
+    },
+    {
+     "name": "Ali Kemal Kazdal",
+     "party": "Anahtar Parti",
+     "role": "Güngören · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Kemal Uysal",
+     "party": "MHP",
+     "role": "Güngören · District chair",
+     "url": "https://www.mhpistanbul.org.tr/ilce-baskanliklari"
+    },
+    {
+     "name": "Neslihan Bozkurt",
+     "party": "İYİ Parti",
+     "role": "Güngören · District chair",
+     "url": "https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/"
     }
    ],
    "Kadıköy": [
@@ -13798,6 +14560,36 @@
      "role": "TBMM · İstanbul 1. Bölge",
      "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=1396bdc3-a93f-4d38-9bbf-018877237616",
      "wiki": "tr:Yahya Çelik"
+    },
+    {
+     "name": "Hakan Alsaç",
+     "party": "Anahtar Parti",
+     "role": "Kadıköy · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Zeki Cemal Çeliker",
+     "party": "MHP",
+     "role": "Kadıköy · District chair",
+     "url": "https://www.mhpistanbul.org.tr/ilce-baskanliklari"
+    },
+    {
+     "name": "Emrah Yetik",
+     "party": "İYİ Parti",
+     "role": "Kadıköy · District chair",
+     "url": "https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/"
+    },
+    {
+     "name": "Asuman Taş",
+     "party": "Zafer Partisi",
+     "role": "Kadıköy · District chair",
+     "url": "https://istanbulzaferpartisi.com/ilce-baskanliklarimiz/"
+    },
+    {
+     "name": "Caner Sarıtaş",
+     "party": "Yeni Parti",
+     "role": "Kadıköy · District chair",
+     "url": "https://www.kadikoylife.com/"
     }
    ],
    "Kartal": [
@@ -14050,6 +14842,24 @@
      "role": "Kartal · District mayor",
      "url": "https://www.kartal.bel.tr/",
      "wiki": "tr:Gökhan Yüksel"
+    },
+    {
+     "name": "Yunus Şahin",
+     "party": "Anahtar Parti",
+     "role": "Kartal · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Ersin Uzunkaya",
+     "party": "MHP",
+     "role": "Kartal · District chair",
+     "url": "https://www.mhpistanbul.org.tr/ilce-baskanliklari"
+    },
+    {
+     "name": "Önder Karakelle",
+     "party": "İYİ Parti",
+     "role": "Kartal · District chair",
+     "url": "https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/"
     }
    ],
    "Kâğıthane": [
@@ -14259,6 +15069,24 @@
      "party": "AK Parti",
      "role": "Kâğıthane · District mayor",
      "url": "https://www.kagithane.istanbul/"
+    },
+    {
+     "name": "Emrah İncir",
+     "party": "Anahtar Parti",
+     "role": "Kâğıthane · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Şafak Taşdemir",
+     "party": "MHP",
+     "role": "Kâğıthane · District chair",
+     "url": "https://www.mhpistanbul.org.tr/ilce-baskanliklari"
+    },
+    {
+     "name": "Ercan Eşsizoğlu",
+     "party": "İYİ Parti",
+     "role": "Kâğıthane · District chair",
+     "url": "https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/"
     }
    ],
    "Küçükçekmece": [
@@ -14532,6 +15360,24 @@
      "role": "Küçükçekmece · District mayor",
      "url": "https://www.kucukcekmece.bel.tr/",
      "wiki": "tr:Kemal Çebi"
+    },
+    {
+     "name": "Uygun Şahin",
+     "party": "Anahtar Parti",
+     "role": "Küçükçekmece · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Ekrem Sarısoy",
+     "party": "MHP",
+     "role": "Küçükçekmece · District chair",
+     "url": "https://www.mhpistanbul.org.tr/ilce-baskanliklari"
+    },
+    {
+     "name": "Rasim Yıldırım",
+     "party": "İYİ Parti",
+     "role": "Küçükçekmece · District chair",
+     "url": "https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/"
     }
    ],
    "Maltepe": [
@@ -14784,6 +15630,24 @@
      "role": "Maltepe · District mayor",
      "url": "https://www.maltepe.bel.tr/",
      "wiki": "tr:Esin Köymen"
+    },
+    {
+     "name": "Sevim Demir",
+     "party": "Anahtar Parti",
+     "role": "Maltepe · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Aykut Doğan",
+     "party": "MHP",
+     "role": "Maltepe · District chair",
+     "url": "https://www.mhpistanbul.org.tr/ilce-baskanliklari"
+    },
+    {
+     "name": "Yağız Bayraktar",
+     "party": "İYİ Parti",
+     "role": "Maltepe · District chair",
+     "url": "https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/"
     }
    ],
    "Pendik": [
@@ -15036,6 +15900,24 @@
      "role": "Pendik · District mayor",
      "url": "https://www.pendik.bel.tr/",
      "wiki": "tr:Ahmet Cin"
+    },
+    {
+     "name": "İsmail Büyükkayıkçı",
+     "party": "Anahtar Parti",
+     "role": "Pendik · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Muharrem Kır",
+     "party": "MHP",
+     "role": "Pendik · District chair",
+     "url": "https://www.mhpistanbul.org.tr/ilce-baskanliklari"
+    },
+    {
+     "name": "Şahin Türker",
+     "party": "İYİ Parti",
+     "role": "Pendik · District chair",
+     "url": "https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/"
     }
    ],
    "Sancaktepe": [
@@ -15287,6 +16169,24 @@
      "party": "CHP",
      "role": "Sancaktepe · District mayor",
      "url": "https://www.sancaktepe.bel.tr/"
+    },
+    {
+     "name": "Yasin Can",
+     "party": "Anahtar Parti",
+     "role": "Sancaktepe · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Halil Nimetullah Türkay",
+     "party": "MHP",
+     "role": "Sancaktepe · District chair",
+     "url": "https://www.mhpistanbul.org.tr/ilce-baskanliklari"
+    },
+    {
+     "name": "Burhan Caner",
+     "party": "İYİ Parti",
+     "role": "Sancaktepe · District chair",
+     "url": "https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/"
     }
    ],
    "Sarıyer": [
@@ -15496,6 +16396,24 @@
      "party": "CHP",
      "role": "Sarıyer · District mayor",
      "url": "https://www.sariyer.bel.tr/"
+    },
+    {
+     "name": "Uğur Cömert",
+     "party": "Anahtar Parti",
+     "role": "Sarıyer · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Vedat Şahin",
+     "party": "MHP",
+     "role": "Sarıyer · District chair",
+     "url": "https://www.mhpistanbul.org.tr/ilce-baskanliklari"
+    },
+    {
+     "name": "Ahmet Kazdal",
+     "party": "İYİ Parti",
+     "role": "Sarıyer · District chair",
+     "url": "https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/"
     }
    ],
    "Sultanbeyli": [
@@ -15747,6 +16665,24 @@
      "party": "AK Parti",
      "role": "Sultanbeyli · District mayor",
      "url": "https://www.sultanbeyli.bel.tr/"
+    },
+    {
+     "name": "Serkan Aksu",
+     "party": "Anahtar Parti",
+     "role": "Sultanbeyli · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Muharrem Akyüz",
+     "party": "MHP",
+     "role": "Sultanbeyli · District chair",
+     "url": "https://www.mhpistanbul.org.tr/ilce-baskanliklari"
+    },
+    {
+     "name": "Berat Ceylan",
+     "party": "İYİ Parti",
+     "role": "Sultanbeyli · District chair",
+     "url": "https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/"
     }
    ],
    "Sultangazi": [
@@ -15956,6 +16892,24 @@
      "party": "AK Parti",
      "role": "Sultangazi · District mayor",
      "url": "https://www.sultangazi.bel.tr/"
+    },
+    {
+     "name": "Ersoy Aras",
+     "party": "Anahtar Parti",
+     "role": "Sultangazi · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Yakup Bildik",
+     "party": "MHP",
+     "role": "Sultangazi · District chair",
+     "url": "https://www.mhpistanbul.org.tr/ilce-baskanliklari"
+    },
+    {
+     "name": "Hülya Şenyürek",
+     "party": "İYİ Parti",
+     "role": "Sultangazi · District chair",
+     "url": "https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/"
     }
    ],
    "Tuzla": [
@@ -16207,6 +17161,18 @@
      "party": "AK Parti",
      "role": "Tuzla · District mayor",
      "url": "https://www.tuzla.bel.tr/"
+    },
+    {
+     "name": "Onur Esen",
+     "party": "MHP",
+     "role": "Tuzla · District chair",
+     "url": "https://www.mhpistanbul.org.tr/ilce-baskanliklari"
+    },
+    {
+     "name": "Recep Karaot",
+     "party": "İYİ Parti",
+     "role": "Tuzla · District chair",
+     "url": "https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/"
     }
    ],
    "Zeytinburnu": [
@@ -16417,6 +17383,24 @@
      "role": "Zeytinburnu · District mayor",
      "url": "https://www.zeytinburnu.bel.tr/",
      "wiki": "tr:Ömer Arısoy"
+    },
+    {
+     "name": "Doğan Akdeniz",
+     "party": "Anahtar Parti",
+     "role": "Zeytinburnu · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Mustafa Sönmezoğlu",
+     "party": "MHP",
+     "role": "Zeytinburnu · District chair",
+     "url": "https://www.mhpistanbul.org.tr/ilce-baskanliklari"
+    },
+    {
+     "name": "Hasan Hoşben",
+     "party": "İYİ Parti",
+     "role": "Zeytinburnu · District chair",
+     "url": "https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/"
     }
    ],
    "Çekmeköy": [
@@ -16669,6 +17653,24 @@
      "role": "Çekmeköy · District mayor",
      "url": "https://www.cekmekoy.bel.tr/",
      "wiki": "tr:Orhan Çerkez"
+    },
+    {
+     "name": "Atakan Kandemir",
+     "party": "Anahtar Parti",
+     "role": "Çekmeköy · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Tahsin İnce",
+     "party": "MHP",
+     "role": "Çekmeköy · District chair",
+     "url": "https://www.mhpistanbul.org.tr/ilce-baskanliklari"
+    },
+    {
+     "name": "Serdar Kemik",
+     "party": "İYİ Parti",
+     "role": "Çekmeköy · District chair",
+     "url": "https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/"
     }
    ],
    "Ümraniye": [
@@ -16921,6 +17923,24 @@
      "role": "Ümraniye · District mayor",
      "url": "https://www.umraniye.bel.tr/",
      "wiki": "tr:İsmet Yıldırım"
+    },
+    {
+     "name": "Uğur Öztürk",
+     "party": "Anahtar Parti",
+     "role": "Ümraniye · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Murat Kılıçaslan",
+     "party": "MHP",
+     "role": "Ümraniye · District chair",
+     "url": "https://www.mhpistanbul.org.tr/ilce-baskanliklari"
+    },
+    {
+     "name": "Canan Karakuş İnce",
+     "party": "İYİ Parti",
+     "role": "Ümraniye · District chair",
+     "url": "https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/"
     }
    ],
    "Üsküdar": [
@@ -17173,6 +18193,24 @@
      "role": "Üsküdar · District mayor",
      "url": "https://www.uskudar.bel.tr/",
      "wiki": "tr:Sinem Dedetaş"
+    },
+    {
+     "name": "Anıl Akay Kamiloğlu",
+     "party": "Anahtar Parti",
+     "role": "Üsküdar · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Mustafa Gider",
+     "party": "MHP",
+     "role": "Üsküdar · District chair",
+     "url": "https://www.mhpistanbul.org.tr/ilce-baskanliklari"
+    },
+    {
+     "name": "Sezer Engin",
+     "party": "İYİ Parti",
+     "role": "Üsküdar · District chair",
+     "url": "https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/"
     }
    ],
    "Şişli": [
@@ -17383,6 +18421,24 @@
      "role": "Şişli · District mayor",
      "url": "https://www.sisli.bel.tr/",
      "wiki": "tr:Resul Emrah Şahan"
+    },
+    {
+     "name": "Gülsen İlker",
+     "party": "Anahtar Parti",
+     "role": "Şişli · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
+    },
+    {
+     "name": "Oğuz Tolga Cabbar",
+     "party": "MHP",
+     "role": "Şişli · District chair",
+     "url": "https://www.mhpistanbul.org.tr/ilce-baskanliklari"
+    },
+    {
+     "name": "Ahmet Yenişeker",
+     "party": "İYİ Parti",
+     "role": "Şişli · District chair",
+     "url": "https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/"
     }
    ]
   },
@@ -17578,6 +18634,60 @@
     "party": "CHP",
     "role": "Provincial chair",
     "url": "https://izmir.chp.org.tr/il-yonetimi"
+   },
+   {
+    "name": "Veysel Şahin",
+    "party": "MHP",
+    "role": "Provincial chair",
+    "url": "https://www.mhp.org.tr/htmldocs/kadrolar/il/mhp/Il_Baskanliklari.html"
+   },
+   {
+    "name": "Cemal Arıkan",
+    "party": "Yeniden Refah",
+    "role": "Provincial chair",
+    "url": "https://yenidenrefahpartisi.org.tr/page/il-baskanlari/26"
+   },
+   {
+    "name": "Bilal Saygılı",
+    "party": "AK Parti",
+    "role": "Provincial chair",
+    "url": "https://www.akparti.org.tr/"
+   },
+   {
+    "name": "Ülkü Doğan",
+    "party": "İYİ Parti",
+    "role": "Provincial chair",
+    "url": "https://www.iyiparti.org.tr/"
+   },
+   {
+    "name": "Fulya Erdoğan",
+    "party": "DEM Parti",
+    "role": "Provincial chair",
+    "url": "https://www.demparti.org.tr/"
+   },
+   {
+    "name": "M. Sinan Bezircilioğlu",
+    "party": "Zafer Partisi",
+    "role": "Provincial chair",
+    "url": "https://zaferpartisi.org.tr/"
+   },
+   {
+    "name": "Orhan Kiper",
+    "party": "TİP",
+    "role": "Provincial chair",
+    "url": "https://tip.org.tr/"
+   },
+   {
+    "name": "Çağatay Güç",
+    "party": "Yeni Parti",
+    "role": "Provincial chair",
+    "url": "https://www.sesgazete.net/"
+   },
+   {
+    "name": "Zekeriya Hazırbulan",
+    "party": "Saadet Partisi",
+    "role": "Provincial chair",
+    "url": "https://saadet.org.tr/"
    }
   ],
   "groups": {
@@ -17803,6 +18913,12 @@
      "party": "Yeni Parti",
      "role": "Bayraklı · District mayor",
      "url": "https://www.bayrakli.bel.tr/"
+    },
+    {
+     "name": "Mehmet Deniz",
+     "party": "Anahtar Parti",
+     "role": "Bayraklı · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
     }
    ],
    "Bornova": [
@@ -17916,6 +19032,12 @@
      "role": "Bornova · District mayor",
      "url": "https://www.bornova.bel.tr/",
      "wiki": "tr:Ömer Eşki"
+    },
+    {
+     "name": "Yakup Baydu",
+     "party": "Anahtar Parti",
+     "role": "Bornova · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
     }
    ],
    "Buca": [
@@ -18028,6 +19150,12 @@
      "party": "CHP",
      "role": "Buca · District mayor",
      "url": "https://www.buca.bel.tr/"
+    },
+    {
+     "name": "Seçkin Aktürk",
+     "party": "Anahtar Parti",
+     "role": "Buca · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
     }
    ],
    "Gaziemir": [
@@ -18140,6 +19268,12 @@
      "party": "Yeni Parti",
      "role": "Gaziemir · District mayor",
      "url": "https://www.gaziemir.bel.tr/"
+    },
+    {
+     "name": "Asaf Kara",
+     "party": "Anahtar Parti",
+     "role": "Gaziemir · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
     }
    ],
    "Güzelbahçe": [
@@ -18364,6 +19498,12 @@
      "party": "Yeni Parti",
      "role": "Karabağlar · District mayor",
      "url": "https://www.karabaglar.bel.tr/"
+    },
+    {
+     "name": "Yakup Demir",
+     "party": "Anahtar Parti",
+     "role": "Karabağlar · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
     }
    ],
    "Karşıyaka": [
@@ -18476,6 +19616,12 @@
      "party": "CHP",
      "role": "Karşıyaka · District mayor",
      "url": "https://www.karsiyaka.bel.tr/"
+    },
+    {
+     "name": "İlter Cüneyt Savtak",
+     "party": "Anahtar Parti",
+     "role": "Karşıyaka · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
     }
    ],
    "Konak": [
@@ -18589,6 +19735,12 @@
      "role": "Konak · District mayor",
      "url": "https://www.konak.bel.tr/",
      "wiki": "tr:Nilüfer Çınarlı Mutlu"
+    },
+    {
+     "name": "Mesut Yavuz",
+     "party": "Anahtar Parti",
+     "role": "Konak · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
     }
    ],
    "Narlıdere": [
@@ -18813,6 +19965,12 @@
      "party": "AK Parti",
      "role": "Çiğli · District mayor",
      "url": "https://www.cigli.bel.tr/"
+    },
+    {
+     "name": "Vural Kaynarca",
+     "party": "Anahtar Parti",
+     "role": "Çiğli · District chair",
+     "url": "https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/"
     }
    ]
   },
