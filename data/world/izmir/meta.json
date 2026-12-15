@@ -1,0 +1,21 @@
+{
+ "census": "TÜİK ADNKS 31.12.2023 mahalle population and district age groups (TÜİK via İzmir BB open data); YSK 2023 voter roll via hamikumbasar/turkiye-secim-haritasi; mahalle boundaries from OpenStreetMap",
+ "fields": [
+  [
+   "median_age",
+   "Median age (estimate)",
+   "age"
+  ],
+  [
+   "p65",
+   "Aged 65+ (estimate)",
+   "pct"
+  ],
+  [
+   "nonvoter",
+   "Residents not on the voter roll (mostly under-18s)",
+   "pct"
+  ]
+ ],
+ "source": "TÜİK ADNKS 2023 mahalle population; YSK election results (hamikumbasar/turkiye-secim-haritasi, CC BY-SA 4.0); OpenStreetMap mahalle boundaries (Geofabrik Turkey extract)"
+}

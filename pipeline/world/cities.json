@@ -309,7 +309,135 @@
   "elections": "turkey",
   "tr_province": "İstanbul",
   "tr_plate": "34",
-  "local_tag": "estimates + records"
+  "local_tag": "estimates + records",
+  "tr_age": "ibb",
+  "tr_aid": "ibb"
+ },
+ "izmir": {
+  "name": "Izmir",
+  "country": "Türkiye",
+  "lang": "tr",
+  "centre": [
+   27.1287,
+   38.4189
+  ],
+  "centre_name": "Konak",
+  "pbf": "https://download.geofabrik.de/europe/turkey-latest.osm.pbf",
+  "unit": "mahalle",
+  "group": "District",
+  "source": "TÜİK ADNKS 2023 mahalle population; YSK election results (hamikumbasar/turkiye-secim-haritasi, CC BY-SA 4.0); OpenStreetMap mahalle boundaries (Geofabrik Turkey extract)",
+  "keep_pbf": true,
+  "pbf_file": "Izmir-metro.osm.pbf",
+  "adapter": "turkey",
+  "include": [
+   "Konak",
+   "Karşıyaka",
+   "Bornova",
+   "Buca",
+   "Bayraklı",
+   "Çiğli",
+   "Karabağlar",
+   "Gaziemir",
+   "Balçova",
+   "Narlıdere",
+   "Güzelbahçe"
+  ],
+  "local_prefix": "Residents:",
+  "notes": [
+   "Boundaries are OpenStreetMap mahalle polygons (no open mahalle layer is published); population is TÜİK's official 2023 count, matched by name. The map covers the central districts (Konak, Karşıyaka, Bornova, Buca, Bayraklı, Çiğli, Karabağlar, Gaziemir, Balçova, Narlıdere, Güzelbahçe).",
+   "TÜİK publishes no ages by mahalle. Median age and the 65+ share are estimates from Ankara's age model: each mahalle's share of residents not on the 2023 voter roll (mostly children) tilts a real Turkish age pyramid, and every district's figures add up to TÜİK's district age groups (published by İzmir BB). Prisons, campuses and workplaces with unusable voter rolls are left blank.",
+   "Elections: all 15 votes since 2009, ballot box by ballot box, aggregated to mahalle (YSK via turkiye-secim-haritasi). Local races are the district-mayor vote, as in Ankara."
+  ],
+  "elections": "turkey",
+  "tr_province": "İzmir",
+  "tr_plate": "35",
+  "local_tag": "estimates + records",
+  "tr_age": "izmir",
+  "bbox": [
+   26.75,
+   38.15,
+   27.55,
+   38.7
+  ]
+ },
+ "bursa": {
+  "name": "Bursa",
+  "country": "Türkiye",
+  "lang": "tr",
+  "centre": [
+   29.061,
+   40.184
+  ],
+  "centre_name": "Ulu Cami",
+  "pbf": "https://download.geofabrik.de/europe/turkey-latest.osm.pbf",
+  "unit": "mahalle",
+  "group": "District",
+  "source": "TÜİK ADNKS 2023 mahalle population; YSK election results (hamikumbasar/turkiye-secim-haritasi, CC BY-SA 4.0); OpenStreetMap mahalle boundaries (Geofabrik Turkey extract)",
+  "keep_pbf": true,
+  "pbf_file": "Bursa-metro.osm.pbf",
+  "adapter": "turkey",
+  "include": [
+   "Osmangazi",
+   "Nilüfer",
+   "Yıldırım",
+   "Gürsu",
+   "Kestel"
+  ],
+  "local_prefix": "Residents:",
+  "notes": [
+   "Boundaries are OpenStreetMap mahalle polygons (no open mahalle layer is published); population is TÜİK's official 2023 count, matched by name. The map covers the central districts (Osmangazi, Nilüfer, Yıldırım, Gürsu, Kestel). Outlying rural mahalles that have no outline in OpenStreetMap are left out, so the map holds about 91% of these districts' residents.",
+   "TÜİK publishes no ages by mahalle, and no open district age groups were found for this province, so the age model is not run here. The share of residents not on the 2023 voter roll (mostly under-18s) is shown instead.",
+   "Elections: all 15 votes since 2009, ballot box by ballot box, aggregated to mahalle (YSK via turkiye-secim-haritasi). Local races are the district-mayor vote, as in Ankara."
+  ],
+  "elections": "turkey",
+  "tr_province": "Bursa",
+  "tr_plate": "16",
+  "local_tag": "records",
+  "bbox": [
+   28.5,
+   39.85,
+   29.6,
+   40.45
+  ]
+ },
+ "adana": {
+  "name": "Adana",
+  "country": "Türkiye",
+  "lang": "tr",
+  "centre": [
+   35.329,
+   36.987
+  ],
+  "centre_name": "Taşköprü",
+  "pbf": "https://download.geofabrik.de/europe/turkey-latest.osm.pbf",
+  "unit": "mahalle",
+  "group": "District",
+  "source": "TÜİK ADNKS 2023 mahalle population; YSK election results (hamikumbasar/turkiye-secim-haritasi, CC BY-SA 4.0); OpenStreetMap mahalle boundaries (Geofabrik Turkey extract)",
+  "keep_pbf": true,
+  "pbf_file": "Adana-metro.osm.pbf",
+  "adapter": "turkey",
+  "include": [
+   "Seyhan",
+   "Yüreğir",
+   "Çukurova",
+   "Sarıçam"
+  ],
+  "local_prefix": "Residents:",
+  "notes": [
+   "Boundaries are OpenStreetMap mahalle polygons (no open mahalle layer is published); population is TÜİK's official 2023 count, matched by name. The map covers the central districts (Seyhan, Yüreğir, Çukurova, Sarıçam). Outlying rural mahalles that have no outline in OpenStreetMap are left out, so the map holds about 91% of these districts' residents.",
+   "TÜİK publishes no ages by mahalle, and no open district age groups were found for this province, so the age model is not run here. The share of residents not on the 2023 voter roll (mostly under-18s) is shown instead.",
+   "Elections: all 15 votes since 2009, ballot box by ballot box, aggregated to mahalle (YSK via turkiye-secim-haritasi). Local races are the district-mayor vote, as in Ankara."
+  ],
+  "elections": "turkey",
+  "tr_province": "Adana",
+  "tr_plate": "01",
+  "local_tag": "records",
+  "bbox": [
+   35.0,
+   36.65,
+   35.8,
+   37.45
+  ]
  },
  "amsterdam": {
   "name": "Amsterdam",

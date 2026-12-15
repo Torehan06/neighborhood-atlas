@@ -143,27 +143,34 @@ def osm_admin(pbf, levels):
     return out
 
 def istanbul(c):
-    """TÜİK ADNKS 2023 mahalle population and YSK results, on OpenStreetMap mahalle boundaries
-    (the municipality publishes no open mahalle layer). Districts only partly inside the extract are left out."""
+    return turkey(c)
+
+def turkey(c):
+    """Turkish cities: TÜİK ADNKS 2023 mahalle population and the YSK voter roll, on OpenStreetMap mahalle boundaries
+    (no open mahalle layer is published). Config: tr_province, tr_plate, optional include (district list) or exclude,
+    tr_age (where district age groups come from: "ibb", "izmir" or none) and tr_aid ("ibb")."""
     sys.path.insert(0, str(ROOT / "pipeline")); from common import norm
     raw = ROOT / "data" / "raw"; pbf = ROOT / "data" / "raw" / "world" / "pbf" / c["pbf_file"]
     adm = osm_admin(pbf, {"6", "8"})
     import subprocess
     hb = subprocess.run(["osmium", "fileinfo", "-g", "header.boxes", str(pbf)], capture_output=True, text=True).stdout.strip()
-    x0, y0, x1, y1 = (float(v) for v in hb.replace("(", "").replace(")", "").split(",")[:4])
+    x0, y0, x1, y1 = (float(v) for v in hb.replace("(", "").replace(")", "").split(",")[:4]) if hb else c["bbox"]   # streamed extracts have no header box
     bbox = shapely.box(x0, y0, x1, y1).buffer(-0.002)
     dists = [(t, g) for t, g in adm["6"] if t.get("name") and g.area > 0]
     pop = {}
-    pat = re.compile(r"İstanbul\(([^/]+)/[^/]*/(.+?) Mah\.\)-\d+\|([\d.]+)")
+    prov = c["tr_province"]; plate = c["tr_plate"]
+    pat = re.compile(re.escape(prov) + r"\(([^/]+)/[^/]*/(.+?) Mah\.\)-\d+\|([\d.]+)")
     for line in open(raw / "tuik_mahalle_nufus_2023.csv", encoding="utf-8-sig"):
         m = pat.match(line.strip())
         if m: pop[(norm(m.group(1)), norm(m.group(2)))] = pop.get((norm(m.group(1)), norm(m.group(2))), 0) + int(float(m.group(3)))
-    ist = {d for d, _ in pop}                               # Istanbul's own districts (drops Kocaeli's in the extract)
+    ist = {d for d, _ in pop}                               # the province's own districts (drops neighbours in the extract)
+    inc = {norm(x) for x in c["include"]} if c.get("include") else None
+    if inc: ist &= inc
     keep = {t["name"]: g for t, g in dists if bbox.intersects(g) and t["name"] not in c.get("exclude", []) and norm(t["name"]) in ist}
-    names = json.load(open(raw / "secim" / "mahalle_names_34.json"))
+    names = json.load(open(raw / "secim" / f"mahalle_names_{plate}.json"))
     did = {}
     for r in json.load(open(raw / "yerlesimler.json")):
-        if r["province_name"] == "İstanbul": did[r["district_id"]] = r["district_name"]
+        if r["province_name"] == prov: did[r["district_id"]] = r["district_name"]
     def sec(fn):
         d = json.load(open(raw / "secim" / fn)); out = {}
         for k, dn in did.items():
@@ -172,22 +179,32 @@ def istanbul(c):
                 if nm: out[(norm(dn), norm(nm))] = v
         return out
     g23 = sec("2023.json")                                  # the 2023 voter roll, same year as the population
-    # TÜİK district age groups (via İBB open data, MEDAS) for the age model
     from xlsx import read_xlsx
-    X = read_xlsx(get("https://data.ibb.gov.tr/dataset/6646992d-e1cf-4d5b-bb79-3f92dcc3fc38/resource/da5a16eb-50a2-4264-88d1-92e4a859a8f7/download/nufus-bilgileri.xlsx",
-                      raw_dir(c["slug"]) / "nufus-bilgileri.xlsx"))
-    hdr = X[0]; young = [j for j, h in enumerate(hdr) if re.search(r"ve (0-4|5-9|10-14)$", h)]
-    old = [j for j, h in enumerate(hdr) if re.search(r"ve (6[5-9]|[7-8]\d)-\d+$|ve 90\+$", h)]
-    allc = [j for j, h in enumerate(hdr) if " ve " in h]
     agesh = {}
-    for r in X[1:]:
+    if c.get("tr_age") == "ibb":                            # TÜİK district age groups (via İBB open data, MEDAS)
+      X = read_xlsx(get("https://data.ibb.gov.tr/dataset/6646992d-e1cf-4d5b-bb79-3f92dcc3fc38/resource/da5a16eb-50a2-4264-88d1-92e4a859a8f7/download/nufus-bilgileri.xlsx",
+                      raw_dir(c["slug"]) / "nufus-bilgileri.xlsx"))
+      hdr = X[0]; young = [j for j, h in enumerate(hdr) if re.search(r"ve (0-4|5-9|10-14)$", h)]
+      old = [j for j, h in enumerate(hdr) if re.search(r"ve (6[5-9]|[7-8]\d)-\d+$|ve 90\+$", h)]
+      allc = [j for j, h in enumerate(hdr) if " ve " in h]
+      for r in X[1:]:
         if r[0] != "2023": continue
         t = sum(float(r[j]) for j in allc)
         agesh[norm(r[1])] = (sum(float(r[j]) for j in young) / t, sum(float(r[j]) for j in old) / t)
-    # İBB monthly cash support (Sosyal Destek İstanbulkart), households per mahalle
-    A = read_xlsx(get("https://data.ibb.gov.tr/dataset/1f92165c-d8f4-4020-a858-3fd9cf6d00b7/resource/7d35492c-255c-46d7-b640-c0e60b3b2d3b/download/mahallelere-gore-sosyal-yardm-alan-istanbulkart-hane-says_2024.xlsx",
+    elif c.get("tr_age") == "izmir":                        # TÜİK district age groups via İzmir BB open data
+      import csv as _csv
+      fp = get("https://acikveri.bizizmir.com/dataset/6014c8d3-1b53-47f0-b3bd-eeaf7d4949e5/resource/4997334a-7f03-42c4-b924-a4607a05ee98/download/ilceler-yas-grubu-sayilari.csv",
+               raw_dir(c["slug"]) / "ilceler-yas-grubu-sayilari.csv")
+      acc = {}
+      for r in _csv.DictReader(open(fp, encoding="utf-8-sig"), delimiter=";"):
+        n = int(r["ERKEK"] or 0) + int(r["KADIN"] or 0); lo = int(re.match(r"\d+", r["YAS_GRUBU"]).group())
+        a = acc.setdefault(norm(r["ILCE"]), [0, 0, 0]); a[0] += n; a[1] += n * (lo < 15); a[2] += n * (lo >= 65)
+      agesh = {d: (a[1] / a[0], a[2] / a[0]) for d, a in acc.items() if a[0]}
+    aid = {}
+    if c.get("tr_aid") == "ibb":                            # İBB monthly cash support (Sosyal Destek İstanbulkart), households per mahalle
+      A = read_xlsx(get("https://data.ibb.gov.tr/dataset/1f92165c-d8f4-4020-a858-3fd9cf6d00b7/resource/7d35492c-255c-46d7-b640-c0e60b3b2d3b/download/mahallelere-gore-sosyal-yardm-alan-istanbulkart-hane-says_2024.xlsx",
                       raw_dir(c["slug"]) / "sosyal_yardim_2024.xlsx"))
-    aid = {(norm(r[0]), norm(r[1])): float(r[2]) for r in A[1:] if r[2] not in ("", None)}
+      aid = {(norm(r[0]), norm(r[1])): float(r[2]) for r in A[1:] if r[2] not in ("", None)}
     dtree = shapely.STRtree(list(keep.values())); dnames = list(keep)
     excl = {norm(x) for x in c.get("exclude", [])}
     missing = ist - {norm(x) for x in keep} - excl
@@ -211,21 +228,29 @@ def istanbul(c):
         P = pop.get(k); v23 = g23.get(k)
         if P is None: miss.append(f"{dn}/{nm}")
         h = aid.get(k)
-        loc = {"aid": round(1000 * h / P, 1) if h is not None and P and P >= 500 else None}
+        loc = {"aid": round(1000 * h / P, 1) if h is not None and P and P >= 500 else None} if aid else {}
         units.append({"id": f"{norm(dn)}-{norm(nm)}", "name": nm.replace(" Mahallesi", ""), "alt": "", "group": dn,
                       "pop": P or 0, "res": (P or 0) >= 500, "geometry": g, "local": loc, "_v23": v23["secmen"] if v23 else 0, "_d": norm(dn)})
     from age import estimate_units
-    est = estimate_units([{"id": u["id"], "group": u["_d"], "pop": u["pop"], "voters": u["_v23"]} for u in units], agesh)
+    if agesh:
+        est = estimate_units([{"id": u["id"], "group": u["_d"], "pop": u["pop"], "voters": u["_v23"]} for u in units], agesh)
     for u in units:
-        e = est.get(u["id"]); u.pop("_v23"); u.pop("_d")
-        ok = e and e["conf"] != "district"
-        u["local"] = {"median_age": e["median"] if ok else None, "p65": e["p65"] if ok else None,
-                      "nonvoter": e["nonvoter"] if e else None, **u["local"]}
-    print(f"istanbul: {len(keep)} districts, {len(units)} mahalle, {len(miss)} without a TÜİK match: {miss[:12]}")
-    return units, {"census": "TÜİK ADNKS 31.12.2023 mahalle population and 2023 district age groups (via İBB); YSK 2023 voter roll via hamikumbasar/turkiye-secim-haritasi; İBB social support 2024; mahalle boundaries from OpenStreetMap",
-                   "fields": [("median_age", "Median age (estimate)", "age"), ("p65", "Aged 65+ (estimate)", "pct"),
-                              ("nonvoter", "Residents not on the voter roll (mostly under-18s)", "pct"),
-                              ("aid", "Households on İBB monthly cash support, per 1,000 residents (2024)", "num")]}
+        v = u.pop("_v23"); u.pop("_d")
+        if agesh:
+            e = est.get(u["id"]); ok = e and e["conf"] != "district"
+            u["local"] = {"median_age": e["median"] if ok else None, "p65": e["p65"] if ok else None,
+                          "nonvoter": e["nonvoter"] if e else None, **u["local"]}
+        else:                                               # no district age groups: only the voter-roll gap, from the counts
+            P = u["pop"]
+            u["local"] = {"nonvoter": round(100 * max(0.0, 1 - v / P), 1) if P >= 500 and v and v <= P * 1.05 else None, **u["local"]}
+    print(f"{c['slug']}: {len(keep)} districts, {len(units)} mahalle, {len(miss)} without a TÜİK match: {miss[:12]}")
+    src = {"ibb": "2023 district age groups (via İBB)", "izmir": "district age groups (TÜİK via İzmir BB open data)"}.get(c.get("tr_age"))
+    census = "TÜİK ADNKS 31.12.2023 mahalle population" + (f" and {src}" if src else "") + "; YSK 2023 voter roll via hamikumbasar/turkiye-secim-haritasi" \
+             + ("; İBB social support 2024" if aid else "") + "; mahalle boundaries from OpenStreetMap"
+    fields = ([("median_age", "Median age (estimate)", "age"), ("p65", "Aged 65+ (estimate)", "pct")] if agesh else []) \
+             + [("nonvoter", "Residents not on the voter roll (mostly under-18s)", "pct")] \
+             + ([("aid", "Households on İBB monthly cash support, per 1,000 residents (2024)", "num")] if aid else [])
+    return units, {"census": census, "fields": fields}
 
 def cbs(c):
     """Netherlands: CBS Kerncijfers wijken en buurten (PDOK WFS), buurten of one gemeente."""
