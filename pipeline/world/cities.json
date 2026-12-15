@@ -487,6 +487,7 @@
   "group": "City",
   "source": "City of Toronto 2021 Neighbourhood Profiles (Statistics Canada 2021 Census); City of Toronto neighbourhood boundaries",
   "adapter": "toronto",
+  "elections": "canada",
   "notes": [
    "The City of Toronto's 158 social-planning neighbourhoods, from its 2021 Neighbourhood Profiles (25% sample census data)."
   ]
