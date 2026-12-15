@@ -1,6 +1,14 @@
 {
  "cities": [
   {
+   "slug": "adana",
+   "name": "Adana",
+   "country": "Türkiye",
+   "units": 164,
+   "pop": 1643398,
+   "unit": "mahalle"
+  },
+  {
    "slug": "amsterdam",
    "name": "Amsterdam",
    "country": "Netherlands",
@@ -33,6 +41,14 @@
    "unit": "neighbourhood"
   },
   {
+   "slug": "bursa",
+   "name": "Bursa",
+   "country": "Türkiye",
+   "units": 230,
+   "pop": 2065274,
+   "unit": "mahalle"
+  },
+  {
    "slug": "chicago",
    "name": "Chicago",
    "country": "United States",
@@ -46,6 +62,14 @@
    "country": "Türkiye",
    "units": 814,
    "pop": 15110189,
+   "unit": "mahalle"
+  },
+  {
+   "slug": "izmir",
+   "name": "Izmir",
+   "country": "Türkiye",
+   "units": 388,
+   "pop": 2948592,
    "unit": "mahalle"
   },
   {
@@ -199,6 +223,9 @@
   "sanfrancisco": "San Francisco",
   "osaka": "Osaka",
   "istanbul": "Istanbul",
+  "izmir": "Izmir",
+  "bursa": "Bursa",
+  "adana": "Adana",
   "amsterdam": "Amsterdam",
   "paris": "Paris",
   "berlin": "Berlin",

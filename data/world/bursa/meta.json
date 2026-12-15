@@ -1,0 +1,11 @@
+{
+ "census": "TÜİK ADNKS 31.12.2023 mahalle population; YSK 2023 voter roll via hamikumbasar/turkiye-secim-haritasi; mahalle boundaries from OpenStreetMap",
+ "fields": [
+  [
+   "nonvoter",
+   "Residents not on the voter roll (mostly under-18s)",
+   "pct"
+  ]
+ ],
+ "source": "TÜİK ADNKS 2023 mahalle population; YSK election results (hamikumbasar/turkiye-secim-haritasi, CC BY-SA 4.0); OpenStreetMap mahalle boundaries (Geofabrik Turkey extract)"
+}
