@@ -14,6 +14,8 @@ Sydney and Melbourne combine SA1-based Australian House of Representatives resul
 
 Stockholm covers 18 Valmyndigheten valdistrikt contests across 2010–2026 (Riksdag, Region/Landsting, Kommun, and European Parliament). Amsterdam covers 24 Gemeente Amsterdam O&S stembureau contests across 2006–2026 (Tweede Kamer, Gemeenteraad, Provinciale Staten, European Parliament, and the 2016 EU-Ukraine and 2024 Hoofdgroenstructuur referendums). Berlin covers 11 Landeswahlleiterin Wahlbezirk contests across 2016–2026 (Abgeordnetenhaus, BVV, Bundestag, European Parliament, and the 2017 Tegel Airport and 2023 Climate Neutrality 2030 referendums).
 
+London covers 15 London Elects and London Datastore contests across 2000–2024 (Mayor of London and London Assembly by ward for 2004–2021 and by Assembly constituency for 2000 and 2024, 2004 European Parliament by ward, and the 2016 EU Referendum by borough). Paris covers 17 Ministère de l'Intérieur polling-station contests across 2002–2026 (presidential, European Parliament, municipal, legislative, and the 2005 EU Constitution referendum). Milan covers 21 Comune di Milano sezione contests across 1999–2025 (Camera, European Parliament, Lombardy regional, mayor, and referendums).
+
 ## People
 
 **Representatives & party chairs** combines city, district and unit records. It lists office, name, affiliation and links where recorded. Party chairs are separate from public offices. French parliamentary groups are labelled as groups. A missing name or party does not indicate a vacancy or independence. Officeholders change and the sources have different update schedules.

@@ -670,28 +670,82 @@ def australia(c, U):
                       "No turnout: enrolment is not published by SA1."}
 
 
-FR_E = [("pres22t1", "2022 presidential, first round", "pres", 2022.27),
-        ("pres22t2", "2022 presidential, runoff", "pres", 2022.31),
-        ("euro24", "2024 European Parliament", "euro", 2024.44),
-        ("leg24t1", "2024 National Assembly, first round", "leg", 2024.49)]
-FR_PRES = {"MACRON": "Macron", "LE PEN": "Le Pen", "MÉLENCHON": "Mélenchon", "ZEMMOUR": "Zemmour", "PÉCRESSE": "Pécresse",
-           "JADOT": "Jadot", "HIDALGO": "Hidalgo", "ROUSSEL": "Roussel"}
+FR_PQ = [
+    ("pres02t1", "2002_pres_t1", "2002 presidential, first round", "pres", 2002.30),
+    ("pres02t2", "2002_pres_t2", "2002 presidential, runoff", "pres", 2002.34),
+    ("pres07t1", "2007_pres_t1", "2007 presidential, first round", "pres", 2007.30),
+    ("pres07t2", "2007_pres_t2", "2007 presidential, runoff", "pres", 2007.34),
+    ("pres12t1", "2012_pres_t1", "2012 presidential, first round", "pres", 2012.30),
+    ("pres12t2", "2012_pres_t2", "2012 presidential, runoff", "pres", 2012.34),
+    ("euro14", "2014_euro_t1", "2014 European Parliament", "euro", 2014.40),
+    ("pres17t1", "2017_pres_t1", "2017 presidential, first round", "pres", 2017.31),
+    ("pres17t2", "2017_pres_t2", "2017 presidential, runoff", "pres", 2017.35),
+    ("euro19", "2019_euro_t1", "2019 European Parliament", "euro", 2019.40),
+    ("muni20t1", "2020_muni_t1", "2020 municipal, first round", "muni", 2020.20),
+    ("pres22t1", "2022_pres_t1", "2022 presidential, first round", "pres", 2022.27),
+    ("pres22t2", "2022_pres_t2", "2022 presidential, runoff", "pres", 2022.31),
+    ("euro24", "2024_euro_t1", "2024 European Parliament", "euro", 2024.44),
+    ("leg24t1", "2024_legi_t1", "2024 National Assembly, first round", "leg", 2024.49),
+    ("muni26t1", "2026_muni_t1", "2026 municipal, first round", "muni", 2026.20),
+]
+FR_PRES = {"CHIRAC": "Chirac", "JOSPIN": "Jospin", "SARKOZY": "Sarkozy", "ROYAL": "Royal", "BAYROU": "Bayrou",
+           "HOLLANDE": "Hollande", "FILLON": "Fillon", "HAMON": "Hamon", "MACRON": "Macron", "LE PEN": "Le Pen",
+           "MÉLENCHON": "Mélenchon", "MELENCHON": "Mélenchon", "ZEMMOUR": "Zemmour", "PÉCRESSE": "Pécresse",
+           "PECRESSE": "Pécresse", "JADOT": "Jadot", "HIDALGO": "Hidalgo", "ROUSSEL": "Roussel",
+           "JOLY": "Joly", "VOYNET": "Greens", "MAMERE": "Greens", "MAMÈRE": "Greens", "COHN-BENDIT": "Greens"}
 FR_EURO = {"LFI": "Aubry (LFI)", "LUG": "Glucksmann (PS–PP)", "LENS": "Hayer (Renaissance)", "LRN": "Bardella (RN)",
            "LLR": "Bellamy (LR)", "LVEC": "Toussaint (Écologistes)", "LREC": "Maréchal (Reconquête)"}
 FR_LEG = {"UG": "Nouveau Front populaire", "ENS": "Ensemble", "HOR": "Ensemble", "RN": "RN and allies", "UXD": "RN and allies",
           "LR": "Les Républicains", "DVD": "Other right", "DVC": "Other centre", "DVG": "Other left", "REC": "Reconquête"}
-FR_COL = {"Macron": "#e8a33d", "Ensemble": "#e8a33d", "Hayer (Renaissance)": "#e8a33d", "Other centre": "#f2cf8c",
-          "Le Pen": "#4a5fbf", "RN and allies": "#4a5fbf", "Bardella (RN)": "#4a5fbf",
-          "Zemmour": "#8f5e3e", "Maréchal (Reconquête)": "#8f5e3e", "Reconquête": "#8f5e3e",
-          "Mélenchon": "#c9302c", "Aubry (LFI)": "#c9302c", "Nouveau Front populaire": "#c9302c",
-          "Hidalgo": "#e06fa0", "Glucksmann (PS–PP)": "#e06fa0", "Roussel": "#b33a3a", "Other left": "#e8a0a0",
-          "Jadot": "#2e9e4f", "Toussaint (Écologistes)": "#2e9e4f",
-          "Pécresse": "#2b6cb0", "Bellamy (LR)": "#2b6cb0", "Les Républicains": "#2b6cb0", "Other right": "#8db4e2", "Other": "#999999"}
-FR_BLOC = {"Left": (["Mélenchon", "Jadot", "Hidalgo", "Roussel", "Aubry (LFI)", "Glucksmann (PS–PP)", "Toussaint (Écologistes)",
-                     "Nouveau Front populaire"], "#c9302c"),
-           "Macron's camp": (["Macron", "Hayer (Renaissance)", "Ensemble"], "#e8a33d"),
-           "Les Républicains": (["Pécresse", "Bellamy (LR)", "Les Républicains"], "#2b6cb0"),
-           "Far right": (["Le Pen", "Zemmour", "Bardella (RN)", "Maréchal (Reconquête)", "RN and allies", "Reconquête"], "#4a5fbf")}
+FR_COL = {"Macron": "#e8a33d", "Ensemble": "#e8a33d", "Hayer (Renaissance)": "#e8a33d", "Renaissance (Loiseau)": "#e8a33d",
+          "Centre": "#e8a33d", "Bayrou": "#f0b949", "Other centre": "#f2cf8c",
+          "Le Pen": "#4a5fbf", "RN and allies": "#4a5fbf", "Bardella (RN)": "#4a5fbf", "RN (Bardella)": "#4a5fbf",
+          "Far right": "#4a5fbf", "Zemmour": "#8f5e3e", "Maréchal (Reconquête)": "#8f5e3e", "Reconquête": "#8f5e3e",
+          "Mélenchon": "#c9302c", "Aubry (LFI)": "#c9302c", "LFI (Aubry)": "#c9302c", "Nouveau Front populaire": "#c9302c",
+          "Left": "#c9302c", "Jospin": "#d94356", "Royal": "#e06fa0", "Hollande": "#df4f75", "Hamon": "#d95f86",
+          "Hidalgo": "#e06fa0", "Glucksmann (PS–PP)": "#e06fa0", "PS–PP (Glucksmann)": "#e06fa0", "Roussel": "#b33a3a",
+          "Other left": "#e8a0a0", "Jadot": "#2e9e4f", "Joly": "#2e9e4f", "Greens": "#2e9e4f",
+          "Toussaint (Écologistes)": "#2e9e4f", "Écologistes (Jadot)": "#2e9e4f",
+          "Chirac": "#1c4f9c", "Sarkozy": "#2457a6", "Fillon": "#2a5ea8", "Pécresse": "#2b6cb0",
+          "Bellamy (LR)": "#2b6cb0", "Les Républicains": "#2b6cb0", "Right": "#2b6cb0", "Other right": "#8db4e2",
+          "Yes": "#2e9e4f", "No": "#c0392b", "Other": "#999999"}
+FR_BLOC = {"Left": (["Jospin", "Royal", "Hollande", "Hamon", "Mélenchon", "Jadot", "Joly", "Greens", "Hidalgo", "Roussel",
+                     "Aubry (LFI)", "LFI (Aubry)", "Glucksmann (PS–PP)", "PS–PP (Glucksmann)", "Toussaint (Écologistes)",
+                     "Écologistes (Jadot)", "Nouveau Front populaire", "Left", "Other left"], "#c9302c"),
+           "Centre / Macron": (["Macron", "Bayrou", "Hayer (Renaissance)", "Renaissance (Loiseau)", "Ensemble",
+                                "Centre", "Other centre"], "#e8a33d"),
+           "Right (LR / UMP)": (["Chirac", "Sarkozy", "Fillon", "Pécresse", "Bellamy (LR)", "Les Républicains",
+                                 "Right", "Other right"], "#2b6cb0"),
+           "Far right": (["Le Pen", "Zemmour", "Bardella (RN)", "RN (Bardella)", "Maréchal (Reconquête)",
+                          "RN and allies", "Reconquête", "Far right"], "#4a5fbf")}
+
+
+def _fr_group(eid, kind, nuance, nom, ll):
+    nu = (nuance or "").upper().strip()
+    nm = (nom or "").upper().strip()
+    lb = (ll or "").upper().strip()
+    if kind == "pres":
+        return FR_PRES.get(nm, "Other")
+    if eid == "euro24":
+        return FR_EURO.get(nu, "Other")
+    if eid == "leg24t1":
+        return FR_LEG.get(nu, "Other")
+    if eid == "euro19":
+        for k, v in (("RENAISSANCE", "Renaissance (Loiseau)"), ("EUROPE ÉCOLOGIE", "Écologistes (Jadot)"),
+                     ("PRENEZ LE POUVOIR", "RN (Bardella)"), ("UNION DROITE", "Les Républicains"),
+                     ("ENVIE D'EUROPE", "PS–PP (Glucksmann)"), ("FRANCE INSOUMISE", "LFI (Aubry)")):
+            if k in lb or k in nm: return v
+        return "Other"
+    if nu in ("VEC", "LVEC", "ECO", "LECO"): return "Greens"
+    if nu in ("UG", "NUP", "LUG", "GAU", "SOC", "LSOC", "COM", "LPC", "FG", "LFG", "LFI", "FI", "DVG", "LDVG", "EXG", "LEXG", "RDG", "PG"):
+        return "Left"
+    if nu in ("REM", "ENS", "LREM", "LENS", "MDM", "UDF", "LUDF", "UC", "LUC", "LCMD", "DVC", "LDVC", "MODEM", "CEN"):
+        return "Centre"
+    if nu in ("UMP", "LUMP", "LR", "LLR", "DTE", "UD", "LUD", "MAJ", "LMAJ", "DVD", "LDVD", "RPR", "DL", "HOR"):
+        return "Right"
+    if nu in ("FN", "LFN", "RN", "LRN", "EXD", "LEXD", "REC", "LREC", "UXD", "DLF", "LDLF", "LDD", "MNR"):
+        return "Far right"
+    return "Other"
 
 
 def topo_polys(path, keep):
@@ -722,21 +776,21 @@ def topo_polys(path, keep):
 def france(c, U):
     """Ministry of the Interior results by polling station (bureau de vote, data.gouv.fr, Licence Ouverte), spread over
     IRIS by area using the polling-station outlines data.gouv.fr derives from the electoral register (INSEE method)."""
-    import csv
     from collections import defaultdict
     import numpy as np, shapely
+    import pyarrow.parquet as pq
     from pyproj import Transformer
     from wcommon import get
     raw = ROOT / "data" / "raw" / "world" / "fr_votes"; A = {"User-Agent": "neighborhood-atlas data pipeline"}
     deps = set(c["fr"]["deps"])
     R = "https://static.data.gouv.fr/resources/"
-    files = {"pres22t1": R + "election-presidentielle-des-10-et-24-avril-2022-resultats-definitifs-du-1er-tour/20220414-152542/resultats-par-niveau-burvot-t1-france-entiere.txt",
-             "pres22t2": R + "election-presidentielle-des-10-et-24-avril-2022-resultats-definitifs-du-2nd-tour/20220428-142237/resultats-par-niveau-burvot-t2-france-entiere.txt",
-             "leg24t1": R + "elections-legislatives-des-30-juin-et-7-juillet-2024-resultats-definitifs-du-1er-tour/20240710-171445/resultats-definitifs-par-bureau-de-vote.csv",
-             "euro24": R + "resultats-des-elections-europeennes-du-9-juin-2024/20240613-154804/resultats-definitifs-par-bureau-de-vote.csv"}
-    local = {"pres22t1": "pres22t1.txt", "pres22t2": "pres22t2.txt", "leg24t1": "leg24t1.csv", "euro24": "euro24_idf.csv"}
+    PQ = "https://data-pipeline-open.s3.sbg.io.cloud.ovh.net/elections/"
     contours = get(R + "proposition-de-contours-des-bureaux-de-vote-selon-la-methode-de-linsee/20240711-174028/contours-bureaux-vote.json",
                    raw / "contours.json", headers=A)
+    gen_p = get(PQ + "general_results.parquet", raw / "general_results.parquet", headers=A)
+    cand_p = get(PQ + "candidats_results.parquet", raw / "candidats_results.parquet", headers=A)
+    rf05_p = get(R + "referendum-de-2005-resultats-par-bureaux-de-vote/20150925-112918/RF05_BVot.txt", raw / "rf05.txt", headers=A)
+
     shapes = {(p["codeCommune"], p["codeBureauVote"].zfill(4)): g for p, g in topo_polys(contours, lambda p: p["codeDepartement"] in deps)}
     tr = Transformer.from_crs(4326, 2154, always_xy=True)
     proj = lambda g: shapely.transform(g, lambda a: np.column_stack(tr.transform(a[:, 0], a[:, 1])))
@@ -745,62 +799,90 @@ def france(c, U):
     for k, g in shapes.items():
         gp = shapely.make_valid(proj(g)); a = gp.area
         if a > 0: pb[k] = [(ids[j], gp.intersection(ug[j]).area / a) for j in tree.query(gp, predicate="intersects")]
-    num = lambda v: float(str(v).replace(",", ".").replace("%", "") or 0)
-    E, M = [], defaultdict(dict); match = {}
-    for eid, label, kind, date in FR_E:
-        f = get(files[eid], raw / local[eid], headers=A)
-        enc = "latin-1" if f.suffix == ".txt" else "utf-8"
-        rd = csv.reader(open(f, encoding=enc, newline=""), delimiter=";"); h = next(rd)
-        if kind == "pres":
-            i0, gs = h.index("N°Panneau"), 7
-            key = lambda r: (r[0].zfill(2) + r[4].zfill(3), r[6].zfill(4)) if r[0].zfill(2) in deps else None
-            reg, vot = h.index("Inscrits"), h.index("Votants")
-            cand = lambda r, j: (FR_PRES.get(r[j + 2].upper(), "Other"), num(r[j + 4]))
-        else:
-            i0 = h.index("Numéro de panneau 1"); gs = h.index("Numéro de panneau 2") - i0
-            cd, cc, cb = (h.index("Code département"), h.index("Code commune"), h.index("Code BV")) if kind == "leg" else \
-                         (h.index("Code département"), h.index("Code commune"), h.index("Code BV"))
-            key = lambda r: (r[cc].zfill(5), r[cb].zfill(4)) if r[cd].zfill(2) in deps else None
-            reg, vot = h.index("Inscrits"), h.index("Votants")
-            off_v = 5 if kind == "leg" else 4
-            names = FR_LEG if kind == "leg" else FR_EURO
-            cand = lambda r, j: (names.get(r[j + 1], "Other"), num(r[j + off_v]))
+
+    # Read filtered parquet tables once for departments 75, 92, 93, 94
+    dep_list = list(deps)
+    id_map = {pq_id: (eid, label, kind, date) for eid, pq_id, label, kind, date in FR_PQ}
+    gen_tbl = pq.read_table(gen_p, filters=[("code_departement", "in", dep_list)],
+                            columns=["id_election", "code_commune", "code_bv", "inscrits", "votants"])
+    cand_tbl = pq.read_table(cand_p, filters=[("code_departement", "in", dep_list)],
+                             columns=["id_election", "code_commune", "code_bv", "nuance", "nom", "libelle_abrege_liste", "voix"])
+
+    gen_by = defaultdict(dict)
+    for eid_pq, cc, bv, ins, vot in zip(gen_tbl["id_election"].to_pylist(), gen_tbl["code_commune"].to_pylist(),
+                                         gen_tbl["code_bv"].to_pylist(), gen_tbl["inscrits"].to_pylist(), gen_tbl["votants"].to_pylist()):
+        if eid_pq not in id_map: continue
+        gen_by[eid_pq][(str(cc).zfill(5), str(bv).zfill(4))] = (float(ins or 0), float(vot or 0))
+
+    cand_by = defaultdict(lambda: defaultdict(lambda: defaultdict(float)))
+    for eid_pq, cc, bv, nu, nm, ll, vx in zip(cand_tbl["id_election"].to_pylist(), cand_tbl["code_commune"].to_pylist(),
+                                               cand_tbl["code_bv"].to_pylist(), cand_tbl["nuance"].to_pylist(),
+                                               cand_tbl["nom"].to_pylist(), cand_tbl["libelle_abrege_liste"].to_pylist(), cand_tbl["voix"].to_pylist()):
+        if eid_pq not in id_map or not vx: continue
+        eid, _, kind, _ = id_map[eid_pq]
+        grp = _fr_group(eid, kind, nu, nm, ll)
+        cand_by[eid_pq][(str(cc).zfill(5), str(bv).zfill(4))][grp] += float(vx)
+
+    E, M, match = [], defaultdict(dict), {}
+    for eid, pq_id, label, kind, date in FR_PQ:
+        bvs = gen_by.get(pq_id, {}); cvotes = cand_by.get(pq_id, {})
         acc = defaultdict(lambda: defaultdict(float)); rv = defaultdict(lambda: [0.0, 0.0]); hit = tot = 0
-        for r in rd:
-            if len(r) <= i0: continue
-            k = key(r)
-            if k is None: continue
+        for k, (ins, vot) in bvs.items():
             tot += 1
             if k not in pb: continue
             hit += 1
-            votes = defaultdict(float)
-            for j in range(i0, len(r) - gs + 1, gs):
-                if not r[j] or not r[j + 1]: continue
-                n, v = cand(r, j); votes[n] += v
+            votes = cvotes.get(k, {})
             for uid, w in pb[k]:
-                rv[uid][0] += w * num(r[reg]); rv[uid][1] += w * num(r[vot])
+                rv[uid][0] += w * ins; rv[uid][1] += w * vot
                 for n, v in votes.items(): acc[uid][n] += w * v
-        match[eid] = f"{hit} of {tot}"
+        match[eid] = f"{hit}/{tot}"
         E.append({"id": eid, "label": label, "kind": kind, "date": date})
         for uid, d in acc.items():
             t = sum(d.values())
             if t >= 30 and rv[uid][0] > 0:
                 M[uid][eid] = [round(100 * rv[uid][1] / rv[uid][0], 1), round(rv[uid][0]), {k: round(100 * x / t, 1) for k, x in d.items()}]
+
+    # 2005 EU Constitution Referendum (OUI / NON)
+    rf_bvs = {}
+    for ln in rf05_p.read_bytes().decode("latin-1").splitlines():
+        if ln.startswith("--") or not ln.strip(): continue
+        p = ln.split(";")
+        if len(p) < 16 or p[2].zfill(2) not in deps: continue
+        k = (p[2].zfill(2) + p[6].zfill(3), p[9].zfill(4))
+        ent = rf_bvs.setdefault(k, [float(p[10] or 0), float(p[11] or 0), {"Yes": 0.0, "No": 0.0}])
+        ans = "Yes" if p[14].strip().upper() == "OUI" else "No" if p[14].strip().upper() == "NON" else None
+        if ans: ent[2][ans] += float(p[15] or 0)
+    acc05 = defaultdict(lambda: defaultdict(float)); rv05 = defaultdict(lambda: [0.0, 0.0]); hit05 = tot05 = 0
+    for k, (ins, vot, d) in rf_bvs.items():
+        tot05 += 1
+        if k not in pb: continue
+        hit05 += 1
+        for uid, w in pb[k]:
+            rv05[uid][0] += w * ins; rv05[uid][1] += w * vot
+            for n, v in d.items(): acc05[uid][n] += w * v
+    match["ref05"] = f"{hit05}/{tot05}"
+    E.append({"id": "ref05", "label": "2005 EU Constitution referendum", "kind": "ref", "date": 2005.41})
+    for uid, d in acc05.items():
+        t = sum(d.values())
+        if t >= 30 and rv05[uid][0] > 0:
+            M[uid]["ref05"] = [round(100 * rv05[uid][1] / rv05[uid][0], 1), round(rv05[uid][0]), {k: round(100 * x / t, 1) for k, x in d.items()}]
+
+    E.sort(key=lambda e: e["date"])
     print("  polling stations matched to outlines:", match)
     g = lambda m, e, ks: round(sum(m[e][2].get(k, 0) for k in ks), 1) if e in m else None
     D = {u: {"lepen22": g(m, "pres22t2", ["Le Pen"]),
              "fr_shift": round(g(m, "euro24", FR_BLOC["Far right"][0]) - g(m, "pres22t1", FR_BLOC["Far right"][0]), 1)
                          if "euro24" in m and "pres22t1" in m else None} for u, m in M.items()}
-    first = [e for e, *_ in FR_E if e != "pres22t2"]
+    first = [e["id"] for e in E if e["kind"] in ("pres", "euro", "leg", "muni") and not e["id"].endswith("t2")]
     return {"elections": E, "colors": FR_COL,
             "series": [{"n": n, "c": col, "ids": first, "parties": ps} for n, (ps, col) in FR_BLOC.items()],
-            "series_note": "share of valid votes, by camp (first rounds and the European vote)",
+            "series_note": "share of valid votes, by camp (first rounds and European elections)",
             "derived": [{"id": "lepen22", "label": "Le Pen in the 2022 runoff", "fmt": "pct"},
                         {"id": "fr_shift", "label": "Far right (RN + Reconquête), change 2022→24 European vote", "fmt": "pp", "div": 10}],
             "m": dict(M), "d": D,
-            "source": "Ministère de l'Intérieur results by polling station (data.gouv.fr, Licence Ouverte), spread over IRIS by area "
-                      "using data.gouv.fr's polling-station outlines built from the electoral register (INSEE method, 2024). Turnout is "
-                      "votes cast over registered voters. 2022 polling stations whose number no longer exists in 2024 are left out."}
+            "source": "Ministère de l'Intérieur results by polling station (data.gouv.fr aggregated elections 1999–2026 and 2005 referendum, "
+                      "Licence Ouverte), spread over IRIS by area using data.gouv.fr's polling-station outlines built from the electoral "
+                      "register (INSEE method, 2024). Turnout is votes cast over registered voters."}
 
 
 def main(slug):
