@@ -10,6 +10,8 @@ In Madrid and Barcelona, open **Historical election returns by section** to see 
 
 Los Angeles and San Francisco use precinct polygons and statements of vote from the [California Statewide Database](https://statewidedatabase.org/election.html). Each has 154 contests across the 2002–2024 general elections, including 124 propositions. A proposition needs both numeric Yes and No fields in a precinct. Suppressed pairs are excluded and the atlas requires at least 20 apportioned votes per contest. Some contests have narrower coverage than others. The pre-2002 reports lack the matching files used by this adapter.
 
+Sydney and Melbourne combine SA1-based Australian House of Representatives results for 2019–2025 with projected Voronoi polling-place tessellation for the 2007–2016 House elections and the 2023 Indigenous Voice Referendum. Toronto combines 2015–2025 Elections Canada federal poll-by-poll returns with 2010–2026 City of Toronto mayoral poll-by-poll returns mapped onto voting-subdivision boundaries.
+
 ## People
 
 **Representatives & party chairs** combines city, district and unit records. It lists office, name, affiliation and links where recorded. Party chairs are separate from public offices. French parliamentary groups are labelled as groups. A missing name or party does not indicate a vacancy or independence. Officeholders change and the sources have different update schedules.

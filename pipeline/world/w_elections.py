@@ -464,7 +464,8 @@ def usa(c, U):
                        "at this level.")}
 
 
-AU_EV = {2019: 24310, 2022: 27966, 2025: 31496}
+AU_EV = {2007: (13745, 0.90), 2010: (15508, 0.64), 2013: (17496, 0.68), 2016: (20499, 0.50),
+         2019: (24310, 0.38), 2022: (27966, 0.39), 2025: (31496, 0.34)}
 
 
 def au_party(nm):
@@ -478,17 +479,68 @@ def au_party(nm):
     return "Other"
 
 
+def _au_voronoi_alloc(pp_file, st, c, ug_proj, uid):
+    """Build polling-place Voronoi catchment -> [(unit_id, share)] weights in c['epsg'] for one AEC event."""
+    import csv, shapely
+    from collections import defaultdict
+    from shapely.geometry import MultiPoint, box as sbox
+    from wcommon import projector
+    xy = projector(c)
+    gx0, gy0, gx1, gy1 = shapely.total_bounds(ug_proj)
+    margin = 35000.0
+    env = sbox(gx0 - margin, gy0 - margin, gx1 + margin, gy1 + margin)
+    lines = pp_file.read_text(encoding="utf-8-sig").splitlines()
+    sites = defaultdict(list)
+    for r in csv.DictReader(lines[1:]):
+        if (r.get("State") or r.get("StateAb")) != st: continue
+        la, lo = r.get("Latitude", ""), r.get("Longitude", "")
+        if not la or not lo: continue
+        try: lat, lon = float(la), float(lo)
+        except ValueError: continue
+        if not (-90 <= lat <= 90 and -180 <= lon <= 180): continue
+        pt = xy([lon], [lat])[0]
+        x, y = float(pt[0]), float(pt[1])
+        if gx0 - margin <= x <= gx1 + margin and gy0 - margin <= y <= gy1 + margin:
+            sites[(round(x, 1), round(y, 1))].append((r["DivisionNm"], r["PollingPlaceID"]))
+    if len(sites) < 4: return {}
+    pts = list(sites)
+    vor = shapely.voronoi_polygons(MultiPoint(pts), extend_to=env)
+    cells = list(vor.geoms)
+    pt_tree = shapely.STRtree([shapely.Point(p) for p in pts])
+    u_tree = shapely.STRtree(ug_proj)
+    alloc = {}
+    for cell in cells:
+        cell = shapely.intersection(cell, env)
+        a = cell.area
+        if a <= 0: continue
+        hits = pt_tree.query(cell.representative_point(), predicate="intersects")
+        # map cell back to site point via bounding point containment
+        p_idx = [j for j in pt_tree.query(cell, predicate="intersects") if shapely.Point(pts[j]).within(cell.buffer(0.05))]
+        if not p_idx: continue
+        shares = []
+        for ui in u_tree.query(cell, predicate="intersects"):
+            ov = cell.intersection(ug_proj[ui]).area
+            if ov > 0: shares.append((uid[ui], ov / a))
+        if shares:
+            for pi in p_idx:
+                for key in sites[pts[pi]]:
+                    alloc[key] = shares
+    return alloc
+
+
 def australia(c, U):
-    """AEC House of Representatives results: first preferences and two-party preferred by polling place, spread over
-    SA1s with the AEC's votes-by-SA1 tables (how many of each SA1's voters voted where), then summed into SA2s.
-    Declaration votes (absent, postal, pre-poll declaration, provisional) get the division's ordinary-vote shares."""
+    """AEC House of Representatives results (2007-2025) and 2023 Indigenous Voice Referendum.
+    2019-2025 House elections use AEC SA1-to-polling-place tables summed into SA2s (with division shares for declaration
+    votes); 2007-2016 House elections and the 2023 Voice Referendum apportion geocoded polling places by projected Voronoi area."""
     import csv, io, zipfile, urllib.parse
     from collections import defaultdict
-    import shapely
+    import numpy as np, shapely
     from shapely.geometry import shape
-    from wcommon import get
+    from wcommon import get, projector
     st = c["au_state"]; raw = ROOT / "data" / "raw" / "world" / "au_votes"; A = "neighborhood-atlas data pipeline"
     ids = {u["id"] for u in U}; ug = [u["geometry"] for u in U]; uid = [u["id"] for u in U]; tree = shapely.STRtree(ug)
+    xy = projector(c)
+    ug_proj = [shapely.make_valid(shapely.transform(g, lambda a: xy(a[:, 0], a[:, 1]))) for g in ug]
     x0, y0, x1, y1 = shapely.total_bounds(ug)
     def sa1(ed):                                     # SA1s inside the city box: 7-digit code -> SA2 2021 unit
         out, off = {}, 0
@@ -522,7 +574,7 @@ def australia(c, U):
         t = get(url, path, headers={"User-Agent": A}).read_text(encoding="utf-8-sig").splitlines()
         return csv.DictReader(t[1:])                 # the first line is a title
     E, M = [], defaultdict(dict)
-    for y, ev in AU_EV.items():
+    for y, (ev, frac_date) in sorted(AU_EV.items()):
         fp = defaultdict(lambda: defaultdict(float)); tpp = {}
         for r in table(f"https://results.aec.gov.au/{ev}/Website/Downloads/HouseStateFirstPrefsByPollingPlaceDownload-{ev}-{st}.csv", raw / f"fp_{ev}_{st}.csv"):
             g = au_party(r["PartyNm"]) if r["Surname"] != "Informal" else None
@@ -530,53 +582,92 @@ def australia(c, U):
         for r in table(f"https://results.aec.gov.au/{ev}/Website/Downloads/HouseTppByPollingPlaceDownload-{ev}.csv", raw / f"tpp_pp_{ev}.csv"):
             if r["StateAb"] == st:
                 tpp[(r["DivisionNm"], r["PollingPlaceID"])] = (float(r["Australian Labor Party Votes"] or 0), float(r["Liberal/National Coalition Votes"] or 0))
-        def share(d):
-            t = sum(d.values()); return {k: v / t for k, v in d.items()} if t else None
-        dfp, dtp = defaultdict(lambda: defaultdict(float)), defaultdict(lambda: [0.0, 0.0])
-        for (dv, _), d in fp.items():
-            for k, v in d.items(): dfp[dv][k] += v
-        for (dv, _), (a, b) in tpp.items(): dtp[dv][0] += a; dtp[dv][1] += b
-        pfp = {k: share(d) for k, d in fp.items()}; pfd = {k: share(d) for k, d in dfp.items()}
-        ptp = {k: a / (a + b) for k, (a, b) in tpp.items() if a + b}; pdt = {k: a / (a + b) for k, (a, b) in dtp.items() if a + b}
-        code = S[2021] if y == 2025 else S[2016]
-        acc = defaultdict(lambda: defaultdict(float)); tp = defaultdict(lambda: [0.0, 0.0]); hit = tot = 0
-        for r in rows(y):
-            if r.get("state_ab") != st: continue
-            u = code.get(r.get("ccd_id") or r.get("SA1_id"))
-            if u is None: continue
-            v = float(r["votes"]); key = (r["div_nm"], r["pp_id"]); tot += v
-            sh = pfp.get(key); t2 = ptp.get(key)
-            if sh is None: sh = pfd.get(r["div_nm"]); t2 = pdt.get(r["div_nm"])
-            else: hit += v
-            if sh:
-                for k, x in sh.items(): acc[u][k] += v * x
-            if t2 is not None: tp[u][0] += v * t2; tp[u][1] += v
-        print(f"  {y}: {tot:,.0f} votes in the city's SA1s, {100 * hit / max(tot, 1):.0f}% cast at polling places with results")
-        eid = f"{y}fp"; E.append({"id": eid, "label": f"{y} House, first preferences", "kind": "fp", "date": y + {2019: 0.38, 2022: 0.39, 2025: 0.34}[y]})
+        acc = defaultdict(lambda: defaultdict(float)); tp = defaultdict(lambda: [0.0, 0.0])
+        if y >= 2019:
+            def share(d):
+                t = sum(d.values()); return {k: v / t for k, v in d.items()} if t else None
+            dfp, dtp = defaultdict(lambda: defaultdict(float)), defaultdict(lambda: [0.0, 0.0])
+            for (dv, _), d in fp.items():
+                for k, v in d.items(): dfp[dv][k] += v
+            for (dv, _), (a, b) in tpp.items(): dtp[dv][0] += a; dtp[dv][1] += b
+            pfp = {k: share(d) for k, d in fp.items()}; pfd = {k: share(d) for k, d in dfp.items()}
+            ptp = {k: a / (a + b) for k, (a, b) in tpp.items() if a + b}; pdt = {k: a / (a + b) for k, (a, b) in dtp.items() if a + b}
+            code = S[2021] if y == 2025 else S[2016]
+            hit = tot = 0
+            for r in rows(y):
+                if r.get("state_ab") != st: continue
+                u = code.get(r.get("ccd_id") or r.get("SA1_id"))
+                if u is None: continue
+                v = float(r["votes"]); key = (r["div_nm"], r["pp_id"]); tot += v
+                sh = pfp.get(key); t2 = ptp.get(key)
+                if sh is None: sh = pfd.get(r["div_nm"]); t2 = pdt.get(r["div_nm"])
+                else: hit += v
+                if sh:
+                    for k, x in sh.items(): acc[u][k] += v * x
+                if t2 is not None: tp[u][0] += v * t2; tp[u][1] += v
+            print(f"  {y}: {tot:,.0f} votes in the city's SA1s, {100 * hit / max(tot, 1):.0f}% cast at polling places with results")
+        else:
+            pp_file = get(f"https://results.aec.gov.au/{ev}/Website/Downloads/GeneralPollingPlacesDownload-{ev}.csv",
+                          raw / f"pp_{ev}.csv", headers={"User-Agent": A})
+            alloc = _au_voronoi_alloc(pp_file, st, c, ug_proj, uid)
+            tot = 0.0
+            for key, d in fp.items():
+                shares = alloc.get(key)
+                if not shares: continue
+                for u, w in shares:
+                    for k, v in d.items(): acc[u][k] += w * v; tot += w * v
+                if key in tpp:
+                    a, b = tpp[key]
+                    for u, w in shares: tp[u][0] += w * a; tp[u][1] += w * (a + b)
+            print(f"  {y} (Voronoi): {len(alloc)} geocoded booths, {tot:,.0f} apportioned votes")
+        eid = f"{y}fp"; E.append({"id": eid, "label": f"{y} House, first preferences", "kind": "fp", "date": y + frac_date})
         for u, d in acc.items():
             t = sum(d.values())
             if t >= 50:
                 M[u][eid] = [None, None, {k: round(100 * x / t, 1) for k, x in d.items()}]   # vote counts here are apportioned, not a roll
                 if tp[u][1]: M[u][eid].append(round(100 * tp[u][0] / tp[u][1], 1))
+    # 2023 Indigenous Voice Referendum (event 29581)
+    pp23 = get("https://results.aec.gov.au/29581/Website/Downloads/GeneralPollingPlacesDownload-29581.csv",
+               raw / "pp_29581.csv", headers={"User-Agent": A})
+    alloc23 = _au_voronoi_alloc(pp23, st, c, ug_proj, uid)
+    acc23 = defaultdict(lambda: [0.0, 0.0]); tot23 = 0.0
+    for r in table(f"https://results.aec.gov.au/29581/Website/Downloads/ReferendumPollingPlaceResultsByStateDownload-29581-{st}.csv",
+                   raw / f"ref_29581_{st}.csv"):
+        key = (r["DivisionName"], r["PollingPlaceId"])
+        shares = alloc23.get(key)
+        if not shares: continue
+        yv, nv = float(r["YesVotes"] or 0), float(r["NoVotes"] or 0)
+        for u, w in shares:
+            acc23[u][0] += w * yv; acc23[u][1] += w * nv; tot23 += w * (yv + nv)
+    print(f"  2023ref (Voronoi): {len(alloc23)} geocoded booths, {tot23:,.0f} apportioned votes")
+    E.append({"id": "2023ref", "label": "2023 Voice referendum", "kind": "ref", "date": 2023.78})
+    for u, (yv, nv) in acc23.items():
+        t = yv + nv
+        if t >= 50:
+            M[u]["2023ref"] = [None, None, {"Yes": round(100 * yv / t, 1), "No": round(100 * nv / t, 1)}]
+    E.sort(key=lambda e: e["date"])
     tpp_of = lambda m, e: m[e][3] if e in m and len(m[e]) > 3 else None
     D = {u: {"tpp25": tpp_of(m, "2025fp"),
-             "swing": round(tpp_of(m, "2025fp") - tpp_of(m, "2022fp"), 1) if tpp_of(m, "2025fp") is not None and tpp_of(m, "2022fp") is not None else None}
+             "swing": round(tpp_of(m, "2025fp") - tpp_of(m, "2022fp"), 1) if tpp_of(m, "2025fp") is not None and tpp_of(m, "2022fp") is not None else None,
+             "voice23": m["2023ref"][2]["Yes"] if "2023ref" in m else None}
          for u, m in M.items()}
     for m in M.values():
         for e in m: m[e] = m[e][:3]
-    ids_ = [e["id"] for e in E]
+    ids_ = [e["id"] for e in E if e["kind"] == "fp"]
     return {"elections": E, "colors": {"Labor": "#d6232e", "Coalition": "#1c4f9c", "Greens": "#10a34a", "Independents": "#14b8a6",
-                                       "One Nation": "#f28c28", "Other": "#999999"},
+                                       "One Nation": "#f28c28", "Yes": "#2e9e4f", "No": "#c0392b", "Other": "#999999"},
             "series": [{"n": k, "c": col, "ids": ids_, "parties": [k]} for k, col in
                        (("Labor", "#d6232e"), ("Coalition", "#1c4f9c"), ("Greens", "#10a34a"), ("Independents", "#14b8a6"))],
-            "series_note": "first-preference share",
+            "series_note": "first-preference share in House elections",
             "derived": [{"id": "tpp25", "label": "Labor two-party-preferred vote, 2025", "fmt": "pct"},
-                        {"id": "swing", "label": "Two-party swing to Labor, 2022→25", "fmt": "pp", "div": 10}],
+                        {"id": "swing", "label": "Two-party swing to Labor, 2022→25", "fmt": "pp", "div": 10},
+                        {"id": "voice23", "label": "Voice referendum Yes vote, 2023", "fmt": "pct"}],
             "m": dict(M), "d": D,
-            "source": "Australian Electoral Commission (CC BY 4.0): House of Representatives first preferences and two-party-preferred results by "
-                      "polling place, spread over SA1s with the AEC's votes-by-SA1 tables and summed into SA2s. About a fifth of votes are "
-                      "declaration votes (absent, postal, provisional, some pre-poll) that are not counted by polling place; they get their "
-                      "division's ordinary-vote shares. No turnout: enrolment is not published by SA1."}
+            "source": "Australian Electoral Commission (CC BY 4.0): House of Representatives first preferences and two-party-preferred results "
+                      "(2007–2025) and the 2023 Indigenous Voice Referendum. For 2019–2025 House races, polling-place shares are spread over SA1s "
+                      "using AEC votes-by-SA1 tables (declaration votes receive division ordinary-vote shares) and summed into SA2s. For 2007–2016 "
+                      "House races and the 2023 referendum, geocoded polling places are apportioned to SA2s by projected Voronoi catchment area. "
+                      "No turnout: enrolment is not published by SA1."}
 
 
 FR_E = [("pres22t1", "2022 presidential, first round", "pres", 2022.27),
