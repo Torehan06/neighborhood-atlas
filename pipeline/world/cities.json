@@ -37,7 +37,9 @@
   ],
   "unit": "neighbourhood (NTA 2020)",
   "group": "Borough",
-  "source": "US Census Bureau ACS 2019–23 5-year (via Census Reporter), NYC Planning NTA 2020 boundaries"
+  "source": "US Census Bureau ACS 2019–23 5-year (via Census Reporter), NYC Planning NTA 2020 boundaries",
+  "elections": "usa",
+  "us_state": "36"
  },
  "tokyo": {
   "name": "Tokyo",
@@ -84,7 +86,8 @@
   },
   "notes": [
    "Census tracts are apportioned to the 77 community areas by the share of each tract's area that falls inside."
-  ]
+  ],
+  "elections": "usa"
  },
  "boston": {
   "name": "Boston",
@@ -110,7 +113,8 @@
   },
   "notes": [
    "Neighbourhoods are the City of Boston's 2020 census-tract approximations, so tracts nest exactly."
-  ]
+  ],
+  "elections": "usa"
  },
  "washington": {
   "name": "Washington, DC",
@@ -138,7 +142,8 @@
   },
   "notes": [
    "Units are the 46 neighbourhood clusters of the DC Office of Planning; each is named after its first three neighbourhoods. Tracts are apportioned by area."
-  ]
+  ],
+  "elections": "usa"
  },
  "philadelphia": {
   "name": "Philadelphia",
@@ -164,7 +169,8 @@
   },
   "notes": [
    "Census tracts are apportioned to OpenDataPhilly's 159 neighbourhoods by area."
-  ]
+  ],
+  "elections": "usa"
  },
  "losangeles": {
   "name": "Los Angeles",
@@ -190,7 +196,8 @@
   },
   "notes": [
    "Only the City of Los Angeles (LA Times neighbourhoods), not the whole county. Tracts are apportioned by area."
-  ]
+  ],
+  "elections": "usa"
  },
  "sanfrancisco": {
   "name": "San Francisco",
@@ -216,7 +223,8 @@
   },
   "notes": [
    "Units are DataSF's 41 analysis neighbourhoods; tracts are apportioned by area."
-  ]
+  ],
+  "elections": "usa"
  },
  "osaka": {
   "name": "Osaka",
