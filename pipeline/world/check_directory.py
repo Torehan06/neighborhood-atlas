@@ -64,6 +64,13 @@ def check():
                 if slug == 'losangeles':
                     mayors = [v['2022local_mayor'][2] for v in elections['m'].values() if '2022local_mayor' in v]
                     assert mayors and all(set(v) == {'KAREN RUTH BASS','RICK J. CARUSO'} for v in mayors)
+                    citywide = read(folder/'city_elections.json')
+                    assert len(citywide) >= 13 and citywide[0]['year'] == 1993 and citywide[-1]['year'] == 2022
+                    assert all(0 < sum(r['votes'].values()) == r['listed'] and r['url'].startswith('https://') for r in citywide)
+                if slug == 'sanfrancisco':
+                    citywide = read(folder/'city_elections.json')
+                    assert len(citywide) >= 18 and citywide[0]['year'] == 1991 and citywide[-1]['year'] == 2019
+                    assert all(0 < sum(r['votes'].values()) == r['listed'] and r['url'].startswith('https://') for r in citywide)
                 assert (base/'elections.json').read_bytes() == (ROOT/'data/world'/slug/'elections.json').read_bytes()
             if slug in ('sydney','melbourne'):
                 assert {'2007fp','2010fp','2013fp','2016fp','2019fp','2022fp','2023ref','2025fp'} <= contests
@@ -98,11 +105,21 @@ def check():
             if slug == 'milan':
                 assert {'eu99','ref01','eu04','pol06','pol08','eu09','com11','ref11','pol13','eu14','com16','ref16','pol18','reg18','eu19','ref20','com21','pol22','reg23','eu24','ref25'} <= contests
                 assert (base/'elections.json').read_bytes() == (ROOT/'data/world'/slug/'elections.json').read_bytes()
+            if slug == 'chicago':
+                citywide = read(folder/'city_elections.json')
+                assert len(citywide) >= 12 and citywide[0]['year'] == 1991 and citywide[-1]['year'] == 2023
+                assert all(0 < sum(r['votes'].values()) == r['listed'] and r['url'].startswith('https://') for r in citywide)
             if slug == 'washington':
                 assert {'2016pre','2016hou','2018may','2018hou','2020pre','2020hou','2022may','2022hou','2024pre','2024hou'} <= contests
+                citywide = read(folder/'city_elections.json')
+                assert len(citywide) >= 13 and citywide[0]['year'] == 1990 and citywide[-1]['year'] == 2014
+                assert all(0 < sum(r['votes'].values()) == r['listed'] and r['url'].startswith('https://') for r in citywide)
                 assert (base/'elections.json').read_bytes() == (ROOT/'data/world'/slug/'elections.json').read_bytes()
             if slug == 'philadelphia':
                 assert {'2014gov','2014hou','2015may','2016pre','2016uss','2018gov','2018uss','2018hou','2019may','2020pre','2020hou','2022gov','2022uss','2023may','2024pre','2024uss'} <= contests
+                citywide = read(folder/'city_elections.json')
+                assert len(citywide) >= 12 and citywide[0]['year'] == 1991 and citywide[-1]['year'] == 2012
+                assert all(0 < sum(r['votes'].values()) == r['listed'] and r['url'].startswith('https://') for r in citywide)
                 assert (base/'elections.json').read_bytes() == (ROOT/'data/world'/slug/'elections.json').read_bytes()
             if slug == 'boston':
                 citywide = read(folder/'city_elections.json')
@@ -113,6 +130,9 @@ def check():
                 assert (base/'elections.json').read_bytes() == (ROOT/'data/world'/slug/'elections.json').read_bytes()
             if slug == 'newyork':
                 assert {'2014gov','2016pre','2017may','2018gov','2020pre','2021may','2022gov','2024pre','2025may'} <= contests
+                citywide = read(folder/'city_elections.json')
+                assert len(citywide) >= 12 and citywide[0]['year'] == 1992 and citywide[-1]['year'] == 2013
+                assert all(0 < sum(r['votes'].values()) == r['listed'] and r['url'].startswith('https://') for r in citywide)
                 assert (base/'elections.json').read_bytes() == (ROOT/'data/world'/slug/'elections.json').read_bytes()
             if slug == 'mexicocity':
                 assert {'pres18','dip18','sen18','pres24','dip24','sen24'} <= contests
