@@ -17,7 +17,8 @@
   ],
   "unit": "neighbourhood (MSOA)",
   "group": "Borough",
-  "source": "ONS Census 2021 (Nomis), MSOA boundaries (ONS), MSOA names (House of Commons Library)"
+  "source": "ONS Census 2021 (Nomis), MSOA boundaries (ONS), MSOA names (House of Commons Library)",
+  "elections": "uk"
  },
  "newyork": {
   "name": "New York",
