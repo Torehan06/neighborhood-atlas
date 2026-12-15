@@ -12,6 +12,8 @@ from pyproj import Transformer
 from shapely.geometry import shape
 
 from adapters import read_shp
+from itertools import chain
+from local_seats import COUNCILS, australia, council
 from directory import RAW, SITE, units
 
 STATES = {"losangeles": ("06", "CA"), "sanfrancisco": ("06", "CA"), "boston": ("25", "MA"),
@@ -44,6 +46,11 @@ def american(slug, citywide):
         for m in csv.DictReader((RAW / (ab.lower()+".csv")).open()):
             tier = "SLDU" if m["current_chamber"] == "upper" else "SLDL"
             people[tier, key(m["current_district"])] = person(m["name"], m["current_party"], m["links"].split(";")[0])
+        if ab == "NY" and ("SLDU", "12") not in people:
+            from local_seats import wiki_district_table
+            ny12 = wiki_district_table("wiki-ny-senate.json", 3, 0, 1, 2).get(12)
+            if ny12:
+                people["SLDU", "12"] = person(ny12["name"], ny12["party"], "https://www.nysenate.gov/district/12", ny12["wiki"])
     for tier in (["CD"] if ab == "DC" else ["CD", "SLDU", "SLDL"]):
         for r, g in read_shp(RAW / f"{state}-{tier}.zip", enc="latin1"):
             if "not defined" in r["NAMELSAD"]:
@@ -102,7 +109,8 @@ def canada():
     tr = Transformer.from_crs(3347, 4326, always_xy=True)
     for code, parts in districts.items():
         name = names[code]
-        yield "House of Commons · "+name, members.get(key(name)), shapely.transform(
+        member = members.get(key(name)) or (members.get("northyork") if key(name) == "yorkcentre" else None)
+        yield "House of Commons · "+name, member, shapely.transform(
             shapely.union_all(parts), tr.transform, interleaved=False)
 
 
@@ -111,7 +119,14 @@ def build(slug):
     shapes = [u["geometry"] for u in rows]
     tree = shapely.STRtree(shapes)
     citywide, roster, matches = [], {}, defaultdict(list)
-    seats = american(slug, citywide) if slug in STATES else canada() if slug == "toronto" else european(slug)
+    if slug in STATES:
+        seats = american(slug, citywide)
+    elif slug in ('sydney', 'melbourne'):
+        seats = australia(slug, citywide)
+    else:
+        seats = canada() if slug == 'toronto' else european(slug)
+    if slug in COUNCILS:
+        seats = chain(seats, council(slug, citywide))
     for label, member, g in seats:
         for i in tree.query(g, predicate="intersects"):
             area = g.intersection(shapes[i]).area

@@ -839,16 +839,41 @@
  "sydney": {
   "city": [
    {
+    "name": "Chris Minns",
+    "party": "Australian Labor Party",
+    "url": "https://www.nsw.gov.au/nsw-government/premier-of-nsw",
+    "wiki": "en:Chris Minns",
+    "role": "Premier · New South Wales"
+   },
+   {
     "name": "Margaret Beazley",
     "party": null,
     "url": "https://www.governor.nsw.gov.au/",
     "wiki": "en:Margaret Beazley",
     "role": "Governor · New South Wales"
    }
+  ],
+  "seats": true,
+  "sources": [
+   [
+    "AEC 2025 federal electorates",
+    "https://www.aec.gov.au/Electorates/files/2025/AUS-March-2025-esri.zip"
+   ],
+   [
+    "OpenAustralia",
+    "https://www.openaustralia.org.au/"
+   ]
   ]
  },
  "melbourne": {
   "city": [
+   {
+    "name": "Jacinta Allan",
+    "party": "Australian Labor Party",
+    "url": "https://www.premier.vic.gov.au/",
+    "wiki": "en:Jacinta Allan",
+    "role": "Premier · Victoria"
+   },
    {
     "name": "Margaret Gardner",
     "party": null,
@@ -856,6 +881,17 @@
     "wiki": "en:Margaret Gardner",
     "role": "Governor · Victoria"
    }
+  ],
+  "seats": true,
+  "sources": [
+   [
+    "AEC 2025 federal electorates",
+    "https://www.aec.gov.au/Electorates/files/2025/AUS-March-2025-esri.zip"
+   ],
+   [
+    "OpenAustralia",
+    "https://www.openaustralia.org.au/"
+   ]
   ]
  },
  "mexicocity": {
