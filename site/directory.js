@@ -22,20 +22,20 @@ const Directory = (() => {
     for (const [,type] of rows) counts.set(type, (counts.get(type) || 0) + 1);
     const types = [...counts.keys()].sort();
     const label = type => text(type.replaceAll('_',' '));
-    box.innerHTML = `<p class="mute">Named places inside this boundary from © ${link('https://www.openstreetmap.org/copyright','OpenStreetMap contributors')} (ODbL). Coverage varies and can differ from amenity counts.</p>`;
+    box.innerHTML = `<p class="mute">${I18n.esc(I18n.t('directory.named_places_inside_this_boundary_from'))} ${link('https://www.openstreetmap.org/copyright','OpenStreetMap contributors')} ${I18n.esc(I18n.t('directory.odbl_coverage_varies_and_can_differ_from'))}</p>`;
     if (!rows.length) {
-      box.insertAdjacentHTML('beforeend','<p>No named places matched this area.</p>');
+      box.insertAdjacentHTML('beforeend',`<p>${I18n.esc(I18n.t('directory.no_named_places_matched_this_area'))}</p>`);
       return;
     }
-    box.insertAdjacentHTML('beforeend', `<input type="search" aria-label="Search places" placeholder="Search name or category">
-      <select aria-label="Place category"><option value="">All categories</option>${types.map(t=>`<option value="${text(t)}">${label(t)} (${counts.get(t)})</option>`).join('')}</select>
-      <p aria-live="polite"></p><div></div><button>Show more</button>`);
+    box.insertAdjacentHTML('beforeend', `<input type="search" aria-label="${I18n.esc(I18n.t('directory.search_places'))}" placeholder="${I18n.esc(I18n.t('directory.search_name_or_category'))}">
+      <select aria-label="${I18n.esc(I18n.t('directory.place_category'))}"><option value="">${I18n.esc(I18n.t('directory.all_categories'))}</option>${types.map(t=>`<option value="${text(t)}">${label(t)} (${I18n.n(counts.get(t))})</option>`).join('')}</select>
+      <p aria-live="polite"></p><div></div><button>${I18n.esc(I18n.t('directory.show_more'))}</button>`);
     const input = box.querySelector('input'), select = box.querySelector('select'), more = box.querySelector('button');
     let limit = 20;
     function render() {
       const query = fold(input.value.trim());
       const matches = rows.filter(([name,type]) => (!select.value || select.value === type) && fold(name+' '+type.replaceAll('_',' ')).includes(query));
-      box.querySelector('[aria-live]').textContent = `Showing ${Math.min(matches.length,limit)} of ${matches.length} places`;
+      box.querySelector('[aria-live]').textContent = I18n.t('directory.count',{shown:I18n.n(Math.min(matches.length,limit)),total:I18n.n(matches.length)});
       box.querySelector('div').innerHTML = matches.slice(0,limit).map(([name,type,lat,lon,article,item]) =>
         `<article><b>${text(name)}</b> · ${label(type)}<br>${link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(lat+','+lon),'Google Maps')} ${wiki(article)} ${/^Q[1-9]\d*$/.test(item) ? link('https://www.wikidata.org/wiki/'+item,'Wikidata') : ''}</article>`).join('');
       more.hidden = limit >= matches.length;
@@ -51,13 +51,13 @@ const Directory = (() => {
     const card = ({role,name,party,position,party_switch,kayyum,url,wiki:article}) =>
       `<article><span class="mute">${text(role)}</span><br><b>${text(name || 'Member unavailable')}</b>${party?' · '+text(party):''}
       ${position?`<div class="mute">${text(position)}</div>`:''}
-      ${party_switch?`<div class="mute">Party switch: ${text(party_switch)}</div>`:''}
-      ${kayyum?`<div class="mute">Previous role: ${text(kayyum.previous_role)}</div><div class="mute">Elected mayor (suspended): <b>${text(kayyum.elected_mayor)}</b> · ${text(kayyum.elected_party)}${kayyum.elected_party_switch?' ('+text(kayyum.elected_party_switch)+')':''}${kayyum.elected_wiki?' · '+wiki(kayyum.elected_wiki):''}</div>`:''}
-      <div>${link(url,'Source')} ${wiki(article)}</div></article>`;
-    box.innerHTML = '<p class="mute">December 2026 snapshot · Partial coverage. Offices, parties and local chairs without a verified match are omitted.</p>';
-    if (!people.length && !matches.length) box.insertAdjacentHTML('beforeend','<p>No representatives matched this area.</p>');
+      ${party_switch?`<div class="mute">${I18n.esc(I18n.t('directory.party_switch'))} ${text(party_switch)}</div>`:''}
+      ${kayyum?`<div class="mute">${I18n.esc(I18n.t('directory.previous_role'))} ${text(kayyum.previous_role)}</div><div class="mute">${I18n.esc(I18n.t('directory.elected_mayor_suspended'))} <b>${text(kayyum.elected_mayor)}</b> · ${text(kayyum.elected_party)}${kayyum.elected_party_switch?' ('+text(kayyum.elected_party_switch)+')':''}${kayyum.elected_wiki?' · '+wiki(kayyum.elected_wiki):''}</div>`:''}
+      <div>${link(url,I18n.t('directory.source'))} ${wiki(article)}</div></article>`;
+    box.innerHTML = `<p class="mute">${I18n.esc(I18n.t('directory.december_2026_snapshot_partial_coverage_'))}</p>`;
+    if (!people.length && !matches.length) box.insertAdjacentHTML('beforeend',`<p>${I18n.esc(I18n.t('directory.no_representatives_matched_this_area'))}</p>`);
     if (people.length + matches.length > 3) {
-      box.insertAdjacentHTML('beforeend', '<input type="search" aria-label="Search representatives" placeholder="Name, office or party"><output aria-live="polite"></output>');
+      box.insertAdjacentHTML('beforeend', `<input type="search" aria-label="${I18n.esc(I18n.t('directory.search_representatives'))}" placeholder="${I18n.esc(I18n.t('directory.name_office_or_party'))}"><output aria-live="polite"></output>`);
       const input = box.querySelector('input'), previous = new Set();
       input.oninput = () => {
         const query = fold(input.value.trim());
@@ -73,7 +73,7 @@ const Directory = (() => {
         }
         if (!query) previous.clear();
         input.dataset.active = query;
-        box.querySelector('output').textContent = query ? shown+' matches' : '';
+        box.querySelector('output').textContent = query ? I18n.t('directory.matches',{count:I18n.n(shown)}) : '';
       };
     }
     const groups = new Map();
@@ -90,21 +90,21 @@ const Directory = (() => {
         ? `<details><summary>${text(title)} · ${members.length}</summary>${cards}</details>` : cards);
     }
     if (matches.length) {
-      box.insertAdjacentHTML('beforeend','<p>Districts by approximate area overlap. Small overlaps may reflect boundary differences. Confirm your seat by address.</p>');
+      box.insertAdjacentHTML('beforeend',`<p>${I18n.esc(I18n.t('directory.districts_by_approximate_area_overlap_sm'))}</p>`);
       const renderSeat = ([seat, share]) => card({...seats.seats[seat],
         role:`${seat} · ${share < 0.01 ? '<0.01' : share}%`});
       box.insertAdjacentHTML('beforeend', matches.filter(([,share])=>share>=1).map(renderSeat).join(''));
       const small = matches.filter(([,share])=>share<1);
       if (small.length) box.insertAdjacentHTML('beforeend',
-        `<details><summary>Possible overlaps below 1% · ${small.length}</summary>${small.map(renderSeat).join('')}</details>`);
+        `<details><summary>${I18n.esc(I18n.t('directory.possible_overlaps_below_1'))} ${small.length}</summary>${small.map(renderSeat).join('')}</details>`);
     }
     box.insertAdjacentHTML('beforeend', (data.sources || []).map(([name,url])=>link(url,text(name))).join(' · '));
   }
   function sectionArchive(box, archive, uid) {
     const district = uid.slice(5,7), current = Number(uid.slice(7));
-    box.innerHTML = `<p>Original results for district ${text(district)}. Section numbers can be reused when boundaries change. A matching code alone does not establish the same territory or voters.</p>
-      <label>Election<select aria-label="Historical election">${Object.keys(archive).map(name=>`<option>${text(name)}</option>`).join('')}</select></label>
-      <label>Historical section<select aria-label="Historical section"></select></label>
+    box.innerHTML = `<p>${I18n.esc(I18n.t('directory.original_results_for_district'))} ${text(district)}. Section numbers can be reused when boundaries change. A matching code alone does not establish the same territory or voters.</p>
+      <label>${I18n.esc(I18n.t('directory.election'))}<select aria-label="${I18n.esc(I18n.t('directory.historical_election'))}">${Object.keys(archive).map(name=>`<option>${text(name)}</option>`).join('')}</select></label>
+      <label>${I18n.esc(I18n.t('directory.historical_section'))}<select aria-label="${I18n.esc(I18n.t('directory.historical_section'))}"></select></label>
       <div aria-live="polite"></div>`;
     const [election, section] = box.querySelectorAll('select');
     const result = box.querySelector('div');
@@ -112,25 +112,25 @@ const Directory = (() => {
       const {url, sections} = archive[election.value];
       const row = sections[section.value];
       if (!row) {
-        result.innerHTML = '<p>No return for the current section code. Choose a historical section above.</p>';
+        result.innerHTML = `<p>${I18n.esc(I18n.t('directory.no_return_for_the_current_section_code_c'))}</p>`;
         return;
       }
       const [registered, cast, valid, parties] = row;
       const blank = valid - Object.values(parties).reduce((a,b)=>a+b,0);
-      const share = (count, total) => total && count<=total ? (100*count/total).toFixed(2)+'%' : '–';
+      const share = (count, total) => total && count<=total ? I18n.pct(100*count/total,2) : '–';
       const warning = cast>registered || election.value.includes('partial source')
-        ? '<p>Source warning · incomplete or inconsistent figures. Check the original table before comparing turnout.</p>' : '';
-      const votes = [...Object.entries(parties), ['Blank or unallocated',blank]];
-      result.innerHTML = `${warning}<p><b>Section ${district}-${section.value.padStart(3,'0')}</b> · ${link(url,'Municipal source')}</p>
-        <p>${registered.toLocaleString()} registered · ${cast.toLocaleString()} cast · ${share(cast, registered)} turnout<br>
-        ${valid.toLocaleString()} valid · ${(cast-valid).toLocaleString()} invalid</p>
-        <table><thead><tr><th>List</th><th>Votes</th><th>Valid share</th></tr></thead><tbody>
-        ${votes.map(([name,count])=>`<tr><td>${text(name)}</td><td>${count.toLocaleString()}</td><td>${share(count,valid)}</td></tr>`).join('')}</tbody></table>`;
+        ? `<p>${I18n.esc(I18n.t('directory.source_warning_incomplete_or_inconsisten'))}</p>` : '';
+      const votes = [...Object.entries(parties), [I18n.t('directory.blank_or_unallocated'),blank]];
+      result.innerHTML = `${warning}<p><b>${I18n.esc(I18n.t('directory.section'))} ${district}-${section.value.padStart(3,'0')}</b> · ${link(url,I18n.t('directory.municipal_source'))}</p>
+        <p>${registered.toLocaleString(I18n.lang)} ${I18n.esc(I18n.t('directory.registered'))} ${cast.toLocaleString(I18n.lang)} ${I18n.esc(I18n.t('directory.cast'))} ${share(cast, registered)} ${I18n.esc(I18n.t('directory.turnout'))}<br>
+        ${valid.toLocaleString(I18n.lang)} ${I18n.esc(I18n.t('directory.valid'))} ${(cast-valid).toLocaleString(I18n.lang)} ${I18n.esc(I18n.t('directory.invalid'))}</p>
+        <table><thead><tr><th>${I18n.esc(I18n.t('directory.list'))}</th><th>${I18n.esc(I18n.t('directory.votes'))}</th><th>${I18n.esc(I18n.t('directory.valid_share'))}</th></tr></thead><tbody>
+        ${votes.map(([name,count])=>`<tr><td>${text(name)}</td><td>${count.toLocaleString(I18n.lang)}</td><td>${share(count,valid)}</td></tr>`).join('')}</tbody></table>`;
     }
     election.onchange = () => {
       const previous = section.value || String(current);
       const ids = Object.keys(archive[election.value].sections);
-      section.innerHTML = '<option value="">Select a section</option>'+ids.map(n=>
+      section.innerHTML = `<option value="">${I18n.esc(I18n.t('directory.select_a_section'))}</option>`+ids.map(n=>
         `<option value="${n}">${district}-${n.padStart(3,'0')}${Number(n)===current?' · current code':''}</option>`).join('');
       section.value = ids.includes(previous) ? previous : '';
       render();
@@ -138,24 +138,24 @@ const Directory = (() => {
     section.onchange = render;
     election.onchange();
   }
-  const DISTRICT_ARCHIVE = {
-    ankara: 'Historical district elections (1991–2007)',
-    istanbul: 'Historical district elections (1991–2007)',
-    izmir: 'Historical district elections (1991–2007)',
-    bursa: 'Historical district elections (1991–2007)',
-    adana: 'Historical district elections (1991–2007)',
-    tokyo: 'Ward election results (2000–2026)',
-    osaka: 'Ward election results (2011–2026)',
-    stockholm: 'Historical municipal elections (1991–2009)',
-  };
+  const DISTRICT_ARCHIVE = () => ({
+    ankara: I18n.t('directory.historical_district_elections_1991_2007'),
+    istanbul: I18n.t('directory.historical_district_elections_1991_2007'),
+    izmir: I18n.t('directory.historical_district_elections_1991_2007'),
+    bursa: I18n.t('directory.historical_district_elections_1991_2007'),
+    adana: I18n.t('directory.historical_district_elections_1991_2007'),
+    tokyo: I18n.t('directory.ward_election_results_2000_2026'),
+    osaka: I18n.t('directory.ward_election_results_2011_2026'),
+    stockholm: I18n.t('directory.historical_municipal_elections_1991_2009'),
+  });
   function districtArchive(box, data, group) {
-    const src = link(data.source_url, text(data.source_name || 'Source'));
+    const src = link(data.source_url, text(data.source_name || I18n.t('directory.source')));
     box.innerHTML = `<p><b>${text(group || '')}</b> · ${text(data.scope || '')} ${src}</p>
       <p class="mute">${text(data.note || '')}</p>`;
     const results = data.districts?.[group] || {};
     const items = (data.elections || []).filter(e => results[e.id]).slice().reverse();
     if (!items.length) {
-      box.insertAdjacentHTML('beforeend', '<p>No district-level records matched this district — districts formed after this archive window appear in the main election panel.</p>');
+      box.insertAdjacentHTML('beforeend', `<p>${I18n.esc(I18n.t('directory.no_district_level_records_matched_this_d'))}</p>`);
       return;
     }
     const years = new Map();
@@ -166,7 +166,7 @@ const Directory = (() => {
     box.insertAdjacentHTML('beforeend', [...years].map(([year, list]) => `<h4>${text(year)}</h4>${list.map(e => {
       const [turnout, registered, shares] = results[e.id];
       const counts = data.counts?.[group]?.[e.id];
-      const meta = [turnout == null ? '' : `Turnout ${turnout}%`, registered == null ? '' : `${registered.toLocaleString()} registered`, link(e.url, 'Source')].filter(Boolean).join(' · ');
+      const meta = [turnout == null ? '' : `${I18n.esc(I18n.t('atlas.layer.turnout'))} ${turnout}%`, registered == null ? '' : `${registered.toLocaleString(I18n.lang)} ${I18n.esc(I18n.t('directory.registered_44'))}`, link(e.url, I18n.t('directory.source'))].filter(Boolean).join(' · ');
       return `<details><summary>${text(e.label)}</summary>
         ${meta ? `<p class="mute">${meta}</p>` : ''}
         ${resultTable(shares,counts)}</details>`;
@@ -182,13 +182,13 @@ const Directory = (() => {
     if (counts) {
       const {votes,valid,cast,boxes,listed} = counts;
       const numbers = [[boxes,'ballot boxes'],[cast,'cast'],[valid,'valid'],[listed,'listed votes'],[cast == null ? null : cast-valid,'invalid or blank']];
-      summary = '<p>'+numbers.filter(([n])=>n != null && n>=0).map(([n,label])=>n.toLocaleString()+' '+label).join(' · ')+'</p>';
+      summary = '<p>'+numbers.filter(([n])=>n != null && n>=0).map(([n,label])=>n.toLocaleString(I18n.lang)+' '+label).join(' · ')+'</p>';
       if (Object.values(votes).reduce((a,b)=>a+b,0)!==(listed ?? valid) || (cast!=null && cast<valid)) {
-        summary += '<p>Source warning · reported vote counts do not reconcile with the totals.</p>';
+        summary += `<p>${I18n.esc(I18n.t('directory.source_warning_reported_vote_counts_do_n'))}</p>`;
       }
     }
-    return summary + '<table><thead><tr><th>Choice</th>'+(counts?'<th>Votes</th>':'')+'<th>Share</th></tr></thead><tbody>'+
-      choices.map(([name,v])=>`<tr><td>${text(name)}</td>${counts?'<td>'+counts.votes[name].toLocaleString()+'</td>':''}<td>${v.toFixed(counts?2:1)}%</td></tr>`).join('')+
+    return summary + `<table><thead><tr><th>${I18n.esc(I18n.t('directory.choice'))}</th>`+(counts?`<th>${I18n.esc(I18n.t('directory.votes'))}</th>`:'')+`<th>${I18n.esc(I18n.t('directory.share'))}</th></tr></thead><tbody>`+
+      choices.map(([name,v])=>`<tr><td>${text(name)}</td>${counts?'<td>'+counts.votes[name].toLocaleString(I18n.lang)+'</td>':''}<td>${I18n.pct(v,counts?2:1)}</td></tr>`).join('')+
       '</tbody></table>';
   }
   const cityNames = {
@@ -198,35 +198,35 @@ const Directory = (() => {
     toronto:'Toronto', sydney:'Sydney', melbourne:'Melbourne', mexicocity:'Mexico City',
     tokyo:'Tokyo', osaka:'Osaka', astana:'Astana', almaty:'Almaty', shymkent:'Shymkent',
   };
-  const cityNotes = {
-    boston:'Massachusetts Election Statistics. Shares exclude blanks.',
-    chicago:'Official citywide mayoral returns (1991–2023).',
-    losangeles:'Official citywide mayoral returns (1993–2022).',
-    newyork:'Official citywide mayoral (1993–2013) and five-borough U.S. presidential (1992–2012) returns.',
-    philadelphia:'Official citywide mayoral (1991–2011) and U.S. presidential (1992–2012) returns.',
-    sanfrancisco:'Official citywide mayoral (1991–2019) and U.S. presidential (1992–2000) returns.',
-    washington:'Official District of Columbia mayoral (1990–2014) and U.S. presidential (1992–2012) returns.',
-    london:'Greater London regional totals covering UK General Elections and London Borough Council elections.',
-    amsterdam:'Dutch Electoral Council (Kiesraad) municipal totals for 1990–2005.',
-    berlin:'Berlin state-level historical election and referendum totals (1990–2014).',
-    paris:'Paris citywide totals covering the 1992 Maastricht Treaty referendum and 1995 and 2001 municipal lists.',
-    milan:'Comune di Milano mayoral election totals for 1993 and 1997 (First round and Runoff).',
-    toronto:'Metropolitan and amalgamated City of Toronto mayoral totals for 1991–2006.',
-    sydney:'New South Wales House of Representatives first-preference totals for 1990–2004 (statewide prior to 2007 polling-place data).',
-    melbourne:'Victoria House of Representatives first-preference totals for 1990–2004 (statewide prior to 2007 polling-place data).',
-    mexicocity:'Federal District Head of Government (Jefe de Gobierno) citywide totals for 1997–2012.',
-    tokyo:'Tokyo gubernatorial totals for 1991–1999 prior to 2000–2026 special-ward returns.',
-    osaka:'Osaka mayoral (1991–2007) and Osaka Prefecture gubernatorial (1995–2008) totals.',
-  };
+  const cityNotes = () => ({
+    boston:I18n.t('directory.massachusetts_election_statistics_shares'),
+    chicago:I18n.t('directory.official_citywide_mayoral_returns_1991_2'),
+    losangeles:I18n.t('directory.official_citywide_mayoral_returns_1993_2'),
+    newyork:I18n.t('directory.official_citywide_mayoral_1993_2013_and_'),
+    philadelphia:I18n.t('directory.official_citywide_mayoral_1991_2011_and_'),
+    sanfrancisco:I18n.t('directory.official_citywide_mayoral_1991_2019_and_'),
+    washington:I18n.t('directory.official_district_of_columbia_mayoral_19'),
+    london:I18n.t('directory.greater_london_regional_totals_covering_'),
+    amsterdam:I18n.t('directory.dutch_electoral_council_kiesraad_municip'),
+    berlin:I18n.t('directory.berlin_state_level_historical_election_a'),
+    paris:I18n.t('directory.paris_citywide_totals_covering_the_1992_'),
+    milan:I18n.t('directory.comune_di_milano_mayoral_election_totals'),
+    toronto:I18n.t('directory.metropolitan_and_amalgamated_city_of_tor'),
+    sydney:I18n.t('directory.new_south_wales_house_of_representatives'),
+    melbourne:I18n.t('directory.victoria_house_of_representatives_first_'),
+    mexicocity:I18n.t('directory.federal_district_head_of_government_jefe'),
+    tokyo:I18n.t('directory.tokyo_gubernatorial_totals_for_1991_1999'),
+    osaka:I18n.t('directory.osaka_mayoral_1991_2007_and_osaka_prefec'),
+  });
   function cityArchive(box, events, slug) {
-    const note = cityNotes[slug] || 'Election commission returns. Shares use the sum of listed choices, including “Against all” where published. Majilis and Maslikhat returns cover party lists only.';
-    box.innerHTML = `<p>${cityNames[slug]} citywide totals. These figures cover the whole city. ${note}</p>`+
-      '<label>Election<select aria-label="Citywide election">'+events.map((e,i)=>`<option value="${i}">${text(e.label)}</option>`).reverse().join('')+'</select></label><div aria-live="polite"></div>';
+    const note = cityNotes()[slug] || I18n.t('directory.election_commission_returns_shares_use_t');
+    box.innerHTML = `<p>${cityNames[slug]} ${I18n.esc(I18n.t('directory.citywide_totals_these_figures_cover_the_'))} ${note}</p>`+
+      `<label>${I18n.esc(I18n.t('directory.election'))}<select aria-label="${I18n.esc(I18n.t('directory.citywide_election'))}">`+events.map((e,i)=>`<option value="${i}">${text(e.label)}</option>`).reverse().join('')+'</select></label><div aria-live="polite"></div>';
     const select = box.querySelector('select');
     select.onchange = () => {
       const event = events[select.value];
       const shares = Object.fromEntries(Object.entries(event.votes).map(([key,n])=>[key,n*100/(event.listed ?? event.valid)]));
-      box.querySelector('div').innerHTML = link(event.url,'Official results')+resultTable(shares,event);
+      box.querySelector('div').innerHTML = link(event.url,I18n.t('directory.official_results'))+resultTable(shares,event);
     };
     select.onchange();
   }
@@ -243,7 +243,7 @@ const Directory = (() => {
       }
       year.hidden = !found;
     }
-    parent.querySelector('output').textContent = count+' matches';
+    parent.querySelector('output').textContent = I18n.t('directory.matches',{count:I18n.n(count)});
   });
   function mount(root, slug, p) {
     const section = document.createElement('div');
@@ -251,50 +251,50 @@ const Directory = (() => {
     root.querySelector('.kpis').after(section);
     function panel(title, open) {
       const d = document.createElement('details');
-      d.innerHTML = `<summary>${title}</summary><div>Loading…</div>`;
+      d.innerHTML = `<summary>${text(title)}</summary><div>${I18n.esc(I18n.t('directory.loading'))}</div>`;
       section.append(d);
       d.ontoggle = async () => {
         if (!d.open) return;
         const body = d.querySelector('div');
         try { await open(body); d.ontoggle = null; }
-        catch { body.textContent = 'Could not load this directory. Reopen to retry.'; }
+        catch { body.textContent = I18n.t('directory.could_not_load_this_directory_reopen_to_'); }
       };
     }
-    panel('Representatives & party chairs', async box => {
+    panel(I18n.t('directory.representatives_party_chairs'), async box => {
       const data = (await load('../officials.json'))[slug] || {};
       officials(box, data, data.seats ? await load('seats.json') : {}, p);
     });
     if (slug==='barcelona' || slug==='madrid') {
-      panel('Historical election returns by section', async box =>
+      panel(I18n.t('directory.historical_election_returns_by_section'), async box =>
         sectionArchive(box, await load('archive/'+p.id.slice(5,7)+'.json'), p.id));
     }
     if (cityNames[slug]) {
-      panel('Citywide elections', async box => cityArchive(box, await load('city_elections.json'), slug));
+      panel(I18n.t('directory.citywide_elections'), async box => cityArchive(box, await load('city_elections.json'), slug));
     }
-    if (DISTRICT_ARCHIVE[slug]) {
-      panel(DISTRICT_ARCHIVE[slug], async box =>
+    if (DISTRICT_ARCHIVE()[slug]) {
+      panel(DISTRICT_ARCHIVE()[slug], async box =>
         districtArchive(box, await load('district_elections.json'), p.district || p.group));
     }
-    panel('Places & maps', async box => places(box, (await load('places.json'))[p.id] || []));
+    panel(I18n.t('directory.places_maps'), async box => places(box, (await load('places.json'))[p.id] || []));
   }
   function history(el, id) {
     const results = el?.m?.[id] || {};
     const races = (el?.elections || []).filter(e=>results[e.id]).reverse();
-    if (!races.length) return '<p class="small mute">No neighborhood-level results matched from 1990 onward.</p>';
+    if (!races.length) return `<p class="small mute">${I18n.esc(I18n.t('directory.no_neighborhood_level_results_matched_fr'))}</p>`;
     const years = new Map();
     for (const race of races) {
       const year = race.date ? Math.floor(race.date) : race.label.match(/\b(?:19|20)\d{2}\b/)?.[0];
       if (!years.has(year)) years.set(year, []);
       years.get(year).push(race);
     }
-    return `<div class="directory small"><details><summary>Detailed results · ${races.length} contests</summary>
-      <p class="mute">Earliest match · ${text([...years.keys()].at(-1))}. Coverage back to 1990 is incomplete. Shares may be rounded or grouped. ${el.source?.startsWith('Results split')?'Neighbourhood shares are estimated by area.':''}</p>
-      <input data-contest-search type="search" placeholder="Year, contest or choice" aria-label="Search election results"><output aria-live="polite"></output>
+    return `<div class="directory small"><details><summary>${I18n.esc(I18n.t('directory.detailed_results'))} ${I18n.n(races.length)} ${I18n.esc(I18n.t('directory.contests'))}</summary>
+      <p class="mute">${I18n.esc(I18n.t('directory.earliest_match'))} ${text([...years.keys()].at(-1))}. Coverage back to 1990 is incomplete. Shares may be rounded or grouped. ${el.source?.startsWith('Results split')?'Neighbourhood shares are estimated by area.':''}</p>
+      <input data-contest-search type="search" placeholder="${I18n.esc(I18n.t('directory.year_contest_or_choice'))}" aria-label="${I18n.esc(I18n.t('directory.search_election_results'))}"><output aria-live="polite"></output>
       ${[...years].map(([year,items])=>`<div data-election-year><h4>${text(year)}</h4>${items.map(e=>{
         const [turnout,registered,shares] = results[e.id];
         const counts = el.counts?.[id]?.[e.id];
         return `<details><summary>${text(e.label)}</summary>
-          ${turnout==null?'':'Turnout '+turnout+'% '}${registered==null?'':' · '+registered.toLocaleString()+' registered'}
+          ${turnout==null?'':'Turnout '+turnout+'% '}${registered==null?'':' · '+registered.toLocaleString(I18n.lang)+' registered'}
           ${resultTable(shares,counts)}</details>`;
       }).join('')}</div>`).join('')}</details></div>`;
   }

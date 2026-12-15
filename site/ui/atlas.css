@@ -1,0 +1,139 @@
+/* Shared styles for city atlas pages (both the 28 world cities and Ankara).
+   Part 1 ensures Leaflet interacts cleanly even when the page is RTL (Arabic, Persian).
+   Part 2 is scoped to html[data-ui="2"], so classic mode (?ui=classic) stays completely untouched. */
+
+/* ---------- Part 1: RTL safety + shared structural helpers ---------- */
+.leaflet-container{direction:ltr}
+:root[dir=rtl] .leaflet-tooltip{direction:rtl;text-align:start}
+:root[dir=rtl] aside{border-left:0;border-right:1px solid var(--line)}
+.leg-toggle{display:none}
+.leg-def{margin:0 0 6px;color:var(--mute);font-size:11.5px;line-height:1.35}
+.hist{display:block;width:100%;height:26px;margin:2px 0 4px}
+.est-pill{font-size:11px;color:var(--mute)}
+.about-foot{margin-top:20px;padding-top:12px;border-top:1px solid var(--line)}
+
+/* ---------- Part 2: New atlas look (html[data-ui="2"]) ---------- */
+html[data-ui="2"] header{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px) saturate(1.4);padding:8px 16px;border-bottom:1px solid var(--line);z-index:600}
+html[data-ui="2"] header .hbrand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);flex:none}
+html[data-ui="2"] header .hbrand svg{width:26px;height:26px;flex:none}
+html[data-ui="2"] header .htitle{display:flex;align-items:center;gap:10px;min-width:0}
+html[data-ui="2"] header h1{font-size:17px;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-ui="2"] header #sub{color:var(--mute);font-size:12px;margin-top:1px}
+html[data-ui="2"] .hctl{gap:8px;flex-wrap:nowrap}
+html[data-ui="2"] #city{height:auto;min-height:36px;line-height:20px;border-radius:999px;padding:7px 12px;font-weight:600;max-width:190px}
+
+/* Command palette trigger button in header */
+.cmdk-trigger{display:inline-flex;align-items:center;gap:10px;height:36px;min-width:210px;padding:0 10px 0 12px;border-radius:999px!important;border:1px solid var(--line);background:var(--panel);color:var(--mute);font-size:13px;cursor:pointer;text-align:start}
+.cmdk-trigger span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmdk-trigger kbd{font:600 11px/1 var(--f);padding:3px 6px;border-radius:5px;border:1px solid var(--line);background:var(--soft);color:var(--mute)}
+.cmdk-trigger:hover{color:var(--ink)}
+.kbd-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border-radius:999px!important;font-weight:600;font-size:13px;color:var(--mute)}
+.kbd-btn:hover{color:var(--ink)}
+
+/* Floating map controls + category chips */
+html[data-ui="2"] .wrap{grid-template-columns:minmax(0,1fr) 460px}
+@media(max-width:1180px) and (min-width:901px){html[data-ui="2"] .wrap{grid-template-columns:minmax(0,1fr) 420px}}
+html[data-ui="2"] .ctl{left:12px;right:56px;top:12px;flex-direction:column;align-items:flex-start;gap:6px}
+html[data-ui="2"] .ctl-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:100%;padding:6px;border-radius:14px;background:color-mix(in srgb,var(--panel) 84%,transparent);backdrop-filter:blur(14px) saturate(1.4);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.28)}
+html[data-ui="2"] .ctl-bar select{height:auto;min-height:34px;line-height:20px;border-radius:9px;font-size:13px;padding:6px 10px;max-width:min(360px,78vw)}
+html[data-ui="2"] .cat-chips{display:flex;gap:4px;overflow-x:auto;width:100%;max-width:100%;scrollbar-width:none;padding:2px}
+html[data-ui="2"] .cat-chips::-webkit-scrollbar{display:none}
+html[data-ui="2"] .cat-chips button{flex:none;height:28px;padding:0 11px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 88%,transparent);color:var(--mute);backdrop-filter:blur(10px)}
+html[data-ui="2"] .cat-chips button:hover{color:var(--ink)}
+html[data-ui="2"] .cat-chips button[aria-pressed=true]{background:var(--acc);color:#090c12;border-color:transparent}
+html[data-ui="2"][data-theme=light] .cat-chips button[aria-pressed=true]{color:#fff}
+
+/* Overlay toggle pillbox & Leaflet controls */
+html[data-ui="2"] .tog{right:12px;top:88px;border-radius:12px;overflow:hidden;background:color-mix(in srgb,var(--panel) 86%,transparent);backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(0,0,0,.22)}
+html[data-ui="2"] .leaflet-bar{border-radius:12px!important;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.22)!important}
+html[data-ui="2"] .leaflet-bar a{background:color-mix(in srgb,var(--panel) 90%,transparent)!important}
+html[data-ui="2"] .leaflet-tooltip{border-radius:10px;padding:7px 10px;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(10px);box-shadow:0 10px 28px rgba(0,0,0,.32)}
+
+/* Smart legend card with definition & distribution sparkline */
+html[data-ui="2"] #legend{left:12px;bottom:28px;max-width:min(330px,calc(100% - 24px));border-radius:14px;padding:10px 12px;background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 12px 34px rgba(0,0,0,.3)}
+html[data-ui="2"] #legend .leg-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:4px}
+html[data-ui="2"] #legend .leg-head b{margin:0;font-size:13px;line-height:1.3}
+html[data-ui="2"] #legend .leg-def{font-size:11.5px;line-height:1.4;color:var(--mute);margin:0 0 8px}
+html[data-ui="2"] #legend .hist{display:block;width:100%;height:30px;margin:2px 0 4px;overflow:visible}
+html[data-ui="2"] #legend .ramp{height:8px;border-radius:999px;overflow:hidden}
+html[data-ui="2"] #legend .leg-toggle{display:none;background:none;border:0;height:auto;padding:2px 6px;font-size:11px;color:var(--acc)}
+
+/* Data-quality tags */
+html[data-ui="2"] .est-pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap;border:1px solid var(--line);background:var(--soft);color:var(--mute)}
+html[data-ui="2"] .est-pill[data-q=measured]{color:var(--acc2);border-color:color-mix(in srgb,var(--acc2) 35%,var(--line));background:color-mix(in srgb,var(--acc2) 10%,var(--soft))}
+html[data-ui="2"] .est-pill[data-q=model]{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 35%,var(--line));background:color-mix(in srgb,var(--acc) 10%,var(--soft))}
+
+/* Aside panel, onboarding, profile header & cards */
+html[data-ui="2"] aside{background:var(--bg)}
+html[data-ui="2"] .tabs{gap:4px;padding:6px 14px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px)}
+html[data-ui="2"] .tabs button{height:36px;padding:0 11px;border-radius:999px;box-shadow:none;background:transparent;color:var(--mute);font-size:13px}
+html[data-ui="2"] .tabs button:hover{background:var(--soft);color:var(--ink)}
+html[data-ui="2"] .tabs button.on{background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 45%,var(--line))}
+html[data-ui="2"] .pane{padding:18px 18px 32px}
+html[data-ui="2"] .pane h2{font-size:22px;letter-spacing:-.02em}
+html[data-ui="2"] .pane h3{margin:24px 0 10px;padding-top:12px;font-size:14px}
+
+.onboard{margin:12px 16px 0;padding:12px 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 10%,var(--panel)),var(--panel));font-size:12.5px;line-height:1.45;position:relative}
+.onboard-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-weight:600;color:var(--ink)}
+.onboard-close{width:26px;height:26px;padding:0!important;border-radius:999px!important;display:grid;place-items:center;font-size:16px;line-height:1;color:var(--mute)}
+.onboard ol{margin:0;padding-inline-start:18px;color:var(--mute);display:grid;gap:3px}
+.onboard kbd{font:600 11px/1 var(--f);padding:1px 5px;border-radius:4px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
+
+.prof-head{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;justify-content:space-between;margin-bottom:4px}
+.prof-actions{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.prof-actions button{height:30px;padding:0 10px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:5px}
+.prof-actions button.ok{border-color:var(--acc2);color:var(--acc2)}
+
+html[data-ui="2"] .kpis{gap:10px;margin-top:10px}
+html[data-ui="2"] .kpis.k4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:1340px){html[data-ui="2"] .kpis.k4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+html[data-ui="2"] .kpis div{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:10px 12px}
+html[data-ui="2"] .kpis b{font-family:var(--fd);font-size:19px;letter-spacing:-.015em}
+html[data-ui="2"] .bars{gap:6px 12px}
+html[data-ui="2"] .bar .t{height:9px;border-radius:999px;overflow:hidden}
+html[data-ui="2"] .bar .t i{border-radius:999px;background:linear-gradient(90deg,var(--data),var(--acc))}
+html[data-ui="2"] .bar .t u{top:0;bottom:0;border-radius:1px}
+html[data-ui="2"] .sub{gap:6px;margin:10px 0 14px}
+html[data-ui="2"] .sub button{border-radius:999px;height:32px;padding:0 13px}
+html[data-ui="2"] .sub button.on{background:var(--soft);border-color:color-mix(in srgb,var(--acc) 55%,var(--line));color:var(--ink)}
+html[data-ui="2"] .lst li{border-bottom-color:var(--line)}
+html[data-ui="2"] .lst button{padding:8px 6px;border-radius:8px}
+html[data-ui="2"] .about-foot{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+
+/* Command Palette & Shortcuts Modal */
+.modal-back{position:fixed;inset:0;z-index:2000;background:rgba(5,8,14,.62);backdrop-filter:blur(6px);display:grid;place-items:start center;padding:min(12vh,96px) 16px 24px}
+.modal-back[hidden]{display:none}
+.cmdk{width:min(600px,100%);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 28px 80px rgba(0,0,0,.55);overflow:hidden;display:flex;flex-direction:column;max-height:76vh}
+.cmdk-in{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.cmdk-in input{flex:1;border:0!important;background:transparent!important;height:36px;padding:0;font-size:16px;outline:none!important}
+.cmdk-list{overflow-y:auto;padding:8px;display:grid;gap:2px}
+.cmdk-grp{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);padding:8px 10px 4px}
+.cmdk-item{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:10px;cursor:pointer;font-size:13.5px}
+.cmdk-item:hover,.cmdk-item[aria-selected=true]{background:var(--soft);outline:none}
+.cmdk-item[aria-selected=true]{box-shadow:inset 3px 0 0 var(--acc)}
+[dir=rtl] .cmdk-item[aria-selected=true]{box-shadow:inset -3px 0 0 var(--acc)}
+.cmdk-item .meta{font-size:12px;color:var(--mute);white-space:nowrap}
+.cmdk-empty{padding:24px;text-align:center;color:var(--mute);margin:0}
+.cmdk-foot{display:flex;gap:14px;flex-wrap:wrap;padding:8px 14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--mute);background:color-mix(in srgb,var(--soft) 50%,var(--panel))}
+.cmdk-foot kbd,.kbd-table kbd{font:600 11px/1 var(--f);padding:2px 6px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+
+.kbd-dialog{width:min(440px,100%);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 70px rgba(0,0,0,.5);padding:18px 20px}
+.kbd-dialog-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.kbd-table{width:100%;border-collapse:collapse;font-size:13px}
+.kbd-table td{padding:7px 4px;border-bottom:1px solid var(--line)}
+.kbd-table td:last-child{text-align:end}
+
+@media(max-width:900px){
+  html[data-ui="2"] .wrap{grid-template-columns:1fr}
+  html[data-ui="2"] header{padding:8px 12px}
+  html[data-ui="2"] .hctl{width:100%;flex-wrap:wrap}
+  html[data-ui="2"] #city{flex:1 1 130px;max-width:none}
+  html[data-ui="2"] .cmdk-trigger{flex:1 1 180px;min-width:0}
+  html[data-ui="2"] .cmdk-trigger kbd,.kbd-btn{display:none}
+  html[data-ui="2"] .ctl{left:8px;right:48px;top:8px}
+  html[data-ui="2"] .ctl-bar{padding:4px;border-radius:12px}
+  html[data-ui="2"] #legend{bottom:24px;left:8px;max-width:calc(100% - 16px);padding:8px 10px}
+  html[data-ui="2"] #legend .leg-toggle{display:inline-block}
+  html[data-ui="2"] #legend.collapsed .leg-body{display:none}
+  html[data-ui="2"] .pane{padding:14px 14px 32px}
+}

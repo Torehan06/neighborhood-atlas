@@ -69,7 +69,12 @@
       if (commonReady || I.has(k)) b.textContent = I.t(k);
     };
     text(); addEventListener('atlas-lang', text); refreshers.push(text);
-    b.onclick = () => { AtlasBoot.put('atlas-ui', classic ? null : 'classic'); const u = new URL(location.href); u.searchParams.delete('ui'); location.href = u.href; };
+    b.onclick = () => {
+      AtlasBoot.put('atlas-ui', classic ? null : 'classic');
+      const u = new URL(location.href); u.searchParams.delete('ui');
+      if (u.href === location.href || u.search === location.search) location.reload();
+      else location.href = u.href;
+    };
   }
 
   function init() {
