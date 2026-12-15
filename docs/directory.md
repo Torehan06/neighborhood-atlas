@@ -100,7 +100,7 @@ Only 30 of the 64 new sections overlap mapped AGEBs. Each AGEB receives the frac
 
 Run `python3 pipeline/world/audit_profiles.py > coverage.csv` to check every area against the same city, district, unit and overlapping seat lists as the profile panel. Counts include repeated offices and suspended elected mayors. A named citywide record does not establish full local coverage.
 
-`site/profiles.json` supplements the generated rosters. The December 2026 lookup uses Wikipedia titles, resolved redirects and reviewed disambiguations. Account arrays contain the handle and, where present, a Wikidata item (P2002) or a Bioguide ID from [Congress Legislators](https://unitedstates.github.io/congress-legislators/). Local handles come from the Pennsylvania and New York Open States roster exports. Some Turkish profiles use manually collected public handles. Validate handles again when refreshing the snapshot. A link does not establish current control of an account. Search links are excluded from the counts.
+`site/profiles.json` supplements the generated rosters. The December 2026 lookup uses Wikipedia titles, resolved redirects and reviewed disambiguations. Account arrays contain the handle and, where present, a Wikidata item (P2002) or a Bioguide ID from [Congress Legislators](https://unitedstates.github.io/congress-legislators/). Local handles come from the Pennsylvania and New York Open States roster exports. Some Turkish profiles use manually collected public handles. Validate handles again when refreshing the snapshot. A link does not establish current control of an account. X / Twitter links are shown only when a verified direct profile or office handle exists (no X search-bar fallback).
 
 ### Place accounts
 
