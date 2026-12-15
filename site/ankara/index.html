@@ -251,7 +251,7 @@ const LAYERS=[
  {grp:'Politics',id:'cb23',label:'2023 runoff: Kılıçdaroğlu share',tag:'measured',v:f=>f.cb2023_r2?.shares?.['Kemal Kılıçdaroğlu']??null,fmt:v=>v.toFixed(0)+'%',pol:true},
  {grp:'Politics',id:'cumhur',label:'District mayor race: AKP+MHP+BBP share',tag:'measured',sub:()=>Object.entries(LOCALY),v:(f,s)=>f.pol.cumhur[s],fmt:v=>v.toFixed(0)+'%',steps:[20,30,40,50,60,70,101]},
  {grp:'Politics',id:'swing',label:'Swing 2019→24, AKP+MHP+BBP (district mayor)',tag:'measured',v:f=>f.pol.swing_19_24,fmt:v=>(v>0?'+':'')+v.toFixed(1)+' pp',div:[-30,0,30],divlab:['−30 pp','0','+30 pp']},
- {grp:'Politics',id:'kurd',label:'Pro-Kurdish left (HDP / YSP)',tag:'measured',sub:()=>Object.entries(KURD),v:(f,s)=>f.pol.kurd[s],fmt:v=>v.toFixed(1)+'%',steps:[1,2,3,5,8,12,101]},
+ {grp:'Politics',id:'kurd',label:'HDP / YSP / DEM',tag:'measured',sub:()=>Object.entries(KURD),v:(f,s)=>f.pol.kurd[s],fmt:v=>v.toFixed(1)+'%',steps:[1,2,3,5,8,12,101]},
  {grp:'Politics',id:'iyi',label:'İYİ Parti share',tag:'measured',sub:()=>[['2018','2018 general'],['2023','2023 general']],v:(f,s)=>f.pol.iyi[s],fmt:v=>v.toFixed(1)+'%'},
  {grp:'Politics',id:'enp',label:'Party fragmentation, 2023 (effective no. of parties)',tag:'measured',v:f=>f.pol.enp23,fmt:v=>v.toFixed(2)},
  {grp:'Politics',id:'turn',label:'Turnout',tag:'measured',sub:()=>Object.entries(TURN),v:(f,s)=>f.pol.turnout[s],fmt:v=>v.toFixed(1)+'%'},
@@ -396,7 +396,7 @@ function walkBlock(p){const w=p.walk;if(!w)return '';
 }
 function simBlock(p){if(!p.similar?.length)return '';
   return `<h3>Mahalle like this one <span class="est">similar on 12 measures</span></h3><ol class="sim" id="simlist">${p.similar.filter(id=>byId[id]).map(id=>{const q=byId[id].p;return `<li><button data-id="${esc(id)}">${esc(q.name)} <span class="mute small">${esc(q.district)}</span></button></li>`}).join('')}</ol>
-   <p class="small mute">Compared on density, building age, renewal, median age, 65+ share, 2023 runoff, pro-Kurdish vote, shops and restaurants nearby, green space, rail access, slope and newcomers.</p>`;
+   <p class="small mute">Compared on density, building age, renewal, median age, 65+ share, 2023 runoff, HDP/YSP/DEM vote, shops and restaurants nearby, green space, rail access, slope and newcomers.</p>`;
 }
 function urbanBlock(p){const u=p.urban,a=p.access;
   let h=`<h3>Streets and buildings <span class="est">ABB + OSM</span></h3><div class="kpis">

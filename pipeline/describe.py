@@ -147,6 +147,6 @@ def describe_all(props):
                      + (f"; {w} won the 2024 district mayor race here with {ws:.0f}%." if w and ws else "."))
         k = _get(p, "pol.kurd.2023")
         if k is not None and k >= 10 and (_get(p, "voters.2023") or 0) >= 300:
-            s.append(f"The pro-Kurdish YSP took {k:.0f}% in the 2023 parliamentary vote.")
+            s.append(f"HDP/YSP/DEM took {k:.0f}% in the 2023 parliamentary vote.")
         out[p["id"]] = " ".join(s)
     return out
