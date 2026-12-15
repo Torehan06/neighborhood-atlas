@@ -421,6 +421,76 @@ def build():
         district_mayors(slug, districts_by_city[slug], data[slug]['groups'], mayor_wiki)
     turkish_party_chairs(data, districts_by_city)
 
+    # Bursa & İzmir metropolitan councils
+    for tr_row in soup('bursa-bb').select('tr')[1:]:
+        tds = [x.get_text(' ', strip=True) for x in tr_row.select('td,th')]
+        if len(tds) >= 5:
+            district = districts_by_city['bursa'].get(norm(tds[4]))
+            if district:
+                party = {'ADALET VE KALKINMA PARTİSİ': 'AK Parti', 'CUMHURİYET HALK PARTİSİ': 'CHP',
+                         'MİLLİYETÇİ HAREKET PARTİSİ': 'MHP'}.get(tds[2].upper(), tr_title(tds[2]))
+                data['bursa']['groups'][district].append(entry(
+                    district + ' · Metropolitan council', tr_title(tds[1]), party, 'https://www.bursa.bel.tr/meclis-uyeleri'))
+    for page in ['izmir-bb'] + [f'izmir-bb-{p}' for p in range(2, 20)]:
+        if not (RAW / f'{page}.html').exists():
+            continue
+        for tr_row in soup(page).select('tr')[1:]:
+            tds = [x.get_text(' ', strip=True) for x in tr_row.select('td,th')]
+            if len(tds) >= 4:
+                name = tr_title(f'{tds[0]} {tds[1]}')
+                party = {'AK PARTİ': 'AK Parti', 'BAĞIMSIZ': 'Bağımsız', 'YENİ PARTİ': 'Yeni Parti'}.get(tds[3], tds[3])
+                data['izmir']['city'].append(entry('Metropolitan council', name, party, 'https://www.izmir.bel.tr/tr/MeclisUyeleri/29'))
+
+    # Mamak & Pursaklar district councils
+    for span in soup('mamak-c').select('span.meclis-uyesi-baslik'):
+        p_span = span.parent.find_next_sibling('span')
+        council('Mamak', span.get_text(strip=True), p_span.get_text(strip=True) if p_span else None,
+                'https://www.mamak.bel.tr/meclis_uyesi/')
+    seen_pursaklar = set()
+    for cap in soup('pursaklar-c').select('div.caption'):
+        parts = [x.get_text(' ', strip=True) for x in cap.select('h3,h4,h5,p,span')]
+        parts = [x for x in parts if x]
+        if len(parts) >= 2 and parts[0] not in seen_pursaklar:
+            seen_pursaklar.add(parts[0])
+            council('Pursaklar', tr_title(parts[0]), parts[1], 'https://meclis.pursaklar.bel.tr/')
+
+    # Ataşehir & Seyhan district councils
+    for item in soup('atasehir-c').select('.item'):
+        t = item.select_one('.title')
+        st = item.select_one('.subTitle')
+        if t:
+            party = st.get_text(strip=True) if st else None
+            if party and 'BAŞKAN' in party.upper():
+                continue
+            party = {'ADALET ve KALKINMA PARTİSİ': 'AK Parti', 'CUMHURİYET HALK PARTİSİ': 'CHP',
+                     'HALKLARIN EŞİTLİK VE DEMOKRASİ PARTİSİ': 'DEM Parti', 'YENİ PARTİ': 'Yeni Parti'}.get(party, party)
+            data['istanbul']['groups']['Ataşehir'].append(entry(
+                'Ataşehir · District council', tr_title(t.get_text(strip=True)), party,
+                'https://www.atasehir.bel.tr/kurumsal/yonetim/meclis-uyeleri'))
+    for h3 in soup('seyhan-c').select('h3'):
+        htxt = h3.get_text(' ', strip=True)
+        if 'Meclis Üyeleri' in htxt:
+            party = htxt.removesuffix('Meclis Üyeleri').strip()
+            row_div = h3.parent.parent.find_next_sibling('div')
+            if row_div:
+                for ci in row_div.select('.client_info'):
+                    h5 = ci.select_one('h5')
+                    if h5:
+                        data['adana']['groups']['Seyhan'].append(entry(
+                            'Seyhan · District council', tr_title(h5.get_text(strip=True)), party,
+                            'https://www.seyhan.bel.tr/meclis-uyeleri.php'))
+
+    # Ataşehir muhtars (17/17)
+    ata_ids = {norm(u['name']): u['id'] for u in units('istanbul') if u.get('group') == 'Ataşehir'}
+    ata_units = data['istanbul'].setdefault('units', {})
+    for tr_row in soup('atasehir-m').select('tr')[1:]:
+        tds = [x.get_text(' ', strip=True) for x in tr_row.select('td,th')]
+        if len(tds) >= 2:
+            mah = norm(tds[0].replace('MAHALLE MUHTARLIĞI', '').replace('MAHALLESİ MUHTARLIĞI', ''))
+            uid = ata_ids.get('kucukbakkalkoy' if mah == 'kbakkalkoy' else mah)
+            if uid and tds[1]:
+                ata_units[uid] = [entry('Muhtar', tr_title(tds[1]), None, 'https://www.atasehir.bel.tr/atasehir/muhtarliklar')]
+
     ids = {(u['district'], norm(u['name'])): u['id'] for u in units('ankara')}
     info['units'] = {}
     def muhtar(district, area, name, url):
@@ -447,8 +517,14 @@ def build():
         for card in soup('altindag-m' + i).select('.heading:has(h5.tag)'):
             muhtar('Altındağ', card.h5.text.split(' Mah.')[0], card.h3.text,
                    'https://www.altindag.bel.tr/tr/muhtarliklar' + ('?page=' + i if i else ''))
+    gol_alias = {'gokcehoyuk': 'gokcehuyuk', 'hallacli': 'halacli', 'yavrucak': 'yavrucak'}
+    for tr_row in soup('golbasi-m').select('tr')[1:]:
+        tds = [x.get_text(' ', strip=True) for x in tr_row.select('td,th')]
+        if len(tds) >= 2:
+            mah = norm(tds[0])
+            muhtar('Gölbaşı', gol_alias.get(mah, mah), tr_title(tds[1]), 'https://www.ankaragolbasi.bel.tr/muhtarliklar')
     metropolitan_muhtars(data)
-    (SITE / 'officials.json').write_text(json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True))
+    (SITE / 'officials.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':'), sort_keys=True))
 
 
 if __name__ == '__main__':

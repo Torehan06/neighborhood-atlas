@@ -685,8 +685,8 @@
   "city": [
    {
     "name": "Şahin Biba",
-    "party": null,
-    "url": "https://www.bursa.bel.tr/dosyalar/meclis_kararlari/260410095430_2026-406.pdf",
+    "party": "AK Parti",
+    "url": "https://www.bursa.bel.tr/meclis-uyeleri",
     "wiki": null,
     "role": "Acting metropolitan mayor"
    },
@@ -703,7 +703,7 @@
   "city": [
    {
     "name": "Güngör Geçer",
-    "party": null,
+    "party": "CHP",
     "url": "https://www.adana.bel.tr/tr/haber/gungor-gecer--yuregir-ve-saricam-in-muhtarlariyla-bir-araya-geldi",
     "wiki": null,
     "role": "Acting metropolitan mayor"
