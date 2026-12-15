@@ -48,6 +48,8 @@ jobs:
         run: python3 check_stations.py
       - name: Build the world-city atlases from committed inputs (data/world/)
         run: python3 pipeline/world/w_build.py
+      - name: Check the locale files (placeholders, plural forms, tags)
+        run: python3 pipeline/i18n_check.py
       - name: Fail if committed outputs are stale
         run: git diff --exit-code -- data/rail.json README.md site
       - uses: actions/configure-pages@v5

@@ -1,0 +1,23 @@
+{
+ "common.brand": "Neighbourhood atlas",
+ "common.language": "Language",
+ "common.language.search": "Search languages",
+ "common.language.none": "No language matches",
+ "common.language.menu": "Choose language",
+ "common.theme.dark": "Dark mode",
+ "common.theme.title": "Dark mode on or off",
+ "common.skip": "Skip to content",
+ "common.loading": "Loading…",
+ "common.error.load": "Could not load the atlas: {message}",
+ "common.close": "Close",
+ "common.footer.data": "Open data: OpenStreetMap, Overture Maps, Copernicus DEM, Landsat, and each country's statistics office.",
+ "common.footer.code": "Code: {link}.",
+ "common.footer.classic": "Switch to the classic look",
+ "common.footer.new": "Switch to the new look",
+ "common.footer.classic.note": "The new look can be switched off at any time; nothing else changes.",
+ "common.unit.pp": "{v} pp",
+ "common.unit.m2": "{v} m²",
+ "common.unit.km2": "{v} km²",
+ "common.unit.per_km2": "{v}/km²",
+ "common.unit.fl": "{v} fl"
+}

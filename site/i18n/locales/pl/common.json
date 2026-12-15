@@ -1,0 +1,23 @@
+{
+ "common.brand": "Atlas dzielnic",
+ "common.language": "Język",
+ "common.language.search": "Szukaj języków",
+ "common.language.none": "Brak pasujących języków",
+ "common.language.menu": "Wybierz język",
+ "common.theme.dark": "Tryb ciemny",
+ "common.theme.title": "Włącz lub wyłącz tryb ciemny",
+ "common.skip": "Przejdź do treści",
+ "common.loading": "Wczytywanie…",
+ "common.error.load": "Nie udało się wczytać atlasu: {message}",
+ "common.close": "Zamknij",
+ "common.footer.data": "Otwarte dane: OpenStreetMap, Overture Maps, Copernicus DEM, Landsat oraz urzędy statystyczne poszczególnych krajów.",
+ "common.footer.code": "Kod: {link}.",
+ "common.footer.classic": "Przełącz na klasyczny wygląd",
+ "common.footer.new": "Przełącz na nowy wygląd",
+ "common.footer.classic.note": "Nowy wygląd można wyłączyć w dowolnej chwili; nic poza tym się nie zmienia.",
+ "common.unit.pp": "{v} p.p.",
+ "common.unit.m2": "{v} m²",
+ "common.unit.km2": "{v} km²",
+ "common.unit.per_km2": "{v}/km²",
+ "common.unit.fl": "{v} kond."
+}

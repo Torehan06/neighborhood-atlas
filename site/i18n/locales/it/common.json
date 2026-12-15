@@ -1,0 +1,23 @@
+{
+ "common.brand": "Atlante dei quartieri",
+ "common.language": "Lingua",
+ "common.language.search": "Cerca lingue",
+ "common.language.none": "Nessuna lingua corrisponde",
+ "common.language.menu": "Scegli la lingua",
+ "common.theme.dark": "Modalità scura",
+ "common.theme.title": "Attiva o disattiva la modalità scura",
+ "common.skip": "Vai al contenuto",
+ "common.loading": "Caricamento…",
+ "common.error.load": "Impossibile caricare l'atlante: {message}",
+ "common.close": "Chiudi",
+ "common.footer.data": "Dati aperti: OpenStreetMap, Overture Maps, Copernicus DEM, Landsat e gli istituti di statistica di ciascun paese.",
+ "common.footer.code": "Codice: {link}.",
+ "common.footer.classic": "Passa all'aspetto classico",
+ "common.footer.new": "Passa al nuovo aspetto",
+ "common.footer.classic.note": "Il nuovo aspetto può essere disattivato in qualsiasi momento; il resto non cambia.",
+ "common.unit.pp": "{v} p.p.",
+ "common.unit.m2": "{v} m²",
+ "common.unit.km2": "{v} km²",
+ "common.unit.per_km2": "{v}/km²",
+ "common.unit.fl": "{v} p."
+}

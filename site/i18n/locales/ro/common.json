@@ -1,0 +1,23 @@
+{
+ "common.brand": "Atlasul cartierelor",
+ "common.language": "Limbă",
+ "common.language.search": "Caută limbi",
+ "common.language.none": "Nicio limbă nu corespunde",
+ "common.language.menu": "Alege limba",
+ "common.theme.dark": "Mod întunecat",
+ "common.theme.title": "Activează sau dezactivează modul întunecat",
+ "common.skip": "Sari la conținut",
+ "common.loading": "Se încarcă…",
+ "common.error.load": "Atlasul nu a putut fi încărcat: {message}",
+ "common.close": "Închide",
+ "common.footer.data": "Date deschise: OpenStreetMap, Overture Maps, Copernicus DEM, Landsat și institutul de statistică al fiecărei țări.",
+ "common.footer.code": "Cod: {link}.",
+ "common.footer.classic": "Comută la aspectul clasic",
+ "common.footer.new": "Comută la noul aspect",
+ "common.footer.classic.note": "Noul aspect poate fi dezactivat oricând; nimic altceva nu se schimbă.",
+ "common.unit.pp": "{v} pp",
+ "common.unit.m2": "{v} m²",
+ "common.unit.km2": "{v} km²",
+ "common.unit.per_km2": "{v}/km²",
+ "common.unit.fl": "{v} et."
+}

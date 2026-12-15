@@ -1,0 +1,23 @@
+{
+ "common.brand": "Atlas de barrios",
+ "common.language": "Idioma",
+ "common.language.search": "Buscar idiomas",
+ "common.language.none": "Ningún idioma coincide",
+ "common.language.menu": "Elegir idioma",
+ "common.theme.dark": "Modo oscuro",
+ "common.theme.title": "Activar o desactivar el modo oscuro",
+ "common.skip": "Saltar al contenido",
+ "common.loading": "Cargando…",
+ "common.error.load": "No se pudo cargar el atlas: {message}",
+ "common.close": "Cerrar",
+ "common.footer.data": "Datos abiertos: OpenStreetMap, Overture Maps, Copernicus DEM, Landsat y las oficinas de estadística de cada país.",
+ "common.footer.code": "Código: {link}.",
+ "common.footer.classic": "Cambiar al aspecto clásico",
+ "common.footer.new": "Cambiar al aspecto nuevo",
+ "common.footer.classic.note": "El aspecto nuevo se puede desactivar en cualquier momento; no cambia nada más.",
+ "common.unit.pp": "{v} p. p.",
+ "common.unit.m2": "{v} m²",
+ "common.unit.km2": "{v} km²",
+ "common.unit.per_km2": "{v}/km²",
+ "common.unit.fl": "{v} pl."
+}

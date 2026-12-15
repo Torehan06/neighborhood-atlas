@@ -1,0 +1,23 @@
+{
+ "common.brand": "Атлас районів",
+ "common.language": "Мова",
+ "common.language.search": "Пошук мови",
+ "common.language.none": "Мову не знайдено",
+ "common.language.menu": "Вибрати мову",
+ "common.theme.dark": "Темна тема",
+ "common.theme.title": "Увімкнути або вимкнути темну тему",
+ "common.skip": "Перейти до вмісту",
+ "common.loading": "Завантаження…",
+ "common.error.load": "Не вдалося завантажити атлас: {message}",
+ "common.close": "Закрити",
+ "common.footer.data": "Відкриті дані: OpenStreetMap, Overture Maps, Copernicus DEM, Landsat і статистичні відомства відповідних країн.",
+ "common.footer.code": "Код: {link}.",
+ "common.footer.classic": "Перейти до класичного вигляду",
+ "common.footer.new": "Перейти до нового вигляду",
+ "common.footer.classic.note": "Новий вигляд можна будь-коли вимкнути; більше нічого не змінюється.",
+ "common.unit.pp": "{v} в. п.",
+ "common.unit.m2": "{v} м²",
+ "common.unit.km2": "{v} км²",
+ "common.unit.per_km2": "{v}/км²",
+ "common.unit.fl": "{v} пов."
+}

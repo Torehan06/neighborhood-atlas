@@ -1,0 +1,23 @@
+{
+ "common.brand": "Neighbourhood atlas",
+ "common.language": "언어",
+ "common.language.search": "언어 검색",
+ "common.language.none": "일치하는 언어가 없습니다",
+ "common.language.menu": "언어 선택",
+ "common.theme.dark": "다크 모드",
+ "common.theme.title": "다크 모드 켜기/끄기",
+ "common.skip": "본문으로 건너뛰기",
+ "common.loading": "불러오는 중…",
+ "common.error.load": "아틀라스를 불러오지 못했습니다: {message}",
+ "common.close": "닫기",
+ "common.footer.data": "공개 데이터: OpenStreetMap, Overture Maps, Copernicus DEM, Landsat 및 각국 통계청.",
+ "common.footer.code": "코드: {link}.",
+ "common.footer.classic": "기존 디자인으로 전환",
+ "common.footer.new": "새 디자인으로 전환",
+ "common.footer.classic.note": "새 디자인은 언제든지 끌 수 있으며, 그 외에는 달라지는 것이 없습니다.",
+ "common.unit.pp": "{v}%p",
+ "common.unit.m2": "{v} m²",
+ "common.unit.km2": "{v} km²",
+ "common.unit.per_km2": "{v}/km²",
+ "common.unit.fl": "{v}층"
+}

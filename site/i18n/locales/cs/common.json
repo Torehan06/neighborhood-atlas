@@ -1,0 +1,23 @@
+{
+ "common.brand": "Atlas čtvrtí",
+ "common.language": "Jazyk",
+ "common.language.search": "Hledat jazyky",
+ "common.language.none": "Žádný jazyk neodpovídá",
+ "common.language.menu": "Vybrat jazyk",
+ "common.theme.dark": "Tmavý režim",
+ "common.theme.title": "Zapnout nebo vypnout tmavý režim",
+ "common.skip": "Přejít k obsahu",
+ "common.loading": "Načítání…",
+ "common.error.load": "Atlas se nepodařilo načíst: {message}",
+ "common.close": "Zavřít",
+ "common.footer.data": "Otevřená data: OpenStreetMap, Overture Maps, Copernicus DEM, Landsat a statistický úřad každé země.",
+ "common.footer.code": "Kód: {link}.",
+ "common.footer.classic": "Přepnout na klasický vzhled",
+ "common.footer.new": "Přepnout na nový vzhled",
+ "common.footer.classic.note": "Nový vzhled lze kdykoli vypnout; nic jiného se nezmění.",
+ "common.unit.pp": "{v} p. b.",
+ "common.unit.m2": "{v} m²",
+ "common.unit.km2": "{v} km²",
+ "common.unit.per_km2": "{v}/km²",
+ "common.unit.fl": "{v} podl."
+}

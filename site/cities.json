@@ -4,233 +4,320 @@
    "slug": "adana",
    "name": "Adana",
    "country": "Türkiye",
+   "cc": "TR",
    "units": 164,
    "pop": 1643398,
-   "unit": "mahalle"
+   "unit": "mahalle",
+   "lon": 35.329,
+   "lat": 36.987
   },
   {
    "slug": "almaty",
    "name": "Almaty",
    "country": "Kazakhstan",
+   "cc": "KZ",
    "units": 552,
    "pop": 2348103,
-   "unit": "1 km² grid cell"
+   "unit": "1 km² grid cell",
+   "lon": 76.945,
+   "lat": 43.238
   },
   {
    "slug": "amsterdam",
    "name": "Amsterdam",
    "country": "Netherlands",
+   "cc": "NL",
    "units": 517,
    "pop": 917890,
-   "unit": "buurt"
+   "unit": "buurt",
+   "lon": 4.891,
+   "lat": 52.373
   },
   {
    "slug": "astana",
    "name": "Astana",
    "country": "Kazakhstan",
+   "cc": "KZ",
    "units": 413,
    "pop": 1639176,
-   "unit": "1 km² grid cell"
+   "unit": "1 km² grid cell",
+   "lon": 71.43,
+   "lat": 51.128
   },
   {
    "slug": "barcelona",
    "name": "Barcelona",
    "country": "Spain",
+   "cc": "ES",
    "units": 1068,
    "pop": 1635099,
-   "unit": "census section"
+   "unit": "census section",
+   "lon": 2.17,
+   "lat": 41.387
   },
   {
    "slug": "berlin",
    "name": "Berlin",
    "country": "Germany",
+   "cc": "DE",
    "units": 542,
    "pop": 3897145,
-   "unit": "LOR planning area"
+   "unit": "LOR planning area",
+   "lon": 13.389,
+   "lat": 52.517
   },
   {
    "slug": "boston",
    "name": "Boston",
    "country": "United States",
+   "cc": "US",
    "units": 24,
    "pop": 665976,
-   "unit": "neighbourhood"
+   "unit": "neighbourhood",
+   "lon": -71.059,
+   "lat": 42.36
   },
   {
    "slug": "bursa",
    "name": "Bursa",
    "country": "Türkiye",
+   "cc": "TR",
    "units": 230,
    "pop": 2065274,
-   "unit": "mahalle"
+   "unit": "mahalle",
+   "lon": 29.061,
+   "lat": 40.184
   },
   {
    "slug": "chicago",
    "name": "Chicago",
    "country": "United States",
+   "cc": "US",
    "units": 77,
    "pop": 2704564,
-   "unit": "community area"
+   "unit": "community area",
+   "lon": -87.63,
+   "lat": 41.878
   },
   {
    "slug": "istanbul",
    "name": "Istanbul",
    "country": "Türkiye",
+   "cc": "TR",
    "units": 814,
    "pop": 15110189,
-   "unit": "mahalle"
+   "unit": "mahalle",
+   "lon": 28.978,
+   "lat": 41.008
   },
   {
    "slug": "izmir",
    "name": "Izmir",
    "country": "Türkiye",
+   "cc": "TR",
    "units": 388,
    "pop": 2948592,
-   "unit": "mahalle"
+   "unit": "mahalle",
+   "lon": 27.129,
+   "lat": 38.419
   },
   {
    "slug": "london",
    "name": "London",
    "country": "United Kingdom",
+   "cc": "GB",
    "units": 1002,
    "pop": 8799742,
-   "unit": "neighbourhood (MSOA)"
+   "unit": "neighbourhood (MSOA)",
+   "lon": -0.128,
+   "lat": 51.507
   },
   {
    "slug": "losangeles",
    "name": "Los Angeles",
    "country": "United States",
+   "cc": "US",
    "units": 114,
    "pop": 3847494,
-   "unit": "neighbourhood"
+   "unit": "neighbourhood",
+   "lon": -118.252,
+   "lat": 34.049
   },
   {
    "slug": "madrid",
    "name": "Madrid",
    "country": "Spain",
+   "cc": "ES",
    "units": 2450,
    "pop": 3386771,
-   "unit": "census section"
+   "unit": "census section",
+   "lon": -3.704,
+   "lat": 40.417
   },
   {
    "slug": "melbourne",
    "name": "Melbourne",
    "country": "Australia",
+   "cc": "AU",
    "units": 250,
    "pop": 3355105,
-   "unit": "SA2 area"
+   "unit": "SA2 area",
+   "lon": 144.963,
+   "lat": -37.814
   },
   {
    "slug": "mexicocity",
    "name": "Mexico City",
    "country": "Mexico",
+   "cc": "MX",
    "units": 1730,
    "pop": 6469009,
-   "unit": "AGEB (census block group)"
+   "unit": "AGEB (census block group)",
+   "lon": -99.133,
+   "lat": 19.433
   },
   {
    "slug": "milan",
    "name": "Milan",
    "country": "Italy",
+   "cc": "IT",
    "units": 88,
    "pop": 1399079,
-   "unit": "NIL (local identity district)"
+   "unit": "NIL (local identity district)",
+   "lon": 9.19,
+   "lat": 45.464
   },
   {
    "slug": "newyork",
    "name": "New York",
    "country": "United States",
+   "cc": "US",
    "units": 262,
    "pop": 8483844,
-   "unit": "neighbourhood (NTA 2020)"
+   "unit": "neighbourhood (NTA 2020)",
+   "lon": -73.977,
+   "lat": 40.753
   },
   {
    "slug": "osaka",
    "name": "Osaka",
    "country": "Japan",
+   "cc": "JP",
    "units": 582,
    "pop": 2752412,
-   "unit": "town (町, 24 wards)"
+   "unit": "town (町, 24 wards)",
+   "lon": 135.496,
+   "lat": 34.703
   },
   {
    "slug": "paris",
    "name": "Paris",
    "country": "France",
+   "cc": "FR",
    "units": 2752,
    "pop": 6820084,
-   "unit": "IRIS (Paris and the inner suburbs)"
+   "unit": "IRIS (Paris and the inner suburbs)",
+   "lon": 2.347,
+   "lat": 48.859
   },
   {
    "slug": "philadelphia",
    "name": "Philadelphia",
    "country": "United States",
+   "cc": "US",
    "units": 159,
    "pop": 1578401,
-   "unit": "neighbourhood"
+   "unit": "neighbourhood",
+   "lon": -75.164,
+   "lat": 39.953
   },
   {
    "slug": "sanfrancisco",
    "name": "San Francisco",
    "country": "United States",
+   "cc": "US",
    "units": 41,
    "pop": 827703,
-   "unit": "analysis neighbourhood"
+   "unit": "analysis neighbourhood",
+   "lon": -122.407,
+   "lat": 37.788
   },
   {
    "slug": "shymkent",
    "name": "Shymkent",
    "country": "Kazakhstan",
+   "cc": "KZ",
    "units": 694,
    "pop": 1294050,
-   "unit": "1 km² grid cell"
+   "unit": "1 km² grid cell",
+   "lon": 69.597,
+   "lat": 42.316
   },
   {
    "slug": "stockholm",
    "name": "Stockholm",
    "country": "Sweden",
+   "cc": "SE",
    "units": 160,
    "pop": 1142671,
-   "unit": "RegSO area"
+   "unit": "RegSO area",
+   "lon": 18.069,
+   "lat": 59.333
   },
   {
    "slug": "sydney",
    "name": "Sydney",
    "country": "Australia",
+   "cc": "AU",
    "units": 253,
    "pop": 3652294,
-   "unit": "SA2 area"
+   "unit": "SA2 area",
+   "lon": 151.207,
+   "lat": -33.869
   },
   {
    "slug": "tokyo",
    "name": "Tokyo",
    "country": "Japan",
+   "cc": "JP",
    "units": 939,
    "pop": 9733271,
-   "unit": "town (町, 23 wards)"
+   "unit": "town (町, 23 wards)",
+   "lon": 139.767,
+   "lat": 35.681
   },
   {
    "slug": "toronto",
    "name": "Toronto",
    "country": "Canada",
+   "cc": "CA",
    "units": 158,
    "pop": 2761290,
-   "unit": "neighbourhood"
+   "unit": "neighbourhood",
+   "lon": -79.381,
+   "lat": 43.653
   },
   {
    "slug": "washington",
    "name": "Washington, DC",
    "country": "United States",
+   "cc": "US",
    "units": 46,
    "pop": 680676,
-   "unit": "neighbourhood cluster"
+   "unit": "neighbourhood cluster",
+   "lon": -77.028,
+   "lat": 38.898
   },
   {
    "slug": "ankara",
    "name": "Ankara",
    "country": "Türkiye",
+   "cc": "TR",
    "units": 497,
    "pop": 5157000,
    "unit": "mahalle",
+   "lon": 32.86,
+   "lat": 39.93,
    "href": "../ankara/"
   }
  ],

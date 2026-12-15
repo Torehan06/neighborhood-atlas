@@ -1,0 +1,23 @@
+{
+ "common.brand": "मोहल्ला एटलस",
+ "common.language": "भाषा",
+ "common.language.search": "भाषाएँ खोजें",
+ "common.language.none": "कोई मेल खाती भाषा नहीं मिली",
+ "common.language.menu": "भाषा चुनें",
+ "common.theme.dark": "डार्क मोड",
+ "common.theme.title": "डार्क मोड चालू या बंद करें",
+ "common.skip": "मुख्य सामग्री पर जाएँ",
+ "common.loading": "लोड हो रहा है…",
+ "common.error.load": "एटलस लोड नहीं हो सका: {message}",
+ "common.close": "बंद करें",
+ "common.footer.data": "खुला डेटा: OpenStreetMap, Overture Maps, Copernicus DEM, Landsat, और प्रत्येक देश का सांख्यिकी कार्यालय।",
+ "common.footer.code": "कोड: {link}।",
+ "common.footer.classic": "क्लासिक रूप पर जाएँ",
+ "common.footer.new": "नए रूप पर जाएँ",
+ "common.footer.classic.note": "नया रूप किसी भी समय बंद किया जा सकता है; बाकी कुछ भी नहीं बदलता।",
+ "common.unit.pp": "{v} प्रतिशत अंक",
+ "common.unit.m2": "{v} m²",
+ "common.unit.km2": "{v} km²",
+ "common.unit.per_km2": "{v}/km²",
+ "common.unit.fl": "{v} मंज़िल"
+}
