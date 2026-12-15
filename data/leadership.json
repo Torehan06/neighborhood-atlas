@@ -83,6 +83,38 @@
     "party": "Reform UK",
     "name": "Alex Wilson",
     "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/alex-wilson"
+   },
+   {
+    "role": "London · Party chair",
+    "name": "Maggi Ferncombe",
+    "party": "Labour",
+    "url": "https://labourinlondon.org.uk/"
+   },
+   {
+    "role": "London · Party chair",
+    "name": "Clare Hambro",
+    "party": "Conservative",
+    "url": "https://www.conservatives.com/"
+   },
+   {
+    "role": "London · Party chair",
+    "name": "Rob Aaron-Wilson",
+    "party": "Liberal Democrats",
+    "url": "https://www.londonlibdems.org.uk/"
+   },
+   {
+    "role": "London Assembly · Party leader",
+    "name": "Susan Hall",
+    "party": "City Hall Conservatives",
+    "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/susan-hall",
+    "wiki": "en:Susan Hall"
+   },
+   {
+    "role": "London Assembly · Party leader",
+    "name": "Hina Bokhari",
+    "party": "Liberal Democrats",
+    "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/hina-bokhari",
+    "wiki": "en:Hina Bokhari"
    }
   ],
   "seats": true,
@@ -104,6 +136,12 @@
      "name": "Marina Ahmad",
      "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/marina-ahmad",
      "wiki": "en:Marina Ahmad"
+    },
+    {
+     "role": "Lambeth · Council leader",
+     "name": "Martin Abrams",
+     "party": "Green",
+     "url": "https://en.wikipedia.org/wiki/Lambeth_London_Borough_Council"
     }
    ],
    "Southwark": [
@@ -113,6 +151,12 @@
      "name": "Marina Ahmad",
      "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/marina-ahmad",
      "wiki": "en:Marina Ahmad"
+    },
+    {
+     "role": "Southwark · Council leader",
+     "name": "James McAsh",
+     "party": "Green",
+     "url": "https://en.wikipedia.org/wiki/Southwark_London_Borough_Council"
     }
    ],
    "Barnet": [
@@ -122,6 +166,12 @@
      "name": "Anne Clarke",
      "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/anne-clarke",
      "wiki": "en:Anne Clarke (politician)"
+    },
+    {
+     "role": "Barnet · Council leader",
+     "name": "Barry Rawlings",
+     "party": "Labour",
+     "url": "https://en.wikipedia.org/wiki/Barnet_London_Borough_Council"
     }
    ],
    "Camden": [
@@ -131,6 +181,13 @@
      "name": "Anne Clarke",
      "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/anne-clarke",
      "wiki": "en:Anne Clarke (politician)"
+    },
+    {
+     "role": "Camden · Council leader",
+     "name": "James Slater",
+     "party": "Labour",
+     "url": "https://en.wikipedia.org/wiki/Camden_London_Borough_Council",
+     "wiki": "en:James Slater (British politician)"
     }
    ],
    "Merton": [
@@ -140,6 +197,12 @@
      "name": "Leonie Cooper",
      "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/leonie-cooper",
      "wiki": "en:Leonie Cooper"
+    },
+    {
+     "role": "Merton · Council leader",
+     "name": "Ross Garrod",
+     "party": "Labour",
+     "url": "https://en.wikipedia.org/wiki/Merton_London_Borough_Council"
     }
    ],
    "Wandsworth": [
@@ -149,6 +212,12 @@
      "name": "Leonie Cooper",
      "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/leonie-cooper",
      "wiki": "en:Leonie Cooper"
+    },
+    {
+     "role": "Wandsworth · Council leader",
+     "name": "Robert Morritt",
+     "party": "Conservative",
+     "url": "https://en.wikipedia.org/wiki/Wandsworth_London_Borough_Council"
     }
    ],
    "City of London": [
@@ -158,6 +227,13 @@
      "name": "Unmesh Desai",
      "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/unmesh-desai",
      "wiki": "en:Unmesh Desai"
+    },
+    {
+     "role": "City of London · Lady Mayor",
+     "name": "Dame Susan Langley",
+     "party": null,
+     "url": "https://en.wikipedia.org/wiki/City_of_London_Corporation",
+     "wiki": "en:Susan Langley"
     }
    ],
    "Tower Hamlets": [
@@ -167,6 +243,13 @@
      "name": "Unmesh Desai",
      "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/unmesh-desai",
      "wiki": "en:Unmesh Desai"
+    },
+    {
+     "role": "Tower Hamlets · Mayor",
+     "name": "Lutfur Rahman",
+     "party": "Aspire",
+     "url": "https://en.wikipedia.org/wiki/Tower_Hamlets_London_Borough_Council",
+     "wiki": "en:Lutfur Rahman (British politician)"
     }
    ],
    "Newham": [
@@ -176,6 +259,13 @@
      "name": "Unmesh Desai",
      "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/unmesh-desai",
      "wiki": "en:Unmesh Desai"
+    },
+    {
+     "role": "Newham · Mayor",
+     "name": "Forhad Hussain",
+     "party": "Labour",
+     "url": "https://en.wikipedia.org/wiki/Newham_London_Borough_Council",
+     "wiki": "en:Forhad Hussain"
     }
    ],
    "Barking and Dagenham": [
@@ -185,6 +275,12 @@
      "name": "Unmesh Desai",
      "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/unmesh-desai",
      "wiki": "en:Unmesh Desai"
+    },
+    {
+     "role": "Barking and Dagenham · Council leader",
+     "name": "Dominic Twomey",
+     "party": "Labour",
+     "url": "https://en.wikipedia.org/wiki/Barking_and_Dagenham_London_Borough_Council"
     }
    ],
    "Greenwich": [
@@ -194,6 +290,12 @@
      "name": "Len Duvall",
      "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/lord-duvall-woolwich-obe-am",
      "wiki": "en:Len Duvall, Baron Duvall"
+    },
+    {
+     "role": "Greenwich · Council leader",
+     "name": "Anthony Okereke",
+     "party": "Labour",
+     "url": "https://en.wikipedia.org/wiki/Greenwich_London_Borough_Council"
     }
    ],
    "Lewisham": [
@@ -203,6 +305,13 @@
      "name": "Len Duvall",
      "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/lord-duvall-woolwich-obe-am",
      "wiki": "en:Len Duvall, Baron Duvall"
+    },
+    {
+     "role": "Lewisham · Mayor",
+     "name": "Liam Shrivastava",
+     "party": "Green Party",
+     "url": "https://en.wikipedia.org/wiki/Lewisham_London_Borough_Council",
+     "wiki": "en:Liam Shrivastava"
     }
    ],
    "Croydon": [
@@ -212,6 +321,13 @@
      "name": "Neil Garratt",
      "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/neil-garratt",
      "wiki": "en:Neil Garratt"
+    },
+    {
+     "role": "Croydon · Executive mayor",
+     "name": "Jason Perry",
+     "party": "Conservative",
+     "url": "https://en.wikipedia.org/wiki/Croydon_London_Borough_Council",
+     "wiki": "en:Jason Perry (politician)"
     }
    ],
    "Sutton": [
@@ -221,6 +337,12 @@
      "name": "Neil Garratt",
      "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/neil-garratt",
      "wiki": "en:Neil Garratt"
+    },
+    {
+     "role": "Sutton · Council leader",
+     "name": "Barry Lewis",
+     "party": "Liberal Democrat",
+     "url": "https://en.wikipedia.org/wiki/Sutton_London_Borough_Council"
     }
    ],
    "Harrow": [
@@ -230,6 +352,12 @@
      "name": "Krupesh Hirani",
      "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/krupesh-hirani",
      "wiki": "en:Krupesh Hirani"
+    },
+    {
+     "role": "Harrow · Council leader",
+     "name": "Paul Osborn",
+     "party": "Conservative",
+     "url": "https://en.wikipedia.org/wiki/Harrow_London_Borough_Council"
     }
    ],
    "Brent": [
@@ -239,6 +367,12 @@
      "name": "Krupesh Hirani",
      "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/krupesh-hirani",
      "wiki": "en:Krupesh Hirani"
+    },
+    {
+     "role": "Brent · Council leader",
+     "name": "Muhammed Butt",
+     "party": "Labour",
+     "url": "https://en.wikipedia.org/wiki/Brent_London_Borough_Council"
     }
    ],
    "Hillingdon": [
@@ -248,6 +382,13 @@
      "name": "Bassam Mahfouz",
      "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/bassam-mahfouz",
      "wiki": "en:Bassam Mahfouz"
+    },
+    {
+     "role": "Hillingdon · Council leader",
+     "name": "Steve Tuckwell",
+     "party": "Conservative",
+     "url": "https://en.wikipedia.org/wiki/Hillingdon_London_Borough_Council",
+     "wiki": "en:Steve Tuckwell"
     }
    ],
    "Ealing": [
@@ -257,6 +398,13 @@
      "name": "Bassam Mahfouz",
      "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/bassam-mahfouz",
      "wiki": "en:Bassam Mahfouz"
+    },
+    {
+     "role": "Ealing · Council leader",
+     "name": "Peter Mason",
+     "party": "Labour",
+     "url": "https://en.wikipedia.org/wiki/Ealing_London_Borough_Council",
+     "wiki": "en:Peter Mason (politician)"
     }
    ],
    "Enfield": [
@@ -266,6 +414,13 @@
      "name": "Joanne McCartney",
      "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/joanne-mccartney",
      "wiki": "en:Joanne McCartney"
+    },
+    {
+     "role": "Enfield · Council leader",
+     "name": "Alessandro Georgiou",
+     "party": "Conservative",
+     "url": "https://en.wikipedia.org/wiki/Enfield_London_Borough_Council",
+     "wiki": "en:Alessandro Georgiou"
     }
    ],
    "Haringey": [
@@ -275,6 +430,12 @@
      "name": "Joanne McCartney",
      "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/joanne-mccartney",
      "wiki": "en:Joanne McCartney"
+    },
+    {
+     "role": "Haringey · Council leader",
+     "name": "Mark Blake",
+     "party": "Green",
+     "url": "https://en.wikipedia.org/wiki/Haringey_London_Borough_Council"
     }
    ],
    "Waltham Forest": [
@@ -284,6 +445,12 @@
      "name": "Sem Moema",
      "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/sem-moema",
      "wiki": "en:Sem Moema"
+    },
+    {
+     "role": "Waltham Forest · Council leader",
+     "name": "Paul Perkins",
+     "party": "Green",
+     "url": "https://en.wikipedia.org/wiki/Waltham_Forest_London_Borough_Council"
     }
    ],
    "Hackney": [
@@ -293,6 +460,13 @@
      "name": "Sem Moema",
      "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/sem-moema",
      "wiki": "en:Sem Moema"
+    },
+    {
+     "role": "Hackney · Mayor",
+     "name": "Zoë Garbett",
+     "party": "Green",
+     "url": "https://en.wikipedia.org/wiki/Hackney_London_Borough_Council",
+     "wiki": "en:Zoë Garbett"
     }
    ],
    "Islington": [
@@ -302,6 +476,12 @@
      "name": "Sem Moema",
      "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/sem-moema",
      "wiki": "en:Sem Moema"
+    },
+    {
+     "role": "Islington · Council leader",
+     "name": "Una O'Halloran",
+     "party": "Labour",
+     "url": "https://en.wikipedia.org/wiki/Islington_London_Borough_Council"
     }
    ],
    "Havering": [
@@ -310,6 +490,13 @@
      "party": "Reform UK",
      "name": "Keith Prince",
      "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/keith-prince",
+     "wiki": "en:Keith Prince"
+    },
+    {
+     "role": "Havering · Council leader",
+     "name": "Keith Prince",
+     "party": "Reform",
+     "url": "https://en.wikipedia.org/wiki/Havering_London_Borough_Council",
      "wiki": "en:Keith Prince"
     }
    ],
@@ -320,6 +507,12 @@
      "name": "Keith Prince",
      "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/keith-prince",
      "wiki": "en:Keith Prince"
+    },
+    {
+     "role": "Redbridge · Council leader",
+     "name": "Kam Rai",
+     "party": "Labour",
+     "url": "https://en.wikipedia.org/wiki/Redbridge_London_Borough_Council"
     }
    ],
    "Kingston upon Thames": [
@@ -329,6 +522,12 @@
      "name": "Gareth Roberts",
      "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/gareth-roberts",
      "wiki": "en:Gareth Roberts (politician)"
+    },
+    {
+     "role": "Kingston upon Thames · Council leader",
+     "name": "Andreas Kirsch",
+     "party": "Liberal Democrat",
+     "url": "https://en.wikipedia.org/wiki/Kingston_upon_Thames_London_Borough_Council"
     }
    ],
    "Hounslow": [
@@ -338,6 +537,12 @@
      "name": "Gareth Roberts",
      "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/gareth-roberts",
      "wiki": "en:Gareth Roberts (politician)"
+    },
+    {
+     "role": "Hounslow · Council leader",
+     "name": "Shantanu Rajawat",
+     "party": "Labour",
+     "url": "https://en.wikipedia.org/wiki/Hounslow_London_Borough_Council"
     }
    ],
    "Richmond upon Thames": [
@@ -346,6 +551,13 @@
      "party": "Liberal Democrat",
      "name": "Gareth Roberts",
      "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/gareth-roberts",
+     "wiki": "en:Gareth Roberts (politician)"
+    },
+    {
+     "role": "Richmond upon Thames · Council leader",
+     "name": "Gareth Roberts",
+     "party": "Liberal Democrat",
+     "url": "https://en.wikipedia.org/wiki/Richmond_upon_Thames_London_Borough_Council",
      "wiki": "en:Gareth Roberts (politician)"
     }
    ],
@@ -356,6 +568,12 @@
      "name": "James Small-Edwards",
      "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/james-small-edwards",
      "wiki": "en:James Small-Edwards"
+    },
+    {
+     "role": "Hammersmith and Fulham · Council leader",
+     "name": "Stephen Cowan",
+     "party": "Labour",
+     "url": "https://en.wikipedia.org/wiki/Hammersmith_and_Fulham_London_Borough_Council"
     }
    ],
    "Kensington and Chelsea": [
@@ -365,6 +583,12 @@
      "name": "James Small-Edwards",
      "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/james-small-edwards",
      "wiki": "en:James Small-Edwards"
+    },
+    {
+     "role": "Kensington and Chelsea · Council leader",
+     "name": "Elizabeth Campbell",
+     "party": "Conservative",
+     "url": "https://en.wikipedia.org/wiki/Kensington_and_Chelsea_London_Borough_Council"
     }
    ],
    "Westminster": [
@@ -374,6 +598,12 @@
      "name": "James Small-Edwards",
      "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/james-small-edwards",
      "wiki": "en:James Small-Edwards"
+    },
+    {
+     "role": "Westminster · Council leader",
+     "name": "Paul Swaddle",
+     "party": "Conservative",
+     "url": "https://en.wikipedia.org/wiki/Westminster_City_Council"
     }
    ],
    "Bexley": [
@@ -383,6 +613,12 @@
      "name": "Thomas Turrell",
      "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/thomas-turrell",
      "wiki": "en:Thomas Turrell"
+    },
+    {
+     "role": "Bexley · Council leader",
+     "name": "David Leaf",
+     "party": "Conservative",
+     "url": "https://en.wikipedia.org/wiki/Bexley_London_Borough_Council"
     }
    ],
    "Bromley": [
@@ -392,6 +628,12 @@
      "name": "Thomas Turrell",
      "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/thomas-turrell",
      "wiki": "en:Thomas Turrell"
+    },
+    {
+     "role": "Bromley · Council leader",
+     "name": "Colin Smith",
+     "party": "Conservative",
+     "url": "https://en.wikipedia.org/wiki/Bromley_London_Borough_Council"
     }
    ]
   }
@@ -554,6 +796,39 @@
     "url": "https://www.metro.tokyo.lg.jp/english/governor/",
     "wiki": "en:Yuriko Koike",
     "role": "Governor · Tokyo"
+   },
+   {
+    "role": "Tokyo · Party chair",
+    "name": "井上信治",
+    "party": "LDP",
+    "url": "https://www.tokyo-jimin.jp/",
+    "wiki": "ja:井上信治"
+   },
+   {
+    "role": "Tokyo · Party chair",
+    "name": "川名雄児",
+    "party": "CDP",
+    "url": "https://cdp-tokyo.jp/"
+   },
+   {
+    "role": "Tokyo · Party chair",
+    "name": "高木陽介",
+    "party": "Komeito",
+    "url": "https://www.komei.or.jp/",
+    "wiki": "ja:高木陽介"
+   },
+   {
+    "role": "Tokyo · Party leader",
+    "name": "森村隆行",
+    "party": "Tomin First no Kai",
+    "url": "https://tomin1st.jp/",
+    "wiki": "ja:森村隆行"
+   },
+   {
+    "role": "Tokyo · Party chair",
+    "name": "森ようすけ",
+    "party": "DPFP",
+    "url": "https://www.new-kokumin.tokyo/"
    }
   ],
   "groups": {
@@ -1055,6 +1330,40 @@
     "party": "Osaka Restoration Association",
     "url": "https://www.pref.osaka.lg.jp/",
     "wiki": "en:Hirofumi Yoshimura"
+   },
+   {
+    "role": "Osaka · Party leader",
+    "name": "吉村洋文",
+    "party": "Osaka Ishin no Kai",
+    "url": "https://oneosaka.jp/",
+    "wiki": "en:Hirofumi Yoshimura"
+   },
+   {
+    "role": "Osaka · Party chair",
+    "name": "松川るい",
+    "party": "LDP",
+    "url": "https://www.osaka-jimin.jp/",
+    "wiki": "en:Rui Matsukawa"
+   },
+   {
+    "role": "Osaka · Party chair",
+    "name": "石川ひろたか",
+    "party": "Komeito",
+    "url": "https://www.komei.or.jp/",
+    "wiki": "en:Hirotaka Ishikawa"
+   },
+   {
+    "role": "Osaka · Party chair",
+    "name": "辻元清美",
+    "party": "CDP",
+    "url": "https://cdp-osaka.jp/",
+    "wiki": "en:Kiyomi Tsujimoto"
+   },
+   {
+    "role": "Osaka · Party chair",
+    "name": "駒井正男",
+    "party": "JCP",
+    "url": "https://www.jcp-osaka.jp/"
    }
   ],
   "groups": {
@@ -1512,7 +1821,73 @@
     "wiki": "en:Darkhan Satybaldy",
     "role": "Akim"
    }
-  ]
+  ],
+  "groups": {
+   "Алатау ауданы": [
+    {
+     "role": "Алатау ауданы · Akim",
+     "name": "Кирикбаев Данияр",
+     "party": null,
+     "url": "https://www.gov.kz/memleket/entities/almaty-alatau/about/structure?lang=ru"
+    }
+   ],
+   "Алмалы ауданы": [
+    {
+     "role": "Алмалы ауданы · Akim",
+     "name": "Шамшин Арман Нуржанович",
+     "party": null,
+     "url": "https://www.gov.kz/memleket/entities/almaty-almaly/about/structure?lang=ru"
+    }
+   ],
+   "Бостандық ауданы": [
+    {
+     "role": "Бостандық ауданы · Akim",
+     "name": "Алин Санджар Серикович",
+     "party": null,
+     "url": "https://www.gov.kz/memleket/entities/almaty-bostandyk/about/structure?lang=ru"
+    }
+   ],
+   "Жетісу ауданы": [
+    {
+     "role": "Жетісу ауданы · Akim",
+     "name": "Садибеков Курасбек",
+     "party": null,
+     "url": "https://www.gov.kz/memleket/entities/almaty-zhetysu/about/structure?lang=ru"
+    }
+   ],
+   "Медеу ауданы": [
+    {
+     "role": "Медеу ауданы · Akim",
+     "name": "Оразалин Еркебулан Нурланович",
+     "party": null,
+     "url": "https://www.gov.kz/memleket/entities/almaty-medeu/about/structure?lang=ru"
+    }
+   ],
+   "Наурызбай ауданы": [
+    {
+     "role": "Наурызбай ауданы · Akim",
+     "name": "Тогизбаева Назира Базаровна",
+     "party": null,
+     "url": "https://www.gov.kz/memleket/entities/almaty-nauryzbai/about/structure?lang=ru"
+    }
+   ],
+   "Түрксіб Ауданы": [
+    {
+     "role": "Түрксіб Ауданы · Akim",
+     "name": "Акежанов Дамир Нурсултанович",
+     "party": null,
+     "url": "https://www.gov.kz/memleket/entities/almaty-turksib/about/structure?lang=ru"
+    }
+   ],
+   "Әуезов ауданы": [
+    {
+     "role": "Әуезов ауданы · Akim",
+     "name": "Егембердиев Абзал Аканович",
+     "party": null,
+     "url": "https://www.gov.kz/memleket/entities/almaty-auezov/about/structure?lang=ru"
+    }
+   ]
+  }
  },
  "astana": {
   "city": [
@@ -1520,10 +1895,60 @@
     "name": "Nurlybek Nalibayev",
     "party": null,
     "url": "https://www.gov.kz/org/astana-uir/press/news/details/1343218?lang=en",
-    "wiki": null,
+    "wiki": "en:Nurlybek Nalibaev",
     "role": "Akim"
    }
-  ]
+  ],
+  "groups": {
+   "Алматы ауданы": [
+    {
+     "role": "Алматы ауданы · Akim",
+     "name": "Тауекелов Рустем",
+     "party": null,
+     "url": "https://www.gov.kz/memleket/entities/astana-almaty/about/structure?lang=ru"
+    }
+   ],
+   "Байқоңыр ауданы": [
+    {
+     "role": "Байқоңыр ауданы · Akim",
+     "name": "Алимжанов Нурлан",
+     "party": null,
+     "url": "https://www.gov.kz/memleket/entities/astana-baikonyr/about/structure?lang=ru"
+    }
+   ],
+   "Есіл ауданы": [
+    {
+     "role": "Есіл ауданы · Akim",
+     "name": "Кыдырбек-улы Дарменияр",
+     "party": null,
+     "url": "https://www.gov.kz/memleket/entities/astana-esil/about/structure?lang=ru"
+    }
+   ],
+   "Нұра ауданы": [
+    {
+     "role": "Нұра ауданы · Akim",
+     "name": "Турдыбеков Ришат",
+     "party": null,
+     "url": "https://www.gov.kz/memleket/entities/astana-nura/about/structure?lang=ru"
+    }
+   ],
+   "Сарайшық ауданы": [
+    {
+     "role": "Сарайшық ауданы · Akim",
+     "name": "Саматұлы Максат",
+     "party": null,
+     "url": "https://www.gov.kz/org/astana/about/structure?lang=ru"
+    }
+   ],
+   "Сарыарқа ауданы": [
+    {
+     "role": "Сарыарқа ауданы · Akim",
+     "name": "Шаукентаев Жанасыл Камалиулы",
+     "party": null,
+     "url": "https://www.gov.kz/memleket/entities/astana-saryarka/about/structure?lang=ru"
+    }
+   ]
+  }
  },
  "shymkent": {
   "city": [
@@ -1533,8 +1958,56 @@
     "url": "https://www.gov.kz/org/shymkent/about/structure?lang=ru",
     "wiki": "ru:Габит Сыздыкбеков",
     "role": "Akim"
+   },
+   {
+    "role": "Shymkent · Party chair",
+    "name": "Жолдыхожаев Мурат Жанабаевич",
+    "party": "AMANAT",
+    "url": "https://amanatpartiasy.kz/"
    }
-  ]
+  ],
+  "groups": {
+   "Абай ауданы": [
+    {
+     "role": "Абай ауданы · Akim",
+     "name": "Султанхан Шакир Асылханович",
+     "party": null,
+     "url": "https://www.gov.kz/memleket/entities/shymkent-abai/about/structure?lang=ru"
+    }
+   ],
+   "Еңбекші ауданы": [
+    {
+     "role": "Еңбекші ауданы · Akim",
+     "name": "Есілбек Досбол Күздікбайұлы",
+     "party": null,
+     "url": "https://www.gov.kz/org/shymkent/about/structure?lang=ru"
+    }
+   ],
+   "Тұран ауданы": [
+    {
+     "role": "Тұран ауданы · Akim",
+     "name": "Аширбеков Берик Айдарович",
+     "party": null,
+     "url": "https://www.gov.kz/memleket/entities/shymkent-turan/about/structure?lang=ru"
+    }
+   ],
+   "Қаратау ауданы": [
+    {
+     "role": "Қаратау ауданы · Akim",
+     "name": "Мулкеманов Ракымберды Жанысбекович",
+     "party": null,
+     "url": "https://www.gov.kz/memleket/entities/shymkent-karatau/about/structure?lang=ru"
+    }
+   ],
+   "Әл-Фараби ауданы": [
+    {
+     "role": "Әл-Фараби ауданы · Akim",
+     "name": "Мыктыбеков Маратбек Саменбекович",
+     "party": null,
+     "url": "https://www.gov.kz/org/shymkent/about/structure?lang=ru"
+    }
+   ]
+  }
  },
  "amsterdam": {
   "city": [
@@ -3098,6 +3571,24 @@
     "party": "BBB",
     "url": "https://www.eerstekamer.nl/persoon/a_p_m_van_wijk_bbb",
     "wiki": "nl:Elly van Wijk"
+   },
+   {
+    "role": "Amsterdam · Party chair",
+    "name": "Jaco van der Veen",
+    "party": "GroenLinks",
+    "url": "https://amsterdam.groenlinks.nl/"
+   },
+   {
+    "role": "Amsterdam · Party chair",
+    "name": "Jeroen Duin",
+    "party": "VVD",
+    "url": "https://www.vvd.nl/"
+   },
+   {
+    "role": "Amsterdam · Party chair",
+    "name": "Attie Wang",
+    "party": "D66",
+    "url": "https://d66.nl/amsterdam/"
    }
   ]
  },
@@ -3221,6 +3712,40 @@
      "party": "Group · GEST",
      "url": "https://www.senat.fr/senateur/guhl_antoinette21092l.html",
      "wiki": "en:Antoinette Guhl"
+    },
+    {
+     "role": "Paris · Party chair",
+     "name": "Agnès Evren",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/",
+     "wiki": "en:Agnès Evren"
+    },
+    {
+     "role": "Paris · Party secretary",
+     "name": "Jack-Yves Bohbot",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Sophia Chikirou",
+     "party": "La France insoumise",
+     "url": "https://lafranceinsoumise.fr/",
+     "wiki": "fr:Sophia Chikirou"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Lamia El Aaraje",
+     "party": "Parti socialiste",
+     "url": "https://www.ps-paris.org/",
+     "wiki": "fr:Lamia El Aaraje"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "David Belliard",
+     "party": "Les Écologistes",
+     "url": "https://paris.lesecologistes.fr/",
+     "wiki": "fr:David Belliard"
     }
    ],
    "Paris 2e": [
@@ -3321,6 +3846,40 @@
      "party": "Group · GEST",
      "url": "https://www.senat.fr/senateur/guhl_antoinette21092l.html",
      "wiki": "en:Antoinette Guhl"
+    },
+    {
+     "role": "Paris · Party chair",
+     "name": "Agnès Evren",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/",
+     "wiki": "en:Agnès Evren"
+    },
+    {
+     "role": "Paris · Party secretary",
+     "name": "Jack-Yves Bohbot",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Sophia Chikirou",
+     "party": "La France insoumise",
+     "url": "https://lafranceinsoumise.fr/",
+     "wiki": "fr:Sophia Chikirou"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Lamia El Aaraje",
+     "party": "Parti socialiste",
+     "url": "https://www.ps-paris.org/",
+     "wiki": "fr:Lamia El Aaraje"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "David Belliard",
+     "party": "Les Écologistes",
+     "url": "https://paris.lesecologistes.fr/",
+     "wiki": "fr:David Belliard"
     }
    ],
    "Paris 3e": [
@@ -3421,6 +3980,40 @@
      "party": "Group · GEST",
      "url": "https://www.senat.fr/senateur/guhl_antoinette21092l.html",
      "wiki": "en:Antoinette Guhl"
+    },
+    {
+     "role": "Paris · Party chair",
+     "name": "Agnès Evren",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/",
+     "wiki": "en:Agnès Evren"
+    },
+    {
+     "role": "Paris · Party secretary",
+     "name": "Jack-Yves Bohbot",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Sophia Chikirou",
+     "party": "La France insoumise",
+     "url": "https://lafranceinsoumise.fr/",
+     "wiki": "fr:Sophia Chikirou"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Lamia El Aaraje",
+     "party": "Parti socialiste",
+     "url": "https://www.ps-paris.org/",
+     "wiki": "fr:Lamia El Aaraje"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "David Belliard",
+     "party": "Les Écologistes",
+     "url": "https://paris.lesecologistes.fr/",
+     "wiki": "fr:David Belliard"
     }
    ],
    "Paris 4e": [
@@ -3521,6 +4114,40 @@
      "party": "Group · GEST",
      "url": "https://www.senat.fr/senateur/guhl_antoinette21092l.html",
      "wiki": "en:Antoinette Guhl"
+    },
+    {
+     "role": "Paris · Party chair",
+     "name": "Agnès Evren",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/",
+     "wiki": "en:Agnès Evren"
+    },
+    {
+     "role": "Paris · Party secretary",
+     "name": "Jack-Yves Bohbot",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Sophia Chikirou",
+     "party": "La France insoumise",
+     "url": "https://lafranceinsoumise.fr/",
+     "wiki": "fr:Sophia Chikirou"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Lamia El Aaraje",
+     "party": "Parti socialiste",
+     "url": "https://www.ps-paris.org/",
+     "wiki": "fr:Lamia El Aaraje"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "David Belliard",
+     "party": "Les Écologistes",
+     "url": "https://paris.lesecologistes.fr/",
+     "wiki": "fr:David Belliard"
     }
    ],
    "Paris 5e": [
@@ -3621,6 +4248,40 @@
      "party": "Group · GEST",
      "url": "https://www.senat.fr/senateur/guhl_antoinette21092l.html",
      "wiki": "en:Antoinette Guhl"
+    },
+    {
+     "role": "Paris · Party chair",
+     "name": "Agnès Evren",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/",
+     "wiki": "en:Agnès Evren"
+    },
+    {
+     "role": "Paris · Party secretary",
+     "name": "Jack-Yves Bohbot",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Sophia Chikirou",
+     "party": "La France insoumise",
+     "url": "https://lafranceinsoumise.fr/",
+     "wiki": "fr:Sophia Chikirou"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Lamia El Aaraje",
+     "party": "Parti socialiste",
+     "url": "https://www.ps-paris.org/",
+     "wiki": "fr:Lamia El Aaraje"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "David Belliard",
+     "party": "Les Écologistes",
+     "url": "https://paris.lesecologistes.fr/",
+     "wiki": "fr:David Belliard"
     }
    ],
    "Paris 6e": [
@@ -3721,6 +4382,40 @@
      "party": "Group · GEST",
      "url": "https://www.senat.fr/senateur/guhl_antoinette21092l.html",
      "wiki": "en:Antoinette Guhl"
+    },
+    {
+     "role": "Paris · Party chair",
+     "name": "Agnès Evren",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/",
+     "wiki": "en:Agnès Evren"
+    },
+    {
+     "role": "Paris · Party secretary",
+     "name": "Jack-Yves Bohbot",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Sophia Chikirou",
+     "party": "La France insoumise",
+     "url": "https://lafranceinsoumise.fr/",
+     "wiki": "fr:Sophia Chikirou"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Lamia El Aaraje",
+     "party": "Parti socialiste",
+     "url": "https://www.ps-paris.org/",
+     "wiki": "fr:Lamia El Aaraje"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "David Belliard",
+     "party": "Les Écologistes",
+     "url": "https://paris.lesecologistes.fr/",
+     "wiki": "fr:David Belliard"
     }
    ],
    "Paris 7e": [
@@ -3821,6 +4516,40 @@
      "party": "Group · GEST",
      "url": "https://www.senat.fr/senateur/guhl_antoinette21092l.html",
      "wiki": "en:Antoinette Guhl"
+    },
+    {
+     "role": "Paris · Party chair",
+     "name": "Agnès Evren",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/",
+     "wiki": "en:Agnès Evren"
+    },
+    {
+     "role": "Paris · Party secretary",
+     "name": "Jack-Yves Bohbot",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Sophia Chikirou",
+     "party": "La France insoumise",
+     "url": "https://lafranceinsoumise.fr/",
+     "wiki": "fr:Sophia Chikirou"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Lamia El Aaraje",
+     "party": "Parti socialiste",
+     "url": "https://www.ps-paris.org/",
+     "wiki": "fr:Lamia El Aaraje"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "David Belliard",
+     "party": "Les Écologistes",
+     "url": "https://paris.lesecologistes.fr/",
+     "wiki": "fr:David Belliard"
     }
    ],
    "Paris 8e": [
@@ -3921,6 +4650,40 @@
      "party": "Group · GEST",
      "url": "https://www.senat.fr/senateur/guhl_antoinette21092l.html",
      "wiki": "en:Antoinette Guhl"
+    },
+    {
+     "role": "Paris · Party chair",
+     "name": "Agnès Evren",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/",
+     "wiki": "en:Agnès Evren"
+    },
+    {
+     "role": "Paris · Party secretary",
+     "name": "Jack-Yves Bohbot",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Sophia Chikirou",
+     "party": "La France insoumise",
+     "url": "https://lafranceinsoumise.fr/",
+     "wiki": "fr:Sophia Chikirou"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Lamia El Aaraje",
+     "party": "Parti socialiste",
+     "url": "https://www.ps-paris.org/",
+     "wiki": "fr:Lamia El Aaraje"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "David Belliard",
+     "party": "Les Écologistes",
+     "url": "https://paris.lesecologistes.fr/",
+     "wiki": "fr:David Belliard"
     }
    ],
    "Paris 9e": [
@@ -4021,6 +4784,40 @@
      "party": "Group · GEST",
      "url": "https://www.senat.fr/senateur/guhl_antoinette21092l.html",
      "wiki": "en:Antoinette Guhl"
+    },
+    {
+     "role": "Paris · Party chair",
+     "name": "Agnès Evren",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/",
+     "wiki": "en:Agnès Evren"
+    },
+    {
+     "role": "Paris · Party secretary",
+     "name": "Jack-Yves Bohbot",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Sophia Chikirou",
+     "party": "La France insoumise",
+     "url": "https://lafranceinsoumise.fr/",
+     "wiki": "fr:Sophia Chikirou"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Lamia El Aaraje",
+     "party": "Parti socialiste",
+     "url": "https://www.ps-paris.org/",
+     "wiki": "fr:Lamia El Aaraje"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "David Belliard",
+     "party": "Les Écologistes",
+     "url": "https://paris.lesecologistes.fr/",
+     "wiki": "fr:David Belliard"
     }
    ],
    "Paris 10e": [
@@ -4121,6 +4918,40 @@
      "party": "Group · GEST",
      "url": "https://www.senat.fr/senateur/guhl_antoinette21092l.html",
      "wiki": "en:Antoinette Guhl"
+    },
+    {
+     "role": "Paris · Party chair",
+     "name": "Agnès Evren",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/",
+     "wiki": "en:Agnès Evren"
+    },
+    {
+     "role": "Paris · Party secretary",
+     "name": "Jack-Yves Bohbot",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Sophia Chikirou",
+     "party": "La France insoumise",
+     "url": "https://lafranceinsoumise.fr/",
+     "wiki": "fr:Sophia Chikirou"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Lamia El Aaraje",
+     "party": "Parti socialiste",
+     "url": "https://www.ps-paris.org/",
+     "wiki": "fr:Lamia El Aaraje"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "David Belliard",
+     "party": "Les Écologistes",
+     "url": "https://paris.lesecologistes.fr/",
+     "wiki": "fr:David Belliard"
     }
    ],
    "Paris 11e": [
@@ -4221,6 +5052,40 @@
      "party": "Group · GEST",
      "url": "https://www.senat.fr/senateur/guhl_antoinette21092l.html",
      "wiki": "en:Antoinette Guhl"
+    },
+    {
+     "role": "Paris · Party chair",
+     "name": "Agnès Evren",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/",
+     "wiki": "en:Agnès Evren"
+    },
+    {
+     "role": "Paris · Party secretary",
+     "name": "Jack-Yves Bohbot",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Sophia Chikirou",
+     "party": "La France insoumise",
+     "url": "https://lafranceinsoumise.fr/",
+     "wiki": "fr:Sophia Chikirou"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Lamia El Aaraje",
+     "party": "Parti socialiste",
+     "url": "https://www.ps-paris.org/",
+     "wiki": "fr:Lamia El Aaraje"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "David Belliard",
+     "party": "Les Écologistes",
+     "url": "https://paris.lesecologistes.fr/",
+     "wiki": "fr:David Belliard"
     }
    ],
    "Paris 12e": [
@@ -4321,6 +5186,40 @@
      "party": "Group · GEST",
      "url": "https://www.senat.fr/senateur/guhl_antoinette21092l.html",
      "wiki": "en:Antoinette Guhl"
+    },
+    {
+     "role": "Paris · Party chair",
+     "name": "Agnès Evren",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/",
+     "wiki": "en:Agnès Evren"
+    },
+    {
+     "role": "Paris · Party secretary",
+     "name": "Jack-Yves Bohbot",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Sophia Chikirou",
+     "party": "La France insoumise",
+     "url": "https://lafranceinsoumise.fr/",
+     "wiki": "fr:Sophia Chikirou"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Lamia El Aaraje",
+     "party": "Parti socialiste",
+     "url": "https://www.ps-paris.org/",
+     "wiki": "fr:Lamia El Aaraje"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "David Belliard",
+     "party": "Les Écologistes",
+     "url": "https://paris.lesecologistes.fr/",
+     "wiki": "fr:David Belliard"
     }
    ],
    "Paris 13e": [
@@ -4421,6 +5320,40 @@
      "party": "Group · GEST",
      "url": "https://www.senat.fr/senateur/guhl_antoinette21092l.html",
      "wiki": "en:Antoinette Guhl"
+    },
+    {
+     "role": "Paris · Party chair",
+     "name": "Agnès Evren",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/",
+     "wiki": "en:Agnès Evren"
+    },
+    {
+     "role": "Paris · Party secretary",
+     "name": "Jack-Yves Bohbot",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Sophia Chikirou",
+     "party": "La France insoumise",
+     "url": "https://lafranceinsoumise.fr/",
+     "wiki": "fr:Sophia Chikirou"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Lamia El Aaraje",
+     "party": "Parti socialiste",
+     "url": "https://www.ps-paris.org/",
+     "wiki": "fr:Lamia El Aaraje"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "David Belliard",
+     "party": "Les Écologistes",
+     "url": "https://paris.lesecologistes.fr/",
+     "wiki": "fr:David Belliard"
     }
    ],
    "Paris 14e": [
@@ -4521,6 +5454,40 @@
      "party": "Group · GEST",
      "url": "https://www.senat.fr/senateur/guhl_antoinette21092l.html",
      "wiki": "en:Antoinette Guhl"
+    },
+    {
+     "role": "Paris · Party chair",
+     "name": "Agnès Evren",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/",
+     "wiki": "en:Agnès Evren"
+    },
+    {
+     "role": "Paris · Party secretary",
+     "name": "Jack-Yves Bohbot",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Sophia Chikirou",
+     "party": "La France insoumise",
+     "url": "https://lafranceinsoumise.fr/",
+     "wiki": "fr:Sophia Chikirou"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Lamia El Aaraje",
+     "party": "Parti socialiste",
+     "url": "https://www.ps-paris.org/",
+     "wiki": "fr:Lamia El Aaraje"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "David Belliard",
+     "party": "Les Écologistes",
+     "url": "https://paris.lesecologistes.fr/",
+     "wiki": "fr:David Belliard"
     }
    ],
    "Paris 15e": [
@@ -4621,6 +5588,40 @@
      "party": "Group · GEST",
      "url": "https://www.senat.fr/senateur/guhl_antoinette21092l.html",
      "wiki": "en:Antoinette Guhl"
+    },
+    {
+     "role": "Paris · Party chair",
+     "name": "Agnès Evren",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/",
+     "wiki": "en:Agnès Evren"
+    },
+    {
+     "role": "Paris · Party secretary",
+     "name": "Jack-Yves Bohbot",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Sophia Chikirou",
+     "party": "La France insoumise",
+     "url": "https://lafranceinsoumise.fr/",
+     "wiki": "fr:Sophia Chikirou"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Lamia El Aaraje",
+     "party": "Parti socialiste",
+     "url": "https://www.ps-paris.org/",
+     "wiki": "fr:Lamia El Aaraje"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "David Belliard",
+     "party": "Les Écologistes",
+     "url": "https://paris.lesecologistes.fr/",
+     "wiki": "fr:David Belliard"
     }
    ],
    "Paris 16e": [
@@ -4721,6 +5722,40 @@
      "party": "Group · GEST",
      "url": "https://www.senat.fr/senateur/guhl_antoinette21092l.html",
      "wiki": "en:Antoinette Guhl"
+    },
+    {
+     "role": "Paris · Party chair",
+     "name": "Agnès Evren",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/",
+     "wiki": "en:Agnès Evren"
+    },
+    {
+     "role": "Paris · Party secretary",
+     "name": "Jack-Yves Bohbot",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Sophia Chikirou",
+     "party": "La France insoumise",
+     "url": "https://lafranceinsoumise.fr/",
+     "wiki": "fr:Sophia Chikirou"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Lamia El Aaraje",
+     "party": "Parti socialiste",
+     "url": "https://www.ps-paris.org/",
+     "wiki": "fr:Lamia El Aaraje"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "David Belliard",
+     "party": "Les Écologistes",
+     "url": "https://paris.lesecologistes.fr/",
+     "wiki": "fr:David Belliard"
     }
    ],
    "Paris 17e": [
@@ -4821,6 +5856,40 @@
      "party": "Group · GEST",
      "url": "https://www.senat.fr/senateur/guhl_antoinette21092l.html",
      "wiki": "en:Antoinette Guhl"
+    },
+    {
+     "role": "Paris · Party chair",
+     "name": "Agnès Evren",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/",
+     "wiki": "en:Agnès Evren"
+    },
+    {
+     "role": "Paris · Party secretary",
+     "name": "Jack-Yves Bohbot",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Sophia Chikirou",
+     "party": "La France insoumise",
+     "url": "https://lafranceinsoumise.fr/",
+     "wiki": "fr:Sophia Chikirou"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Lamia El Aaraje",
+     "party": "Parti socialiste",
+     "url": "https://www.ps-paris.org/",
+     "wiki": "fr:Lamia El Aaraje"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "David Belliard",
+     "party": "Les Écologistes",
+     "url": "https://paris.lesecologistes.fr/",
+     "wiki": "fr:David Belliard"
     }
    ],
    "Paris 18e": [
@@ -4921,6 +5990,40 @@
      "party": "Group · GEST",
      "url": "https://www.senat.fr/senateur/guhl_antoinette21092l.html",
      "wiki": "en:Antoinette Guhl"
+    },
+    {
+     "role": "Paris · Party chair",
+     "name": "Agnès Evren",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/",
+     "wiki": "en:Agnès Evren"
+    },
+    {
+     "role": "Paris · Party secretary",
+     "name": "Jack-Yves Bohbot",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Sophia Chikirou",
+     "party": "La France insoumise",
+     "url": "https://lafranceinsoumise.fr/",
+     "wiki": "fr:Sophia Chikirou"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Lamia El Aaraje",
+     "party": "Parti socialiste",
+     "url": "https://www.ps-paris.org/",
+     "wiki": "fr:Lamia El Aaraje"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "David Belliard",
+     "party": "Les Écologistes",
+     "url": "https://paris.lesecologistes.fr/",
+     "wiki": "fr:David Belliard"
     }
    ],
    "Paris 19e": [
@@ -5021,6 +6124,40 @@
      "party": "Group · GEST",
      "url": "https://www.senat.fr/senateur/guhl_antoinette21092l.html",
      "wiki": "en:Antoinette Guhl"
+    },
+    {
+     "role": "Paris · Party chair",
+     "name": "Agnès Evren",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/",
+     "wiki": "en:Agnès Evren"
+    },
+    {
+     "role": "Paris · Party secretary",
+     "name": "Jack-Yves Bohbot",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Sophia Chikirou",
+     "party": "La France insoumise",
+     "url": "https://lafranceinsoumise.fr/",
+     "wiki": "fr:Sophia Chikirou"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Lamia El Aaraje",
+     "party": "Parti socialiste",
+     "url": "https://www.ps-paris.org/",
+     "wiki": "fr:Lamia El Aaraje"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "David Belliard",
+     "party": "Les Écologistes",
+     "url": "https://paris.lesecologistes.fr/",
+     "wiki": "fr:David Belliard"
     }
    ],
    "Paris 20e": [
@@ -5121,6 +6258,40 @@
      "party": "Group · GEST",
      "url": "https://www.senat.fr/senateur/guhl_antoinette21092l.html",
      "wiki": "en:Antoinette Guhl"
+    },
+    {
+     "role": "Paris · Party chair",
+     "name": "Agnès Evren",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/",
+     "wiki": "en:Agnès Evren"
+    },
+    {
+     "role": "Paris · Party secretary",
+     "name": "Jack-Yves Bohbot",
+     "party": "Les Républicains",
+     "url": "https://republicains.fr/"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Sophia Chikirou",
+     "party": "La France insoumise",
+     "url": "https://lafranceinsoumise.fr/",
+     "wiki": "fr:Sophia Chikirou"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "Lamia El Aaraje",
+     "party": "Parti socialiste",
+     "url": "https://www.ps-paris.org/",
+     "wiki": "fr:Lamia El Aaraje"
+    },
+    {
+     "role": "Paris · Party leader",
+     "name": "David Belliard",
+     "party": "Les Écologistes",
+     "url": "https://paris.lesecologistes.fr/",
+     "wiki": "fr:David Belliard"
     }
    ],
    "Ablon-sur-Seine": [
@@ -12802,6 +13973,81 @@
     "position": "Berlin-Steglitz – Zehlendorf (Platz 1)",
     "url": "https://de.wikipedia.org/wiki/Ruppert_Stüwe",
     "wiki": "de:Ruppert Stüwe"
+   },
+   {
+    "role": "Berlin · Party chair",
+    "name": "Stefan Evers",
+    "party": "CDU",
+    "url": "https://cdu.berlin/",
+    "wiki": "de:Stefan Evers"
+   },
+   {
+    "role": "Berlin · Party chair",
+    "name": "Bettina König",
+    "party": "SPD",
+    "url": "https://spd.berlin/",
+    "wiki": "de:Bettina König"
+   },
+   {
+    "role": "Berlin · Party chair",
+    "name": "Steffen Krach",
+    "party": "SPD",
+    "url": "https://spd.berlin/",
+    "wiki": "de:Steffen Krach"
+   },
+   {
+    "role": "Berlin · Party chair",
+    "name": "Nina Stahr",
+    "party": "Bündnis 90/Die Grünen",
+    "url": "https://gruene.berlin/",
+    "wiki": "de:Nina Stahr"
+   },
+   {
+    "role": "Berlin · Party chair",
+    "name": "Philmon Ghirmai",
+    "party": "Bündnis 90/Die Grünen",
+    "url": "https://gruene.berlin/",
+    "wiki": "de:Philmon Ghirmai"
+   },
+   {
+    "role": "Berlin · Party chair",
+    "name": "Kerstin Wolter",
+    "party": "Die Linke",
+    "url": "https://dielinke.berlin/",
+    "wiki": "de:Kerstin Wolter"
+   },
+   {
+    "role": "Berlin · Party chair",
+    "name": "Maximilian Schirmer",
+    "party": "Die Linke",
+    "url": "https://dielinke.berlin/",
+    "wiki": "de:Maximilian Schirmer"
+   },
+   {
+    "role": "Berlin · Party chair",
+    "name": "Kristin Brinker",
+    "party": "AfD",
+    "url": "https://afd.berlin/",
+    "wiki": "de:Kristin Brinker"
+   },
+   {
+    "role": "Berlin · Party chair",
+    "name": "Christoph Meyer",
+    "party": "FDP",
+    "url": "https://www.fdp-berlin.de/"
+   },
+   {
+    "role": "Berlin · Party chair",
+    "name": "Alexander King",
+    "party": "BSW",
+    "url": "https://bsw.berlin/",
+    "wiki": "de:Alexander King"
+   },
+   {
+    "role": "Berlin · Party chair",
+    "name": "Alina Lindemann",
+    "party": "BSW",
+    "url": "https://bsw.berlin/"
    }
   ],
   "groups": {
@@ -13308,6 +14554,26 @@
      "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0980092192122/",
      "position": "Tjänstgörande riksdagsledamot",
      "wiki": "en:Joar Forssell"
+    },
+    {
+     "role": "Stockholm · Party chair",
+     "name": "Anders Ygeman",
+     "party": "S",
+     "url": "https://socialdemokraternaistockholm.se/",
+     "wiki": "en:Anders Ygeman"
+    },
+    {
+     "role": "Stockholm · Party chair",
+     "name": "Johan Forssell",
+     "party": "M",
+     "url": "https://www.moderaterna.se/stockholm/",
+     "wiki": "en:Johan Forssell"
+    },
+    {
+     "role": "Greater Stockholm · Party chair",
+     "name": "August Flensburg",
+     "party": "V",
+     "url": "https://storstockholm.vansterpartiet.se/"
     }
    ],
    "Solna": [
@@ -13653,6 +14919,18 @@
      "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0638497389621/",
      "position": "Andre vice talman (tjänstgörande riksdagsledamot)",
      "wiki": "en:Julia Kronlid"
+    },
+    {
+     "role": "Stockholm County · Party chair",
+     "name": "Åsa Westlund",
+     "party": "S",
+     "url": "https://socialdemokraternaistockholm.se/"
+    },
+    {
+     "role": "Greater Stockholm · Party chair",
+     "name": "August Flensburg",
+     "party": "V",
+     "url": "https://storstockholm.vansterpartiet.se/"
     }
    ],
    "Sundbyberg": [
@@ -13998,6 +15276,18 @@
      "url": "https://www.riksdagen.se/sv/ledamoter-och-partier/ledamot/_0638497389621/",
      "position": "Andre vice talman (tjänstgörande riksdagsledamot)",
      "wiki": "en:Julia Kronlid"
+    },
+    {
+     "role": "Stockholm County · Party chair",
+     "name": "Åsa Westlund",
+     "party": "S",
+     "url": "https://socialdemokraternaistockholm.se/"
+    },
+    {
+     "role": "Greater Stockholm · Party chair",
+     "name": "August Flensburg",
+     "party": "V",
+     "url": "https://storstockholm.vansterpartiet.se/"
     }
    ]
   }
@@ -14269,6 +15559,54 @@
     "party": "PP",
     "url": "https://es.wikipedia.org/wiki/Marta_Varela_Pazos",
     "wiki": "es:Marta Varela Pazos"
+   },
+   {
+    "role": "Community of Madrid · Party chair",
+    "name": "Isabel Díaz Ayuso",
+    "party": "Partido Popular",
+    "url": "https://www.ppmadrid.es/",
+    "wiki": "en:Isabel Díaz Ayuso"
+   },
+   {
+    "role": "Community of Madrid · Party secretary general",
+    "name": "Alfonso Serrano",
+    "party": "Partido Popular",
+    "url": "https://www.ppmadrid.es/"
+   },
+   {
+    "role": "Community of Madrid · Party secretary general",
+    "name": "Óscar López",
+    "party": "PSOE-M",
+    "url": "https://www.psoemadrid.es/",
+    "wiki": "en:Óscar López Águeda"
+   },
+   {
+    "role": "Community of Madrid · Party co-spokesperson",
+    "name": "Mónica García",
+    "party": "Más Madrid",
+    "url": "https://masmadrid.org/",
+    "wiki": "en:Mónica García"
+   },
+   {
+    "role": "Community of Madrid · Party co-spokesperson",
+    "name": "Manuela Bergerot",
+    "party": "Más Madrid",
+    "url": "https://masmadrid.org/",
+    "wiki": "es:Manuela Bergerot"
+   },
+   {
+    "role": "Community of Madrid · Party co-spokesperson",
+    "name": "Rita Maestre",
+    "party": "Más Madrid",
+    "url": "https://masmadrid.org/",
+    "wiki": "en:Rita Maestre"
+   },
+   {
+    "role": "Community of Madrid · Party chair",
+    "name": "José Antonio Fúster",
+    "party": "Vox",
+    "url": "https://www.voxespana.es/",
+    "wiki": "es:José Antonio Fúster"
    }
   ]
  },
@@ -15055,6 +16393,41 @@
     "party": "PSC",
     "url": "https://es.wikipedia.org/wiki/José_Zaragoza_Alonso",
     "wiki": "es:José Zaragoza Alonso"
+   },
+   {
+    "role": "Catalonia · Party leader",
+    "name": "Salvador Illa",
+    "party": "PSC",
+    "url": "https://www.socialistes.cat/",
+    "wiki": "en:Salvador Illa"
+   },
+   {
+    "role": "Catalonia · Party chair",
+    "name": "Carles Puigdemont",
+    "party": "Junts",
+    "url": "https://junts.cat/",
+    "wiki": "en:Carles Puigdemont"
+   },
+   {
+    "role": "Catalonia · Party secretary general",
+    "name": "Jordi Turull",
+    "party": "Junts",
+    "url": "https://junts.cat/",
+    "wiki": "en:Jordi Turull"
+   },
+   {
+    "role": "Catalonia · Party chair",
+    "name": "Oriol Junqueras",
+    "party": "ERC",
+    "url": "https://www.esquerra.cat/",
+    "wiki": "en:Oriol Junqueras"
+   },
+   {
+    "role": "Catalonia · Party secretary general",
+    "name": "Elisenda Alamany",
+    "party": "ERC",
+    "url": "https://www.esquerra.cat/",
+    "wiki": "ca:Elisenda Alamany i Gutiérrez"
    }
   ]
  },
@@ -15073,6 +16446,34 @@
     "url": "https://www.ontario.ca/page/premier",
     "wiki": "en:Doug Ford",
     "role": "Premier · Ontario"
+   },
+   {
+    "role": "Ontario · Party leader",
+    "name": "Doug Ford",
+    "party": "Progressive Conservative",
+    "url": "https://www.ontariopc.ca/",
+    "wiki": "en:Doug Ford"
+   },
+   {
+    "role": "Ontario · Party leader",
+    "name": "Navdeep Bains",
+    "party": "Ontario Liberal",
+    "url": "https://ontarioliberal.ca/",
+    "wiki": "en:Navdeep Bains"
+   },
+   {
+    "role": "Ontario · Party leader",
+    "name": "Marit Stiles",
+    "party": "Ontario NDP",
+    "url": "https://www.ontariondp.ca/",
+    "wiki": "en:Marit Stiles"
+   },
+   {
+    "role": "Ontario · Party leader",
+    "name": "Mike Schreiner",
+    "party": "Green Party of Ontario",
+    "url": "https://gpo.ca/",
+    "wiki": "en:Mike Schreiner"
    }
   ],
   "seats": true,
@@ -15102,6 +16503,20 @@
     "url": "https://www.governor.nsw.gov.au/",
     "wiki": "en:Margaret Beazley",
     "role": "Governor · New South Wales"
+   },
+   {
+    "role": "New South Wales · Party leader",
+    "name": "Chris Minns",
+    "party": "Australian Labor Party",
+    "url": "https://www.nswlabor.org.au/",
+    "wiki": "en:Chris Minns"
+   },
+   {
+    "role": "New South Wales · Party leader",
+    "name": "Mark Speakman",
+    "party": "Liberal Party of Australia",
+    "url": "https://nswliberal.org.au/",
+    "wiki": "en:Mark Speakman"
    }
   ],
   "seats": true,
@@ -15119,10 +16534,10 @@
  "melbourne": {
   "city": [
    {
-    "name": "Jacinta Allan",
-    "party": "Australian Labor Party",
+    "name": "Jess Wilson",
+    "party": "Liberal Party of Australia",
     "url": "https://www.premier.vic.gov.au/",
-    "wiki": "en:Jacinta Allan",
+    "wiki": "en:Jess Wilson",
     "role": "Premier · Victoria"
    },
    {
@@ -15131,6 +16546,27 @@
     "url": "https://www.governor.vic.gov.au/",
     "wiki": "en:Margaret Gardner",
     "role": "Governor · Victoria"
+   },
+   {
+    "role": "Victoria · Party leader",
+    "name": "Jess Wilson",
+    "party": "Liberal Party of Australia",
+    "url": "https://vic.liberal.org.au/",
+    "wiki": "en:Jess Wilson"
+   },
+   {
+    "role": "Victoria · Party leader",
+    "name": "Ben Carroll",
+    "party": "Australian Labor Party",
+    "url": "https://viclabor.com.au/",
+    "wiki": "en:Ben Carroll"
+   },
+   {
+    "role": "Victoria · Party leader",
+    "name": "Ellen Sandell",
+    "party": "Australian Greens",
+    "url": "https://greens.org.au/vic",
+    "wiki": "en:Ellen Sandell"
    }
   ],
   "seats": true,
@@ -15153,6 +16589,24 @@
     "url": "https://jefaturadegobierno.cdmx.gob.mx/dependencia/directorio",
     "wiki": "en:Clara Brugada",
     "role": "Head of government"
+   },
+   {
+    "role": "Mexico City · Party chair",
+    "name": "Paulo Emilio García González",
+    "party": "Morena",
+    "url": "https://morena.org/"
+   },
+   {
+    "role": "Mexico City · Party chair",
+    "name": "Israel Betanzos",
+    "party": "PRI",
+    "url": "https://www.congresocdmx.gob.mx/"
+   },
+   {
+    "role": "Mexico City · Party chair",
+    "name": "Fernando Esteban",
+    "party": "Movimiento Ciudadano",
+    "url": "https://movimientociudadano.mx/"
    }
   ],
   "groups": {
@@ -15578,6 +17032,42 @@
     "name": "Alessandro Verri",
     "party": "Lega Salvini Premier",
     "url": "https://dati.comune.milano.it/dataset/ds3062_consiglio-comunale-20212026--presenze-consiglieri--novembre-2026"
+   },
+   {
+    "role": "Milan · Party chair",
+    "name": "Alessandro Capelli",
+    "party": "Partito Democratico",
+    "url": "https://pdmilano.it/"
+   },
+   {
+    "role": "Milan · Party chair",
+    "name": "Guglielmo Villani",
+    "party": "Fratelli d'Italia",
+    "url": "https://www.fratelli-italia.it/"
+   },
+   {
+    "role": "Milan · Party chair",
+    "name": "Samuele Piscina",
+    "party": "Lega",
+    "url": "https://legaonline.it/"
+   },
+   {
+    "role": "Milan · Party chair",
+    "name": "Cristina Rossello",
+    "party": "Forza Italia",
+    "url": "https://www.forzaitalialombardia.it/"
+   },
+   {
+    "role": "Milan · Party chair",
+    "name": "Graziano Musella",
+    "party": "Forza Italia",
+    "url": "https://www.forzaitalialombardia.it/"
+   },
+   {
+    "role": "Milan · Party chair",
+    "name": "Massimo De Rosa",
+    "party": "MoVimento 5 Stelle",
+    "url": "https://www.movimento5stelle.eu/"
    }
   ]
  },
