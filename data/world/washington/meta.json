@@ -1,0 +1,51 @@
+{
+ "census": "US Census Bureau ACS 2024 5-year, census tracts apportioned to neighbourhoods by area",
+ "fields": [
+  [
+   "median_age",
+   "Median age",
+   "age"
+  ],
+  [
+   "p65",
+   "Aged 65+",
+   "pct"
+  ],
+  [
+   "u18",
+   "Under 18",
+   "pct"
+  ],
+  [
+   "degree",
+   "Bachelor's degree or higher (of 25+)",
+   "pct"
+  ],
+  [
+   "grad",
+   "Graduate degree (of 25+)",
+   "pct"
+  ],
+  [
+   "income",
+   "Median household income (USD; 200,000 = 200k or more)",
+   "usd"
+  ],
+  [
+   "owner",
+   "Households owning their home",
+   "pct"
+  ],
+  [
+   "foreign_born",
+   "Born outside the US",
+   "pct"
+  ],
+  [
+   "no_car",
+   "Households without a car",
+   "pct"
+  ]
+ ],
+ "source": "US Census Bureau ACS 2019–23 5-year (via Census Reporter), census tract boundaries (TIGER), DC Office of Planning neighbourhood clusters"
+}

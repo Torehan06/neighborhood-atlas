@@ -1,32 +1,164 @@
 {
  "cities": [
   {
+   "slug": "amsterdam",
+   "name": "Amsterdam",
+   "country": "Netherlands",
+   "units": 517,
+   "pop": 917890,
+   "unit": "buurt"
+  },
+  {
+   "slug": "barcelona",
+   "name": "Barcelona",
+   "country": "Spain",
+   "units": 1068,
+   "pop": 1635099,
+   "unit": "census section"
+  },
+  {
+   "slug": "berlin",
+   "name": "Berlin",
+   "country": "Germany",
+   "units": 542,
+   "pop": 3897145,
+   "unit": "LOR planning area"
+  },
+  {
+   "slug": "boston",
+   "name": "Boston",
+   "country": "United States",
+   "units": 24,
+   "pop": 665976,
+   "unit": "neighbourhood"
+  },
+  {
+   "slug": "chicago",
+   "name": "Chicago",
+   "country": "United States",
+   "units": 77,
+   "pop": 2704564,
+   "unit": "community area"
+  },
+  {
+   "slug": "istanbul",
+   "name": "Istanbul",
+   "country": "Türkiye",
+   "units": 814,
+   "pop": 15110189,
+   "unit": "mahalle"
+  },
+  {
    "slug": "london",
    "name": "London",
    "country": "United Kingdom",
    "units": 1002,
-   "pop": 8799742
+   "pop": 8799742,
+   "unit": "neighbourhood (MSOA)"
+  },
+  {
+   "slug": "madrid",
+   "name": "Madrid",
+   "country": "Spain",
+   "units": 2450,
+   "pop": 3386771,
+   "unit": "census section"
+  },
+  {
+   "slug": "melbourne",
+   "name": "Melbourne",
+   "country": "Australia",
+   "units": 250,
+   "pop": 3355105,
+   "unit": "SA2 area"
   },
   {
    "slug": "newyork",
    "name": "New York",
    "country": "United States",
    "units": 262,
-   "pop": 8483844
+   "pop": 8483844,
+   "unit": "neighbourhood (NTA 2020)"
+  },
+  {
+   "slug": "osaka",
+   "name": "Osaka",
+   "country": "Japan",
+   "units": 582,
+   "pop": 2752412,
+   "unit": "town (町, 24 wards)"
+  },
+  {
+   "slug": "paris",
+   "name": "Paris",
+   "country": "France",
+   "units": 2752,
+   "pop": 6820084,
+   "unit": "IRIS (Paris and the inner suburbs)"
+  },
+  {
+   "slug": "philadelphia",
+   "name": "Philadelphia",
+   "country": "United States",
+   "units": 159,
+   "pop": 1578401,
+   "unit": "neighbourhood"
+  },
+  {
+   "slug": "sanfrancisco",
+   "name": "San Francisco",
+   "country": "United States",
+   "units": 41,
+   "pop": 827703,
+   "unit": "analysis neighbourhood"
+  },
+  {
+   "slug": "stockholm",
+   "name": "Stockholm",
+   "country": "Sweden",
+   "units": 160,
+   "pop": 1142671,
+   "unit": "RegSO area"
+  },
+  {
+   "slug": "sydney",
+   "name": "Sydney",
+   "country": "Australia",
+   "units": 253,
+   "pop": 3652294,
+   "unit": "SA2 area"
   },
   {
    "slug": "tokyo",
    "name": "Tokyo",
    "country": "Japan",
    "units": 939,
-   "pop": 9733271
+   "pop": 9733271,
+   "unit": "town (町, 23 wards)"
+  },
+  {
+   "slug": "toronto",
+   "name": "Toronto",
+   "country": "Canada",
+   "units": 158,
+   "pop": 2761290,
+   "unit": "neighbourhood"
+  },
+  {
+   "slug": "washington",
+   "name": "Washington, DC",
+   "country": "United States",
+   "units": 46,
+   "pop": 680676,
+   "unit": "neighbourhood cluster"
   },
   {
    "slug": "ankara",
    "name": "Ankara",
    "country": "Türkiye",
    "units": 497,
-   "pop": null,
+   "pop": 5157000,
+   "unit": "mahalle",
    "href": "../"
   }
  ],
@@ -34,6 +166,22 @@
   "ankara": "Ankara",
   "london": "London",
   "newyork": "New York",
-  "tokyo": "Tokyo"
+  "tokyo": "Tokyo",
+  "chicago": "Chicago",
+  "boston": "Boston",
+  "washington": "Washington, DC",
+  "philadelphia": "Philadelphia",
+  "sanfrancisco": "San Francisco",
+  "osaka": "Osaka",
+  "istanbul": "Istanbul",
+  "amsterdam": "Amsterdam",
+  "paris": "Paris",
+  "berlin": "Berlin",
+  "stockholm": "Stockholm",
+  "madrid": "Madrid",
+  "barcelona": "Barcelona",
+  "toronto": "Toronto",
+  "sydney": "Sydney",
+  "melbourne": "Melbourne"
  }
 }

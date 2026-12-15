@@ -1,7 +1,7 @@
 """Shared helpers for the world-city atlas (pipeline/world/). One folder of committed inputs per city: data/world/<slug>/."""
 import csv, gzip, io, json, sys, time
 from pathlib import Path
-import numpy as np, requests
+import numpy as np, shapely, requests
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
@@ -12,7 +12,11 @@ UA = {"User-Agent": "neighborhood-atlas data pipeline"}
 
 def city(slug):
     if slug not in CITIES: sys.exit(f"unknown city {slug}; known: {', '.join(CITIES)}")
-    return {**CITIES[slug], "slug": slug}
+    c = {**CITIES[slug], "slug": slug}
+    if "epsg" not in c:                              # UTM zone of the centre
+        lon, lat = c["centre"]; c["epsg"] = (32600 if lat >= 0 else 32700) + int((lon + 180) // 6) + 1
+    c.setdefault("summer", ["06", "07", "08"] if c["centre"][1] >= 0 else ["12", "01", "02"])
+    return c
 
 
 def data_dir(slug):
@@ -28,7 +32,7 @@ def get(url, path=None, tries=5, timeout=600, **kw):
     if path is not None and Path(path).exists() and Path(path).stat().st_size > 0: return Path(path)
     for k in range(tries):
         try:
-            r = requests.get(url, headers=UA, timeout=timeout, **kw); r.raise_for_status()
+            r = requests.get(url, timeout=timeout, **{**kw, "headers": {**UA, **kw.get("headers", {})}}); r.raise_for_status()
             if path is None: return r
             Path(path).write_bytes(r.content); return Path(path)
         except Exception as e:
@@ -48,13 +52,21 @@ def rnd(c, n=5):
     return [round(c[0], n), round(c[1], n)] if isinstance(c[0], (int, float)) else [rnd(x, n) for x in c]
 
 
+def polygonal(g):
+    """Only the polygon parts of a geometry (make_valid can leave stray lines or points)."""
+    g = shapely.make_valid(g)
+    if g.geom_type in ("Polygon", "MultiPolygon"): return g
+    parts = [q for q in shapely.get_parts(g) if q.geom_type in ("Polygon", "MultiPolygon")]
+    return shapely.union_all(parts) if parts else shapely.Polygon()
+
+
 def save_units(slug, feats, meta):
     """feats: dicts with id, name, group, pop, res (has residents), local {...}, geometry (shapely, lon/lat)."""
     from shapely.geometry import mapping
     out = []
     for f in sorted(feats, key=lambda f: f["id"]):
         f["local"] = {k: (None if v is None or (isinstance(v, float) and v != v) else v) for k, v in f.get("local", {}).items()}
-        g = f.pop("geometry").simplify(0.00004, preserve_topology=True)
+        g = polygonal(shapely.set_precision(polygonal(f.pop("geometry")).simplify(0.00004, preserve_topology=True), 1e-5))
         out.append({"type": "Feature", "properties": f, "geometry": {**mapping(g), "coordinates": rnd(mapping(g)["coordinates"])}})
     write_gz(data_dir(slug) / "units.geojson.gz", json.dumps({"type": "FeatureCollection", "features": out}, ensure_ascii=False, separators=(",", ":")))
     json.dump(meta, open(data_dir(slug) / "meta.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)

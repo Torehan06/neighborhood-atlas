@@ -7,8 +7,9 @@ essential within 800 m, bus stop within 300 m and flat ground; once within the c
 five similar units in the same city, and 'twins' in every other city (Ankara included) on measures that are made the
 same way everywhere. Descriptions state measured numbers only. Needs only numpy; deterministic.
 """
-import csv, gzip, json, math, shutil
+import csv, gzip, json, math, re, shutil
 from bisect import bisect_left, bisect_right
+from collections import defaultdict
 import numpy as np
 from wcommon import CITIES, ROOT, HERE, data_dir
 
@@ -121,10 +122,31 @@ LOCAL_TXT = {
     "detached": lambda v, c: f"{v:.0f}% of households live in detached houses ({c:.0f}% citywide)",
     "highrise": lambda v, c: f"{v:.0f}% of households live in buildings of 11 or more floors ({c:.0f}% citywide)",
 }
+SYM = {"usd": "$", "eur": "€", "gbp": "£", "jpy": "¥", "krw": "₩", "cad": "C$", "aud": "A$", "sek": "SEK ", "dkk": "DKK ", "mxn": "MX$", "brl": "R$", "ars": "AR$"}
+
+
+COMMON = {"aged", "under", "born", "foreign", "households", "homes", "median", "mean", "average", "registered", "receiving", "children",
+          "single-parent", "living", "unemployed", "immigrants", "migration", "in", "at", "above", "below", "one-person", "single-person",
+          "speak", "social", "vacant", "higher", "bachelor's", "cars", "turnout", "low", "visible", "commute", "walk", "3+", "bac+3", "bac+5"}
+
+
+def generic_txt(label, kind, v, c):
+    """'label: value (city value citywide)' for fields without a hand-written phrase."""
+    unit = " m²" if label.endswith("(m²)") else ""
+    lab = re.sub(r"\s*\([^)]*\)", "", label).strip()
+    first = lab.split()[0]
+    if first.istitle() and first.lower() in COMMON: lab = lab[0].lower() + lab[1:]
+    if kind == "pct": f = lambda x: f"{x:.0f}%"
+    elif kind == "age": f = lambda x: f"{x:.0f}"
+    elif kind in SYM: f = lambda x: f"{SYM[kind]}{x:,.0f}"
+    else: f = lambda x: f"{x:.1f}{unit}"
+    return f"{lab} {f(v)} ({f(c)} citywide)"
+
+
 KIND = {"subway": "metro", "train": "rail", "light_rail": "light rail", "tram": "tram", "monorail": "monorail"}
 
 
-def describe(p, C, pc, cityname, centre_name):
+def describe(p, C, pc, cityname, centre_name, fields=(), prefix="Census:"):
     """pc(path) -> percentile of this unit among the city's populated units for that measure."""
     s = []
     pop, dens = p["pop"], p.get("density")
@@ -137,13 +159,15 @@ def describe(p, C, pc, cityname, centre_name):
     s.append(t + f", {p['centre_km']:.0f} km from {centre_name}.")
     loc = []
     for k, v in (p.get("local") or {}).items():
-        if v is None or k not in LOCAL_TXT or C.get(k) is None: continue
+        if v is None or C.get(k) is None: continue
         q = pc("local." + k)
         if q is not None and (q >= 85 or q <= 15): loc.append((abs(q - 50), k, v))
     loc.sort(key=lambda x: (-x[0], x[1]))
     if loc:
-        txt = [LOCAL_TXT[k](v, C[k]) for _, k, v in loc[:3]]
-        s.append("Census: " + "; ".join(txt) + ".")
+        FK = {k: (l, f) for k, l, f in fields}
+        txt = [LOCAL_TXT[k](v, C[k]) if k in LOCAL_TXT and not (k == "income" and FK.get(k, ("", "usd"))[1] != "usd") else generic_txt(*FK[k], v, C[k])
+               for _, k, v in loc[:3] if k in LOCAL_TXT or k in FK]
+        s.append(prefix + " " + "; ".join(txt) + ".")
     m = p["m"]
     if m.get("floors") is not None and (m.get("floors_tagged") or 0) >= 30:
         s.append(f"Homes are typically {m['floors']:.0f} floors high ({m['bldg']:,} buildings, {m['cover']:.0f}% of the ground built on).")
@@ -171,7 +195,7 @@ def describe(p, C, pc, cityname, centre_name):
 
 
 def main():
-    cities = {s: load_city(s) for s in CITIES if (data_dir(s) / "measures.json").exists()}
+    cities = {s: load_city(s) for s in CITIES if (data_dir(s) / "measures.json").exists() and (data_dir(s) / "land.csv").exists()}
     # pooled rows of populated units, for cross-city walkability and twins
     rows = []
     for s, (feats, _) in cities.items():
@@ -204,6 +228,7 @@ def main():
         for k in loc_keys:
             vs = [((p.get("local") or {}).get(k), p["pop"]) for p in props if (p.get("local") or {}).get(k) is not None and p["pop"] > 0]
             C[k] = sum(v * w for v, w in vs) / sum(w for _, w in vs) if vs else None
+        TW, TN = {}, defaultdict(dict)
         for p in props:
             j = pos.get(p["id"])
             if j is not None:
@@ -216,24 +241,31 @@ def main():
                     for oc in allc:
                         if oc == s: continue
                         idx = by_city[oc]; d = ((Z[idx] - Z[gj]) ** 2).sum(1)
-                        tw[oc] = [[rows[idx[k]]["id"], rows[idx[k]]["name"], rows[idx[k]]["group"]] for k in np.argsort(d, kind="stable")[:3]]
-                    p["twins"] = tw
+                        best = [rows[idx[k]] for k in np.argsort(d, kind="stable")[:2]]
+                        tw[oc] = [r["id"] for r in best]
+                        for r in best: TN[oc][r["id"]] = [r["name"], r["group"]]
+                    TW[p["id"]] = tw
             pc = (lambda path, j=j: None if j is None else P[path][j])
-            p["desc"] = describe(p, C, pc, c["name"], c["centre_name"])
+            p["desc"] = describe(p, C, pc, c["name"], c["centre_name"], meta["fields"], c.get("local_prefix", "Census:"))
         out = SITE / s; out.mkdir(exist_ok=True)
         lp = (data_dir(s) / "land_passes.txt").read_text().split() if (data_dir(s) / "land_passes.txt").exists() else []
-        atlas = {"city": {**{k: c[k] for k in ("name", "country", "centre", "centre_name", "unit", "group", "source", "lang")}, "slug": s,
+        atlas = {"city": {**{k: c[k] for k in ("name", "country", "centre", "centre_name", "unit", "group", "source", "lang") if k in c}, "notes": c.get("notes", []), "slug": s,
                           "census": meta["census"], "fields": meta["fields"], "city_avg": {k: (round(v, 1) if v is not None else None) for k, v in C.items()},
                           "heat_passes": lp},
                  "units": {"type": "FeatureCollection", "features": feats}}
         (out / "atlas.json").write_text(json.dumps(atlas, ensure_ascii=False, separators=(",", ":"), sort_keys=True), encoding="utf-8")
+        (out / "twins.json").write_text(json.dumps({"names": TN, "twins": TW}, ensure_ascii=False, separators=(",", ":"), sort_keys=True), encoding="utf-8")
         shutil.copyfile(HERE / "city.html", out / "index.html")
         tp = sum(p["pop"] for p in props)
-        summary.append({"slug": s, "name": c["name"], "country": c["country"], "units": len(props), "pop": tp})
+        summary.append({"slug": s, "name": c["name"], "country": c["country"], "units": len(props), "pop": tp, "unit": c["unit"]})
         print(f"{s}: {len(props)} units, {tp:,} residents, atlas {(out / 'atlas.json').stat().st_size // 1024} KB")
-    summary.append({"slug": "ankara", "name": "Ankara", "country": "Türkiye", "units": 497, "pop": None, "href": "../"})
-    names = {"ankara": "Ankara", **{s: CITIES[s]["name"] for s in CITIES}}
+    summary.sort(key=lambda x: x["name"])
+    summary.append({"slug": "ankara", "name": "Ankara", "country": "Türkiye", "units": 497, "pop": 5157000, "unit": "mahalle", "href": "../"})
+    names = {"ankara": "Ankara", **{s: CITIES[s]["name"] for s in cities}}
     (SITE / "cities.json").write_text(json.dumps({"cities": summary, "names": names}, ensure_ascii=False, indent=1), encoding="utf-8")
+    (SITE / "cities").mkdir(exist_ok=True)
+    rows = "".join(f'<li><a href="../{"" if x["slug"] == "ankara" else x["slug"] + "/"}"><b>{x["name"]}</b></a> <span>{x["country"]} · {x["units"]:,} {"neighbourhoods" if x["unit"] == "neighbourhood" else "areas (" + x["unit"] + ")"} · {x["pop"] / 1e6:.1f} million people</span></li>' for x in sorted(summary, key=lambda x: (x["country"], x["name"])))
+    (SITE / "cities" / "index.html").write_text((HERE / "index_cities.html").read_text().replace("<!--ROWS-->", rows).replace("<!--N-->", str(len(summary))), encoding="utf-8")
 
 
 if __name__ == "__main__":

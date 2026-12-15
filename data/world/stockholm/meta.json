@@ -1,0 +1,61 @@
+{
+ "census": "Statistics Sweden (SCB) RegSO statistics: population 2025, income 2024, education 2025; RegSO 2025 boundaries",
+ "fields": [
+  [
+   "median_age",
+   "Median age",
+   "age"
+  ],
+  [
+   "p65",
+   "Aged 65+",
+   "pct"
+  ],
+  [
+   "u15",
+   "Under 15",
+   "pct"
+  ],
+  [
+   "foreign_bg",
+   "Foreign background (born abroad, or both parents born abroad)",
+   "pct"
+  ],
+  [
+   "born_abroad",
+   "Born outside Sweden",
+   "pct"
+  ],
+  [
+   "one_person",
+   "Single-person households without children",
+   "pct"
+  ],
+  [
+   "kids",
+   "Households with children",
+   "pct"
+  ],
+  [
+   "degree",
+   "3+ years of post-secondary education (of 25–65)",
+   "pct"
+  ],
+  [
+   "income",
+   "Median equivalised disposable income (SEK/year)",
+   "sek"
+  ],
+  [
+   "top_q",
+   "In the national top income quartile",
+   "pct"
+  ],
+  [
+   "poverty",
+   "At risk of poverty (below 60% of the national median)",
+   "pct"
+  ]
+ ],
+ "source": "Statistics Sweden (SCB): RegSO population, household, income and education statistics; RegSO 2025 boundaries"
+}

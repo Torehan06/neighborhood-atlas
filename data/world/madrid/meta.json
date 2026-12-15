@@ -1,0 +1,56 @@
+{
+ "census": "INE Atlas de distribución de renta de los hogares (census sections; latest year 2024); INE census section boundaries 2024; barrio names from OpenStreetMap",
+ "fields": [
+  [
+   "mean_age",
+   "Mean age",
+   "age"
+  ],
+  [
+   "p65",
+   "Aged 65+",
+   "pct"
+  ],
+  [
+   "u18",
+   "Under 18",
+   "pct"
+  ],
+  [
+   "foreign",
+   "Foreign nationals",
+   "pct"
+  ],
+  [
+   "one_person",
+   "One-person households",
+   "pct"
+  ],
+  [
+   "hh_size",
+   "Average household size",
+   "num"
+  ],
+  [
+   "income",
+   "Median income per consumption unit (€/year)",
+   "eur"
+  ],
+  [
+   "income_hh",
+   "Average net household income (€/year)",
+   "eur"
+  ],
+  [
+   "poverty",
+   "Below 60% of the national median income",
+   "pct"
+  ],
+  [
+   "rich",
+   "Above 200% of the national median income",
+   "pct"
+  ]
+ ],
+ "source": "INE Atlas de distribución de renta de los hogares; INE census section boundaries; OpenStreetMap barrio names"
+}

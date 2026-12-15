@@ -1,0 +1,66 @@
+{
+ "census": "Statistics Canada 2021 Census via the City of Toronto Neighbourhood Profiles (158 neighbourhoods; 25% sample data)",
+ "fields": [
+  [
+   "median_age",
+   "Median age",
+   "age"
+  ],
+  [
+   "p65",
+   "Aged 65+",
+   "pct"
+  ],
+  [
+   "u15",
+   "Under 15",
+   "pct"
+  ],
+  [
+   "degree",
+   "Bachelor's degree or higher (of 25–64)",
+   "pct"
+  ],
+  [
+   "income",
+   "Median household income, 2020 (C$)",
+   "cad"
+  ],
+  [
+   "low_income",
+   "Low income (LIM-AT)",
+   "pct"
+  ],
+  [
+   "owner",
+   "Households owning their home",
+   "pct"
+  ],
+  [
+   "one_person",
+   "One-person households",
+   "pct"
+  ],
+  [
+   "immigrant",
+   "Immigrants",
+   "pct"
+  ],
+  [
+   "minority",
+   "Visible minority",
+   "pct"
+  ],
+  [
+   "transit",
+   "Commute by public transit",
+   "pct"
+  ],
+  [
+   "walk",
+   "Walk to work",
+   "pct"
+  ]
+ ],
+ "source": "City of Toronto 2021 Neighbourhood Profiles (Statistics Canada 2021 Census); City of Toronto neighbourhood boundaries"
+}

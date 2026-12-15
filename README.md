@@ -82,26 +82,38 @@ Known gaps. Each was checked against all the sources (ABB, TÜİK, YSK and OSM);
 - **Mahalle created after 2014** (Etimesgut's Atayurt, Turkuaz, Orhun, Devlet and Yeni Bağlıca; Mamak's Zirvekent; Yenimahalle's Ata and İvedikköy) have no voter counts from before they existed, so there is no 2014→24 voter growth.
 - **Blank by design**: the 7 organised industrial zones (OSB) have no residents. Rent and sale prices are only shown where more than 200 people live and the area isn't industrial (37 mahalle are blank). The under-18 share is only shown above 2,000 residents. 12 mahalle with no hand-written row use their district's default estimate and have no one-line description.
 
-## World cities (London, New York, Tokyo)
+## World cities
 
 `site/<city>/` holds the same kind of atlas for other cities, built by `pipeline/world/` from one config per city
-(`pipeline/world/cities.json`). Two tiers:
+(`pipeline/world/cities.json`); `site/cities/` lists them all. Two tiers:
 
 - **The same everywhere, so cities can be compared**: buildings, streets, green space, stations and bus stops (OSM),
   amenities (OSM + Overture, merged with the Ankara rules), height and slope (Copernicus GLO-30), summer heat (Landsat 8/9),
   main-road exposure, walkability, and *twins* (nearest neighbourhoods in every other city, Ankara included).
-- **Each city's official statistics**: population and census fields. London: ONS Census 2021 by MSOA (Nomis), names
-  from the House of Commons Library. New York: ACS 2019–23 5-year by tract (via Census Reporter) summed to NYC Planning's
-  2020 NTAs. Tokyo: 2020 census small-area tables (e-Stat), 丁目 grouped into towns in the 23 wards.
+- **Each city's official statistics**, through one adapter per source in `adapters.py`:
+
+| Adapter | Cities | Source |
+|---|---|---|
+| `london` | London | ONS Census 2021 by MSOA (Nomis); House of Commons Library names |
+| `newyork`, `us` | New York, Chicago, Boston, Washington, Philadelphia, Los Angeles, San Francisco | ACS 2019–23 5-year by tract (Census Reporter), apportioned to each city's neighbourhoods by area |
+| `tokyo`, `japan` | Tokyo, Osaka | 2020 census small-area tables (e-Stat) |
+| `istanbul` | Istanbul | TÜİK ADNKS 2023 mahalle population, YSK results, OSM mahalle boundaries |
+| `cbs` | Amsterdam | CBS Kerncijfers wijken en buurten (PDOK) |
+| `insee` | Paris | INSEE Recensement 2021 and Filosofi 2021 by IRIS |
+| `berlin` | Berlin | Monitoring Soziale Stadtentwicklung 2025, LOR planning areas |
+| `scb` | Stockholm | Statistics Sweden RegSO statistics |
+| `ine_es` | Madrid, Barcelona | INE Atlas de distribución de renta de los hogares, census sections |
+| `toronto` | Toronto | City of Toronto 2021 Neighbourhood Profiles |
+| `abs_au` | Sydney, Melbourne | ABS Census 2021 (Data API), SA2 |
 
 | Step | Writes |
 |---|---|
 | `adapters.py <city>` | `data/world/<city>/units.geojson.gz`, `meta.json` (boundaries, population, census) |
-| `w_osm.py <city>` | `data/raw/world/<city>/osm/` from the Geofabrik extract in `data/raw/world/pbf/` (not committed) |
+| `w_osm.py <city>` | `data/raw/world/<city>/osm/` from the Geofabrik or BBBike extract in `data/raw/world/pbf/` (not committed) |
 | `w_overture.py <city>` | `data/raw/world/<city>/places.csv.gz` (not committed) |
 | `w_measure.py <city>` | `data/world/<city>/measures.json` |
 | `w_land.py <city>` | `data/world/<city>/land.csv` (DEM tiles and Landsat windows read over HTTP) |
-| `w_build.py` | `site/<city>/atlas.json`, `site/<city>/index.html` (from `city.html`), `site/cities.json` |
+| `w_build.py` | `site/<city>/atlas.json`, `twins.json`, `index.html` (from `city.html`), `site/cities.json`, `site/cities/index.html` |
 
 CI reruns `w_build.py` from the committed inputs and fails if the output differs. Adding a city means a config entry
 and an adapter function for its official statistics; everything else is shared.
