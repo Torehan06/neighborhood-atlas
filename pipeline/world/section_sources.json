@@ -1,0 +1,177 @@
+{
+ "madrid": [
+  {
+   "label": "2024 · European Parliament",
+   "url": "https://datos.madrid.es/dataset/210313-0-elecciones-parlamento-europeo/resource/210313-8-elecciones-parlamento-europeo-xlsx/download/210313-8-elecciones-parlamento-europeo-xlsx.xlsx"
+  },
+  {
+   "label": "2023 · Municipal",
+   "url": "https://datos.madrid.es/dataset/210285-0-elecciones-ayuntamiento-madrid/resource/210285-1-elecciones-ayuntamiento-madrid-xlsx/download/210285-1-elecciones-ayuntamiento-madrid-xlsx.xlsx"
+  },
+  {
+   "label": "2021 · Regional Assembly",
+   "url": "https://datos.madrid.es/dataset/210302-0-elecciones-asamblea-comunidad/resource/210302-0-elecciones-asamblea-comunidad-xls/download/210302-0-elecciones-asamblea-comunidad-xls.xls"
+  },
+  {
+   "label": "2019 · Regional Assembly",
+   "url": "https://datos.madrid.es/dataset/210302-0-elecciones-asamblea-comunidad/resource/210302-2-elecciones-asamblea-comunidad-xls/download/210302-2-elecciones-asamblea-comunidad-xls.xls"
+  },
+  {
+   "label": "2019 · Municipal",
+   "url": "https://datos.madrid.es/dataset/210285-0-elecciones-ayuntamiento-madrid/resource/210285-2-elecciones-ayuntamiento-madrid-xls/download/210285-2-elecciones-ayuntamiento-madrid-xls.xls"
+  },
+  {
+   "label": "2019 · European Parliament",
+   "url": "https://datos.madrid.es/dataset/210313-0-elecciones-parlamento-europeo/resource/210313-1-elecciones-parlamento-europeo-xls/download/210313-1-elecciones-parlamento-europeo-xls.xls"
+  },
+  {
+   "label": "2019 · Congress · November",
+   "url": "https://datos.madrid.es/dataset/210278-0-elecciones-congreso-diputados/resource/210278-2-elecciones-congreso-diputados-xls/download/210278-2-elecciones-congreso-diputados-xls.xls"
+  },
+  {
+   "label": "2019 · Congress · April",
+   "url": "https://datos.madrid.es/dataset/210278-0-elecciones-congreso-diputados/resource/210278-1-elecciones-congreso-diputados-xls/download/210278-1-elecciones-congreso-diputados-xls.xls"
+  },
+  {
+   "label": "2015 · Regional Assembly",
+   "url": "https://datos.madrid.es/dataset/210302-0-elecciones-asamblea-comunidad/resource/210302-1-elecciones-asamblea-comunidad-xls/download/210302-1-elecciones-asamblea-comunidad-xls.xls"
+  },
+  {
+   "label": "2015 · Municipal",
+   "url": "https://datos.madrid.es/dataset/210285-0-elecciones-ayuntamiento-madrid/resource/210285-0-elecciones-ayuntamiento-madrid-xls/download/210285-0-elecciones-ayuntamiento-madrid-xls.xls"
+  },
+  {
+   "label": "2014 · European Parliament",
+   "url": "https://datos.madrid.es/dataset/210313-0-elecciones-parlamento-europeo/resource/210313-0-elecciones-parlamento-europeo-xls/download/210313-0-elecciones-parlamento-europeo-xls.xls"
+  },
+  {
+   "label": "2011 · Regional Assembly",
+   "url": "https://datos.madrid.es/dataset/210302-0-elecciones-asamblea-comunidad/resource/210302-5-elecciones-asamblea-comunidad-xls/download/210302-5-elecciones-asamblea-comunidad-xls.xls"
+  },
+  {
+   "label": "2011 · Municipal",
+   "url": "https://datos.madrid.es/dataset/210285-0-elecciones-ayuntamiento-madrid/resource/210285-3-elecciones-ayuntamiento-madrid-xls/download/210285-3-elecciones-ayuntamiento-madrid-xls.xls"
+  },
+  {
+   "label": "2009 · European Parliament",
+   "url": "https://datos.madrid.es/dataset/210313-0-elecciones-parlamento-europeo/resource/210313-2-elecciones-parlamento-europeo-xls/download/210313-2-elecciones-parlamento-europeo-xls.xls"
+  },
+  {
+   "label": "2007 · Regional Assembly",
+   "url": "https://datos.madrid.es/dataset/210302-0-elecciones-asamblea-comunidad/resource/210302-4-elecciones-asamblea-comunidad-xls/download/210302-4-elecciones-asamblea-comunidad-xls.xls"
+  },
+  {
+   "label": "2007 · Municipal",
+   "url": "https://datos.madrid.es/dataset/210285-0-elecciones-ayuntamiento-madrid/resource/210285-4-elecciones-ayuntamiento-madrid-xls/download/210285-4-elecciones-ayuntamiento-madrid-xls.xls"
+  },
+  {
+   "label": "2003 · Regional Assembly",
+   "url": "https://datos.madrid.es/dataset/210302-0-elecciones-asamblea-comunidad/resource/210302-6-elecciones-asamblea-comunidad-xls/download/210302-6-elecciones-asamblea-comunidad-xls.xls"
+  },
+  {
+   "label": "2000 · Congress",
+   "url": "https://datos.madrid.es/dataset/210278-0-elecciones-congreso-diputados/resource/210278-12-elecciones-congreso-diputados-xls/download/210278-12-elecciones-congreso-diputados-xls.xls"
+  },
+  {
+   "label": "1999 · Regional Assembly",
+   "url": "https://datos.madrid.es/dataset/210302-0-elecciones-asamblea-comunidad/resource/210302-11-elecciones-asamblea-comunidad-xls/download/210302-11-elecciones-asamblea-comunidad-xls.xls"
+  },
+  {
+   "label": "1999 · Municipal",
+   "url": "https://datos.madrid.es/dataset/210285-0-elecciones-ayuntamiento-madrid/resource/210285-6-elecciones-ayuntamiento-madrid-xls/download/210285-6-elecciones-ayuntamiento-madrid-xls.xls"
+  },
+  {
+   "label": "1996 · Congress",
+   "url": "https://datos.madrid.es/dataset/210278-0-elecciones-congreso-diputados/resource/210278-6-elecciones-congreso-diputados-xls/download/210278-6-elecciones-congreso-diputados-xls.xls"
+  },
+  {
+   "label": "1995 · Regional Assembly",
+   "url": "https://datos.madrid.es/dataset/210302-0-elecciones-asamblea-comunidad/resource/210302-8-elecciones-asamblea-comunidad-xls/download/210302-8-elecciones-asamblea-comunidad-xls.xls"
+  },
+  {
+   "label": "1991 · Regional Assembly",
+   "url": "https://datos.madrid.es/dataset/210302-0-elecciones-asamblea-comunidad/resource/210302-7-elecciones-asamblea-comunidad-xls/download/210302-7-elecciones-asamblea-comunidad-xls.xls"
+  },
+  {
+   "label": "1991 · Municipal",
+   "url": "https://datos.madrid.es/dataset/210285-0-elecciones-ayuntamiento-madrid/resource/210285-8-elecciones-ayuntamiento-madrid-xls/download/210285-8-elecciones-ayuntamiento-madrid-xls.xls"
+  }
+ ],
+ "barcelona": [
+  {
+   "label": "2026-11-29 · Congress · provisional",
+   "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/35849dc1-3990-4ebd-8555-27a3c18e7294",
+   "id": "fbd7b353-82c9-4f86-b445-3103a770a553"
+  },
+  {
+   "label": "2023-07-23 · Congress",
+   "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/35849dc1-3990-4ebd-8555-27a3c18e7294",
+   "id": "e8fce35e-46b9-429e-a29f-945c33a3a8ef"
+  },
+  {
+   "label": "2019-11-10 · Congress",
+   "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/35849dc1-3990-4ebd-8555-27a3c18e7294",
+   "id": "16bba718-17b9-4477-ba68-323899881ddf"
+  },
+  {
+   "label": "2019-04-28 · Congress",
+   "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/35849dc1-3990-4ebd-8555-27a3c18e7294",
+   "id": "ddd0c525-68ff-450e-90b4-7d6d6c442adc"
+  },
+  {
+   "label": "2016-06-26 · Congress",
+   "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/35849dc1-3990-4ebd-8555-27a3c18e7294",
+   "id": "398184c1-1e3f-4063-a712-9c4162c53b9b"
+  },
+  {
+   "label": "2015-12-20 · Congress",
+   "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/35849dc1-3990-4ebd-8555-27a3c18e7294",
+   "id": "5ed74473-f464-45d4-bd70-55190bb6435c"
+  },
+  {
+   "label": "2014-05-25 · European Parliament",
+   "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/5745630c-77c0-431b-873d-4e83e021ebea",
+   "id": "96e2d550-b0d1-4deb-93ea-08175956a92d"
+  },
+  {
+   "label": "2011-05-22 · Municipal",
+   "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/78d2734c-35ee-49de-86c6-4bafef2e8e05",
+   "id": "91a5ec11-5836-40b5-8b25-75f3e313e1d8"
+  },
+  {
+   "label": "2004-03-14 · Congress",
+   "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/35849dc1-3990-4ebd-8555-27a3c18e7294",
+   "id": "f6949e17-6ae8-4b13-8383-63fd4712e1d5"
+  },
+  {
+   "label": "2000-03-12 · Congress",
+   "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/35849dc1-3990-4ebd-8555-27a3c18e7294",
+   "id": "81b408b6-2b13-46b9-b00c-2a2ce08ae801"
+  },
+  {
+   "label": "1999-10-17 · Catalan Parliament",
+   "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/51b9dff9-d776-433e-8917-6554e7763452",
+   "id": "3ea4e617-8c7c-4d4b-8fef-bb6f36d81a58"
+  },
+  {
+   "label": "1996-03-03 · Congress",
+   "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/35849dc1-3990-4ebd-8555-27a3c18e7294",
+   "id": "86f90044-75d9-4d8f-8227-b657bd9e3ae7"
+  },
+  {
+   "label": "1995-05-28 · Municipal",
+   "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/78d2734c-35ee-49de-86c6-4bafef2e8e05",
+   "id": "76f3496c-1a77-4c4f-8d69-cfb3fcb15800"
+  },
+  {
+   "label": "1993-06-06 · Congress",
+   "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/35849dc1-3990-4ebd-8555-27a3c18e7294",
+   "id": "6c9e1395-a17f-466b-9e12-2b24d2ef52d7"
+  },
+  {
+   "label": "1991-05-26 · Municipal (partial source)",
+   "url": "https://opendata-ajuntament.barcelona.cat/data/dataset/78d2734c-35ee-49de-86c6-4bafef2e8e05",
+   "id": "83fd56bb-e133-4076-806a-98d37375a82f"
+  }
+ ]
+}

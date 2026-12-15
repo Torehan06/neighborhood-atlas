@@ -74,6 +74,44 @@ const Directory = (() => {
     }
     box.insertAdjacentHTML('beforeend', (data.sources || []).map(([name,url])=>link(url,text(name))).join(' · '));
   }
+  function sectionArchive(box, archive, uid) {
+    const district = uid.slice(5,7), current = Number(uid.slice(7));
+    box.innerHTML = `<p>Original results for district ${text(district)}. Section numbers can be reused when boundaries change. A matching code alone does not establish the same territory or voters.</p>
+      <label>Election<select aria-label="Historical election">${Object.keys(archive).map(name=>`<option>${text(name)}</option>`).join('')}</select></label>
+      <label>Historical section<select aria-label="Historical section"></select></label>
+      <div aria-live="polite"></div>`;
+    const [election, section] = box.querySelectorAll('select');
+    const result = box.querySelector('div');
+    function render() {
+      const {url, sections} = archive[election.value];
+      const row = sections[section.value];
+      if (!row) {
+        result.innerHTML = '<p>No return for the current section code. Choose a historical section above.</p>';
+        return;
+      }
+      const [registered, cast, valid, parties] = row;
+      const blank = valid - Object.values(parties).reduce((a,b)=>a+b,0);
+      const share = (count, total) => total && count<=total ? (100*count/total).toFixed(2)+'%' : '–';
+      const warning = cast>registered || election.value.includes('partial source')
+        ? '<p>Source warning · incomplete or inconsistent figures. Check the original table before comparing turnout.</p>' : '';
+      const votes = [...Object.entries(parties), ['Blank or unallocated',blank]];
+      result.innerHTML = `${warning}<p><b>Section ${district}-${section.value.padStart(3,'0')}</b> · ${link(url,'Municipal source')}</p>
+        <p>${registered.toLocaleString()} registered · ${cast.toLocaleString()} cast · ${share(cast, registered)} turnout<br>
+        ${valid.toLocaleString()} valid · ${(cast-valid).toLocaleString()} invalid</p>
+        <table><thead><tr><th>List</th><th>Votes</th><th>Valid share</th></tr></thead><tbody>
+        ${votes.map(([name,count])=>`<tr><td>${text(name)}</td><td>${count.toLocaleString()}</td><td>${share(count,valid)}</td></tr>`).join('')}</tbody></table>`;
+    }
+    election.onchange = () => {
+      const previous = section.value || String(current);
+      const ids = Object.keys(archive[election.value].sections);
+      section.innerHTML = '<option value="">Select a section</option>'+ids.map(n=>
+        `<option value="${n}">${district}-${n.padStart(3,'0')}${Number(n)===current?' · current code':''}</option>`).join('');
+      section.value = ids.includes(previous) ? previous : '';
+      render();
+    };
+    section.onchange = render;
+    election.onchange();
+  }
   function mount(root, slug, p) {
     const section = document.createElement('div');
     section.className = 'directory small';
@@ -93,6 +131,10 @@ const Directory = (() => {
       const data = (await load('../officials.json'))[slug] || {};
       officials(box, data, data.seats ? await load('seats.json') : {}, p);
     });
+    if (slug==='barcelona' || slug==='madrid') {
+      panel('Historical election returns by section', async box =>
+        sectionArchive(box, await load('archive/'+p.id.slice(5,7)+'.json'), p.id));
+    }
     panel('Places & maps', async box => places(box, (await load('places.json'))[p.id] || []));
   }
   function history(el, id) {
