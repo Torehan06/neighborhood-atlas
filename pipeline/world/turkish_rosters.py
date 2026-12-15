@@ -525,6 +525,15 @@ def district_mayors(slug, districts, groups, mayor_wiki):
             district + ' · District mayor', name, party, url, wiki=mayor_wiki.get(name), party_switch=party_switch))
 
 
+def supplement_istanbul(data):
+    """Use the federation snapshot only where municipal directories lack a name."""
+    roster = data['istanbul']['units']
+    source = 'https://www.tumistanbulmuhtarfed.com/sayfa/istanbul-muhtarlik-bilgileri/'
+    names = json.loads((SITE.parent / 'pipeline/world/istanbul_muhtars.json').read_text())
+    for uid, name in names.items():
+        roster.setdefault(uid, [entry('Muhtar', name, None, source)])
+
+
 def metropolitan_muhtars(data):
     """Only export name and source. Prefer the district roster when both publish a record."""
     for slug in ('ankara', 'bursa', 'izmir', 'adana'):
@@ -791,6 +800,7 @@ def build():
             data['adana']['city'].append(entry('Metropolitan council · citywide roster', name, None,
                                                 'https://www.adana.bel.tr/tr/meclis-ve-encumen/5'))
     metropolitan_muhtars(data)
+    supplement_istanbul(data)
     (SITE / 'officials.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':'), sort_keys=True))
 
 
