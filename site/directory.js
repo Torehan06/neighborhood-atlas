@@ -112,6 +112,39 @@ const Directory = (() => {
     section.onchange = render;
     election.onchange();
   }
+  const DISTRICT_ARCHIVE = {
+    ankara: 'Historical district elections (1991–2007)',
+    istanbul: 'Historical district elections (1991–2007)',
+    izmir: 'Historical district elections (1991–2007)',
+    bursa: 'Historical district elections (1991–2007)',
+    adana: 'Historical district elections (1991–2007)',
+    tokyo: 'Ward election results (2000–2026)',
+    osaka: 'Ward election results (2011–2026)',
+  };
+  function districtArchive(box, data, group) {
+    const src = link(data.source_url, text(data.source_name || 'Source'));
+    box.innerHTML = `<p><b>${text(group || '')}</b> · ${text(data.scope || '')} ${src}</p>
+      <p class="mute">${text(data.note || '')}</p>`;
+    const results = data.districts?.[group] || {};
+    const items = (data.elections || []).filter(e => results[e.id]).slice().reverse();
+    if (!items.length) {
+      box.insertAdjacentHTML('beforeend', '<p>No district-level records matched this district — districts formed after this archive window appear in the main election panel.</p>');
+      return;
+    }
+    const years = new Map();
+    for (const e of items) {
+      if (!years.has(e.year)) years.set(e.year, []);
+      years.get(e.year).push(e);
+    }
+    box.insertAdjacentHTML('beforeend', [...years].map(([year, list]) => `<h4>${text(year)}</h4>${list.map(e => {
+      const [turnout, registered, shares] = results[e.id];
+      const meta = [turnout == null ? '' : `Turnout ${turnout}%`, registered == null ? '' : `${registered.toLocaleString()} registered`, link(e.url, 'Source')].filter(Boolean).join(' · ');
+      return `<details><summary>${text(e.label)}</summary>
+        ${meta ? `<p class="mute">${meta}</p>` : ''}
+        <table><thead><tr><th>Party / Candidate</th><th>Share</th></tr></thead><tbody>
+        ${Object.entries(shares).map(([p, s]) => `<tr><td>${text(p)}</td><td>${s}%</td></tr>`).join('')}</tbody></table></details>`;
+    }).join('')}`).join(''));
+  }
   function mount(root, slug, p) {
     const section = document.createElement('div');
     section.className = 'directory small';
@@ -134,6 +167,10 @@ const Directory = (() => {
     if (slug==='barcelona' || slug==='madrid') {
       panel('Historical election returns by section', async box =>
         sectionArchive(box, await load('archive/'+p.id.slice(5,7)+'.json'), p.id));
+    }
+    if (DISTRICT_ARCHIVE[slug]) {
+      panel(DISTRICT_ARCHIVE[slug], async box =>
+        districtArchive(box, await load('district_elections.json'), p.district || p.group));
     }
     panel('Places & maps', async box => places(box, (await load('places.json'))[p.id] || []));
   }
