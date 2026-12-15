@@ -573,6 +573,7 @@
   "group": "City",
   "source": "Comune di Milano open data: population register by NIL; NIL boundaries (PGT 2030)",
   "adapter": "milan",
+  "elections": "italy",
   "notes": [
    "Figures come from the city's population register (residents on 31 December), not a census, so there is no education or income at this level."
   ]
