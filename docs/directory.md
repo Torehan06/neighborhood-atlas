@@ -104,7 +104,7 @@ Run `python3 pipeline/world/audit_profiles.py > coverage.csv` to check every are
 
 ### Place accounts
 
-The places panel links to X only when the snapshot has a direct account match. The atlas does not use brand, operator or namesake searches. OpenStreetMap contact tags take priority over Wikidata. An account listed in either source can change owners or disappear.
+The places panel links to X only when the snapshot has a direct account match. The atlas does not use brand, operator or namesake searches, and omits chain/brand handles attached to individual branches. OpenStreetMap contact tags take priority over Wikidata. An account listed in either source can change owners or disappear.
 
 1. Run `pipeline/world/place_accounts.py` from an empty scratch directory using the directory pipeline environment and PBF inputs. Each cached city file contains only name, category, coordinates and public handle. Copy the resulting `place-accounts.json` to `site/`.
 2. Run `pipeline/world/place_wikidata.py` in the scratch directory and copy `place-wikidata.json` to `site/`. This uses Wikidata P2002 for unique item IDs. Repeated handles and multiple candidate values are omitted. Clear the query cache when refreshing the same IDs.
