@@ -1,0 +1,41 @@
+{
+ "census": "Comune di Milano population register by NIL, 2025 (households 2025); NIL boundaries PGT 2030",
+ "fields": [
+  [
+   "median_age",
+   "Median age",
+   "age"
+  ],
+  [
+   "p65",
+   "Aged 65+",
+   "pct"
+  ],
+  [
+   "u15",
+   "Under 15",
+   "pct"
+  ],
+  [
+   "foreign",
+   "Foreign nationals",
+   "pct"
+  ],
+  [
+   "one_person",
+   "One-person households",
+   "pct"
+  ],
+  [
+   "couple_kids",
+   "Married couples with children",
+   "pct"
+  ],
+  [
+   "single_parent",
+   "Single parents with children",
+   "pct"
+  ]
+ ],
+ "source": "Comune di Milano open data: population register by NIL; NIL boundaries (PGT 2030)"
+}

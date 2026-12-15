@@ -320,7 +320,7 @@ for f in feats:
 dump_json({"features": feats, "archetypes": [dict(id=a, name=b, desc=c) for a, b, c in ARCH],
            "eras": ERA_NAMES, "dests": {k: v["label"] for k, v in DESTS.items()}}, BUILD / "features.json")
 print(len(feats), "features")
-for nm in ["Naci Çakır", "Kavaklıdere", "Üniversiteler", "Karapürçek", "Eryaman", "Tuzluçayır", "Kızılay", "Önder", "Bağlıca", "Peçenek"]:
+for nm in ["Kavaklıdere", "Üniversiteler", "Karapürçek", "Eryaman", "Tuzluçayır", "Kızılay", "Önder", "Bağlıca", "Peçenek"]:
     for f in feats:
         if f["name"] == nm:
             print(f"{nm:14s} rail {f['rail']} commute {f['commute']} rent {f['rent_m2']} top {[(a, f['arch'][a]) for a in f['top_arch']]}")
