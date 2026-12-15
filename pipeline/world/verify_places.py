@@ -5,6 +5,7 @@ import re
 from pathlib import Path
 
 site = Path(__file__).resolve().parents[2] / 'site'
+RESERVED = {'search', 'home', 'intent', 'share', 'explore', 'hashtag', 'i', 'twitter', 'x', 'status', 'tos', 'privacy'}
 data = json.loads((site / 'place-accounts.json').read_text())
 wd = json.loads((site / 'place-wikidata.json').read_text())
 matched = set()
@@ -28,6 +29,7 @@ for file in sorted(site.glob('*/places.json')):
                 handle = wd[r[5]]
             if handle:
                 assert re.fullmatch(r'[A-Za-z0-9_]{1,15}', handle)
+                assert handle.lower() not in RESERVED, handle
                 assert handle.lower() not in handles
                 handles.add(handle.lower())
                 types[r[1]] += 1
