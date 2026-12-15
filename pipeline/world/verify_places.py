@@ -1,0 +1,30 @@
+"""Validate all venue account joins against the committed place directories."""
+from collections import Counter
+import json
+import re
+from pathlib import Path
+
+site = Path(__file__).resolve().parents[2] / 'site'
+data = json.loads((site / 'place-accounts.json').read_text())
+handles = set()
+types = Counter()
+cities = set()
+total = 0
+for file in sorted(site.glob('*/places.json')):
+    slug = file.parent.name
+    cities.add(slug)
+    listings = json.loads(file.read_text())
+    assert data[slug].keys() <= listings.keys()
+    for uid, rows in listings.items():
+        matches = {tuple(r[:4]): r[4] for r in data[slug].get(uid, [])}
+        for r in rows:
+            total += 1
+            handle = matches.pop(tuple(r[:4]), None)
+            if handle:
+                assert re.fullmatch(r'[A-Za-z0-9_]{1,15}', handle)
+                assert handle.lower() not in handles
+                handles.add(handle.lower())
+                types[r[1]] += 1
+        assert not matches, (slug, uid, matches)
+assert cities == set(data)
+print(len(cities), total, sum(types.values()), types.most_common())

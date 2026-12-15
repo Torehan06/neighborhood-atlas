@@ -17,7 +17,14 @@ const Directory = (() => {
     return cache.get(url);
   }
   const fold = s => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ı','i');
-  function places(box, rows) {
+  function places(box, rows, accounts = [], wikidata = {}) {
+    const tagged = new Map(accounts.map(([name,type,lat,lon,id]) =>
+      [JSON.stringify([name,type,lat,lon]), id]));
+    function social(name, type, lat, lon, item) {
+      const handle = tagged.get(JSON.stringify([name,type,lat,lon])) || wikidata[item];
+      return typeof handle === 'string' && /^[A-Za-z0-9_]{1,15}$/.test(handle)
+        ? link('https://x.com/'+handle, 'X / Twitter · @'+handle) : '';
+    }
     const counts = new Map();
     for (const [,type] of rows) counts.set(type, (counts.get(type) || 0) + 1);
     const types = [...counts.keys()].sort();
@@ -37,7 +44,7 @@ const Directory = (() => {
       const matches = rows.filter(([name,type]) => (!select.value || select.value === type) && fold(name+' '+type.replaceAll('_',' ')).includes(query));
       box.querySelector('[aria-live]').textContent = I18n.t('directory.count',{shown:I18n.n(Math.min(matches.length,limit)),total:I18n.n(matches.length)});
       box.querySelector('div').innerHTML = matches.slice(0,limit).map(([name,type,lat,lon,article,item]) =>
-        `<article><b>${text(name)}</b> · ${label(type)}<br>${link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(lat+','+lon),'Google Maps')} ${wiki(article)} ${/^Q[1-9]\d*$/.test(item) ? link('https://www.wikidata.org/wiki/'+item,'Wikidata') : ''}</article>`).join('');
+        `<article><b>${text(name)}</b> · ${label(type)}<br>${link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(lat+','+lon),'Google Maps')} ${wiki(article)} ${/^Q[1-9]\d*$/.test(item) ? link('https://www.wikidata.org/wiki/'+item,'Wikidata') : ''} ${social(name,type,lat,lon,item)}</article>`).join('');
       more.hidden = limit >= matches.length;
     }
     input.oninput = select.onchange = () => { limit = 20; render(); };
@@ -297,7 +304,12 @@ const Directory = (() => {
       panel(DISTRICT_ARCHIVE()[slug], async box =>
         districtArchive(box, await load('district_elections.json'), p.district || p.group));
     }
-    panel(I18n.t('directory.places_maps'), async box => places(box, (await load('places.json'))[p.id] || []));
+    panel(I18n.t('directory.places_maps'), async box => {
+      const [listings, accounts] = await Promise.all([
+        load('places.json'), load('../place-accounts.json').catch(() => ({}))
+      ]);
+      places(box, listings[p.id] || [], accounts[slug]?.[p.id]);
+    });
   }
   function history(el, id) {
     const results = el?.m?.[id] || {};
