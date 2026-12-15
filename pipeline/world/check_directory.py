@@ -49,6 +49,12 @@ def check():
             if slug in ('losangeles','sanfrancisco'):
                 assert '2002gov' in contests and '2024pr_32' in contests
                 assert (base/'elections.json').read_bytes() == (ROOT/'data/world'/slug/'elections.json').read_bytes()
+            if slug in ('sydney','melbourne'):
+                assert {'2007fp','2010fp','2013fp','2016fp','2019fp','2022fp','2023ref','2025fp'} <= contests
+                assert (base/'elections.json').read_bytes() == (ROOT/'data/world'/slug/'elections.json').read_bytes()
+            if slug == 'toronto':
+                assert {'tor10','tor14','fed15','tor18','fed19','fed21','tor22','tor23','fed25','tor26'} <= contests
+                assert (base/'elections.json').read_bytes() == (ROOT/'data/world'/slug/'elections.json').read_bytes()
             results += len(elections['m'])
         if slug in ('madrid','barcelona'):
             catalog = read(ROOT/'pipeline/world/section_sources.json')[slug]
