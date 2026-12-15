@@ -1,30 +1,25 @@
 {
- "census": "TÜİK ADNKS 31.12.2023 mahalle population; YSK results via hamikumbasar/turkiye-secim-haritasi; mahalle boundaries from OpenStreetMap",
+ "census": "TÜİK ADNKS 31.12.2023 mahalle population and 2023 district age groups (via İBB); YSK 2023 voter roll via hamikumbasar/turkiye-secim-haritasi; İBB social support 2024; mahalle boundaries from OpenStreetMap",
  "fields": [
   [
-   "chp24",
-   "CHP share, 2024 local election",
+   "median_age",
+   "Median age (estimate)",
+   "age"
+  ],
+  [
+   "p65",
+   "Aged 65+ (estimate)",
    "pct"
   ],
   [
-   "akp24",
-   "AK Parti share, 2024 local election",
+   "nonvoter",
+   "Residents not on the voter roll (mostly under-18s)",
    "pct"
   ],
   [
-   "erdogan23",
-   "Erdoğan share, 2023 presidential runoff",
-   "pct"
-  ],
-  [
-   "turnout24",
-   "Turnout, 2024 local election",
-   "pct"
-  ],
-  [
-   "voters",
-   "Registered voters per 100 residents (2024)",
-   "pct"
+   "aid",
+   "Households on İBB monthly cash support, per 1,000 residents (2024)",
+   "num"
   ]
  ],
  "source": "TÜİK ADNKS 2023 mahalle population; YSK election results (hamikumbasar/turkiye-secim-haritasi, CC BY-SA 4.0); OpenStreetMap mahalle boundaries (Geofabrik Turkey extract)"

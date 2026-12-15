@@ -152,7 +152,7 @@ LOCAL_TXT = {
 SYM = {"usd": "$", "eur": "€", "gbp": "£", "jpy": "¥", "krw": "₩", "cad": "C$", "aud": "A$", "sek": "SEK ", "dkk": "DKK ", "mxn": "MX$", "brl": "R$", "ars": "AR$"}
 
 
-COMMON = {"aged", "under", "born", "foreign", "households", "homes", "median", "mean", "average", "registered", "receiving", "children",
+COMMON = {"aged", "residents", "under", "born", "foreign", "households", "homes", "median", "mean", "average", "registered", "receiving", "children",
           "single-parent", "living", "unemployed", "immigrants", "migration", "in", "at", "above", "below", "one-person", "single-person",
           "speak", "social", "vacant", "higher", "bachelor's", "cars", "turnout", "low", "visible", "commute", "walk", "3+", "bac+3", "bac+5"}
 
@@ -282,13 +282,15 @@ def main():
         lp = (data_dir(s) / "land_passes.txt").read_text().split() if (data_dir(s) / "land_passes.txt").exists() else []
         atlas = {"city": {**{k: c[k] for k in ("name", "country", "centre", "centre_name", "unit", "group", "source", "lang") if k in c}, "notes": c.get("notes", []), "slug": s,
                           "census": meta["census"], "fields": meta["fields"], "city_avg": {k: (round(v, 1) if v is not None else None) for k, v in C.items()},
-                          "heat_passes": lp, "rail": (data_dir(s) / "rail.json").exists()},
+                          "heat_passes": lp, "rail": (data_dir(s) / "rail.json").exists(),
+                          "elections": (data_dir(s) / "elections.json").exists(), "local_tag": c.get("local_tag", "census")},
                  "districts": districts(feats),
                  "units": {"type": "FeatureCollection", "features": feats}}
         (out / "atlas.json").write_text(json.dumps(atlas, ensure_ascii=False, separators=(",", ":"), sort_keys=True), encoding="utf-8")
         (out / "twins.json").write_text(json.dumps({"names": TN, "twins": TW}, ensure_ascii=False, separators=(",", ":"), sort_keys=True), encoding="utf-8")
         shutil.copyfile(HERE / "city.html", out / "index.html")
-        if (data_dir(s) / "rail.json").exists(): shutil.copyfile(data_dir(s) / "rail.json", out / "rail.json")
+        for extra in ("rail.json", "elections.json"):
+            if (data_dir(s) / extra).exists(): shutil.copyfile(data_dir(s) / extra, out / extra)
         tp = sum(p["pop"] for p in props)
         summary.append({"slug": s, "name": c["name"], "country": c["country"], "units": len(props), "pop": tp, "unit": c["unit"]})
         print(f"{s}: {len(props)} units, {tp:,} residents, atlas {(out / 'atlas.json').stat().st_size // 1024} KB")
