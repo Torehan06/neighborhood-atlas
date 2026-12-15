@@ -1,5 +1,297 @@
 {
   "accounts": {
+    "ca:Agustí Colomines i Companys": [
+      "AgustiColomines",
+      "Q11904397"
+    ],
+    "ca:Alba Camps i Roca": [
+      "RocaCamps",
+      "Q55755350"
+    ],
+    "ca:Andrés Bello Sanz": [
+      "AndresBelloSanz",
+      "Q73638200"
+    ],
+    "ca:Andrés García Berrio": [
+      "Andres_gberrio",
+      "Q125678218"
+    ],
+    "ca:David Cid Colomer": [
+      "Ciddavid",
+      "Q43178505"
+    ],
+    "ca:Elena Díaz i Torrevejano": [
+      "torrevejana",
+      "Q105815815"
+    ],
+    "ca:Elisenda Alamany i Gutiérrez": [
+      "Elisendalamany",
+      "Q42963597"
+    ],
+    "ca:Ennatu Domingo i Soler": [
+      "ennatuhun",
+      "Q111549430"
+    ],
+    "ca:Eva Candela López": [
+      "EvaCandelaLopez",
+      "Q105813095"
+    ],
+    "ca:Francesc de Dalmases i Thió": [
+      "francescd",
+      "Q30275146"
+    ],
+    "ca:Joan Canadell i Bruguera": [
+      "jcanadellb",
+      "Q61767310"
+    ],
+    "ca:Josep Rius i Alcaraz": [
+      "josep_rius",
+      "Q97999575"
+    ],
+    "ca:Judith Toronjo i Nofuentes": [
+      "judithtoronjo",
+      "Q62085729"
+    ],
+    "ca:Laura Martínez Portell": [
+      "martinezportell",
+      "Q67123869"
+    ],
+    "ca:Mario García Gómez": [
+      "mario_bcn",
+      "Q105815973"
+    ],
+    "ca:María Elisa García Fuster": [
+      "MariaEGarciaFu2",
+      "Q73629777"
+    ],
+    "ca:Mercè Esteve i Pi": [
+      "mercespi",
+      "Q14038302"
+    ],
+    "ca:Núria Lozano i Montoya": [
+      "NuriaLozanoMont",
+      "Q63184421"
+    ],
+    "ca:Oriol Almirón Ruiz": [
+      "oriol_almiron",
+      "Q130243253"
+    ],
+    "ca:Rocío García Pérez": [
+      "RocioGarPer",
+      "Q105811487"
+    ],
+    "de:Adrian Grasse": [
+      "AdrianGrasse",
+      "Q27065428"
+    ],
+    "de:Andreas Audretsch": [
+      "AnAudretsch",
+      "Q108736132"
+    ],
+    "de:Annika Klose": [
+      "AnniKlose",
+      "Q108714556"
+    ],
+    "de:Beatrix von Storch": [
+      "Beatrix_vStorch",
+      "Q14924803"
+    ],
+    "de:Carsten Ubbelohde": [
+      "UbbelohdeBerlin",
+      "Q27030757"
+    ],
+    "de:Christoph Wapler": [
+      "Ch_Wapler",
+      "Q109046568"
+    ],
+    "de:Christopher Förster": [
+      "Foerster_Chris",
+      "Q108738743"
+    ],
+    "de:Claudia Engelmann": [
+      "CEungeschminkt",
+      "Q110313497"
+    ],
+    "de:Daniela Billig": [
+      "danielabillig",
+      "Q41257390"
+    ],
+    "de:Danny Freymark": [
+      "dannyfreymark",
+      "Q1164597"
+    ],
+    "de:Dennis Buchner": [
+      "Dennis_Buchner",
+      "Q1189002"
+    ],
+    "de:Derya Çağlar": [
+      "Caglar_Derya_",
+      "Q26933288"
+    ],
+    "de:Elif Eralp": [
+      "ElifEralpBerlin",
+      "Q108802005"
+    ],
+    "de:Ferat Koçak": [
+      "der_neukoellner",
+      "Q109908415"
+    ],
+    "de:Florian Dörstelmann": [
+      "FDoerstelmann",
+      "Q1429640"
+    ],
+    "de:Frank Scheermesser": [
+      "FScheermesser",
+      "Q28005311"
+    ],
+    "de:Frank-Christian Hansel": [
+      "FrankHansel",
+      "Q26944941"
+    ],
+    "de:Franziska Brychcy": [
+      "F_Brychcy",
+      "Q27055541"
+    ],
+    "de:Gollaleh Ahmadi": [
+      "GollalehA",
+      "Q109116657"
+    ],
+    "de:Gottfried Curio": [
+      "GottfriedCurio",
+      "Q27917019"
+    ],
+    "de:Hakan Demir (Politiker)": [
+      "hakandemirnk",
+      "Q108708881"
+    ],
+    "de:Hanna Steinmüller": [
+      "HanSteinmueller",
+      "Q108705697"
+    ],
+    "de:Helmut Kleebank": [
+      "helmut_kleebank",
+      "Q1603762"
+    ],
+    "de:Hugh Bronson": [
+      "HughBronson_AfD",
+      "Q27037198"
+    ],
+    "de:Ina Czyborra": [
+      "CzyIna",
+      "Q1660825"
+    ],
+    "de:Ines Schwerdtner": [
+      "inesschwerdtner",
+      "Q112428905"
+    ],
+    "de:Jan-Marco Luczak": [
+      "JM_Luczak",
+      "Q96427"
+    ],
+    "de:Jeannette Auricht": [
+      "FrauAuricht",
+      "Q26936641"
+    ],
+    "de:Julia Schneider (Politikerin)": [
+      "Fuer_immer_Juli",
+      "Q109046563"
+    ],
+    "de:Julian Adrat": [
+      "JulianAdrat",
+      "Q136029494"
+    ],
+    "de:Kai Wegner": [
+      "kaiwegner",
+      "Q1721361"
+    ],
+    "de:Katalin Gennburg": [
+      "die_gennburg",
+      "Q27058203"
+    ],
+    "de:Kerstin Wolter": [
+      "kerwolter",
+      "Q134499061"
+    ],
+    "de:Kristin Brinker": [
+      "Kristin_Brinker",
+      "Q27991386"
+    ],
+    "de:Kurt Wansner": [
+      "KWansner",
+      "Q1794224"
+    ],
+    "de:Michael Efler": [
+      "MichaelEfler",
+      "Q26964273"
+    ],
+    "de:Moritz Heuberger": [
+      "moritzheuberger",
+      "Q23060752"
+    ],
+    "de:Nina Stahr": [
+      "ninastahr",
+      "Q40229624"
+    ],
+    "de:Ottilie Klein": [
+      "Ottilie_Klein",
+      "Q108711880"
+    ],
+    "de:Pascal Meiser": [
+      "pascalmeiser",
+      "Q40136224"
+    ],
+    "de:Robert Eschricht": [
+      "RobertEschricht",
+      "Q117858849"
+    ],
+    "de:Rolf Wiedenhaupt": [
+      "RWiedenhaupt",
+      "Q117318973"
+    ],
+    "de:Roman Simon": [
+      "RomanSimonMdA",
+      "Q2164755"
+    ],
+    "de:Ronald Gläser": [
+      "ronaldglaeser",
+      "Q26933281"
+    ],
+    "de:Ruppert Stüwe": [
+      "stuewer",
+      "Q108760222"
+    ],
+    "de:Sandra Khalatbari": [
+      "khalatbari_mda",
+      "Q109923237"
+    ],
+    "de:Sebastian Maack": [
+      "sebastian_maack",
+      "Q132732002"
+    ],
+    "de:Sebastian Walter (Politiker, 1979)": [
+      "s_k_walter",
+      "Q26937419"
+    ],
+    "de:Sevim Aydin": [
+      "sevimaydinAGH",
+      "Q109881333"
+    ],
+    "de:Silke Gebel": [
+      "SilkeGebel",
+      "Q6471183"
+    ],
+    "de:Stefan Evers": [
+      "BerlinGestalter",
+      "Q2336244"
+    ],
+    "de:Stefanie Remlinger": [
+      "StefRemlinger",
+      "Q2338261"
+    ],
+    "de:Steffen Krach": [
+      "SteffenKrach",
+      "Q25805646"
+    ],
     "en:Aaron Michlewitz": [
       "RepMichlewitz",
       "Q4662260"
@@ -359,6 +651,10 @@
     "en:Caroline van der Plas": [
       "llientje1967",
       "Q106044088"
+    ],
+    "en:Catalina Cruz": [
+      "CatalinaCruzNY",
+      "Q50648660"
     ],
     "en:Catherine Dumas": [
       "catherine_dumas",
@@ -816,6 +1112,10 @@
       "gidimarkuszower",
       "Q19986193"
     ],
+    "en:Giuseppe Sala (politician)": [
+      "BeppeSala",
+      "Q17146774"
+    ],
     "en:Glòria Freixa": [
       "gloriafreixav",
       "Q64223402"
@@ -1032,6 +1332,10 @@
       "JasonClareMP",
       "Q6162219"
     ],
+    "en:Jason Li": [
+      "Jason4strath",
+      "Q110439070"
+    ],
     "en:Jason Perry (politician)": [
       "JasonForCroydon",
       "Q112083326"
@@ -1127,6 +1431,10 @@
     "en:Joe Powell (politician)": [
       "josephpowell",
       "Q126850250"
+    ],
+    "en:Johan Forssell (politician, born 1979)": [
+      "JohanForssell",
+      "Q5737622"
     ],
     "en:Johannes Kraft (German politician)": [
       "JohKraft",
@@ -1548,6 +1856,10 @@
       "RepMaryIsaacson",
       "Q78099019"
     ],
+    "en:María Elena Durazo": [
+      "MariaEDurazo",
+      "Q6761168"
+    ],
     "en:Mathias Schulz": [
       "MathiasSchulz",
       "Q109325995"
@@ -1948,6 +2260,10 @@
       "RepRobinKelly",
       "Q3437091"
     ],
+    "en:Rodneyse Bichotte Hermelyn": [
+      "NYSBichotteHerm",
+      "Q22121063"
+    ],
     "en:Roger Karoutchi": [
       "RKaroutchi",
       "Q1059511"
@@ -2328,9 +2644,677 @@
       "yjadot",
       "Q441791"
     ],
+    "en:Yuriko Koike": [
+      "ecoyuri",
+      "Q261703"
+    ],
+    "en:Yusef Salaam": [
+      "dr_yusefsalaam",
+      "Q104419402"
+    ],
+    "en:Yusuf Aydin (politician)": [
+      "Y_Aydin82",
+      "Q115170015"
+    ],
+    "en:Yvan Baker": [
+      "Yvan_Baker",
+      "Q17180515"
+    ],
     "en:Yvette Clarke": [
       "RepYvetteClarke",
       "C001067"
+    ],
+    "en:Zack Polanski": [
+      "ZackPolanski",
+      "Q75974863"
+    ],
+    "en:Zali Steggall": [
+      "zalisteggall",
+      "Q145103"
+    ],
+    "en:Zellnor Myrie": [
+      "zellnor4ny",
+      "Q58333603"
+    ],
+    "en:Zoë Garbett": [
+      "ZoeGarbett",
+      "Q124061602"
+    ],
+    "en:Åsa Westlund": [
+      "AsaWestlund",
+      "Q269859"
+    ],
+    "en:Élisabeth de Maistre": [
+      "EMaistre",
+      "Q130316329"
+    ],
+    "en:Éric Coquerel": [
+      "ericcoquerel",
+      "Q17485936"
+    ],
+    "en:Éva Sas": [
+      "_EvaSas",
+      "Q3592676"
+    ],
+    "en:Óscar López (Spanish politician)": [
+      "oscarlopeztwit",
+      "Q6174855"
+    ],
+    "es:Aina Vidal": [
+      "AinaVS",
+      "Q22227976"
+    ],
+    "es:Alberto Núñez Feijóo": [
+      "NunezFeijoo",
+      "Q2457783"
+    ],
+    "es:Alessandra Rojo de la Vega": [
+      "AlessandraRdlv",
+      "Q131113197"
+    ],
+    "es:Alicia Sánchez-Camacho": [
+      "aliciascamacho",
+      "Q117023"
+    ],
+    "es:Borja Sémper": [
+      "bsemper",
+      "Q2882564"
+    ],
+    "es:Candela López Tagliafico": [
+      "candelalopezt",
+      "Q20876267"
+    ],
+    "es:Carina Mejías": [
+      "CarinaMejias",
+      "Q1097069"
+    ],
+    "es:Carla Antonelli": [
+      "CarlaAntonelli",
+      "Q2480827"
+    ],
+    "es:Carlos García Adanero": [
+      "GarciaAdanero",
+      "Q12255661"
+    ],
+    "es:Carlos Orvañanos Rea": [
+      "carlosorvananos",
+      "Q5751235"
+    ],
+    "es:Carmen Andrés Añón": [
+      "carmenandres_",
+      "Q14948188"
+    ],
+    "es:Cayetana Álvarez de Toledo": [
+      "cayetanaAT",
+      "Q16297359"
+    ],
+    "es:Cristina Narbona": [
+      "cristinanarbona",
+      "Q2984396"
+    ],
+    "es:Edurne Uriarte": [
+      "EdurneUriarte",
+      "Q8772477"
+    ],
+    "es:Eloi Badia i Casas": [
+      "eloibadia",
+      "Q22674914"
+    ],
+    "es:Elvira Rodríguez": [
+      "erodriguez_2019",
+      "Q3051830"
+    ],
+    "es:Francesc-Marc Álvaro": [
+      "fmarcalvaro",
+      "Q11922691"
+    ],
+    "es:Félix Bolaños": [
+      "felixbolanosg",
+      "Q58331783"
+    ],
+    "es:Gabriel Rufián": [
+      "gabrielrufian",
+      "Q20876620"
+    ],
+    "es:Gerardo Pisarello Prados": [
+      "G_Pisarello",
+      "Q19936193"
+    ],
+    "es:Ione Belarra": [
+      "ionebelarra",
+      "Q24524789"
+    ],
+    "es:Isabel Díaz Ayuso": [
+      "idiazayuso",
+      "Q50634772"
+    ],
+    "es:Isaura Leal Fernández": [
+      "isauralealf",
+      "Q63862217"
+    ],
+    "es:Javier Ortega Smith": [
+      "Ortega_Smith",
+      "Q50824635"
+    ],
+    "es:Jimena González Gómez": [
+      "Jimegongo",
+      "Q117199080"
+    ],
+    "es:Jorge Moruno": [
+      "jorgemoruno",
+      "Q52095637"
+    ],
+    "es:José Zaragoza Alonso": [
+      "J_Zaragoza_",
+      "Q19828092"
+    ],
+    "es:Juan José Aizcorbe": [
+      "JuanjoAizcorbe",
+      "Q5950140"
+    ],
+    "es:Lidia Guinart": [
+      "lidiaguinart",
+      "Q22337905"
+    ],
+    "es:Mar Espinar": [
+      "espinar_mar",
+      "Q59392964"
+    ],
+    "es:María Ruiz Solás": [
+      "ruizsolas",
+      "Q63862107"
+    ],
+    "es:María de los Llanos de Luna": [
+      "LlanosdeLuna",
+      "Q13231315"
+    ],
+    "es:María del Mar Blanco": [
+      "MariMarBlanco_",
+      "Q26822207"
+    ],
+    "es:Mercè Perea": [
+      "MercePerea",
+      "Q22337927"
+    ],
+    "es:Míriam Nogueras": [
+      "miriamnoguerasM",
+      "Q22337925"
+    ],
+    "es:Nacho Martín Blanco": [
+      "nmartinblanco",
+      "Q28708135"
+    ],
+    "es:Pedro María Corral Corral": [
+      "corralcpedro",
+      "Q29653155"
+    ],
+    "es:Pedro Sánchez": [
+      "sanchezcastejon",
+      "Q6070218"
+    ],
+    "es:Rafael Simancas": [
+      "SimancasRafael",
+      "Q3417279"
+    ],
+    "es:Santiago Abascal": [
+      "Santi_ABASCAL",
+      "Q11703587"
+    ],
+    "es:Santiago Rodríguez Serra": [
+      "santirodriguez",
+      "Q11947686"
+    ],
+    "es:Susana Pérez Quislant": [
+      "spquislant",
+      "Q27942749"
+    ],
+    "es:Teresa Jordà": [
+      "teresajorda",
+      "Q11951592"
+    ],
+    "es:Tesh Sidi": [
+      "teshsidi",
+      "Q119268257"
+    ],
+    "es:Víctor Gutiérrez Santiago": [
+      "victorg91",
+      "Q24249975"
+    ],
+    "es:Yolanda Díaz": [
+      "Yolanda_Diaz_",
+      "Q3393973"
+    ],
+    "es:Yolanda Ibarrola": [
+      "YolandaIbarrola",
+      "Q54972842"
+    ],
+    "fr:Ahmed Laouedj": [
+      "Ahmedlaouedj68",
+      "Q122804420"
+    ],
+    "fr:Alexandra Cordebard": [
+      "ACORDEBARD",
+      "Q42571685"
+    ],
+    "fr:Aly Diouara": [
+      "AlyDiouara",
+      "Q126684712"
+    ],
+    "fr:Ariel Weil": [
+      "ArielWeilT",
+      "Q62573125"
+    ],
+    "fr:Bally Bagayoko": [
+      "BallyBagayoko",
+      "Q137612820"
+    ],
+    "fr:Bertrand Kern": [
+      "BKPourPantin",
+      "Q2899586"
+    ],
+    "fr:Bruno Beschizza": [
+      "brunobeschizza",
+      "Q2926637"
+    ],
+    "fr:Carine Petit": [
+      "carine_petit",
+      "Q18744921"
+    ],
+    "fr:Carole Guillerm": [
+      "Carole_Guillerm",
+      "Q123168033"
+    ],
+    "fr:Catherine Ibled": [
+      "CatherineIbled",
+      "Q122533029"
+    ],
+    "fr:Christophe Mongardien": [
+      "mongardien_c",
+      "Q130340068"
+    ],
+    "fr:Delphine Bürkli": [
+      "dburkli",
+      "Q18385017"
+    ],
+    "fr:Dorine Bregman": [
+      "DorineBregman",
+      "Q133499947"
+    ],
+    "fr:Emmanuel Grégoire": [
+      "egregoire",
+      "Q64281962"
+    ],
+    "fr:Emmanuelle Hoffman": [
+      "EmmanHoffman",
+      "Q130331874"
+    ],
+    "fr:François Dagnaud": [
+      "FrancoisDagnaud",
+      "Q3084344"
+    ],
+    "fr:Geoffroy Boulard": [
+      "geoffroyboulard",
+      "Q33502274"
+    ],
+    "fr:Guillaume Boudy": [
+      "BOUDYGuillaume",
+      "Q33111521"
+    ],
+    "fr:Jacques Kossowski": [
+      "jakossowski",
+      "Q962891"
+    ],
+    "fr:Jean-Christophe Fromantin": [
+      "JCFromantin",
+      "Q3164746"
+    ],
+    "fr:Jean-Christophe Lagarde": [
+      "jclagarde",
+      "Q3164758"
+    ],
+    "fr:Jean-Pierre Lecoq": [
+      "jp_lecoq",
+      "Q3169494"
+    ],
+    "fr:Joëlle Ceccaldi-Raynaud": [
+      "Joelle_CR",
+      "Q371696"
+    ],
+    "fr:Jérôme Coumet": [
+      "jerome_coumet",
+      "Q3190863"
+    ],
+    "fr:Karim Bouamrane": [
+      "karim_bouamrane",
+      "Q98251165"
+    ],
+    "fr:Lamia El Aaraje": [
+      "lamiaela",
+      "Q106291673"
+    ],
+    "fr:Luc Carvounas": [
+      "luccarvounas",
+      "Q3264768"
+    ],
+    "fr:Lucie Castets": [
+      "CastetsLucie",
+      "Q47259175"
+    ],
+    "fr:Olivier Klein": [
+      "OlivierKlein93",
+      "Q21294706"
+    ],
+    "fr:Pascal Savoldelli": [
+      "psavoldelli94",
+      "Q41106290"
+    ],
+    "fr:Patrice Bessac": [
+      "PatriceBessac",
+      "Q3368872"
+    ],
+    "fr:Patrice Calméjane": [
+      "Calmejane93250",
+      "Q3368901"
+    ],
+    "fr:Patrick Ollier": [
+      "patrick_ollier",
+      "Q976436"
+    ],
+    "fr:Philippe Dallier": [
+      "philippedallier",
+      "Q283553"
+    ],
+    "fr:Philippe Goujon": [
+      "Philippe_Goujon",
+      "Q3379945"
+    ],
+    "fr:Philippe Pemezec": [
+      "PhilippePemezec",
+      "Q3380514"
+    ],
+    "fr:Pierre Ouzoulias": [
+      "OuzouliasP",
+      "Q41025869"
+    ],
+    "fr:Pierre-Christophe Baguet": [
+      "pcbaguet",
+      "Q3382938"
+    ],
+    "fr:Rachida Dati": [
+      "datirachida",
+      "Q27182"
+    ],
+    "fr:Sandrine Lalanne": [
+      "SA_LALANNE",
+      "Q136442447"
+    ],
+    "fr:Sophia Chikirou": [
+      "chikirouparis",
+      "Q28964087"
+    ],
+    "fr:Thierry Meignen": [
+      "ThierryMeignen",
+      "Q48338491"
+    ],
+    "fr:Éric Berdoati": [
+      "ericberdoati",
+      "Q3590982"
+    ],
+    "fr:Éric Lejoindre": [
+      "EricLejoindre",
+      "Q27757892"
+    ],
+    "fr:Éric Pliez": [
+      "EricPliez",
+      "Q33104686"
+    ],
+    "it:Silvia Sardone": [
+      "SardoneSilvia",
+      "Q48627081"
+    ],
+    "ja:保坂展人": [
+      "hosakanobuto",
+      "Q1995136"
+    ],
+    "ja:山本亨 (政治家)": [
+      "yamamoto_tooru",
+      "Q60990390"
+    ],
+    "ja:山田加奈子": [
+      "y_kana620",
+      "Q118696946"
+    ],
+    "ja:森村隆行": [
+      "morimurataka",
+      "Q121354783"
+    ],
+    "ja:森澤恭子": [
+      "kyokomorisawa",
+      "Q116936113"
+    ],
+    "ja:横山英幸": [
+      "yokoyama_hide",
+      "Q104013279"
+    ],
+    "ja:清家愛": [
+      "seikeai",
+      "Q126948023"
+    ],
+    "ja:酒井直人": [
+      "sakainaoto0610",
+      "Q55536503"
+    ],
+    "ja:鈴木晶雅": [
+      "akimasa_suzuki",
+      "Q117864122"
+    ],
+    "ja:高際みゆき": [
+      "takagiwa_miyuki",
+      "Q118696947"
+    ],
+    "nl:Alexander van Hattem": [
+      "AWJAvanHattem",
+      "Q20088078"
+    ],
+    "nl:Andrea van Langen": [
+      "andreavanlangen",
+      "Q110533646"
+    ],
+    "nl:Bart Bikkers": [
+      "BartBikkers",
+      "Q106119869"
+    ],
+    "nl:Daniël van den Berg": [
+      "JA21Daniel",
+      "Q123238968"
+    ],
+    "nl:Diederik Boomsma": [
+      "DiederikBoomsma",
+      "Q122830784"
+    ],
+    "nl:Diederik van Dijk": [
+      "djhvandijk",
+      "Q20026742"
+    ],
+    "nl:Don Ceder": [
+      "DonCeder",
+      "Q28861455"
+    ],
+    "nl:Elly van Wijk": [
+      "EllyvanWijk",
+      "Q117193225"
+    ],
+    "nl:Fatihya Abdi": [
+      "fatihyaabdi",
+      "Q105813060"
+    ],
+    "nl:Henri Bontenbal": [
+      "HenriBontenbal",
+      "Q106975619"
+    ],
+    "nl:Ilse Bezaan": [
+      "ilsebezaan",
+      "Q28861881"
+    ],
+    "nl:Jimmy Dijk": [
+      "jimmydijk",
+      "Q28861260"
+    ],
+    "nl:Johan Dessing": [
+      "DessingJohan",
+      "Q64590182"
+    ],
+    "nl:Joris van den Oetelaar": [
+      "JorisOetelaar",
+      "Q105710056"
+    ],
+    "nl:Julian Bushoff": [
+      "julianbushoff",
+      "Q105835852"
+    ],
+    "nl:Karin Straus": [
+      "KarinStraus",
+      "Q2052110"
+    ],
+    "nl:Laura Bromet": [
+      "LauraBromet",
+      "Q27646718"
+    ],
+    "nl:Laurens Dassen": [
+      "DassenLaurens",
+      "Q105703729"
+    ],
+    "nl:Lies van Aelst": [
+      "liesvanaelst",
+      "Q28861273"
+    ],
+    "nl:Madeleine van Toorenburg": [
+      "MvanToorenburg",
+      "Q2779827"
+    ],
+    "nl:Martin Bosma": [
+      "Martinbosma_pvv",
+      "Q3180577"
+    ],
+    "nl:Mirjam Bikker": [
+      "mirjambikker",
+      "Q20100030"
+    ],
+    "nl:Mpanzu Bamenga": [
+      "MpanzuBamenga",
+      "Q28860899"
+    ],
+    "nl:Paul van Meenen": [
+      "Paul_van_Meenen",
+      "Q7154615"
+    ],
+    "nl:Ruben Brekelmans": [
+      "rubenbrekelmans",
+      "Q106119770"
+    ],
+    "nl:Sandra Beckerman": [
+      "sandrabeckerman",
+      "Q28373519"
+    ],
+    "nl:Sarah Dobbe": [
+      "sarahdobbe",
+      "Q39169000"
+    ],
+    "nl:Shirin Musa": [
+      "ShirinMusa",
+      "Q23038678"
+    ],
+    "nl:Thom van Campen": [
+      "ThomvCampen",
+      "Q106119764"
+    ],
+    "nl:Tijs van den Brink": [
+      "TijsvandenBrink",
+      "Q2295067"
+    ],
+    "nl:Toine Beukering": [
+      "BeukeringBg",
+      "Q64667224"
+    ],
+    "nl:Ton van Kesteren": [
+      "PVVKesteren",
+      "Q29054517"
+    ],
+    "nl:Wimar Bolhuis": [
+      "wimarbolhuis",
+      "Q19802091"
+    ],
+    "sv:Andreas Lennkvist Manriquez": [
+      "A_Lennkvist",
+      "Q64684689"
+    ],
+    "sv:Birgitta Ohlsson": [
+      "birgittaohlsson",
+      "Q429001"
+    ],
+    "sv:Camilla Brodin": [
+      "CamillaBrodin",
+      "Q63870850"
+    ],
+    "sv:Daniel Helldén": [
+      "DanielHellden",
+      "Q5798982"
+    ],
+    "sv:Daniel Vencu Öhrlund Castro": [
+      "VencuVelasquez",
+      "Q114030385"
+    ],
+    "sv:Henrik Vinge": [
+      "VingeHenrik",
+      "Q56164156"
+    ],
+    "sv:Ida Gabrielsson": [
+      "idagabrielsson",
+      "Q4949356"
+    ],
+    "sv:Jytte Guteland": [
+      "JytteGuteland",
+      "Q4988619"
+    ],
+    "sv:Kadir Kasirga": [
+      "kasirga_kadir",
+      "Q56923131"
+    ],
+    "sv:Kristina Axén Olin": [
+      "kristinaaxol",
+      "Q897282"
+    ],
+    "sv:Lawen Redar": [
+      "LawenRedar",
+      "Q18451520"
+    ],
+    "sv:Leif Gripestam": [
+      "Leif_Gripestam",
+      "Q41615610"
+    ],
+    "sv:Malin Björk (vänsterpartist)": [
+      "MalinBjork_EU",
+      "Q16162917"
+    ],
+    "sv:Martin Ådahl": [
+      "MartinAadahl",
+      "Q6254715"
+    ],
+    "sv:Mattias Vepsä": [
+      "mattiasvepsa",
+      "Q6223773"
+    ],
+    "sv:Ulrika Westerlund": [
+      "UlrikaW",
+      "Q4990375"
+    ],
+    "sv:Åsa Lindhagen": [
+      "asalindhagen",
+      "Q23916255"
+    ],
+    "sv:Åsa Westlund": [
+      "AsaWestlund",
+      "Q269859"
     ],
     "tr:Abdullah Doğru": [
       "abdullahdogru01",
@@ -2824,7 +3808,7 @@
       "Manny De Los Santos": "AMDeLosSantos72",
       "Marcela Mitaynes": "MMitaynes",
       "Maritza Davila": "DavilaAssembly",
-      "Michael Benedetto": "mikebenedetto82?lang=en",
+      "Michael Benedetto": "mikebenedetto82",
       "Michaelle Solages": "solagesNY",
       "Mike Reilly": "TeamReillyNY",
       "Nathalia Fernández": "Fernandez4NY",
@@ -2873,5 +3857,53 @@
       "Tony Williams": "SenTonyWilliams",
       "Vincent Hughes": "SenatorHughes"
     }
+  },
+  "redirects": {
+    "de:Alexander King": "de:Alexander King (Politiker)",
+    "en:Brandy Fluker Oakley": "en:Brandy Fluker-Reid",
+    "en:Catalina Cruz (politician)": "en:Catalina Cruz",
+    "en:Charles Fall (politician)": "en:Charles Fall",
+    "en:Darkhan Satybaldy": "ru:Сатыбалды, Дархан Амангельдиевич",
+    "en:Elizabeth Hernandez": "en:Elizabeth Hernandez (politician)",
+    "en:Eric Brown (politician)": "en:Ari Brown (politician)",
+    "en:Giuseppe Sala": "en:Giuseppe Sala (politician)",
+    "en:Jaime Williams (legislator)": "en:Jaime Williams",
+    "en:James Gennaro": "en:James F. Gennaro",
+    "en:Jared Solomon": "en:Jared Solomon (Pennsylvania politician)",
+    "en:Jason Yat-Sen Li": "en:Jason Li",
+    "en:Joanna E. McClinton": "en:Joanna McClinton",
+    "en:Johan Forssell": "en:Johan Forssell (politician, born 1979)",
+    "en:John F. Keenan (state senator)": "en:John F. Keenan (politician)",
+    "en:Joseph Addabbo, Jr.": "en:Joseph Addabbo Jr.",
+    "en:Kimberly A. Lightford": "en:Kimberly Lightford",
+    "en:La Shawn K. Ford": "en:La Shawn Ford",
+    "en:Laura Murphy": "en:Laura Murphy (politician)",
+    "en:Maria Elena Durazo": "en:María Elena Durazo",
+    "en:Mike Colle": "en:Michael Colle",
+    "en:Robert F. Martwick Jr.": "en:Robert Martwick",
+    "en:Rodneyse Bichotte": "en:Rodneyse Bichotte Hermelyn",
+    "en:Óscar López Águeda": "en:Óscar López (Spanish politician)",
+    "es:Carlos Aragonés Mendiguchía": "es:Carlos Aragonés",
+    "es:Cayetana Álvarez de Toledo Peralta-Ramos": "es:Cayetana Álvarez de Toledo",
+    "es:Cristina Agüera Gago": "es:Cristina Agüera",
+    "es:Edurne Uriarte Bengoechea": "es:Edurne Uriarte",
+    "es:Francesc-Marc Álvaro i Vidal": "es:Francesc-Marc Álvaro",
+    "es:Ione Belarra Urteaga": "es:Ione Belarra",
+    "es:Jaime Miguel de los Santos González": "es:Jaime de los Santos",
+    "es:Juan José Aizcorbe Torra": "es:Juan José Aizcorbe",
+    "es:Manuel Cobo Vega": "es:Manuel Cobo",
+    "es:María Eugenia Carballedo Berlanga": "es:Eugenia Carballedo",
+    "es:María José Rodríguez de Millán Parro": "es:Pepa Millán",
+    "es:Santiago Abascal Conde": "es:Santiago Abascal",
+    "es:Teslem Andala Ubbi": "es:Tesh Sidi",
+    "es:Viviane Ogou Corbi": "es:Viviane Ogou",
+    "es:Yolanda Díaz Pérez": "es:Yolanda Díaz",
+    "nl:Inge van Dijk": "nl:Inge van Dijk (CDA-politica)",
+    "ru:Габит Сыздыкбеков": "ru:Сыздыкбеков, Габит Абдимажитович",
+    "sv:Malin Björk": "sv:Malin Björk (vänsterpartist)",
+    "tr:Ahmet Özer": "tr:Ahmet Özer (siyasetçi)",
+    "tr:Erkan Aydın": "tr:Erkan Aydın (siyasetçi)",
+    "tr:Hasan Akgün": "tr:Hasan Akgün (1955 doğumlu siyasetçi)",
+    "tr:Seda Gören Bölük": "tr:Seda Gören"
   }
 }

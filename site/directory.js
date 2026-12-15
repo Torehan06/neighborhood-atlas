@@ -48,14 +48,15 @@ const Directory = (() => {
     function profilesFor(name, article) {
       if (!name) return '';
       article ||= profiles.articles?.[slug]?.[name];
+      article = profiles.redirects?.[article] || article;
       const handle = profiles.accounts?.[article]?.[0] || profiles.local?.[slug]?.[name];
       const query = encodeURIComponent(name);
       const language = profiles.languages?.[slug] || 'en';
       const biography = wiki(article) || link(
-        `https://${language}.wikipedia.org/wiki/Special:Search?search=${query}`, 'Search Wikipedia');
+        `https://${language}.wikipedia.org/wiki/Special:Search?search=${query}`, 'Wikipedia · '+text(I18n.t('directory.profile_search')));
       const social = /^[a-zA-Z0-9_]{1,15}$/.test(handle || '')
         ? link('https://x.com/'+handle, 'X / Twitter · @'+handle)
-        : link('https://x.com/search?f=user&q='+query, 'Search X / Twitter');
+        : link('https://x.com/search?f=user&q='+query, 'X / Twitter · '+text(I18n.t('directory.profile_search')));
       return biography+' · '+social;
     }
     const group = p.district || p.group;
