@@ -44,7 +44,20 @@ const Directory = (() => {
     more.onclick = () => { limit += 20; render(); };
     render();
   }
-  function officials(box, data, seats, p) {
+  function officials(box, data, seats, p, slug, profiles = {}) {
+    function profilesFor(name, article) {
+      if (!name) return '';
+      article ||= profiles.articles?.[slug]?.[name];
+      const handle = profiles.accounts?.[article]?.[0] || profiles.local?.[slug]?.[name];
+      const query = encodeURIComponent(name);
+      const language = profiles.languages?.[slug] || 'en';
+      const biography = wiki(article) || link(
+        `https://${language}.wikipedia.org/wiki/Special:Search?search=${query}`, 'Search Wikipedia');
+      const social = /^[a-zA-Z0-9_]{1,15}$/.test(handle || '')
+        ? link('https://x.com/'+handle, 'X / Twitter · @'+handle)
+        : link('https://x.com/search?f=user&q='+query, 'Search X / Twitter');
+      return biography+' · '+social;
+    }
     const group = p.district || p.group;
     const people = [...(data.units?.[p.id] || []), ...(data.city || []), ...(seats.city || []), ...(data.groups?.[group] || [])];
     const matches = seats.units?.[p.id] || [];
@@ -52,8 +65,8 @@ const Directory = (() => {
       `<article><span class="mute">${text(role)}</span><br><b>${text(name || 'Member unavailable')}</b>${party?' · '+text(party):''}
       ${position?`<div class="mute">${text(position)}</div>`:''}
       ${party_switch?`<div class="mute">${I18n.esc(I18n.t('directory.party_switch'))} ${text(party_switch)}</div>`:''}
-      ${kayyum?`<div class="mute">${I18n.esc(I18n.t('directory.previous_role'))} ${text(kayyum.previous_role)}</div><div class="mute">${I18n.esc(I18n.t('directory.elected_mayor_suspended'))} <b>${text(kayyum.elected_mayor)}</b> · ${text(kayyum.elected_party)}${kayyum.elected_party_switch?' ('+text(kayyum.elected_party_switch)+')':''}${kayyum.elected_wiki?' · '+wiki(kayyum.elected_wiki):''}</div>`:''}
-      <div>${link(url,I18n.t('directory.source'))} ${wiki(article)}</div></article>`;
+      ${kayyum?`<div class="mute">${I18n.esc(I18n.t('directory.previous_role'))} ${text(kayyum.previous_role)}</div><div class="mute">${I18n.esc(I18n.t('directory.elected_mayor_suspended'))} <b>${text(kayyum.elected_mayor)}</b> · ${text(kayyum.elected_party)}${kayyum.elected_party_switch?' ('+text(kayyum.elected_party_switch)+')':''}${profilesFor(kayyum.elected_mayor,kayyum.elected_wiki)}</div>`:''}
+      <div>${link(url,I18n.t('directory.source'))} ${profilesFor(name,article)}</div></article>`;
     box.innerHTML = `<p class="mute">${I18n.esc(I18n.t('directory.december_2026_snapshot_partial_coverage_'))}</p>`;
     if (!people.length && !matches.length) box.insertAdjacentHTML('beforeend',`<p>${I18n.esc(I18n.t('directory.no_representatives_matched_this_area'))}</p>`);
     if (people.length + matches.length > 3) {
@@ -261,8 +274,11 @@ const Directory = (() => {
       };
     }
     panel(I18n.t('directory.representatives_party_chairs'), async box => {
-      const data = (await load('../officials.json'))[slug] || {};
-      officials(box, data, data.seats ? await load('seats.json') : {}, p);
+      const [rosters, profiles] = await Promise.all([
+        load('../officials.json'), load('../profiles.json').catch(() => ({}))
+      ]);
+      const data = rosters[slug] || {};
+      officials(box, data, data.seats ? await load('seats.json') : {}, p, slug, profiles);
     });
     if (slug==='barcelona' || slug==='madrid') {
       panel(I18n.t('directory.historical_election_returns_by_section'), async box =>
