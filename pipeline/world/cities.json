@@ -368,7 +368,8 @@
   },
   "notes": [
    "Paris and the three inner départements (Hauts-de-Seine, Seine-Saint-Denis, Val-de-Marne). Income is per consumption unit (INSEE's equivalised scale), not per household."
-  ]
+  ],
+  "elections": "france"
  },
  "berlin": {
   "name": "Berlin",
