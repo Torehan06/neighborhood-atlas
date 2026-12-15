@@ -58,6 +58,12 @@ def check():
             places += len(items)
         named += len(listings)
         total += len(rows)
+    for slug, minimum in [('ankara',415), ('bursa',230), ('izmir',386)]:
+        muhtars = officials[slug]['units']
+        assert len(muhtars) >= minimum, (slug, len(muhtars))
+        for records in muhtars.values():
+            assert len(records)==1 and records[0]['role']=='Muhtar'
+            assert records[0]['url'].startswith('https://') and not any(c.isdigit() for c in records[0]['name'])
     assert len([p for p in officials['ankara']['groups']['Çankaya'] if p['role']=='TBMM · Ankara 1. Bölge']) == 13
     assert len([k for k in officials['istanbul']['units'] if k.startswith('kadikoy-')]) == 21
     print(f'{len(cities)} cities, {total} units, {named} with {places} named places ({wiki} Wikipedia tags), '

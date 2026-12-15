@@ -2524,6 +2524,14 @@
      "url": "https://www.altindag.bel.tr/tr/muhtarliklar"
     }
    ],
+   "altindag-gicik": [
+    {
+     "name": "Hasan ARSLAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/altindag"
+    }
+   ],
    "altindag-gultepe": [
     {
      "name": "Arzu BARAN",
@@ -2642,6 +2650,22 @@
      "party": null,
      "role": "Muhtar",
      "url": "https://www.altindag.bel.tr/tr/muhtarliklar?page=3"
+    }
+   ],
+   "altindag-zubeydehanim": [
+    {
+     "name": "Ferdi DOĞAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/altindag"
+    }
+   ],
+   "cankaya-50yil": [
+    {
+     "name": "ORHAN KARAÇINAR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/cankaya"
     }
    ],
    "cankaya-ahlatlibel": [
@@ -3356,6 +3380,14 @@
      "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
     }
    ],
+   "cankaya-namikkemal": [
+    {
+     "name": "VESİLE ÖZTRAK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/cankaya?page=3"
+    }
+   ],
    "cankaya-nasuhakar": [
     {
      "name": "Sabiha Alkaya",
@@ -3412,6 +3444,14 @@
      "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
     }
    ],
+   "cankaya-profdrahmettanerkislali": [
+    {
+     "name": "NESRİN TOKALOĞLU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/cankaya?page=3"
+    }
+   ],
    "cankaya-remzioguzarik": [
     {
      "name": "Süleyman Demircan",
@@ -3434,6 +3474,22 @@
      "party": null,
      "role": "Muhtar",
      "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-sehitcengizkaraca": [
+    {
+     "name": "GÜLSEREN OSANMAZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/cankaya?page=3"
+    }
+   ],
+   "cankaya-sehitcevdetozdemir": [
+    {
+     "name": "EMRE ŞENSOY",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/cankaya?page=3"
     }
    ],
    "cankaya-seyranbaglari": [
@@ -3586,6 +3642,558 @@
      "party": null,
      "role": "Muhtar",
      "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "etimesgut-30agustos": [
+    {
+     "name": "Doğan KÖSE",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/etimesgut"
+    }
+   ],
+   "etimesgut-ahimesut": [
+    {
+     "name": "Makbule YİĞEN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/etimesgut"
+    }
+   ],
+   "etimesgut-alsancak": [
+    {
+     "name": "Dursun ALTUN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/etimesgut"
+    }
+   ],
+   "etimesgut-altay": [
+    {
+     "name": "Serap DEMİRKIRAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/etimesgut"
+    }
+   ],
+   "etimesgut-asagiyurtcu": [
+    {
+     "name": "CENGİZ BOZKURT",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/etimesgut"
+    }
+   ],
+   "etimesgut-atakent": [
+    {
+     "name": "Burcu ÇELİK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/etimesgut"
+    }
+   ],
+   "etimesgut-atayurt": [
+    {
+     "name": "Alaattin ERKAYA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/etimesgut"
+    }
+   ],
+   "etimesgut-ayyildiz": [
+    {
+     "name": "Zeynep CANBULATOĞLU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/etimesgut"
+    }
+   ],
+   "etimesgut-baglica": [
+    {
+     "name": "Ayşe ALTINIŞIK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/etimesgut"
+    }
+   ],
+   "etimesgut-bahcekapi": [
+    {
+     "name": "Rumi GÖZÜTOK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/etimesgut"
+    }
+   ],
+   "etimesgut-eryaman": [
+    {
+     "name": "Cemalettin GÜMÜŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/etimesgut"
+    }
+   ],
+   "etimesgut-fatihsultan": [
+    {
+     "name": "Süleyman SEZĞEK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/etimesgut"
+    }
+   ],
+   "etimesgut-guzelkent": [
+    {
+     "name": "Arzu URUN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/etimesgut"
+    }
+   ],
+   "etimesgut-orhun": [
+    {
+     "name": "Yunus YALÇIN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/etimesgut"
+    }
+   ],
+   "etimesgut-piyade": [
+    {
+     "name": "Aygül TÜGEN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/etimesgut"
+    }
+   ],
+   "etimesgut-sehitali": [
+    {
+     "name": "Zekayi DEMİRAY",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/etimesgut"
+    }
+   ],
+   "etimesgut-sehitosmanavci": [
+    {
+     "name": "Sema GÜRKAN AKDOĞAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/etimesgut"
+    }
+   ],
+   "etimesgut-seker": [
+    {
+     "name": "Hamdi TAŞDELEN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/etimesgut"
+    }
+   ],
+   "etimesgut-seyhsamil": [
+    {
+     "name": "Mustafa CEMALOĞLU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/etimesgut"
+    }
+   ],
+   "etimesgut-suvari": [
+    {
+     "name": "Şule ÖZÇELİK YALÇINKAYA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/etimesgut"
+    }
+   ],
+   "etimesgut-topcu": [
+    {
+     "name": "Hilal TARMAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/etimesgut"
+    }
+   ],
+   "etimesgut-tunahan": [
+    {
+     "name": "Aysel FİNCAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/etimesgut"
+    }
+   ],
+   "etimesgut-turkuaz": [
+    {
+     "name": "Mustafa SAĞLAM",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/etimesgut"
+    }
+   ],
+   "etimesgut-yapracik": [
+    {
+     "name": "Hayrettin ŞENGÜL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/etimesgut"
+    }
+   ],
+   "etimesgut-yavuzselim": [
+    {
+     "name": "Mehmet ÖZTÜRK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/etimesgut"
+    }
+   ],
+   "golbasi-ahiboz": [
+    {
+     "name": "Şenol ERCAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi"
+    }
+   ],
+   "golbasi-akorencarsak": [
+    {
+     "name": "ABDULLAH AĞÖREN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi"
+    }
+   ],
+   "golbasi-altuncanak": [
+    {
+     "name": "İhsan ÖZBEK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi"
+    }
+   ],
+   "golbasi-bagici": [
+    {
+     "name": "Zeki DOĞAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi"
+    }
+   ],
+   "golbasi-bahcelievler": [
+    {
+     "name": "Cihat CEYLAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi"
+    }
+   ],
+   "golbasi-ballikpinar": [
+    {
+     "name": "Yılmaz AKBAY",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi"
+    }
+   ],
+   "golbasi-bezirhane": [
+    {
+     "name": "Feridun UZUMER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi"
+    }
+   ],
+   "golbasi-boyalik": [
+    {
+     "name": "Ahmet Serdar YILMAZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi"
+    }
+   ],
+   "golbasi-cayirli": [
+    {
+     "name": "Nejdet ÖKMEN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi"
+    }
+   ],
+   "golbasi-celtek": [
+    {
+     "name": "Rasim AK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi"
+    }
+   ],
+   "golbasi-cimsit": [
+    {
+     "name": "Recep DEMİREL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi"
+    }
+   ],
+   "golbasi-dikilitas": [
+    {
+     "name": "Ercan ÖZTÜRK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi"
+    }
+   ],
+   "golbasi-emirler": [
+    {
+     "name": "Sinan GÖKKOYUN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi"
+    }
+   ],
+   "golbasi-eymir": [
+    {
+     "name": "Dilek ORBAY",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi"
+    }
+   ],
+   "golbasi-gaziosmanpasa": [
+    {
+     "name": "Hasan TÜMER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi"
+    }
+   ],
+   "golbasi-golbek": [
+    {
+     "name": "KEREM ÇETİNKAYA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi"
+    }
+   ],
+   "golbasi-gunalan": [
+    {
+     "name": "Şener KARATAY",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi"
+    }
+   ],
+   "golbasi-hacihasan": [
+    {
+     "name": "Mehmet Mükerrem ÇELİK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi"
+    }
+   ],
+   "golbasi-hacilar": [
+    {
+     "name": "Binnur AYKUT",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi"
+    }
+   ],
+   "golbasi-hacimuratli": [
+    {
+     "name": "Uğur AÇIK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi"
+    }
+   ],
+   "golbasi-ikizce": [
+    {
+     "name": "Erkan GÖKKAYA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi"
+    }
+   ],
+   "golbasi-incek": [
+    {
+     "name": "Ahmet ALP",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi"
+    }
+   ],
+   "golbasi-karaalimerkez": [
+    {
+     "name": "Haydar YILMAZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi"
+    }
+   ],
+   "golbasi-karagedikaydin": [
+    {
+     "name": "Fevzi YÜKSEK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi"
+    }
+   ],
+   "golbasi-karaoglan": [
+    {
+     "name": "Mehmet ATAY",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi"
+    }
+   ],
+   "golbasi-kirikli": [
+    {
+     "name": "Ali Rıza ÖZDEMİR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi"
+    }
+   ],
+   "golbasi-koparan": [
+    {
+     "name": "Fikret KALE",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi"
+    }
+   ],
+   "golbasi-mahmatli": [
+    {
+     "name": "Yılmaz ÇETİN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi"
+    }
+   ],
+   "golbasi-mahmatlibahce": [
+    {
+     "name": "Ergin KOÇ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi"
+    }
+   ],
+   "golbasi-ogulbey": [
+    {
+     "name": "Mustafa CEBECİ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi"
+    }
+   ],
+   "golbasi-oyacayesilcam": [
+    {
+     "name": "Erkan DİLMEN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi"
+    }
+   ],
+   "golbasi-segmenler": [
+    {
+     "name": "Murat ELMAS",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi"
+    }
+   ],
+   "golbasi-selametlisehitemrah": [
+    {
+     "name": "İsmail NALBANT",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi?page=2"
+    }
+   ],
+   "golbasi-sogulcak": [
+    {
+     "name": "HASAN IŞIKDEMİR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi?page=2"
+    }
+   ],
+   "golbasi-subasi": [
+    {
+     "name": "Yücel KOSTAK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi?page=2"
+    }
+   ],
+   "golbasi-taspinar": [
+    {
+     "name": "Sebahattin MERT",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi?page=2"
+    }
+   ],
+   "golbasi-tepeyurt": [
+    {
+     "name": "Hurşit ŞAHİN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi?page=2"
+    }
+   ],
+   "golbasi-topakli": [
+    {
+     "name": "Yasin ÖZER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi?page=2"
+    }
+   ],
+   "golbasi-tulumtas": [
+    {
+     "name": "Kazım KOÇ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi?page=2"
+    }
+   ],
+   "golbasi-velihimmetli": [
+    {
+     "name": "Ali İhsan OKMAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi?page=2"
+    }
+   ],
+   "golbasi-yaglipinar": [
+    {
+     "name": "Halil İbrahim MİRZA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi?page=2"
+    }
+   ],
+   "golbasi-yavrucuk": [
+    {
+     "name": "Hasan Hüseyin YAMAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi?page=2"
+    }
+   ],
+   "golbasi-yaylabag": [
+    {
+     "name": "Adem ÇETİN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi?page=2"
+    }
+   ],
+   "golbasi-yurtbeyi": [
+    {
+     "name": "Ercan AŞKIN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/golbasi?page=2"
     }
    ],
    "kecioren-19mayis": [
@@ -4084,6 +4692,14 @@
      "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
     }
    ],
+   "mamak-bayindir": [
+    {
+     "name": "İBRAHİM AKTAŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/mamak"
+    }
+   ],
    "mamak-bogazici": [
     {
      "name": "Sami Sipahi",
@@ -4114,6 +4730,14 @@
      "party": null,
      "role": "Muhtar",
      "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-cigiltepe": [
+    {
+     "name": "RIZA AYDOĞAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/mamak"
     }
    ],
    "mamak-demirlibahce": [
@@ -4635,6 +5259,518 @@
      "role": "Muhtar",
      "url": "https://www.pursaklar.bel.tr/pursaklar/muhtarlar"
     }
+   ],
+   "sincan-ahievran": [
+    {
+     "name": "CENGİZ LALE",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan"
+    }
+   ],
+   "sincan-akcaoren": [
+    {
+     "name": "Ünal UYAR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan"
+    }
+   ],
+   "sincan-aksemsettin": [
+    {
+     "name": "Mevlana APLAK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan"
+    }
+   ],
+   "sincan-alagoz": [
+    {
+     "name": "Cemalettin TÜRKOĞLU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan"
+    }
+   ],
+   "sincan-anayurt": [
+    {
+     "name": "ERCAN BİÇER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan"
+    }
+   ],
+   "sincan-ataturk": [
+    {
+     "name": "HÜSEYİN EKİCİ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan"
+    }
+   ],
+   "sincan-baci": [
+    {
+     "name": "Behlül SÖYLEMEZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan"
+    }
+   ],
+   "sincan-beyobasi": [
+    {
+     "name": "ALİ SAİT YÜCETÜRK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan"
+    }
+   ],
+   "sincan-cicektepe": [
+    {
+     "name": "Akif KURT",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan"
+    }
+   ],
+   "sincan-coglu": [
+    {
+     "name": "İSMAİL ÖZDEMİR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan"
+    }
+   ],
+   "sincan-cokoren": [
+    {
+     "name": "HAYRETTİN ATAK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan"
+    }
+   ],
+   "sincan-cumhuriyet": [
+    {
+     "name": "OSMAN ŞEN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan"
+    }
+   ],
+   "sincan-erkeksu": [
+    {
+     "name": "NECATİ ERDEN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan"
+    }
+   ],
+   "sincan-esenler": [
+    {
+     "name": "Salih ÖLMEZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan"
+    }
+   ],
+   "sincan-gazi": [
+    {
+     "name": "MUSTAFA İMREK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan"
+    }
+   ],
+   "sincan-gaziosmanpasa": [
+    {
+     "name": "Abdullah ARSLANER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan"
+    }
+   ],
+   "sincan-girmec": [
+    {
+     "name": "Rüştü PARLAKYILDIZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan"
+    }
+   ],
+   "sincan-gokcek": [
+    {
+     "name": "MEHTAP ATASEVEN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan"
+    }
+   ],
+   "sincan-hisarlikaya": [
+    {
+     "name": "RÜSTEM ÇAKIR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan"
+    }
+   ],
+   "sincan-hurriyet": [
+    {
+     "name": "BİROL AYŞEN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan"
+    }
+   ],
+   "sincan-ilyakut": [
+    {
+     "name": "Ömer KILIÇ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan"
+    }
+   ],
+   "sincan-incirlik": [
+    {
+     "name": "FEVZİ NARMAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan"
+    }
+   ],
+   "sincan-istasyon": [
+    {
+     "name": "YAŞAR ÜRÜN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan"
+    }
+   ],
+   "sincan-istiklal": [
+    {
+     "name": "HİKMET BOSTAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan"
+    }
+   ],
+   "sincan-kesiktas": [
+    {
+     "name": "Hamit Kamil EFE",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan"
+    }
+   ],
+   "sincan-malazgirt": [
+    {
+     "name": "Fadime GÜL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan"
+    }
+   ],
+   "sincan-malikoy": [
+    {
+     "name": "NEBİ SARI",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan"
+    }
+   ],
+   "sincan-marasalcakmak": [
+    {
+     "name": "CENGİZ DEMİREL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan"
+    }
+   ],
+   "sincan-menderes": [
+    {
+     "name": "TÜRKAN ÖZDOĞAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan"
+    }
+   ],
+   "sincan-mevlana": [
+    {
+     "name": "Halil ER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan"
+    }
+   ],
+   "sincan-mulk": [
+    {
+     "name": "Hasan ÖREN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan"
+    }
+   ],
+   "sincan-mustafakemal": [
+    {
+     "name": "AKGÜL TABAK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan"
+    }
+   ],
+   "sincan-osmaniye": [
+    {
+     "name": "Mustafa ÇETİN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan"
+    }
+   ],
+   "sincan-osmanli": [
+    {
+     "name": "Nejla AKDENİZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan"
+    }
+   ],
+   "sincan-pinarbasi": [
+    {
+     "name": "Gülay ÖĞÜT",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan"
+    }
+   ],
+   "sincan-selcuklu": [
+    {
+     "name": "Yusuf UÇAR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan?page=2"
+    }
+   ],
+   "sincan-torekent": [
+    {
+     "name": "Vedat SEYHAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan?page=2"
+    }
+   ],
+   "sincan-yenikayi": [
+    {
+     "name": "Ahmet Serkan BAYKAL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan?page=2"
+    }
+   ],
+   "sincan-yunusemre": [
+    {
+     "name": "HALENUR TOMBUL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/sincan?page=2"
+    }
+   ],
+   "yenimahalle-ata": [
+    {
+     "name": "AYBEGÜM KOÇAK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/yenimahalle"
+    }
+   ],
+   "yenimahalle-avcilar": [
+    {
+     "name": "Ahmet YILMAZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/yenimahalle"
+    }
+   ],
+   "yenimahalle-burc": [
+    {
+     "name": "Bekir AVCI",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/yenimahalle"
+    }
+   ],
+   "yenimahalle-camlica": [
+    {
+     "name": "HAFİZE TAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/yenimahalle"
+    }
+   ],
+   "yenimahalle-emniyet": [
+    {
+     "name": "TUNCAY HANLI",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/yenimahalle"
+    }
+   ],
+   "yenimahalle-ergenekon": [
+    {
+     "name": "Mevlüt ŞİMŞEK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/yenimahalle"
+    }
+   ],
+   "yenimahalle-esentepe": [
+    {
+     "name": "SONGÜL CABBAR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/yenimahalle"
+    }
+   ],
+   "yenimahalle-gayret": [
+    {
+     "name": "Hülya İNCE",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/yenimahalle"
+    }
+   ],
+   "yenimahalle-gazi": [
+    {
+     "name": "GAMZE GÜL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/yenimahalle"
+    }
+   ],
+   "yenimahalle-guventepe": [
+    {
+     "name": "AYSUN KADEŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/yenimahalle"
+    }
+   ],
+   "yenimahalle-guzelyaka": [
+    {
+     "name": "Ali KALENDER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/yenimahalle"
+    }
+   ],
+   "yenimahalle-ilkyerlesim": [
+    {
+     "name": "Fecire YAZAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/yenimahalle"
+    }
+   ],
+   "yenimahalle-inonu": [
+    {
+     "name": "Zübeyde DÖNMEZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/yenimahalle"
+    }
+   ],
+   "yenimahalle-karacakaya": [
+    {
+     "name": "MEHMET ÖZTÜRK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/yenimahalle"
+    }
+   ],
+   "yenimahalle-kayalar": [
+    {
+     "name": "Evrim BOLAT",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/yenimahalle"
+    }
+   ],
+   "yenimahalle-mehmetakifersoy": [
+    {
+     "name": "İNCİ İĞDE",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/yenimahalle"
+    }
+   ],
+   "yenimahalle-ostim": [
+    {
+     "name": "Murat GEL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/yenimahalle"
+    }
+   ],
+   "yenimahalle-ozevler": [
+    {
+     "name": "Hayrullah GÜRBÜZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/yenimahalle"
+    }
+   ],
+   "yenimahalle-pamuklar": [
+    {
+     "name": "UĞUR PİLAVCI",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/yenimahalle"
+    }
+   ],
+   "yenimahalle-susuz": [
+    {
+     "name": "Ahmet Sinan KAHYA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/yenimahalle?page=2"
+    }
+   ],
+   "yenimahalle-turgutozal": [
+    {
+     "name": "FİGEN DÖNMEZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/yenimahalle?page=2"
+    }
+   ],
+   "yenimahalle-yenicag": [
+    {
+     "name": "Armağan Ömer OKTAY",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/yenimahalle?page=2"
+    }
+   ],
+   "yenimahalle-yesilevler": [
+    {
+     "name": "İmran ÖZDEMİR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/yenimahalle?page=2"
+    }
+   ],
+   "yenimahalle-yunusemre": [
+    {
+     "name": "Hülya Tülay BİLİR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/yenimahalle?page=2"
+    }
+   ],
+   "yenimahalle-yuvakoy": [
+    {
+     "name": "MERVE DİNÇER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.ankara.bel.tr/muhtarlar/yenimahalle?page=2"
+    }
    ]
   }
  },
@@ -4766,6 +5902,1848 @@
      "party": "CHP",
      "role": "Yıldırım · District chair",
      "url": "https://bursa.chp.org.tr/ilce-baskanlari"
+    }
+   ]
+  },
+  "units": {
+   "gursu-adakoy": [
+    {
+     "name": "VEYSEL SARIBAL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "gursu-agakoy": [
+    {
+     "name": "ERTUĞRUL ERTEM",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "gursu-canbazlar": [
+    {
+     "name": "HASAN EFE",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "gursu-hasankoy": [
+    {
+     "name": "ERTUĞRUL TÜRE",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "gursu-istiklal": [
+    {
+     "name": "MUSTAFA DEVECİ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "gursu-kumlukalan": [
+    {
+     "name": "RAŞİT USLU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "gursu-kurtulus": [
+    {
+     "name": "MUSTAFA UZUN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "gursu-yenidogan": [
+    {
+     "name": "ALİŞAN KÖKÇAM",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "gursu-zafer": [
+    {
+     "name": "MEHMET DİLBER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "kestel-ahmetvefikpasa": [
+    {
+     "name": "TUNCAY ÖZEL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "kestel-derekizik": [
+    {
+     "name": "BURCU BAYYİĞİT",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "kestel-esentepe": [
+    {
+     "name": "ERSİN PEKER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "kestel-kale": [
+    {
+     "name": "OZAN KARATAŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "kestel-vanimehmet": [
+    {
+     "name": "NURAY SOYLU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "kestel-yeni": [
+    {
+     "name": "ZEKERİYA KILIÇ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "nilufer-19mayis": [
+    {
+     "name": "MEHMET FATİH HATİPOĞLU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "nilufer-23nisan": [
+    {
+     "name": "SEVDA BAYRAKTAR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "nilufer-29ekim": [
+    {
+     "name": "GÜLŞAH GÜLSÜN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "nilufer-30agustoszafer": [
+    {
+     "name": "HALİL ÖZCOBAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "nilufer-ahmetyesevi": [
+    {
+     "name": "BÜLENT ÇAKLI",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "nilufer-alaaddinbey": [
+    {
+     "name": "SEYİT AHMET GÖKKIYAS",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "nilufer-altinsehir": [
+    {
+     "name": "MELAHAT ŞANAL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "nilufer-ataevler": [
+    {
+     "name": "SABİHA GÜNEŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "nilufer-balat": [
+    {
+     "name": "SERPİL ÖZUYGUZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "nilufer-baris": [
+    {
+     "name": "SEVİLAY KARACA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "nilufer-besevler": [
+    {
+     "name": "EROL YILMAZER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "nilufer-camlica": [
+    {
+     "name": "HASAN SERÇE",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "nilufer-cumhuriyet": [
+    {
+     "name": "DİLEK TEZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "nilufer-demirci": [
+    {
+     "name": "SELDA ZORER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "nilufer-dogankoy": [
+    {
+     "name": "FEDAİ GÜL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "nilufer-dumlupinar": [
+    {
+     "name": "MUSTAFA AKTAŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "nilufer-ertugrul": [
+    {
+     "name": "NACİYE AKEMİŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "nilufer-esentepe": [
+    {
+     "name": "NERMİN SÜTOĞLU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "nilufer-fethiye": [
+    {
+     "name": "MUSTAFA ORMANLI",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "nilufer-gorukle": [
+    {
+     "name": "HASAN SERT",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "nilufer-gumustepe": [
+    {
+     "name": "HALUK BALTA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "nilufer-ihsaniye": [
+    {
+     "name": "EMİNE ESEN AKINCI",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "nilufer-isiktepe": [
+    {
+     "name": "HALİM SARIYEL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "nilufer-konak": [
+    {
+     "name": "HALE ÇAĞAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "nilufer-kultur": [
+    {
+     "name": "KEZİBAN PEHLİVAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "nilufer-kurtulus": [
+    {
+     "name": "İPEK SALDIZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "nilufer-minarelicavus": [
+    {
+     "name": "HAYRETTİN KANAL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "nilufer-odunluk": [
+    {
+     "name": "ÖZLEM AKMAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "nilufer-ozluce": [
+    {
+     "name": "BURAK SAZLIK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "nilufer-tahtali": [
+    {
+     "name": "HÜSEYİN KAHYA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "nilufer-ucevler": [
+    {
+     "name": "SİBEL UZUN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "nilufer-urunlu": [
+    {
+     "name": "KADRİ BEKİ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "nilufer-yayalacik": [
+    {
+     "name": "BASRİ UZGUR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "nilufer-yuzuncuyil": [
+    {
+     "name": "AYŞENUR SAYAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-adalet": [
+    {
+     "name": "AYTEN KEREMOĞLU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-ahmatpasa": [
+    {
+     "name": "ERDAL KONGU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-akpinar": [
+    {
+     "name": "SEVGİ GÜLTEKİN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-aksungur": [
+    {
+     "name": "SİNAN KAYA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-aktarhussam": [
+    {
+     "name": "NARİN SELÇUK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-alaaddin": [
+    {
+     "name": "EMİNE AYTEKİN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-alacahirka": [
+    {
+     "name": "CEVDET KURTULUŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-alacamascit": [
+    {
+     "name": "SALİM ÇAVDAR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-alasarkoy": [
+    {
+     "name": "HARUN ÇAVDAR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-alemdar": [
+    {
+     "name": "İLYAS TIRMIK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-alipasa": [
+    {
+     "name": "ALİ BODUR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-altinova": [
+    {
+     "name": "VİLDAN ŞENTÜRK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-altiparmak": [
+    {
+     "name": "MEVHİBE RAHŞAN DAŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-armutkoy": [
+    {
+     "name": "ZEKİ YARDIMCI",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-aticilar": [
+    {
+     "name": "YÜCEL USLU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-avdancik": [
+    {
+     "name": "AHMET TOPARLAK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-baglarbasi": [
+    {
+     "name": "FARUK DÖNMEZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-bahar": [
+    {
+     "name": "MÜLAYİM VARDAR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-basaran": [
+    {
+     "name": "İSMAİL YILMAZLAR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-caglayan": [
+    {
+     "name": "AHMET ÖZBEYİŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-cekirge": [
+    {
+     "name": "COŞKUN ALINTAŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-celtikkoy": [
+    {
+     "name": "CEMAL KAYMAK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-ciftehavuzlar": [
+    {
+     "name": "MUSTAFA SÜLEYMAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-cirishane": [
+    {
+     "name": "NEDİM ÇAPA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-cirpan": [
+    {
+     "name": "CENGİZ DEMİR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-cukurcakoy": [
+    {
+     "name": "SEMİH ERZİNCANLIOĞLU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-demirkapi": [
+    {
+     "name": "FERİT UÇAR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-demirtasbarbaros": [
+    {
+     "name": "ŞERİF GÜNTÜRKÜN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-demirtascumhuriyet": [
+    {
+     "name": "MEHMET KONUK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-demirtasdumlupinar": [
+    {
+     "name": "EMİN TOPALOĞLU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-demirtaspasa": [
+    {
+     "name": "İHSAN TOZAKLI",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-demirtassakarya": [
+    {
+     "name": "MÜMİN DÜNDAR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-derecavuskoy": [
+    {
+     "name": "RECEP ARSLAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-dikkaldirim": [
+    {
+     "name": "MURAT ERDOĞAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-doburca": [
+    {
+     "name": "AYHAN KARAKUŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-doganbey": [
+    {
+     "name": "OSMAN NURİ AYBAKAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-doganevler": [
+    {
+     "name": "SERKAN KOÇER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-durdane": [
+    {
+     "name": "MUHSİN CANDAR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-ebuishak": [
+    {
+     "name": "MUSTAFA DURMAZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-elmacukur": [
+    {
+     "name": "VEDAT DEMİR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-elmasbahceler": [
+    {
+     "name": "YAŞAR GÜL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-emekadnanmenderes": [
+    {
+     "name": "NACİ ÖZBAY",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-emekfatihsultanmehmet": [
+    {
+     "name": "ZEYNEP KELEŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-emekzekaigumusdis": [
+    {
+     "name": "TALİP ABDİOĞLU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-fatih": [
+    {
+     "name": "SÜMEYYE EFE",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-gaziakdemir": [
+    {
+     "name": "KEMAL ÖZDEMİR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-gecit": [
+    {
+     "name": "EMİNE BAYRAK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-gulbahce": [
+    {
+     "name": "ÖMER ŞEN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-gundogdu": [
+    {
+     "name": "SAVAŞ ÖZKAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-haciilyas": [
+    {
+     "name": "GÖKHAN DURAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-hamitler": [
+    {
+     "name": "HÜSAMETTİN AŞKIN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-hamzabey": [
+    {
+     "name": "ŞABAN GÜLEN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-hocaalizade": [
+    {
+     "name": "MUSTAFA KEMAL AKTAŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-hocahasan": [
+    {
+     "name": "MUSTAFA YARGIÇ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-hudavendigar": [
+    {
+     "name": "MUSTAFA PALA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-hurriyet": [
+    {
+     "name": "MEHMET GÖRGÜN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-ibrahimpasa": [
+    {
+     "name": "S. MİZYAL TUNÇMAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-inkaya": [
+    {
+     "name": "ÖZKAN BOZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-intizam": [
+    {
+     "name": "İBRAHİM TOPAL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-ismetiye": [
+    {
+     "name": "SALİH TAMİR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-istiklal": [
+    {
+     "name": "SEVİM CEYLAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-ivazpasa": [
+    {
+     "name": "MUSTAFA BAYRIK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-karabalcik": [
+    {
+     "name": "AYHAN AKIN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-kavakli": [
+    {
+     "name": "SERAP ÖZBAY",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-kayihan": [
+    {
+     "name": "ALİ OSMAN IŞIK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-kemercesme": [
+    {
+     "name": "SEDAT TOPALOĞLU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-kircaali": [
+    {
+     "name": "ŞERİF AKGÜN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-kiremitci": [
+    {
+     "name": "KENAN SOLAK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-kocanaip": [
+    {
+     "name": "YUSUF ŞİRİN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-kogukcinar": [
+    {
+     "name": "SAİT ERGEN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-kucukbalikli": [
+    {
+     "name": "CEMİL AKSU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-kukurtlu": [
+    {
+     "name": "CANAN AKIN ERDEM",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-kurucesme": [
+    {
+     "name": "ALİ POLAT",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-maksem": [
+    {
+     "name": "TUNCAY ERKEN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-mehmetakif": [
+    {
+     "name": "OSMAN SAKİN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-mollafenari": [
+    {
+     "name": "ORHAN ÇİLE",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-mollagurani": [
+    {
+     "name": "METİN ACAR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-muradiye": [
+    {
+     "name": "VAHİDE KILIÇKAYA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-nalbantoglu": [
+    {
+     "name": "GÖNÜL METELİKÇİ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-namikkemal": [
+    {
+     "name": "NECMETTİN GENİŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-niluferkoy": [
+    {
+     "name": "BURHAN MANDACI",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-orhanbey": [
+    {
+     "name": "CEM PEKÖZCAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-osmangazi": [
+    {
+     "name": "ABDULLAH AKSOY",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-ovaakcacesmebasi": [
+    {
+     "name": "SEVİM YILMAZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-panayir": [
+    {
+     "name": "DURSUN KARA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-pinarbasi": [
+    {
+     "name": "MEHMET DURSUN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-reyhan": [
+    {
+     "name": "RECEP KARATAŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-sakarya": [
+    {
+     "name": "NUSRET AYDIN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-santralgaraj": [
+    {
+     "name": "KAZIM ÇAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-sec": [
+    {
+     "name": "MEHMET SEVİM",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-sehabettinpasa": [
+    {
+     "name": "ENİS TEZCAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-sehrekustu": [
+    {
+     "name": "SAMİ TOKAKİ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-selamet": [
+    {
+     "name": "EROL ÜSKÜPLÜ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-selcukgazi": [
+    {
+     "name": "ALİ ARPAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-selimiye": [
+    {
+     "name": "MUSTAFA DEMİR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-sirameseler": [
+    {
+     "name": "HATİCE GÜNDÜZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-sogukkuyu": [
+    {
+     "name": "ALİ TAŞTAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-tahtakale": [
+    {
+     "name": "MEHMET YAVUZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-tayakadin": [
+    {
+     "name": "SÜLEYMAN GENÇ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-tuna": [
+    {
+     "name": "AYŞEGÜL YILDIZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-tuzpazari": [
+    {
+     "name": "FERRUH SEVİMGİL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-ulu": [
+    {
+     "name": "SEZEN FİDAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-veyselkarani": [
+    {
+     "name": "MUSTAFA GEZGİN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-yahsibey": [
+    {
+     "name": "HALE ŞENESİN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-yenibaglar": [
+    {
+     "name": "NURSEL ŞAHİNTÜRK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-yeniceabat": [
+    {
+     "name": "SELİM YATGI",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-yenikaraman": [
+    {
+     "name": "SEYFİ YURTAÇAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-yenikent": [
+    {
+     "name": "H.NADİR YILMAZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-yesilova": [
+    {
+     "name": "ÖZLEM USTA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-yigitali": [
+    {
+     "name": "YUSUF KORKMAZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-yunuseli": [
+    {
+     "name": "MESUT SAKAR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "osmangazi-zafer": [
+    {
+     "name": "AHMET KARABURUN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-152evler": [
+    {
+     "name": "GÜLSEREN ÖZTÜRK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-75yil": [
+    {
+     "name": "NURDEM AYDEMİR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-akcaglayan": [
+    {
+     "name": "NİZAM YEŞİL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-anadolu": [
+    {
+     "name": "ŞABAN EMİN DURMAZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-arabayatagi": [
+    {
+     "name": "CELAL DEPE",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-baglaralti": [
+    {
+     "name": "RAİF KOCABAŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-balaban": [
+    {
+     "name": "ŞERİF SEVCAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-baruthane": [
+    {
+     "name": "ABUBEKİR YILMAZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-beyazit": [
+    {
+     "name": "SÜLEYMAN ATIŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-celebimehmet": [
+    {
+     "name": "ERKAN SAĞIN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-cinaronu": [
+    {
+     "name": "YUSUF ÜN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-cumalikizik": [
+    {
+     "name": "MUSTAFA SEZER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-davutdede": [
+    {
+     "name": "ERSİN ÖZBEK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-davutkadi": [
+    {
+     "name": "BAYRAM DEMİR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-degirmenlikizik": [
+    {
+     "name": "GÜLTEN KUTLU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-degirmenonu": [
+    {
+     "name": "ŞEVKET IŞIK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-demetevler": [
+    {
+     "name": "ALİ ORHAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-duacinari": [
+    {
+     "name": "MÜMİN YILDIZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-egitim": [
+    {
+     "name": "AHMET YILDIRIM",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-emirsultan": [
+    {
+     "name": "YUSUF ZİYA AYDİNLI",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-erikli": [
+    {
+     "name": "FATİH COŞKUN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-ertugrulgazi": [
+    {
+     "name": "AYTEN ÜLKÜ K",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-esenevler": [
+    {
+     "name": "AHMET BOZKURT",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-fidyekizik": [
+    {
+     "name": "MİTHAT DEMİR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-gulluk": [
+    {
+     "name": "İLHAMİ AYDIN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-haciseyfettin": [
+    {
+     "name": "MUSTAFA AKSOY",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-hacivat": [
+    {
+     "name": "ÖMER NURİ POLAT",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-hamamlikizik": [
+    {
+     "name": "FATİH ÖZCAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-hocataskin": [
+    {
+     "name": "UFUK VARVEREN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-isabey": [
+    {
+     "name": "BAHRİ KOZUK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-kaplikaya": [
+    {
+     "name": "MAKSUT KÖZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-karaagac": [
+    {
+     "name": "SEMA PAMUKÇULAR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-karamazak": [
+    {
+     "name": "YUSUF GÜR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-karapinar": [
+    {
+     "name": "MEHMET ÇAKIR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-kazimkarabekir": [
+    {
+     "name": "YILMAZ ALTUNTAŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-kurtoglu": [
+    {
+     "name": "FATİH KAPUCİ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-mehmetakifersoy": [
+    {
+     "name": "İBRAHİM ÇELİK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-mevlana": [
+    {
+     "name": "SAMET EFE",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-meydancik": [
+    {
+     "name": "SULTAN DEMİRCİ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-millet": [
+    {
+     "name": "METİN SEZER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-mimarsinan": [
+    {
+     "name": "MUHSİN SAK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-mollaarap": [
+    {
+     "name": "MUSTAFA ONARAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-musababa": [
+    {
+     "name": "GÜLAY ŞAHİN K",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-namazgah": [
+    {
+     "name": "RUHHAN GÖRGÜN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-ortabaglar": [
+    {
+     "name": "NURŞEN EKEDİL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-piremir": [
+    {
+     "name": "SEYRAN OKUMUŞ PEKMEZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-sakarya": [
+    {
+     "name": "ARİF YAMAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-samanli": [
+    {
+     "name": "MURAT GÜVEN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-selcukbey": [
+    {
+     "name": "İBRAHİM KILIÇ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-sinandede": [
+    {
+     "name": "İSMAİL ALİ KOCA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-siracevizler": [
+    {
+     "name": "SÜLEYMAN HACI",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-sirinevler": [
+    {
+     "name": "UYGUN ÜMİT KOÇAL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-siteler": [
+    {
+     "name": "SANİYE ÖZTÜRK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-sukraniye": [
+    {
+     "name": "ERTAN OKUMUŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-teferruc": [
+    {
+     "name": "ŞÜKRÜ TAŞÇI",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-ulus": [
+    {
+     "name": "MAŞALLAH ÖZDEMİR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-umurbey": [
+    {
+     "name": "KÜBRA MEKİK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-vakif": [
+    {
+     "name": "NAZIM CANPOLAT",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-vatan": [
+    {
+     "name": "CUMHUR GÜZELARSLAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-yavuzselim": [
+    {
+     "name": "ATİLLA YAŞAR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-yediselviler": [
+    {
+     "name": "SALİH SOLAKOĞULLARI",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-yenimahalle": [
+    {
+     "name": "İSMAİL HAKKI KESKİN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-yesil": [
+    {
+     "name": "RÜŞTÜ AKTAŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-yesilyayla": [
+    {
+     "name": "ELFAZ ŞAHİN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-yigitler": [
+    {
+     "name": "ÖZGÜR DEMİRCİ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-yildirim": [
+    {
+     "name": "FİLİZ SENAL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-yunusemre": [
+    {
+     "name": "SEVİNÇ MUTLU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-zeyniler": [
+    {
+     "name": "NİHAT ÜLKER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
+    }
+   ],
+   "yildirim-zumrutevler": [
+    {
+     "name": "ABDURRAHMAN ÇAMKERTEN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.bursa.bel.tr/muhtarlar"
     }
    ]
   }
@@ -5853,6 +8831,3096 @@
      "party": "CHP",
      "role": "Çiğli · District chair",
      "url": "https://izmir.chp.org.tr/ilce-baskanlari"
+    }
+   ]
+  },
+  "units": {
+   "balcova-bahcelerarasi": [
+    {
+     "name": "ERKAN MUTLU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "balcova-cetinemec": [
+    {
+     "name": "RECEP PERVANLAR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "balcova-egitim": [
+    {
+     "name": "SAMİ KOÇYİĞİT",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "balcova-fevzicakmak": [
+    {
+     "name": "HAKAN ÖZSOY",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "balcova-inciralti": [
+    {
+     "name": "SELDA GÜLER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "balcova-koruturk": [
+    {
+     "name": "BİRNUR ÖZSUCU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "balcova-onur": [
+    {
+     "name": "HAMİT İHSAN TANES",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "balcova-teleferik": [
+    {
+     "name": "NECMİ GEÇİM",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bayrakli-100yil": [
+    {
+     "name": "GÜVEN ÇETİNER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bayrakli-75yil": [
+    {
+     "name": "SELMA TORTOÇ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bayrakli-adalet": [
+    {
+     "name": "ZELAL ÖLMEZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bayrakli-alpaslan": [
+    {
+     "name": "FAHRİ KARATAY",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bayrakli-bayrakli": [
+    {
+     "name": "KEMAL KARACAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bayrakli-cay": [
+    {
+     "name": "SABRİ YILMAZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bayrakli-cengizhan": [
+    {
+     "name": "TANER KANBUR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bayrakli-cicek": [
+    {
+     "name": "SEZAİ ÇELİK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bayrakli-dogancay": [
+    {
+     "name": "ARZU NİSAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bayrakli-emek": [
+    {
+     "name": "HABİP OBAY",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bayrakli-fuatedipbaksi": [
+    {
+     "name": "HAKAN TOK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bayrakli-gumuspala": [
+    {
+     "name": "İSMAİL BALIKÇI",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bayrakli-korfez": [
+    {
+     "name": "ERDAL ER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bayrakli-manavkuyu": [
+    {
+     "name": "FATMA CEYLAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bayrakli-mansuroglu": [
+    {
+     "name": "YASEMEN YAVUZCEZZAR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bayrakli-muhittinerener": [
+    {
+     "name": "ABİT AVCI",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bayrakli-onur": [
+    {
+     "name": "HATİCE ARSLAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bayrakli-orgnafizgurman": [
+    {
+     "name": "İLHAMİ YILDIZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bayrakli-osmangazi": [
+    {
+     "name": "MUHARREM TAŞTAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bayrakli-postacilar": [
+    {
+     "name": "ABİDİN TOPCU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bayrakli-rsevketince": [
+    {
+     "name": "AYHAN BAHAR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bayrakli-sogukkuyu": [
+    {
+     "name": "COŞKUN BÜLBÜL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bayrakli-tepekule": [
+    {
+     "name": "HÜSEYİN KALE",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bayrakli-turan": [
+    {
+     "name": "NURSEL ÖLMEZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bayrakli-yamanlar": [
+    {
+     "name": "ALPEREN ALTUN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-ataturk": [
+    {
+     "name": "MEHMET CANBOLAT",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-barbaros": [
+    {
+     "name": "BÜLENT CAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-besyol": [
+    {
+     "name": "YAŞAR YILMAZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-birlik": [
+    {
+     "name": "SAMİ AKDAĞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-camici": [
+    {
+     "name": "SÜLEYMAN ŞEKER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-camkule": [
+    {
+     "name": "NESİM YAŞAR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-cicekli": [
+    {
+     "name": "ZEKİ GÜLER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-cinar": [
+    {
+     "name": "BANU ÇİÇEK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-doganlar": [
+    {
+     "name": "EYÜP KOCATEPE",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-egemenlik": [
+    {
+     "name": "ŞERİF ALİ ALTIPARMAK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-egridere": [
+    {
+     "name": "TURGUT KARABAŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-ergene": [
+    {
+     "name": "BAHAR AK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-erzene": [
+    {
+     "name": "NECLA AHSEN ERKOÇ GÖKSEL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-evka3": [
+    {
+     "name": "DİLEK KUMOVA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-evka4": [
+    {
+     "name": "EREN ÇAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-gaziosmanpasa": [
+    {
+     "name": "BEKİR TÜRKOĞLU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-gokdere": [
+    {
+     "name": "DURMUŞ KAYIN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-gurpinar": [
+    {
+     "name": "ERKİN SARPKAYA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-inonu": [
+    {
+     "name": "MUSA IŞIK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-isiklar": [
+    {
+     "name": "NECATİ KARABULUT",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-karacam": [
+    {
+     "name": "YAŞAR GÖKTAŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-karacaoglan": [
+    {
+     "name": "SÖNMEZ ELİŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-kavaklidere": [
+    {
+     "name": "ÖMER KAÇA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-kayadibi": [
+    {
+     "name": "AZİME IŞIK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-kazimdirik": [
+    {
+     "name": "DİLEK İDUĞ ÇELİK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-kemalpasa": [
+    {
+     "name": "MUSTAFA KARADENİZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-kizilay": [
+    {
+     "name": "BESRA GİRGÖR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-kosukavak": [
+    {
+     "name": "SENEM ÜZER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-kurudere": [
+    {
+     "name": "İBRAHİM KARAKAYA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-laka": [
+    {
+     "name": "HAMDİ GÖKALP",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-meric": [
+    {
+     "name": "ELVAN AKTİMUR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-merkez": [
+    {
+     "name": "CEMİL ASLAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-mevlana": [
+    {
+     "name": "ŞAHİN IŞIĞAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-naldoken": [
+    {
+     "name": "CEMİL BUZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-rafetpasa": [
+    {
+     "name": "DUYGU GÜZEL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-sarnickoy": [
+    {
+     "name": "RECEP AY",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-serintepe": [
+    {
+     "name": "LATİF TEK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-tuna": [
+    {
+     "name": "ORHAN TAHİRLER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-umit": [
+    {
+     "name": "CEMAL ALTIN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-yakakoy": [
+    {
+     "name": "NEDİM SERT",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-yesilcam": [
+    {
+     "name": "HAMDİ ŞENGÜL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-yesilova": [
+    {
+     "name": "SEVDA KORKMAZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-yildirimbeyazit": [
+    {
+     "name": "MÜRVET DİNSEVER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-yunusemre": [
+    {
+     "name": "FEDAİ GÜLTEKİN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "bornova-zafer": [
+    {
+     "name": "ALİ TEK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-29ekim": [
+    {
+     "name": "VOLKAN KIZILBOĞA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-adatepe": [
+    {
+     "name": "OKTAY ÇAMURLU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-akincilar": [
+    {
+     "name": "EMEL ÇELİK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-ataturk": [
+    {
+     "name": "SEDDAT ERŞAHİN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-aydogdu": [
+    {
+     "name": "ASLI DOĞMAZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-baris": [
+    {
+     "name": "ŞENAY DAĞCEVİREN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-belenbasi": [
+    {
+     "name": "FARUK İLHAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-bucakoop": [
+    {
+     "name": "HAKAN DÖNERTAŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-cagdas": [
+    {
+     "name": "RAMAZAN KARACA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-caldiran": [
+    {
+     "name": "KADİR BOYRAZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-camlik": [
+    {
+     "name": "HÜSEYİN ÇİMENLİ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-camlikule": [
+    {
+     "name": "ALİ YILDIRIM",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-camlipinar": [
+    {
+     "name": "ERKAN GÜNEŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-cumhuriyet": [
+    {
+     "name": "SEVLİ SALMAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-dicle": [
+    {
+     "name": "SERKAN KORKMAZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-dogancilar": [
+    {
+     "name": "NEBAHAT COŞKUN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-dumlupinar": [
+    {
+     "name": "İLKER UYAR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-efeler": [
+    {
+     "name": "METİN AKTAŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-firat": [
+    {
+     "name": "AYŞE METİN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-gaziler": [
+    {
+     "name": "KEREM ŞEKER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-goksu": [
+    {
+     "name": "HASAN AKYOL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-guven": [
+    {
+     "name": "EDA NASIROĞLU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-hurriyet": [
+    {
+     "name": "RAMAZAN YURTÇU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-inkilap": [
+    {
+     "name": "BÜLENT ARAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-inonu": [
+    {
+     "name": "YUNUS BİNGÖL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-izkent": [
+    {
+     "name": "AHMET TOPALOĞLU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-karacaagac": [
+    {
+     "name": "OSMAN ONUR ÇINAR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-karanfil": [
+    {
+     "name": "CEMAL KANDEMİR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-kaynaklarmerkez": [
+    {
+     "name": "YAŞAR KORKMAZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-kirklar": [
+    {
+     "name": "RAKİP BECER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-kozagac": [
+    {
+     "name": "NERMİN KAYNAK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-kurucesme": [
+    {
+     "name": "HASAN BATUŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-laleli": [
+    {
+     "name": "HATİCE DURULU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-menderes": [
+    {
+     "name": "TUĞBA YILDIRIM",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-murathan": [
+    {
+     "name": "EREN KORKMAZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-mustafakemal": [
+    {
+     "name": "GÖKMEN YILDIZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-seyhan": [
+    {
+     "name": "İSKENDER KARACA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-sirinkapi": [
+    {
+     "name": "ÖMER DOĞAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-ufuk": [
+    {
+     "name": "MEHMET ULUTATIŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-valirahmibey": [
+    {
+     "name": "SEZAİ TÜRKÇÜ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-yaylacik": [
+    {
+     "name": "PELİN ÇOTAK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-yenigun": [
+    {
+     "name": "JALE IŞIK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-yesilbaglar": [
+    {
+     "name": "SATILMIŞ ÇUMAK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-yigitler": [
+    {
+     "name": "FATMA ATACAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-yildiz": [
+    {
+     "name": "MENEKŞE BİLİR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-yildizlar": [
+    {
+     "name": "ALİŞ DİRBİSOĞLU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "buca-zafer": [
+    {
+     "name": "VEDAT YADA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "cigli-ahmetefendi": [
+    {
+     "name": "HASANALİ BAYTAŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "cigli-ahmettanerkislali": [
+    {
+     "name": "HABİB AKŞAHİN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "cigli-atasehir": [
+    {
+     "name": "NESRİN ERDOĞAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "cigli-ataturk": [
+    {
+     "name": "VELİ ABA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "cigli-aydinlikevler": [
+    {
+     "name": "MÜRVET ÖZTÜRK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "cigli-balatcik": [
+    {
+     "name": "HAYAT LAÇİNKAYA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "cigli-cagdas": [
+    {
+     "name": "AYŞE KALONYA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "cigli-cumhuriyet": [
+    {
+     "name": "FATMA AKÇELİK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "cigli-egekent": [
+    {
+     "name": "MÜGE KAPLAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "cigli-esentepe": [
+    {
+     "name": "JALE ALTINOVA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "cigli-evka2": [
+    {
+     "name": "İBRAHİM ÖZDEMİR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "cigli-evka5": [
+    {
+     "name": "AHMET KILIÇ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "cigli-evka6": [
+    {
+     "name": "BİLENT GÜL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "cigli-guzeltepe": [
+    {
+     "name": "ERKAN YILMAZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "cigli-harmandaligazimustafakemalataturk": [
+    {
+     "name": "SEVCAN YELMAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "cigli-inonu": [
+    {
+     "name": "PINAR YİĞİTOĞLU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "cigli-izkent": [
+    {
+     "name": "HATİCE KARAAĞAÇLIGİL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "cigli-kaklic": [
+    {
+     "name": "İBRAHİM SOLAK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "cigli-koyici": [
+    {
+     "name": "AHMET ÇELİK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "cigli-kucukcigli": [
+    {
+     "name": "SADIK EKİN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "cigli-maltepe": [
+    {
+     "name": "RAMAZAN ARSLAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "cigli-sasalimerkez": [
+    {
+     "name": "SAMET BEREKET",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "cigli-sirintepe": [
+    {
+     "name": "ERGÜN KOÇ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "cigli-ugurmumcu": [
+    {
+     "name": "EVRİM AYDIN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "cigli-yakakent": [
+    {
+     "name": "ABDULLAH KAVAK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "cigli-yenimahalle": [
+    {
+     "name": "HATİCE BÜYÜK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "gaziemir-aktepe": [
+    {
+     "name": "MEHMET GENÇER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "gaziemir-ataturk": [
+    {
+     "name": "TURGUT KOÇ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "gaziemir-atifbey": [
+    {
+     "name": "FATMA ZİNGİ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "gaziemir-beyazevler": [
+    {
+     "name": "ÖMER YEŞİL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "gaziemir-binbasiresatbey": [
+    {
+     "name": "BURHAN AKTAŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "gaziemir-dokuzeylul": [
+    {
+     "name": "SEVAL YAVUZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "gaziemir-emrez": [
+    {
+     "name": "HALİS GÜNAYDIN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "gaziemir-fatih": [
+    {
+     "name": "KEMAL ŞAHİN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "gaziemir-gazi": [
+    {
+     "name": "SULTAN GÜLLÜ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "gaziemir-gazikent": [
+    {
+     "name": "GÜLTEN SARAÇOĞLU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "gaziemir-hurriyet": [
+    {
+     "name": "HAYRETTİN HAMZAOĞLU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "gaziemir-irmak": [
+    {
+     "name": "METİN BALCI",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "gaziemir-menderes": [
+    {
+     "name": "ŞABAN MÜMİN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "gaziemir-sevgi": [
+    {
+     "name": "ASLI BAYKARA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "gaziemir-yesil": [
+    {
+     "name": "GÜLÜMSER ALÇİN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "gaziemir-zafer": [
+    {
+     "name": "SEÇİL CANGÜR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "guzelbahce-ataturk": [
+    {
+     "name": "AHMET BAŞER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "guzelbahce-camli": [
+    {
+     "name": "EBRU GÜN ERKÖSE",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "guzelbahce-celebi": [
+    {
+     "name": "ORHAN SOYCAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "guzelbahce-kahramandere": [
+    {
+     "name": "MERYEM YILMAZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "guzelbahce-kucukkaya": [
+    {
+     "name": "İSMAİL KOYUNCU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "guzelbahce-maltepe": [
+    {
+     "name": "CAVİT KÜÇÜK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "guzelbahce-mustafakemalpasa": [
+    {
+     "name": "DAVUT ŞEN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "guzelbahce-payamli": [
+    {
+     "name": "CELAL TEKİN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "guzelbahce-siteler": [
+    {
+     "name": "KEZBAN HOCEK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "guzelbahce-yaka": [
+    {
+     "name": "DUYGU DİNÇ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "guzelbahce-yali": [
+    {
+     "name": "ÖZKAN KURT",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "guzelbahce-yelki": [
+    {
+     "name": "AYŞE GÖRGÜLÜ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-abdiipekci": [
+    {
+     "name": "SERHAT TUĞRA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-adnansuvari": [
+    {
+     "name": "HARUN ÖZBİLMEZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-alifuatcebesoy": [
+    {
+     "name": "TALİB DOĞAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-alifuaterden": [
+    {
+     "name": "TÜRKAN SİVAŞAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-araphasan": [
+    {
+     "name": "FUNDA KARAKAŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-asikveysel": [
+    {
+     "name": "AHMET TUNA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-aydin": [
+    {
+     "name": "VEYSİ TURAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-bahar": [
+    {
+     "name": "ÖZEN GÜZEL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-bahcelievler": [
+    {
+     "name": "MEHMET KÖSEN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-bahriyeucok": [
+    {
+     "name": "RAMAZAN ÖZCAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-baris": [
+    {
+     "name": "ERKAN ÇAĞIN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-basinsitesi": [
+    {
+     "name": "BERNA SOYKAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-bozyaka": [
+    {
+     "name": "MUSTAFA KÖMÜR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-calikusu": [
+    {
+     "name": "MUSTAFA ONKAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-cennetcesme": [
+    {
+     "name": "İBRAHİM EMEN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-cennetoglu": [
+    {
+     "name": "MURAT YAVUZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-devrim": [
+    {
+     "name": "NEŞE KAHRAMAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-doganay": [
+    {
+     "name": "BİLGENUR BİRDAL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-esenlik": [
+    {
+     "name": "ZAKİR ÇİN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-esentepe": [
+    {
+     "name": "SAKİNE DALOĞLU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-esenyali": [
+    {
+     "name": "ALİ RIZA ÜNER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-fahrettinaltay": [
+    {
+     "name": "İKBAL KAYTANCILAR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-gazi": [
+    {
+     "name": "NEŞE ŞAHİN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-generalasimgunduz": [
+    {
+     "name": "SAİM KESKİN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-generalkazimozalp": [
+    {
+     "name": "GÖNÜL YETİŞEN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-gulyaka": [
+    {
+     "name": "ERKAN ÇAKMAK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-gunaltay": [
+    {
+     "name": "SAKİNE ÖZDEM",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-ihsanalyanak": [
+    {
+     "name": "BEDRETTİN BAYSAL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-karabaglar": [
+    {
+     "name": "İLHAN TOSUN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-kavacik": [
+    {
+     "name": "HÜSEYİN YALÇIN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-kazimkarabekir": [
+    {
+     "name": "MUHARREM GÜLGÜ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-kibar": [
+    {
+     "name": "SEDAT YEGÜL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-limontepe": [
+    {
+     "name": "BİRCAN SALMAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-maliyeciler": [
+    {
+     "name": "SADET KAYA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-metinoktay": [
+    {
+     "name": "ŞAHİN DEMİR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-muammerakar": [
+    {
+     "name": "SITKI KUZU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-osmanaksuner": [
+    {
+     "name": "MURAT TOPRAK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-ozgur": [
+    {
+     "name": "RESUL AKPINAR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-peker": [
+    {
+     "name": "ABDULBAKİ IŞIK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-poligon": [
+    {
+     "name": "TARIK GAVAS",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-refetbele": [
+    {
+     "name": "HATİCE AKAR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-reis": [
+    {
+     "name": "ALİ ŞEN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-salihomurtak": [
+    {
+     "name": "ŞEREF BEKTAŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-sariyer": [
+    {
+     "name": "FİGEN ERECİ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-sehitler": [
+    {
+     "name": "ÖMER İLHAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-selvili": [
+    {
+     "name": "YÜCEL YILDIZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-sevgi": [
+    {
+     "name": "NİLÜFER YILDIRIM BOZDOĞAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-tahsinyazici": [
+    {
+     "name": "SELİM ARI",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-tirazli": [
+    {
+     "name": "SERKAN ERDAL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-uckuyular": [
+    {
+     "name": "PINAR ÖZTULUN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-ugurmumcu": [
+    {
+     "name": "NEVRİL ÜSTÜN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-umut": [
+    {
+     "name": "MUSTAFA ÇELİK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-uzundere": [
+    {
+     "name": "AYLİN MERT",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-vatan": [
+    {
+     "name": "TEMEL DOĞRU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-yasarkemal": [
+    {
+     "name": "GÜLGÜN GÜNAYDIN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-yunusemre": [
+    {
+     "name": "SÜLEYMAN CAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-yurdoglu": [
+    {
+     "name": "MUSTAFA SÖZÜPEK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karabaglar-yuzbasiserafettin": [
+    {
+     "name": "HALİL ECEVİT",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karsiyaka-aksoy": [
+    {
+     "name": "İSMAİL ALP SOYDAM",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karsiyaka-alaybey": [
+    {
+     "name": "SERVİN AKKUŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karsiyaka-atakent": [
+    {
+     "name": "MİNE KAVAKLI",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karsiyaka-bahariye": [
+    {
+     "name": "AYŞEN ÇAMLIDERE",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karsiyaka-bahcelievler": [
+    {
+     "name": "SERDAR ÇOBAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karsiyaka-bahriyeucok": [
+    {
+     "name": "ÖZLEM ÜMMETOĞLU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karsiyaka-bostanli": [
+    {
+     "name": "MEHMET TÜRKER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karsiyaka-cumhuriyet": [
+    {
+     "name": "ÖZAY DAĞHAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karsiyaka-dedebasi": [
+    {
+     "name": "CANAN NALINCI TEKDEMİR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karsiyaka-demirkopru": [
+    {
+     "name": "İBRAHİM KARDAŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karsiyaka-donanmaci": [
+    {
+     "name": "COŞKUN ZENGİNER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karsiyaka-fikrialtay": [
+    {
+     "name": "KEZBAN ÇAYDAM",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karsiyaka-goncalar": [
+    {
+     "name": "ALİ CANSIZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karsiyaka-imbatli": [
+    {
+     "name": "DURAN TUNÇEL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karsiyaka-inonu": [
+    {
+     "name": "TURGUT KAYA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karsiyaka-latifehanim": [
+    {
+     "name": "LEVENT BOZKURT",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karsiyaka-mavisehir": [
+    {
+     "name": "ALİ ÇAĞDAŞ BARAY",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karsiyaka-mustafakemal": [
+    {
+     "name": "HANIMŞAH HAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karsiyaka-nergiz": [
+    {
+     "name": "GÜL KAYATAŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karsiyaka-ornekkoy": [
+    {
+     "name": "AVNİ YÜKSEL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karsiyaka-sancakli": [
+    {
+     "name": "İLHAN KAYA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karsiyaka-semikler": [
+    {
+     "name": "DESTAN BİLGİN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karsiyaka-tersane": [
+    {
+     "name": "ALİ BAKIR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karsiyaka-tuna": [
+    {
+     "name": "GÜLCAN PEKER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karsiyaka-yali": [
+    {
+     "name": "UĞUR BABAT",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karsiyaka-yamanlar": [
+    {
+     "name": "FERHAT SERÇEKUŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "karsiyaka-zubeydehanim": [
+    {
+     "name": "FİGEN TUNÇ ERİM",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-19mayis": [
+    {
+     "name": "MUSTAFA SAYAR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-1kadriye": [
+    {
+     "name": "HAMDİN ALPBOĞA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-26agustos": [
+    {
+     "name": "ŞERİFE GÖKGÖR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-2kadriye": [
+    {
+     "name": "ADNAN ACAR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-akarcali": [
+    {
+     "name": "NEVZAT MENDER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-akdeniz": [
+    {
+     "name": "MEHMET SIDDIK MERTYÜZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-akinci": [
+    {
+     "name": "AHMET YILMAZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-akinsimav": [
+    {
+     "name": "MELTEM ERKEN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-alireis": [
+    {
+     "name": "MEHMET SAİT ACAR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-alsancak": [
+    {
+     "name": "HİCRAN AKUZUN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-altay": [
+    {
+     "name": "AHMET TÜRKASLAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-altinordu": [
+    {
+     "name": "VEYSİ ÇALHAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-altintas": [
+    {
+     "name": "SELDA ARSLAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-anadolu": [
+    {
+     "name": "HASAN BAĞCI",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-atamer": [
+    {
+     "name": "ŞENAY KORKMAZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-atilla": [
+    {
+     "name": "ALİ ÇATKIN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-aziziye": [
+    {
+     "name": "ÖZLEM KANMETİN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-ballikuyu": [
+    {
+     "name": "SAMİ ELMAS",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-barbaros": [
+    {
+     "name": "GÜLENAY SUNA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-bogazici": [
+    {
+     "name": "YAŞAR ÇAVDAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-bozkurt": [
+    {
+     "name": "HÜSEYİN UTANGAÇ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-cahabey": [
+    {
+     "name": "ÖZER ÇALBÖRÜ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-cankaya": [
+    {
+     "name": "NEŞE ŞERMETİ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-cengiztopel": [
+    {
+     "name": "HASAN HÜSEYİN DİRGEN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-cimentepe": [
+    {
+     "name": "ALİ ÖZTÜRK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-cinarli": [
+    {
+     "name": "ELMAS TÜRKMEN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-cinartepe": [
+    {
+     "name": "MÜRTEZA KAYGUSUZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-dayiemir": [
+    {
+     "name": "MURAT ERDEM",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-dolaplikuyu": [
+    {
+     "name": "MURAT UREY",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-duatepe": [
+    {
+     "name": "MUHARREM KOÇ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-ege": [
+    {
+     "name": "ÖZER KALELİ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-emirsultan": [
+    {
+     "name": "MUZAFFER DİNSEVER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-etiler": [
+    {
+     "name": "TALİP ÇOBAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-faikpasa": [
+    {
+     "name": "YUSUF BEDİR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-fatih": [
+    {
+     "name": "İSKENDER KILIÇ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-ferahli": [
+    {
+     "name": "FİLİZ TUNÇ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-fevzipasa": [
+    {
+     "name": "NURETTİN AKYÜZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-goztepe": [
+    {
+     "name": "BURCU TUNCEL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-gunes": [
+    {
+     "name": "SERTAN UĞUR SARIALİOĞLU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-gunesli": [
+    {
+     "name": "VAROL KARUL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-guney": [
+    {
+     "name": "AKIN ÖZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-gungor": [
+    {
+     "name": "DOĞAN KURT",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-guzelyali": [
+    {
+     "name": "NEDİM ALTAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-guzelyurt": [
+    {
+     "name": "HÜSEYİN KOPARAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-halkapinar": [
+    {
+     "name": "MEHMET UZUNDAL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-hasanozdemir": [
+    {
+     "name": "YILDIZ BEKTAŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-hilal": [
+    {
+     "name": "ALİ PEKGÖKÇEN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-hursidiye": [
+    {
+     "name": "ENİS İPEK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-huzur": [
+    {
+     "name": "OSMAN ÖKSÜZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-ismetkaptan": [
+    {
+     "name": "YASİN EMRE KÖMÜRCÜ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-ismetpasa": [
+    {
+     "name": "AHMET KESER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-kadifekale": [
+    {
+     "name": "DAVUT TEKİN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-kahramanlar": [
+    {
+     "name": "NALAN ÇAMALTI",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-kahramanmescit": [
+    {
+     "name": "BAYRAM AVCI",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-kemalreis": [
+    {
+     "name": "ABİDİN KOYURGA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-kestelli": [
+    {
+     "name": "NECATİ ALAOĞLU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-kilicreis": [
+    {
+     "name": "FİLİZ SEZER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-kocakapi": [
+    {
+     "name": "HASAN ALBAYRAK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-kocatepe": [
+    {
+     "name": "MİNE YAYLAK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-konak": [
+    {
+     "name": "TAMER YILDIRIM",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-kosova": [
+    {
+     "name": "REŞİT GEZGİNCİ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-kubilay": [
+    {
+     "name": "ÜNAL KALFA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-kucukada": [
+    {
+     "name": "SABRİYE KARAKAYA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-kultur": [
+    {
+     "name": "NİLGÜN GÜNEY",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-kurtulus": [
+    {
+     "name": "HAKAN KORKMAZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-lale": [
+    {
+     "name": "SUMRU BENLİGÜL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-levent": [
+    {
+     "name": "ABDULBAKİ OKTAY",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-mecidiye": [
+    {
+     "name": "YELDA ATİLLA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-mehmetakif": [
+    {
+     "name": "SABAHATTİN ARSLAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-mehmetaliakman": [
+    {
+     "name": "AHMET BORA KARAATA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-mehtap": [
+    {
+     "name": "AYHAN ÇAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-mersinli": [
+    {
+     "name": "HASAN HÜSEYİN BAYDUĞA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-millet": [
+    {
+     "name": "ŞENER DOĞAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-mimarsinan": [
+    {
+     "name": "GÜLAY PEKCAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-mirali": [
+    {
+     "name": "MEHMET SİRAÇ YILDIZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-mithatpasa": [
+    {
+     "name": "HASAN BAYKAL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-murat": [
+    {
+     "name": "MURAT KURT",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-muratreis": [
+    {
+     "name": "ZAFER ÇAM",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-namikkemal": [
+    {
+     "name": "İBRAHİM KARABAY",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-odunkapi": [
+    {
+     "name": "RECEP TOPAL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-oguzlar": [
+    {
+     "name": "HÜLYA ÜNLÜ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-pazaryeri": [
+    {
+     "name": "MEHMET SARAÇ BATUK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-pirireis": [
+    {
+     "name": "MİNE ARAPLAR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-sakarya": [
+    {
+     "name": "ABDULMENAF TURŞAK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-saygi": [
+    {
+     "name": "ENDER EREN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-sehitnedimtugaltay": [
+    {
+     "name": "HASİP YILDIZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-selcuk": [
+    {
+     "name": "NURETTİN KARAASLAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-sumer": [
+    {
+     "name": "AYŞE TAYLAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-suvari": [
+    {
+     "name": "HAYRETTİN ACAR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-tan": [
+    {
+     "name": "TUFAN ŞENGÜL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-tinaztepe": [
+    {
+     "name": "POLAT TAHİR KABATAŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-trakya": [
+    {
+     "name": "ERHAN KANAR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-turgutreis": [
+    {
+     "name": "CELAL ARTAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-turkyilmaz": [
+    {
+     "name": "YAŞAR AYDOĞAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-tuzcu": [
+    {
+     "name": "SELİM YENİGÜN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-ugur": [
+    {
+     "name": "DEVRİM ZIYPAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-ulku": [
+    {
+     "name": "KEVSER ACAR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-ulubatli": [
+    {
+     "name": "ŞENGÜL KAHRAMANER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-umurbey": [
+    {
+     "name": "FATMA KAÇARO",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-veziraga": [
+    {
+     "name": "YUSUF POLAT",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-yavuzselim": [
+    {
+     "name": "ÇETİN GÜVEN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-yeni": [
+    {
+     "name": "KEMAL EVGİ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-yenidogan": [
+    {
+     "name": "TEKİN DÜZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-yenigun": [
+    {
+     "name": "BAHADIR ÇELİK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-yenisehir": [
+    {
+     "name": "SÜLEYMAN ÇATALBAŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-yesildere": [
+    {
+     "name": "ÖZKAN ŞEN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-yesiltepe": [
+    {
+     "name": "ÜLKÜ SEZGİN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-yildiz": [
+    {
+     "name": "BEHİYE ERİM",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-zafertepe": [
+    {
+     "name": "NURAN DURSUN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-zeybek": [
+    {
+     "name": "ŞABAN ŞAHİNTAŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "konak-zeytinlik": [
+    {
+     "name": "KAMİL SOYDAM",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "narlidere-2inonu": [
+    {
+     "name": "AHMET YILDIZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "narlidere-altievler": [
+    {
+     "name": "ZÜHAL ARABACI",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "narlidere-ataturk": [
+    {
+     "name": "ŞAHİN KIRAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "narlidere-camtepe": [
+    {
+     "name": "ALİ KEMAL BÜLBÜL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "narlidere-catalkaya": [
+    {
+     "name": "HIDIR TEKEMEN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "narlidere-huzur": [
+    {
+     "name": "MEHMET SERT",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "narlidere-ilica": [
+    {
+     "name": "NEVAL ÇELEBİ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "narlidere-limanreis": [
+    {
+     "name": "SEVAL BOLAT",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "narlidere-narli": [
+    {
+     "name": "NEVAL EMİR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "narlidere-sahilevleri": [
+    {
+     "name": "İSMAİL YETİM",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
+    }
+   ],
+   "narlidere-yenikale": [
+    {
+     "name": "ALİ GÜVENTÜRK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.izmir.bel.tr/tr/Muhtarliklar/63"
     }
    ]
   }

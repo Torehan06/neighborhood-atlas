@@ -29,6 +29,47 @@ def entry(role, name, party, url):
     return dict(role=role, name=name.strip(), party=party, url=url)
 
 
+def metropolitan_muhtars(data):
+    """Only export name and source. Prefer the district roster when both publish a record."""
+    for slug in ('ankara', 'bursa', 'izmir'):
+        index = {(norm(u.get('district') or u.get('group')), norm(u['name'])): u['id'] for u in units(slug)}
+        matches = defaultdict(set)
+        source = {}
+        def record(town, area, name, url):
+            # District-specific spellings in the atlas boundary layer.
+            location = (norm(town), norm(area))
+            aliases = {('gursu','canbazlarkoyu'):'canbazlar', ('nilufer','yaylacik'):'yayalacik',
+                       ('osmangazi','ahmetpasa'):'ahmatpasa', ('osmangazi','alacamescit'):'alacamascit'}
+            uid = index.get((location[0], aliases.get(location, location[1])))
+            name = ' '.join(name.split())
+            if uid and len(name.split()) >= 2 and not re.search(r'[0-9@]', name):
+                matches[uid].add(name)
+                source[uid] = url
+
+        if slug == 'ankara':
+            for page in sorted(RAW.glob('abb-m-*.html')):
+                path = re.sub(r'-(\d+)$', r'?page=\1', page.stem.removeprefix('abb-m-'))
+                for card in soup(page.stem).select('.reeve'):
+                    record(card.select_one('.town').text, card.select_one('.district').text.strip().removesuffix(' Mahallesi'),
+                           card.strong.text, 'https://www.ankara.bel.tr/muhtarlar/'+path)
+        elif slug == 'bursa':
+            town = None
+            for row in soup('bur-m').select('tr'):
+                if row.th:
+                    town = row.select('th')[1].get_text(strip=True).split(' İlçesi')[0]
+                elif town and row.td:
+                    cells = row.select('td')
+                    record(town, cells[1].get_text(strip=True), cells[2].get_text(strip=True), 'https://www.bursa.bel.tr/muhtarlar')
+        else:
+            for r in json.loads((RAW/'izm-m.json').read_text())['data']:
+                record(r['Ilce'], r['Mahalle'], r['AdSoyad'] or '', 'https://www.izmir.bel.tr/tr/Muhtarliklar/63')
+        roster = data[slug].setdefault('units', {})
+        for uid, names in matches.items():
+            if len(names) == 1:
+                roster.setdefault(uid, [entry('Muhtar', next(iter(names)), None, source[uid])])
+        print(f'{slug}: {len(roster)} muhtars in {len(index)} areas')
+
+
 def build():
     data = json.loads((SITE.parent/'data/leadership.json').read_text())
     for slug in ['ankara','istanbul','izmir','adana','bursa']:
@@ -123,6 +164,7 @@ def build():
         for card in soup('altindag-m'+i).select('.heading:has(h5.tag)'):
             muhtar('Altındağ',card.h5.text.split(' Mah.')[0],card.h3.text,
                    'https://www.altindag.bel.tr/tr/muhtarliklar'+('?page='+i if i else ''))
+    metropolitan_muhtars(data)
     (SITE/'officials.json').write_text(json.dumps(data,ensure_ascii=False,indent=1,sort_keys=True))
 
 
