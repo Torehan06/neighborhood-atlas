@@ -551,6 +551,7 @@
   "group": "Alcaldía",
   "source": "INEGI Censo de Población y Vivienda 2020 (AGEB urbana); Marco Geoestadístico 2020; OpenStreetMap colonia names",
   "adapter": "inegi",
+  "elections": "mexico",
   "mx": {
    "ent": "09",
    "mg": "https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/geografia/marcogeo/889463807469/09_ciudaddemexico.zip"
