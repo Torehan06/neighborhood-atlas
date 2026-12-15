@@ -1,0 +1,31 @@
+{
+ "census": "TÜİK ADNKS 31.12.2023 mahalle population; YSK results via hamikumbasar/turkiye-secim-haritasi; mahalle boundaries from OpenStreetMap",
+ "fields": [
+  [
+   "chp24",
+   "CHP share, 2024 local election",
+   "pct"
+  ],
+  [
+   "akp24",
+   "AK Parti share, 2024 local election",
+   "pct"
+  ],
+  [
+   "erdogan23",
+   "Erdoğan share, 2023 presidential runoff",
+   "pct"
+  ],
+  [
+   "turnout24",
+   "Turnout, 2024 local election",
+   "pct"
+  ],
+  [
+   "voters",
+   "Registered voters per 100 residents (2024)",
+   "pct"
+  ]
+ ],
+ "source": "TÜİK ADNKS 2023 mahalle population; YSK election results (hamikumbasar/turkiye-secim-haritasi, CC BY-SA 4.0); OpenStreetMap mahalle boundaries (Geofabrik Turkey extract)"
+}

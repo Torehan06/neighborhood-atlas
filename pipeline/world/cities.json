@@ -1,26 +1,535 @@
 {
-  "london": {
-    "name": "London", "country": "United Kingdom", "epsg": 32630, "lang": "en",
-    "centre": [-0.1276, 51.5073], "centre_name": "Charing Cross",
-    "pbf": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london-latest.osm.pbf",
-    "summer": ["06", "07", "08"],
-    "unit": "neighbourhood (MSOA)", "group": "Borough",
-    "source": "ONS Census 2021 (Nomis), MSOA boundaries (ONS), MSOA names (House of Commons Library)"
+ "london": {
+  "name": "London",
+  "country": "United Kingdom",
+  "epsg": 32630,
+  "lang": "en",
+  "centre": [
+   -0.1276,
+   51.5073
+  ],
+  "centre_name": "Charing Cross",
+  "pbf": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london-latest.osm.pbf",
+  "summer": [
+   "06",
+   "07",
+   "08"
+  ],
+  "unit": "neighbourhood (MSOA)",
+  "group": "Borough",
+  "source": "ONS Census 2021 (Nomis), MSOA boundaries (ONS), MSOA names (House of Commons Library)"
+ },
+ "newyork": {
+  "name": "New York",
+  "country": "United States",
+  "epsg": 32618,
+  "lang": "en",
+  "centre": [
+   -73.9772,
+   40.7527
+  ],
+  "centre_name": "Grand Central",
+  "pbf": "https://download.geofabrik.de/north-america/us/new-york-latest.osm.pbf",
+  "summer": [
+   "06",
+   "07",
+   "08"
+  ],
+  "unit": "neighbourhood (NTA 2020)",
+  "group": "Borough",
+  "source": "US Census Bureau ACS 2019–23 5-year (via Census Reporter), NYC Planning NTA 2020 boundaries"
+ },
+ "tokyo": {
+  "name": "Tokyo",
+  "country": "Japan",
+  "epsg": 32654,
+  "lang": "ja",
+  "centre": [
+   139.7671,
+   35.6812
+  ],
+  "centre_name": "Tokyo Station",
+  "pbf": "https://download.geofabrik.de/asia/japan/kanto-latest.osm.pbf",
+  "summer": [
+   "07",
+   "08",
+   "09"
+  ],
+  "unit": "town (町, 23 wards)",
+  "group": "Ward",
+  "source": "2020 Population Census small-area tables and boundaries (e-Stat, Statistics Bureau of Japan)"
+ },
+ "chicago": {
+  "name": "Chicago",
+  "country": "United States",
+  "lang": "en",
+  "centre": [
+   -87.6298,
+   41.8781
+  ],
+  "centre_name": "the Loop",
+  "pbf": "https://download.bbbike.org/osm/bbbike/Chicago/Chicago.osm.pbf",
+  "unit": "community area",
+  "group": "City",
+  "source": "US Census Bureau ACS 2019–23 5-year (via Census Reporter), census tract boundaries (TIGER), City of Chicago community areas",
+  "adapter": "us",
+  "us": {
+   "state": "17",
+   "counties": [
+    "031"
+   ],
+   "url": "https://data.cityofchicago.org/resource/igwz-8jzy.geojson?$limit=200",
+   "name": "community",
+   "title": true
   },
-  "newyork": {
-    "name": "New York", "country": "United States", "epsg": 32618, "lang": "en",
-    "centre": [-73.9772, 40.7527], "centre_name": "Grand Central",
-    "pbf": "https://download.geofabrik.de/north-america/us/new-york-latest.osm.pbf",
-    "summer": ["06", "07", "08"],
-    "unit": "neighbourhood (NTA 2020)", "group": "Borough",
-    "source": "US Census Bureau ACS 2019–23 5-year (via Census Reporter), NYC Planning NTA 2020 boundaries"
+  "notes": [
+   "Census tracts are apportioned to the 77 community areas by the share of each tract's area that falls inside."
+  ]
+ },
+ "boston": {
+  "name": "Boston",
+  "country": "United States",
+  "lang": "en",
+  "centre": [
+   -71.0589,
+   42.3601
+  ],
+  "centre_name": "Downtown Crossing",
+  "pbf": "https://download.bbbike.org/osm/bbbike/CambridgeMa/CambridgeMa.osm.pbf",
+  "unit": "neighbourhood",
+  "group": "City",
+  "source": "US Census Bureau ACS 2019–23 5-year (via Census Reporter), census tract boundaries (TIGER), City of Boston neighbourhoods (2020 tracts)",
+  "adapter": "us",
+  "us": {
+   "state": "25",
+   "counties": [
+    "025"
+   ],
+   "url": "https://services7.arcgis.com/JyBULN7j5PeEvkjg/arcgis/rest/services/Boston_Neighborhood_Boundaries_Approximated_by_2020_Census_Tracts/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson",
+   "name": "neighborho"
   },
-  "tokyo": {
-    "name": "Tokyo", "country": "Japan", "epsg": 32654, "lang": "ja",
-    "centre": [139.7671, 35.6812], "centre_name": "Tokyo Station",
-    "pbf": "https://download.geofabrik.de/asia/japan/kanto-latest.osm.pbf",
-    "summer": ["07", "08", "09"],
-    "unit": "town (町, 23 wards)", "group": "Ward",
-    "source": "2020 Population Census small-area tables and boundaries (e-Stat, Statistics Bureau of Japan)"
-  }
+  "notes": [
+   "Neighbourhoods are the City of Boston's 2020 census-tract approximations, so tracts nest exactly."
+  ]
+ },
+ "washington": {
+  "name": "Washington, DC",
+  "country": "United States",
+  "lang": "en",
+  "centre": [
+   -77.0281,
+   38.8983
+  ],
+  "centre_name": "Metro Center",
+  "pbf": "https://download.bbbike.org/osm/bbbike/WashingtonDC/WashingtonDC.osm.pbf",
+  "unit": "neighbourhood cluster",
+  "group": "City",
+  "source": "US Census Bureau ACS 2019–23 5-year (via Census Reporter), census tract boundaries (TIGER), DC Office of Planning neighbourhood clusters",
+  "adapter": "us",
+  "us": {
+   "state": "11",
+   "counties": [
+    "001"
+   ],
+   "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Administrative_Other_Boundaries_WebMercator/MapServer/17/query?where=1%3D1&outFields=*&outSR=4326&f=geojson",
+   "name": "NAME",
+   "names_field": "NBH_NAMES",
+   "alt": "NAME"
+  },
+  "notes": [
+   "Units are the 46 neighbourhood clusters of the DC Office of Planning; each is named after its first three neighbourhoods. Tracts are apportioned by area."
+  ]
+ },
+ "philadelphia": {
+  "name": "Philadelphia",
+  "country": "United States",
+  "lang": "en",
+  "centre": [
+   -75.1636,
+   39.9526
+  ],
+  "centre_name": "City Hall",
+  "pbf": "https://download.geofabrik.de/north-america/us/pennsylvania-latest.osm.pbf",
+  "unit": "neighbourhood",
+  "group": "City",
+  "source": "US Census Bureau ACS 2019–23 5-year (via Census Reporter), census tract boundaries (TIGER), OpenDataPhilly neighbourhoods",
+  "adapter": "us",
+  "us": {
+   "state": "42",
+   "counties": [
+    "101"
+   ],
+   "url": "https://raw.githubusercontent.com/opendataphilly/open-geo-data/master/philadelphia-neighborhoods/philadelphia-neighborhoods.geojson",
+   "name": "LISTNAME"
+  },
+  "notes": [
+   "Census tracts are apportioned to OpenDataPhilly's 159 neighbourhoods by area."
+  ]
+ },
+ "losangeles": {
+  "name": "Los Angeles",
+  "country": "United States",
+  "lang": "en",
+  "centre": [
+   -118.2517,
+   34.0488
+  ],
+  "centre_name": "Pershing Square",
+  "pbf": "https://download.geofabrik.de/north-america/us/california/socal-latest.osm.pbf",
+  "unit": "neighbourhood",
+  "group": "City",
+  "source": "US Census Bureau ACS 2019–23 5-year (via Census Reporter), census tract boundaries (TIGER), LA Times neighbourhoods (City of Los Angeles)",
+  "adapter": "us",
+  "us": {
+   "state": "06",
+   "counties": [
+    "037"
+   ],
+   "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/LA_Times_Neighborhoods/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson",
+   "name": "name"
+  },
+  "notes": [
+   "Only the City of Los Angeles (LA Times neighbourhoods), not the whole county. Tracts are apportioned by area."
+  ]
+ },
+ "sanfrancisco": {
+  "name": "San Francisco",
+  "country": "United States",
+  "lang": "en",
+  "centre": [
+   -122.4075,
+   37.788
+  ],
+  "centre_name": "Union Square",
+  "pbf": "https://download.bbbike.org/osm/bbbike/SanFrancisco/SanFrancisco.osm.pbf",
+  "unit": "analysis neighbourhood",
+  "group": "City",
+  "source": "US Census Bureau ACS 2019–23 5-year (via Census Reporter), census tract boundaries (TIGER), DataSF analysis neighbourhoods",
+  "adapter": "us",
+  "us": {
+   "state": "06",
+   "counties": [
+    "075"
+   ],
+   "url": "https://data.sfgov.org/resource/j2bu-swwd.geojson?$limit=200",
+   "name": "nhood"
+  },
+  "notes": [
+   "Units are DataSF's 41 analysis neighbourhoods; tracts are apportioned by area."
+  ]
+ },
+ "osaka": {
+  "name": "Osaka",
+  "country": "Japan",
+  "lang": "ja",
+  "centre": [
+   135.4959,
+   34.7025
+  ],
+  "centre_name": "Osaka Station",
+  "pbf": "https://download.geofabrik.de/asia/japan/kansai-latest.osm.pbf",
+  "unit": "town (町, 24 wards)",
+  "group": "Ward",
+  "source": "2020 Population Census small-area tables and boundaries (e-Stat, Statistics Bureau of Japan)",
+  "adapter": "japan",
+  "summer": [
+   "07",
+   "08",
+   "09"
+  ],
+  "jp": {
+   "pref": "27",
+   "wards": {
+    "27102": "Miyakojima",
+    "27103": "Fukushima",
+    "27104": "Konohana",
+    "27106": "Nishi",
+    "27107": "Minato",
+    "27108": "Taishō",
+    "27109": "Tennōji",
+    "27111": "Naniwa",
+    "27113": "Nishiyodogawa",
+    "27114": "Higashiyodogawa",
+    "27115": "Higashinari",
+    "27116": "Ikuno",
+    "27117": "Asahi",
+    "27118": "Jōtō",
+    "27119": "Abeno",
+    "27120": "Sumiyoshi",
+    "27121": "Higashisumiyoshi",
+    "27122": "Nishinari",
+    "27123": "Yodogawa",
+    "27124": "Tsurumi",
+    "27125": "Suminoe",
+    "27126": "Hirano",
+    "27127": "Kita",
+    "27128": "Chūō"
+   }
+  },
+  "notes": [
+   "The 24 wards of Osaka City; the census suppresses figures in very small towns, shown as no data."
+  ]
+ },
+ "istanbul": {
+  "name": "Istanbul",
+  "country": "Türkiye",
+  "lang": "tr",
+  "centre": [
+   28.9784,
+   41.0082
+  ],
+  "centre_name": "Sultanahmet",
+  "pbf": "https://download.geofabrik.de/europe/turkey-latest.osm.pbf",
+  "unit": "mahalle",
+  "group": "District",
+  "source": "TÜİK ADNKS 2023 mahalle population; YSK election results (hamikumbasar/turkiye-secim-haritasi, CC BY-SA 4.0); OpenStreetMap mahalle boundaries (Geofabrik Turkey extract)",
+  "keep_pbf": true,
+  "pbf_file": "Istanbul-metro.osm.pbf",
+  "exclude": [
+   "Silivri",
+   "Çatalca",
+   "Şile"
+  ],
+  "local_prefix": "Election records:",
+  "notes": [
+   "Boundaries are OpenStreetMap mahalle polygons (the municipality publishes no open mahalle layer); population is TÜİK's official 2023 count, matched by name. Silivri, Çatalca and Şile (rural) are left out, and mahalles at the edge of the map extract are dropped. Figures are election records, not census data: Türkiye has no open census below the province."
+  ]
+ },
+ "amsterdam": {
+  "name": "Amsterdam",
+  "country": "Netherlands",
+  "lang": "nl",
+  "centre": [
+   4.8913,
+   52.3731
+  ],
+  "centre_name": "Dam Square",
+  "pbf": "https://download.bbbike.org/osm/bbbike/Amsterdam/Amsterdam.osm.pbf",
+  "unit": "buurt",
+  "group": "Stadsdeel",
+  "source": "CBS Kerncijfers wijken en buurten (via PDOK)",
+  "adapter": "cbs",
+  "nl": {
+   "gm": "GM0363",
+   "year": 2023,
+   "edu_year": 2022,
+   "groups": {
+    "A": "Centrum",
+    "B": "Westpoort",
+    "E": "West",
+    "F": "Nieuw-West",
+    "K": "Zuid",
+    "M": "Oost",
+    "N": "Noord",
+    "T": "Zuidoost",
+    "S": "Weesp"
+   }
+  },
+  "notes": [
+   "Education is from CBS's 2022 edition and is spread over the 2023 buurten by overlapping area, because Amsterdam renumbered its buurten in 2023."
+  ]
+ },
+ "paris": {
+  "name": "Paris",
+  "country": "France",
+  "lang": "fr",
+  "centre": [
+   2.347,
+   48.8589
+  ],
+  "centre_name": "Châtelet",
+  "pbf": "https://download.geofabrik.de/europe/france/ile-de-france-latest.osm.pbf",
+  "unit": "IRIS (Paris and the inner suburbs)",
+  "group": "Commune / arrondissement",
+  "source": "INSEE Recensement 2021 and Filosofi 2021 (IRIS); IGN IRIS boundaries",
+  "adapter": "insee",
+  "fr": {
+   "deps": [
+    "75",
+    "92",
+    "93",
+    "94"
+   ]
+  },
+  "notes": [
+   "Paris and the three inner départements (Hauts-de-Seine, Seine-Saint-Denis, Val-de-Marne). Income is per consumption unit (INSEE's equivalised scale), not per household."
+  ]
+ },
+ "berlin": {
+  "name": "Berlin",
+  "country": "Germany",
+  "lang": "de",
+  "centre": [
+   13.3889,
+   52.517
+  ],
+  "centre_name": "Friedrichstraße",
+  "pbf": "https://download.geofabrik.de/europe/germany/berlin-latest.osm.pbf",
+  "unit": "LOR planning area",
+  "group": "Bezirk",
+  "source": "Senate Department for Urban Development: Monitoring Soziale Stadtentwicklung 2025; LOR 2021 boundaries (Geoportal Berlin)",
+  "adapter": "berlin",
+  "local_prefix": "Official register data:",
+  "notes": [
+   "Berlin's register files were not downloadable, so the figures come from the Senate's Monitoring Soziale Stadtentwicklung 2025, which publishes social indicators but no age breakdown."
+  ]
+ },
+ "stockholm": {
+  "name": "Stockholm",
+  "country": "Sweden",
+  "lang": "sv",
+  "centre": [
+   18.0686,
+   59.3326
+  ],
+  "centre_name": "T-Centralen",
+  "pbf": "https://download.bbbike.org/osm/bbbike/Stockholm/Stockholm.osm.pbf",
+  "unit": "RegSO area",
+  "group": "Municipality",
+  "source": "Statistics Sweden (SCB): RegSO population, household, income and education statistics; RegSO 2025 boundaries",
+  "adapter": "scb",
+  "se": {
+   "kommuner": [
+    "0180",
+    "0184",
+    "0183"
+   ],
+   "names": {
+    "0180": "Stockholm",
+    "0184": "Solna",
+    "0183": "Sundbyberg"
+   }
+  },
+  "notes": [
+   "Stockholm, Solna and Sundbyberg municipalities. Income is equivalised disposable income per person."
+  ]
+ },
+ "madrid": {
+  "name": "Madrid",
+  "country": "Spain",
+  "lang": "es",
+  "centre": [
+   -3.7038,
+   40.4168
+  ],
+  "centre_name": "Puerta del Sol",
+  "pbf": "https://download.bbbike.org/osm/bbbike/Madrid/Madrid.osm.pbf",
+  "unit": "census section",
+  "group": "Distrito",
+  "source": "INE Atlas de distribución de renta de los hogares; INE census section boundaries; OpenStreetMap barrio names",
+  "adapter": "ine_es",
+  "es": {
+   "mun": "28079",
+   "tables": [
+    31097,
+    31105,
+    31102
+   ]
+  },
+  "notes": [
+   "Units are census sections (about 1,400 people each), named after the barrio they sit in. INE publishes mean, not median, age at this level."
+  ]
+ },
+ "barcelona": {
+  "name": "Barcelona",
+  "country": "Spain",
+  "lang": "ca",
+  "centre": [
+   2.17,
+   41.387
+  ],
+  "centre_name": "Plaça de Catalunya",
+  "pbf": "https://download.bbbike.org/osm/bbbike/Barcelona/Barcelona.osm.pbf",
+  "unit": "census section",
+  "group": "Districte",
+  "source": "INE Atlas de distribución de renta de los hogares; INE census section boundaries; OpenStreetMap barri names",
+  "adapter": "ine_es",
+  "es": {
+   "mun": "08019",
+   "tables": [
+    30896,
+    30904,
+    30901
+   ]
+  },
+  "notes": [
+   "Units are census sections (about 1,500 people each), named after the barri they sit in. INE publishes mean, not median, age at this level."
+  ]
+ },
+ "toronto": {
+  "name": "Toronto",
+  "country": "Canada",
+  "lang": "en",
+  "centre": [
+   -79.3806,
+   43.6525
+  ],
+  "centre_name": "City Hall",
+  "pbf": "https://download.bbbike.org/osm/bbbike/Toronto/Toronto.osm.pbf",
+  "unit": "neighbourhood",
+  "group": "City",
+  "source": "City of Toronto 2021 Neighbourhood Profiles (Statistics Canada 2021 Census); City of Toronto neighbourhood boundaries",
+  "adapter": "toronto",
+  "notes": [
+   "The City of Toronto's 158 social-planning neighbourhoods, from its 2021 Neighbourhood Profiles (25% sample census data)."
+  ]
+ },
+ "sydney": {
+  "name": "Sydney",
+  "country": "Australia",
+  "lang": "en",
+  "centre": [
+   151.207,
+   -33.8688
+  ],
+  "centre_name": "Town Hall",
+  "pbf": "https://download.bbbike.org/osm/bbbike/Sydney/Sydney.osm.pbf",
+  "unit": "SA2 area",
+  "group": "SA3",
+  "source": "Australian Bureau of Statistics, Census 2021 (Data API); ASGS 2021 SA2 boundaries",
+  "adapter": "abs_au",
+  "notes": [
+   "Only SA2 areas that fall wholly inside the OpenStreetMap extract are included, which covers the inner and middle suburbs but not the outer ring."
+  ]
+ },
+ "melbourne": {
+  "name": "Melbourne",
+  "country": "Australia",
+  "lang": "en",
+  "centre": [
+   144.9631,
+   -37.8136
+  ],
+  "centre_name": "Flinders Street",
+  "pbf": "https://download.bbbike.org/osm/bbbike/Melbourne/Melbourne.osm.pbf",
+  "unit": "SA2 area",
+  "group": "SA3",
+  "source": "Australian Bureau of Statistics, Census 2021 (Data API); ASGS 2021 SA2 boundaries",
+  "adapter": "abs_au",
+  "notes": [
+   "Only SA2 areas that fall wholly inside the OpenStreetMap extract are included, which covers the inner and middle suburbs but not the outer ring. Summer is December to February."
+  ]
+ },
+ "mexicocity": {
+  "name": "Mexico City",
+  "country": "Mexico",
+  "lang": "es",
+  "centre": [
+   -99.1332,
+   19.4326
+  ],
+  "centre_name": "the Zócalo",
+  "pbf": "https://download.bbbike.org/osm/bbbike/MexicoCity/MexicoCity.osm.pbf",
+  "unit": "AGEB (census block group)",
+  "group": "Alcaldía",
+  "source": "INEGI Censo de Población y Vivienda 2020 (AGEB urbana); Marco Geoestadístico 2020; OpenStreetMap colonia names",
+  "adapter": "inegi",
+  "mx": {
+   "ent": "09",
+   "mg": "https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/geografia/marcogeo/889463807469/09_ciudaddemexico.zip"
+  },
+  "notes": [
+   "Only Mexico City proper (the 16 alcaldías), urban AGEBs inside the OpenStreetMap extract; the State of México suburbs are not included. AGEBs carry codes, so each is labelled with the nearest colonia in OpenStreetMap."
+  ]
+ }
 }

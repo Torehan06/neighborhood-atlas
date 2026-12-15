@@ -64,11 +64,15 @@ def area_grid(c, U, step=60):
 def passes(c, area):
     tok = requests.get("https://planetarycomputer.microsoft.com/api/sas/v1/token/landsat-c2-l2", timeout=60).json()["token"]
     feats = []
+    import calendar
     for y in (2023, 2024, 2025):
-        m0, m1 = c["summer"][0], c["summer"][-1]
-        q = {"collections": ["landsat-c2-l2"], "bbox": list(area.bounds), "datetime": f"{y}-{m0}-01T00:00:00Z/{y}-{m1}-30T23:59:59Z",
-             "query": {"eo:cloud_cover": {"lt": 25}, "platform": {"in": ["landsat-8", "landsat-9"]}}, "limit": 200}
-        feats += requests.post(STAC, json=q, timeout=120).json()["features"]
+        for m in c["summer"]:
+            yy = y + 1 if c["summer"][0] > m else y         # e.g. Dec 2023 - Feb 2024
+            if yy > 2025: continue
+            last = calendar.monthrange(yy, int(m))[1]
+            q = {"collections": ["landsat-c2-l2"], "bbox": list(area.bounds), "datetime": f"{yy}-{m}-01T00:00:00Z/{yy}-{m}-{last}T23:59:59Z",
+                 "query": {"eo:cloud_cover": {"lt": 25}, "platform": {"in": ["landsat-8", "landsat-9"]}}, "limit": 200}
+            feats += requests.post(STAC, json=q, timeout=120).json()["features"]
     by = defaultdict(list)
     for f in feats: by[f["properties"]["datetime"][:10]].append(f)
     cand = []

@@ -1,0 +1,56 @@
+{
+ "census": "Monitoring Soziale Stadtentwicklung 2025 (Senatsverwaltung für Stadtentwicklung, register data 31.12.2024), LOR 2021 planning areas",
+ "fields": [
+  [
+   "unemployed",
+   "Registered unemployed (of 15–65)",
+   "pct"
+  ],
+  [
+   "transfer",
+   "Receiving welfare transfers (SGB II/XII)",
+   "pct"
+  ],
+  [
+   "child_poverty",
+   "Children under 15 in households on SGB II",
+   "pct"
+  ],
+  [
+   "single_parent",
+   "Single-parent households (of households with children)",
+   "pct"
+  ],
+  [
+   "old_poverty",
+   "Aged 65+ receiving basic income support",
+   "pct"
+  ],
+  [
+   "migration",
+   "Migration background",
+   "pct"
+  ],
+  [
+   "foreign",
+   "Foreign nationals",
+   "pct"
+  ],
+  [
+   "city_owned",
+   "Homes owned by the city's housing companies",
+   "pct"
+  ],
+  [
+   "stayers",
+   "Living at the same address 5+ years",
+   "pct"
+  ],
+  [
+   "space",
+   "Living space per person (m²)",
+   "num"
+  ]
+ ],
+ "source": "Senate Department for Urban Development: Monitoring Soziale Stadtentwicklung 2025; LOR 2021 boundaries (Geoportal Berlin)"
+}

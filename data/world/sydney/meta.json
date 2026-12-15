@@ -1,0 +1,66 @@
+{
+ "census": "Australian Bureau of Statistics, Census 2021 General Community Profile (G01, G02, G37) for SA2 areas; ASGS 2021 boundaries. SA2s that reach beyond the city extract are left out.",
+ "fields": [
+  [
+   "median_age",
+   "Median age",
+   "age"
+  ],
+  [
+   "p65",
+   "Aged 65+",
+   "pct"
+  ],
+  [
+   "u15",
+   "Under 15",
+   "pct"
+  ],
+  [
+   "born_abroad",
+   "Born overseas",
+   "pct"
+  ],
+  [
+   "other_lang",
+   "Speak a language other than English at home",
+   "pct"
+  ],
+  [
+   "income",
+   "Median household income (A$/year, from weekly)",
+   "aud"
+  ],
+  [
+   "rent",
+   "Median rent (A$/week)",
+   "aud"
+  ],
+  [
+   "owner",
+   "Homes owned (outright or with a mortgage)",
+   "pct"
+  ],
+  [
+   "renter",
+   "Homes rented",
+   "pct"
+  ],
+  [
+   "social_rent",
+   "Social housing (state or community)",
+   "pct"
+  ],
+  [
+   "flat",
+   "Homes that are flats or apartments",
+   "pct"
+  ],
+  [
+   "hh_size",
+   "Average household size",
+   "num"
+  ]
+ ],
+ "source": "Australian Bureau of Statistics, Census 2021 (Data API); ASGS 2021 SA2 boundaries"
+}

@@ -1,0 +1,51 @@
+{
+ "census": "INEGI Censo de Población y Vivienda 2020, results by urban AGEB; Marco Geoestadístico 2020; colonia names from OpenStreetMap",
+ "fields": [
+  [
+   "p65",
+   "Aged 65+",
+   "pct"
+  ],
+  [
+   "u15",
+   "Under 15",
+   "pct"
+  ],
+  [
+   "school",
+   "Average years of schooling (15+)",
+   "num"
+  ],
+  [
+   "migrant",
+   "Born in another state",
+   "pct"
+  ],
+  [
+   "uninsured",
+   "No health insurance",
+   "pct"
+  ],
+  [
+   "unemployed",
+   "Unemployed (of the economically active 12+)",
+   "pct"
+  ],
+  [
+   "car",
+   "Homes with a car",
+   "pct"
+  ],
+  [
+   "internet",
+   "Homes with internet",
+   "pct"
+  ],
+  [
+   "occupants",
+   "People per home",
+   "num"
+  ]
+ ],
+ "source": "INEGI Censo de Población y Vivienda 2020 (AGEB urbana); Marco Geoestadístico 2020; OpenStreetMap colonia names"
+}

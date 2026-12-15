@@ -1,0 +1,66 @@
+{
+ "census": "INSEE Recensement de la population 2021 (IRIS tables) and Filosofi 2021 (IRIS); IRIS boundaries from IGN via OpenDataSoft",
+ "fields": [
+  [
+   "p65",
+   "Aged 65+",
+   "pct"
+  ],
+  [
+   "u15",
+   "Under 15",
+   "pct"
+  ],
+  [
+   "immigrant",
+   "Immigrants (born abroad, not French at birth)",
+   "pct"
+  ],
+  [
+   "degree",
+   "Bac+3 or higher (of non-students 15+)",
+   "pct"
+  ],
+  [
+   "grad",
+   "Bac+5 or higher (of non-students 15+)",
+   "pct"
+  ],
+  [
+   "unemployed",
+   "Unemployed (of the labour force 15–64)",
+   "pct"
+  ],
+  [
+   "income",
+   "Median disposable income per consumption unit (€/year)",
+   "eur"
+  ],
+  [
+   "owner",
+   "Households owning their home",
+   "pct"
+  ],
+  [
+   "social_rent",
+   "Households in social housing (HLM)",
+   "pct"
+  ],
+  [
+   "small_home",
+   "Homes under 30 m²",
+   "pct"
+  ],
+  [
+   "no_car",
+   "Households without a car",
+   "pct"
+  ],
+  [
+   "empty",
+   "Vacant or second homes",
+   "pct"
+  ]
+ ],
+ "source": "INSEE Recensement 2021 and Filosofi 2021 (IRIS); IGN IRIS boundaries"
+}

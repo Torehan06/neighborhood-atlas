@@ -1,0 +1,66 @@
+{
+ "census": "CBS Kerncijfers wijken en buurten 2023 (education from the 2022 edition, apportioned by area where buurten changed)",
+ "fields": [
+  [
+   "p65",
+   "Aged 65+",
+   "pct"
+  ],
+  [
+   "u15",
+   "Under 15",
+   "pct"
+  ],
+  [
+   "one_person",
+   "One-person households",
+   "pct"
+  ],
+  [
+   "kids",
+   "Households with children",
+   "pct"
+  ],
+  [
+   "foreign_born",
+   "Born outside the Netherlands",
+   "pct"
+  ],
+  [
+   "degree",
+   "Higher education (HBO/university), of 15–75",
+   "pct"
+  ],
+  [
+   "owner",
+   "Owner-occupied homes",
+   "pct"
+  ],
+  [
+   "social_rent",
+   "Homes owned by housing associations",
+   "pct"
+  ],
+  [
+   "high_income",
+   "Households in the top 20% of national income",
+   "pct"
+  ],
+  [
+   "low_income",
+   "Households in the bottom 40% of national income",
+   "pct"
+  ],
+  [
+   "home_value",
+   "Average home value (WOZ, €)",
+   "eur"
+  ],
+  [
+   "cars",
+   "Cars per household",
+   "num"
+  ]
+ ],
+ "source": "CBS Kerncijfers wijken en buurten (via PDOK)"
+}

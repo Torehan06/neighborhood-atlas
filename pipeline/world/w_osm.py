@@ -55,9 +55,18 @@ def main(slug):
     out = raw_dir(slug) / "osm"; out.mkdir(exist_ok=True)
     small = raw_dir(slug) / "city.osm.pbf"
     if not small.exists():
-        big = ROOT / "data" / "raw" / "world" / "pbf" / Path(c["pbf"]).name
+        big = ROOT / "data" / "raw" / "world" / "pbf" / (c.get("pbf_file") or Path(c["pbf"]).name); big.parent.mkdir(parents=True, exist_ok=True)
+        if not big.exists():
+            subprocess.run(["curl", "-fsSL", "--retry", "5", "--retry-all-errors", "-A", "neighborhood-atlas data pipeline", "-o", str(big) + ".part", c["pbf"]], check=True)
+            Path(str(big) + ".part").rename(big)
+        hb = subprocess.run(["osmium", "fileinfo", "-g", "header.boxes", str(big)], capture_output=True, text=True).stdout.strip()
+        if hb:
+            x0, y0, x1, y1 = (float(v) for v in hb.strip("()").replace(")", "").replace("(", "").split(",")[:4])
+            if x0 > w or y0 > s or x1 < e or y1 < n:
+                sys.exit(f"{slug}: extract {Path(big).name} covers {hb}, not the whole city ({w:.3f},{s:.3f},{e:.3f},{n:.3f})")
         subprocess.run(["osmium", "extract", "--overwrite", "-s", "smart", "-b", f"{w - pad},{s - pad},{e + pad},{n + pad}",
                         str(big), "-o", str(small)], check=True)
+        if not c.get("keep_pbf"): big.unlink()          # regional extracts are large; the clipped copy is enough
     inside = lambda la, lo: s - pad <= la <= n + pad and w - pad <= lo <= e + pad
     gj = osmium.geom.GeoJSONFactory()
     pois, green, stations, bus, places = {}, [], [], [], []

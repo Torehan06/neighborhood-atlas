@@ -101,7 +101,9 @@ const KIND={subway:'metro',train:'rail',light_rail:'light rail',tram:'tram',mono
 const AMEN=[['food','Restaurants, cafés, bars'],['cafe','Cafés'],['bar','Bars and pubs'],['grocery','Groceries'],['shops','Shops'],['pharmacy','Pharmacies'],['school','Schools'],['health','Clinics and doctors'],['bank','Banks and ATMs'],['worship','Places of worship'],['library','Libraries'],['cinema','Cinemas'],['theatre','Theatres'],['museum','Museums and galleries'],['sport','Sport and gyms']];
 const EVERY=['food','grocery','pharmacy','school','health','bank'];
 let D,C,F=[],byId={},map,lay,sel=null,cur=null,brk=[],NAMES={};
-const fmtF={pct:v=>v.toFixed(1)+'%',age:v=>v.toFixed(1),usd:v=>v>=200000?'$200k+':'$'+Math.round(v/1000)+'k'};
+const money=(sym,cap)=>v=>v==null?'–':cap&&v>=cap?sym+Math.round(cap/1000)+'k+':v>=1e6?sym+(v/1e6).toFixed(v>=1e7?0:1)+'M':v>=1000?sym+Math.round(v/1000)+'k':sym+Math.round(v);
+const fmtF={pct:v=>v.toFixed(1)+'%',age:v=>v.toFixed(1),num:v=>v.toFixed(1),usd:money('$',200000),eur:money('€'),gbp:money('£'),jpy:money('¥'),krw:money('₩'),cad:money('C$'),aud:money('A$'),sek:money('kr '),dkk:money('kr '),mxn:money('MX$'),brl:money('R$'),ars:money('AR$')};
+const fieldMax={};
 const nameOf=p=>p.en?`${p.en} · ${p.name}`:p.name;
 
 function layers(){
@@ -148,13 +150,13 @@ function cityLink(c,id,label){const href=c==='ankara'?'../':`../${c}/#${encodeUR
 function profile(p){const m=p.m,L=p.land;let h=`<p class="small mute" style="margin:0 0 4px">${esc(p.group)} · ${esc(C.name)}</p><h2>${esc(p.en||p.name)}</h2>`;
   if(p.en)h+=`<p class="mute" style="margin:4px 0 0">${esc(p.name)}</p>`;
   h+=`<p class="desc">${esc(p.desc)}</p><div class="kpis">
-   <div><b>${nf(p.pop)}</b><span>residents (${esc(C.census.split(',')[0])})</span></div>
+   <div><b>${nf(p.pop)}</b><span>residents (official count)</span></div>
    <div><b>${nf(p.density)}</b><span>people per km²</span></div>
    <div><b>${p.area_km2.toFixed(2)}</b><span>km²</span></div>
    <div><b>${p.centre_km.toFixed(1)} km</b><span>from ${esc(C.centre_name)}</span></div></div>`;
   if(p.res){
     const lf=C.fields.filter(([k])=>p.local?.[k]!=null);
-    if(lf.length)h+=`<h3>Who lives here <span class="est">census</span></h3>${bars(lf.map(([k,l,f])=>{const v=p.local[k],a=C.city_avg[k];return f==='usd'?[l,v,fmtF.usd(v)+' · '+fmtF.usd(a),a,250000]:f==='age'?[l,v,v.toFixed(1)+' · '+a.toFixed(1),a,70]:[l,v,v.toFixed(0)+'% · '+(a??0).toFixed(0)+'%',a,100]}))}`;
+    if(lf.length)h+=`<h3>Who lives here <span class="est">census</span></h3>${bars(lf.map(([k,l,f])=>{const v=p.local[k],a=C.city_avg[k];return f==='age'?[l,v,v.toFixed(1)+' · '+a.toFixed(1),a,70]:f!=='pct'?[l,v,fmtF[f](v)+' · '+fmtF[f](a),a,fieldMax[k]??=Math.max(...D.units.features.map(u=>u.properties.local?.[k]??0))*1.05]:[l,v,v.toFixed(0)+'% · '+(a??0).toFixed(0)+'%',a,100]}))}`;
     h+=`<p class="small mute">Value · ${esc(C.name)} average (red tick), weighted by residents. ${esc(C.census)}.</p>`;
     if(p.walk)h+=`<h3>Walkability <span class="est">${p.walk.score??'–'} / 100 in ${esc(C.name)}${p.walk.global!=null?` · ${p.walk.global} across all cities`:''}</span></h3>${bars(['Street intersections per km²','Everyday places within 500 m','Every essential within 800 m','Bus stop within 300 m','Flat ground'].map((n,i)=>[n,p.walk.parts?.[i],p.walk.parts?.[i]==null?'–':p.walk.parts[i]]),100)}<p class="small mute">Percentile of each measure among ${esc(C.name)}'s neighbourhoods with 1,000+ residents; the score is their average.</p>`;
     h+=`<h3>Transit <span class="est">OSM</span></h3><div class="kpis">
@@ -178,10 +180,12 @@ function profile(p){const m=p.m,L=p.land;let h=`<p class="small mute" style="mar
    <div><b>${L.heat==null?'–':(L.heat>0?'+':'')+L.heat.toFixed(1)+' °C'}</b><span>summer ground temperature vs the city${L.lst_c!=null?` (${L.lst_c.toFixed(0)} °C, ${L.passes} clear Landsat passes)`:''}</span></div>
    <div><b>${m.road100==null?'–':Math.round(m.road100)+'%'}</b><span>of residents within 100 m of a motorway or main road</span></div></div>`;
   if(p.similar?.length)h+=`<h3>Like this, in ${esc(C.name)} <span class="est">12+ measures</span></h3><ol class="sim">${p.similar.filter(id=>byId[id]).map(id=>{const q=byId[id].p;return `<li><a href="#${encodeURIComponent(id)}">${esc(q.en||q.name)}</a> <span class="mute small">${esc(q.group)}</span></li>`}).join('')}</ol>`;
-  if(p.twins){h+=`<h3>Its twins elsewhere <span class="est">same measures everywhere</span></h3>`;
-    for(const [c,list] of Object.entries(p.twins))h+=`<div class="twin"><b>${esc(NAMES[c]||c)}</b>: ${list.map(([id,n,g])=>cityLink(c,id,n)+` <span class="mute small">${esc(g)}</span>`).join(', ')}</div>`;
+  if(p.res&&p.pop>=1000){h+=`<h3>Its twins elsewhere <span class="est">same measures everywhere</span></h3><div id="twins"><p class="small mute">Loading…</p></div>`;
     h+=`<p class="small mute">Nearest on density, ground coverage, street grid, shops and restaurants nearby, green space per resident, station, bus and essentials access, slope and distance from the centre. Census fields are left out because each country measures them differently.</p>`}
-  $('#profile').innerHTML=h}
+  $('#profile').innerHTML=h;
+  if($('#twins'))loadTwins().then(T=>{const t=T.twins[p.id];if(sel!==p.id||!$('#twins'))return;
+    $('#twins').innerHTML=t?Object.entries(t).sort((a,b)=>(NAMES[a[0]]||a[0]).localeCompare(NAMES[b[0]]||b[0])).map(([c,list])=>`<div class="twin"><b>${esc(NAMES[c]||c)}</b>: ${list.map(id=>{const [n,g]=T.names[c][id];return cityLink(c,id,n)+` <span class="mute small">${esc(g)}</span>`}).join(', ')}</div>`).join(''):'<p class="small mute">No twins.</p>'}).catch(()=>{if($('#twins'))$('#twins').innerHTML='<p class="small mute">Could not load the twins.</p>'})}
+let TWP=null;const loadTwins=()=>TWP||(TWP=fetch('twins.json',{cache:'no-cache'}).then(r=>r.json()));
 function select(id,zoom){const f=byId[id];if(!f)return;sel=id;lay.setStyle(style);profile(f.p);tab('profile');
   if(location.hash.slice(1)!==encodeURIComponent(id))history.replaceState(null,'','#'+encodeURIComponent(id));
   if(zoom)map.fitBounds(f.layer.getBounds(),{maxZoom:14,padding:[30,30]});
@@ -194,11 +198,12 @@ function about(){const hp=C.heat_passes||[];$('#about').innerHTML=`<h2>Data & ho
   <p>${esc(C.name)} is split into ${F.length} ${esc(C.unit)} units. Population and the <b>Who lives here</b> figures are official: ${esc(C.source)}. The red tick on each bar is the ${esc(C.name)} average, weighted by residents.</p>
   <ul>
    <li><b>Measured the same way in every city</b>, so cities can be compared: buildings, streets, green space, stations and bus stops (OpenStreetMap), amenities (OpenStreetMap + Overture Maps, confidence ≥ 0.5), height and slope (Copernicus GLO-30), summer heat (Landsat 8/9) and main-road exposure. Distances are straight lines from where people live: residential buildings weighted by floor area.</li>
-   <li><b>Coverage differs by city.</b> OpenStreetMap is thorough in London and New York; in Tokyo, shops and restaurants are thinner, so amenity counts there run low compared with the other cities. Floors are shown only where OSM records them for at least 30% of homes.</li>
-   <li><b>Summer heat</b> is ground (roof, road, soil) temperature on ${hp.length} clear summer mornings (${hp.map(esc).join(', ')}), relative to the city average of each pass, not air temperature.</li>
+   <li><b>Coverage differs by city.</b> OpenStreetMap is thorough in most of Europe and North America; in Japan and Türkiye shops and restaurants are thinner, so amenity counts there run low compared with other cities. Floors are shown only where OSM records them for at least 30% of homes.</li>
+   ${(C.notes||[]).map(n=>`<li><b>${esc(C.name)}:</b> ${esc(n)}</li>`).join('')}
+   <li><b>Summer heat</b> is ground (roof, road, soil) temperature on ${hp.length?`${hp.length} clear summer mornings (${hp.map(esc).join(', ')})`:'clear summer mornings'}, relative to the city average of each pass, not air temperature.${hp.length?'':' <b>Not available here:</b> no summer pass from 2023–25 had clear readings for most neighbourhoods.'}</li>
    <li><b>Walkability</b> is relative: the average percentile of five measures among this city's neighbourhoods; the cross-city score ranks against every neighbourhood in every city in the atlas.</li>
    <li><b>Twins</b> compare only measures made the same way everywhere. Census fields differ in definition between countries (for example, “degree” is Level 4+ in England and bachelor's or higher in the US), so they are never compared across cities.</li>
-   <li><b>Not yet here</b>: commute times (need city transit timetables), elections, rents and building age. Ankara's atlas has these; they will come city by city.</li>
+   <li><b>Not yet here</b>: commute times (need city transit timetables), and in most cities elections, rents and building age. Ankara's atlas has these; they will come city by city.</li>
   </ul>
   <p class="small mute">Descriptions are generated from the numbers on this page and say nothing the data doesn't show. Source code and method: <a href="https://github.com/Torehan06/neighborhood-atlas">github.com/Torehan06/neighborhood-atlas</a>.</p>`}
 function tab(t){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));['profile','explore','about'].forEach(x=>$('#'+x).hidden=x!==t);if(t==='explore')explore()}
@@ -224,7 +229,7 @@ Promise.all([fetch('atlas.json',{cache:'no-cache'}).then(r=>r.json()),fetch('../
   const tp=F.reduce((a,f)=>a+(f.p.pop||0),0);$('#sub').textContent=`${F.length} neighbourhoods · ${(tp/1e6).toFixed(2)} million people · ${C.country}`;
   setLayer('density');about();
   const h=decodeURIComponent(location.hash.slice(1));
-  if(h&&byId[h])select(h,true);else{const top=F.filter(f=>f.p.res&&f.p.pop>=5000).sort((a,b)=>a.p.centre_km-b.p.centre_km)[0];if(top)select(top.p.id,false)}
+  if(h&&byId[h])select(h,true);else{const ps=F.filter(f=>f.p.res).map(f=>f.p.pop).sort((a,b)=>a-b),mid=Math.min(5000,ps[ps.length>>1]||0);const top=F.filter(f=>f.p.res&&f.p.pop>=mid).sort((a,b)=>a.p.centre_km-b.p.centre_km)[0];if(top)select(top.p.id,false)}
   addEventListener('hashchange',()=>{const id=decodeURIComponent(location.hash.slice(1));if(byId[id]&&id!==sel)select(id,true)});
 }).catch(err=>{console.error(err);const l=$('#load');if(l)l.textContent='Could not load the atlas: '+err.message});
 }
