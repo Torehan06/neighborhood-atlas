@@ -46,15 +46,18 @@ const Directory = (() => {
     const group = p.district || p.group;
     const people = [...(data.units?.[p.id] || []), ...(data.city || []), ...(seats.city || []), ...(data.groups?.[group] || [])];
     const matches = seats.units?.[p.id] || [];
-    const card = ({role,name,party,url,wiki:article}) =>
+    const card = ({role,name,party,party_switch,kayyum,url,wiki:article}) =>
       `<article><span class="mute">${text(role)}</span><br><b>${text(name || 'Member unavailable')}</b>${party?' · '+text(party):''}
+      ${party_switch?`<div class="mute">Party switch: ${text(party_switch)}</div>`:''}
+      ${kayyum?`<div class="mute">Previous role: ${text(kayyum.previous_role)}</div><div class="mute">Elected mayor (suspended): <b>${text(kayyum.elected_mayor)}</b> · ${text(kayyum.elected_party)}${kayyum.elected_party_switch?' ('+text(kayyum.elected_party_switch)+')':''}${kayyum.elected_wiki?' · '+wiki(kayyum.elected_wiki):''}</div>`:''}
       <div>${link(url,'Source')} ${wiki(article)}</div></article>`;
     box.innerHTML = '<p class="mute">December 2026 snapshot · Partial coverage. Offices, parties and local chairs without a verified match are omitted.</p>';
     if (!people.length && !matches.length) box.insertAdjacentHTML('beforeend','<p>No representatives matched this area.</p>');
     const groups = new Map();
     for (const person of people) {
       const role = person.role.split(' · ');
-      const title = role[1] === 'Metropolitan council' ? role.slice(0,2).join(' · ') : person.role;
+      const title = role[1] === 'Metropolitan council' && !role[2]?.startsWith('Belediye Başkan')
+        ? role.slice(0,2).join(' · ') : person.role;
       if (!groups.has(title)) groups.set(title, []);
       groups.get(title).push(person);
     }
