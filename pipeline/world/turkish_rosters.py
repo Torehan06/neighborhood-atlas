@@ -527,14 +527,17 @@ def district_mayors(slug, districts, groups, mayor_wiki):
 
 def metropolitan_muhtars(data):
     """Only export name and source. Prefer the district roster when both publish a record."""
-    for slug in ('ankara', 'bursa', 'izmir'):
+    for slug in ('ankara', 'bursa', 'izmir', 'adana'):
         index = {(norm(u.get('district') or u.get('group')), norm(u['name'])): u['id'] for u in units(slug)}
         matches = defaultdict(set)
         source = {}
         def record(town, area, name, url):
             # District-specific spellings in the atlas boundary layer.
             location = (norm(town), norm(area))
-            aliases = {('gursu', 'canbazlarkoyu'): 'canbazlar', ('nilufer', 'yaylacik'): 'yayalacik',
+            aliases = {('cukurova', '100yil'): 'yuzuncuyil', ('seyhan', 'ikibinevler'): '2000evler',
+                       ('yuregir', 'pttevleri'): 'ptt', ('yuregir', 'kislamerkez'): 'kisla',
+                       ('yuregir', 'cumhuriyetmerkez'): 'cumhuriyet', ('yenimahalle', 'ayahyalar'): 'asagiyahyalar',
+                       ('gursu', 'canbazlarkoyu'): 'canbazlar', ('nilufer', 'yaylacik'): 'yayalacik',
                        ('osmangazi', 'ahmetpasa'): 'ahmatpasa', ('osmangazi', 'alacamescit'): 'alacamascit'}
             uid = index.get((location[0], aliases.get(location, location[1])))
             name = ' '.join(name.split())
@@ -546,8 +549,13 @@ def metropolitan_muhtars(data):
             for page in sorted(RAW.glob('abb-m-*.html')):
                 path = re.sub(r'-(\d+)$', r'?page=\1', page.stem.removeprefix('abb-m-'))
                 for card in soup(page.stem).select('.reeve'):
-                    record(card.select_one('.town').text, card.select_one('.district').text.strip().removesuffix(' Mahallesi'),
+                    record(card.select_one('.town').text, card.select_one('.district').text.strip().removesuffix(' Mahallesi').strip().removesuffix(' Mah.'),
                            card.strong.text, 'https://www.ankara.bel.tr/muhtarlar/' + path)
+        elif slug == 'adana':
+            for card in soup('adana-m').select('.MuhtarlarList'):
+                town, area = card.select_one('.icon-card-list-item-sub-title').text.split('/', 1)
+                name = card.select_one('.icon-card-list-item-title').text
+                record(town, area, tr_title(name), 'https://www.adana.bel.tr/tr/muhtarlar')
         elif slug == 'bursa':
             town = None
             for row in soup('bur-m').select('tr'):
@@ -717,14 +725,25 @@ def build():
 
     # Ataşehir muhtars (17/17)
     ata_ids = {norm(u['name']): u['id'] for u in units('istanbul') if u.get('group') == 'Ataşehir'}
-    ata_units = data['istanbul'].setdefault('units', {})
+    istanbul_units = data['istanbul'].setdefault('units', {})
     for tr_row in soup('atasehir-m').select('tr')[1:]:
         tds = [x.get_text(' ', strip=True) for x in tr_row.select('td,th')]
         if len(tds) >= 2:
             mah = norm(tds[0].replace('MAHALLE MUHTARLIĞI', '').replace('MAHALLESİ MUHTARLIĞI', ''))
             uid = ata_ids.get('kucukbakkalkoy' if mah == 'kbakkalkoy' else mah)
             if uid and tds[1]:
-                ata_units[uid] = [entry('Muhtar', tr_title(tds[1]), None, 'https://www.atasehir.bel.tr/atasehir/muhtarliklar')]
+                istanbul_units[uid] = [entry('Muhtar', tr_title(tds[1]), None, 'https://www.atasehir.bel.tr/atasehir/muhtarliklar')]
+
+    uskudar = {norm(u['name']): u['id'] for u in units('istanbul') if u['group'] == 'Üsküdar'}
+    for link in soup('uskudar').select('a[href^="https://www.uskudar.bel.tr/tr/main/mahalleler/"]'):
+        key = link['href'].split('/')[-1]
+        uid = uskudar.get(norm(link.get_text(strip=True)))
+        if uid and key.isdigit():
+            label = soup('uskudar-' + key).find('td', string='Muhtar')
+            if label:
+                name = label.find_next_sibling('td').get_text(strip=True).split(' -')[0]
+                if len(name.split()) >= 2 and not re.search(r'[0-9@]', name):
+                    istanbul_units[uid] = [entry('Muhtar', tr_title(name), None, link['href'])]
 
     ids = {(u['district'], norm(u['name'])): u['id'] for u in units('ankara')}
     info['units'] = {}
@@ -758,6 +777,19 @@ def build():
         if len(tds) >= 2:
             mah = norm(tds[0])
             muhtar('Gölbaşı', gol_alias.get(mah, mah), tr_title(tds[1]), 'https://www.ankaragolbasi.bel.tr/muhtarliklar')
+    # The IBB roster also lists district mayors. Keep the separate mayor records
+    # authoritative for suspensions and acting appointments.
+    for url, name, title, party, district in json.loads((RAW / 'istanbul-council.json').read_text()):
+        town = districts_by_city['istanbul'].get(norm(district))
+        if town and title == 'MECLİS ÜYESİ':
+            data['istanbul']['groups'][town].append(entry(
+                town + ' · Metropolitan council', name, normalize_tr_party(party), url))
+    # Adana lists the ordinary councillors without district or party information.
+    for card in soup('adana-council').select('.flex-card-list-card'):
+        if card.select_one('.flex-card-list-date').get_text(strip=True) == 'Büyükşehir Belediye Meclis Üyesi':
+            name = card.select_one('.flex-card-list-title').get_text(strip=True)
+            data['adana']['city'].append(entry('Metropolitan council · citywide roster', name, None,
+                                                'https://www.adana.bel.tr/tr/meclis-ve-encumen/5'))
     metropolitan_muhtars(data)
     (SITE / 'officials.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':'), sort_keys=True))
 
