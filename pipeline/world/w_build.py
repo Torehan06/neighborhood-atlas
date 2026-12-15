@@ -1,6 +1,7 @@
 """Assemble the world-city atlases from the committed inputs in data/world/<slug>/ (units, meta, measures, land).
 
-  python3 pipeline/world/w_build.py     ->  site/<slug>/atlas.json, site/<slug>/index.html, site/cities.json
+  python3 pipeline/world/w_build.py     ->  site/<slug>/atlas.json, site/<slug>/index.html, site/cities.json,
+                                             site/index.html (the city list, the home page; Ankara lives at site/ankara/)
 
 Adds walkability (as in Ankara: average percentile of intersection density, everyday places within 500 m, every
 essential within 800 m, bus stop within 300 m and flat ground; once within the city and once across every city),
@@ -295,12 +296,17 @@ def main():
         summary.append({"slug": s, "name": c["name"], "country": c["country"], "units": len(props), "pop": tp, "unit": c["unit"]})
         print(f"{s}: {len(props)} units, {tp:,} residents, atlas {(out / 'atlas.json').stat().st_size // 1024} KB")
     summary.sort(key=lambda x: x["name"])
-    summary.append({"slug": "ankara", "name": "Ankara", "country": "Türkiye", "units": 497, "pop": 5157000, "unit": "mahalle", "href": "../"})
+    summary.append({"slug": "ankara", "name": "Ankara", "country": "Türkiye", "units": 497, "pop": 5157000, "unit": "mahalle", "href": "../ankara/"})
     names = {"ankara": "Ankara", **{s: CITIES[s]["name"] for s in cities}}
     (SITE / "cities.json").write_text(json.dumps({"cities": summary, "names": names}, ensure_ascii=False, indent=1), encoding="utf-8")
     (SITE / "cities").mkdir(exist_ok=True)
-    rows = "".join(f'<li><a href="../{"" if x["slug"] == "ankara" else x["slug"] + "/"}"><b>{x["name"]}</b></a> <span>{x["country"]} · {x["units"]:,} {"neighbourhoods" if x["unit"] == "neighbourhood" else "areas (" + x["unit"] + ")"} · {x["pop"] / 1e6:.1f} million people</span></li>' for x in sorted(summary, key=lambda x: (x["country"], x["name"])))
-    (SITE / "cities" / "index.html").write_text((HERE / "index_cities.html").read_text().replace("<!--ROWS-->", rows).replace("<!--N-->", str(len(summary))), encoding="utf-8")
+    esc = lambda t: t.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
+    rows = "".join(f'<li data-n="{esc(x["name"])}" data-c="{esc(x["country"])}" data-p="{x["pop"]}" data-u="{x["units"]}"><a href="{x["slug"]}/"><b>{x["name"]}</b></a> <span>{x["country"]} · {x["units"]:,} {"neighbourhoods" if x["unit"] == "neighbourhood" else "areas (" + x["unit"] + ")"} · {x["pop"] / 1e6:.1f} million people</span></li>' for x in sorted(summary, key=lambda x: (x["country"], x["name"])))
+    # the city list is the home page; /cities/ (the old address) forwards to it
+    (SITE / "index.html").write_text((HERE / "index_cities.html").read_text().replace("<!--ROWS-->", rows).replace("<!--N-->", str(len(summary))), encoding="utf-8")
+    (SITE / "cities" / "index.html").write_text('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Neighbourhood atlas</title>'
+                                                '<meta http-equiv="refresh" content="0; url=../"><link rel="canonical" href="../"></head>'
+                                                '<body><a href="../">Neighbourhood atlas: every city</a></body></html>\n', encoding="utf-8")
 
 
 if __name__ == "__main__":
