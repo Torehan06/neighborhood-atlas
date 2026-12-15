@@ -1,6 +1,6 @@
 # Neighborhood profile coverage
 
-The December 2026 snapshot includes 29 cities. Of 16,966 mapped areas, 14,722 have named places, 13,682 have some election returns and 5,138 have legislative district overlays. An area can be a census unit or grid cell. None of these numbers implies complete coverage of the people or places in an area.
+The December 2026 snapshot includes 29 cities. Of 16,966 mapped areas, 14,722 have 380,764 named places (including 10,199 Wikipedia tags), 13,707 have unit-level election returns (with additional section archives in Madrid/Barcelona, pre-2009 district archives in the 5 Turkish cities back to 1991, and ward archives in Tokyo and Osaka), and 5,138 have legislative district overlays. An area can be a census unit or grid cell. None of these numbers implies complete coverage of the people or places in an area.
 
 ## Election results
 
