@@ -45,7 +45,7 @@ const Directory = (() => {
     render();
   }
   function officials(box, data, seats, p, slug, profiles = {}) {
-    function profilesFor(name, article) {
+    function profilesFor(name, article, role) {
       if (!name) return '';
       article ||= profiles.articles?.[slug]?.[name];
       article = profiles.redirects?.[article] || article;
@@ -54,10 +54,15 @@ const Directory = (() => {
       const language = profiles.languages?.[slug] || 'en';
       const biography = wiki(article) || link(
         `https://${language}.wikipedia.org/wiki/Special:Search?search=${query}`, 'Wikipedia · '+text(I18n.t('directory.profile_search')));
+      const office = profiles.offices?.[article] || (data.city?.some(p => p.name === name && p.role === role) && profiles.institutions?.[slug]?.[role]);
+      const paired = /^[a-zA-Z0-9_]{1,15}$/.test(office || '');
+      const accountLink = (id, label) => link('https://x.com/'+id,
+        'X / Twitter · '+(label ? text(I18n.t(label))+' · ' : '')+'@'+text(id));
       const social = /^[a-zA-Z0-9_]{1,15}$/.test(handle || '')
-        ? link('https://x.com/'+handle, 'X / Twitter · @'+handle)
+        ? accountLink(handle, paired ? 'directory.profile_individual' : '')
         : link('https://x.com/search?f=user&q='+query, 'X / Twitter · '+text(I18n.t('directory.profile_search')));
-      return biography+' · '+social;
+      return [biography, social, paired ? accountLink(office, 'directory.profile_office') : '']
+        .filter(Boolean).join(' · ');
     }
     const group = p.district || p.group;
     const people = [...(data.units?.[p.id] || []), ...(data.city || []), ...(seats.city || []), ...(data.groups?.[group] || [])];
@@ -67,7 +72,7 @@ const Directory = (() => {
       ${position?`<div class="mute">${text(position)}</div>`:''}
       ${party_switch?`<div class="mute">${I18n.esc(I18n.t('directory.party_switch'))} ${text(party_switch)}</div>`:''}
       ${kayyum?`<div class="mute">${I18n.esc(I18n.t('directory.previous_role'))} ${text(kayyum.previous_role)}</div><div class="mute">${I18n.esc(I18n.t('directory.elected_mayor_suspended'))} <b>${text(kayyum.elected_mayor)}</b> · ${text(kayyum.elected_party)}${kayyum.elected_party_switch?' ('+text(kayyum.elected_party_switch)+')':''}${profilesFor(kayyum.elected_mayor,kayyum.elected_wiki)}</div>`:''}
-      <div>${link(url,I18n.t('directory.source'))} ${profilesFor(name,article)}</div></article>`;
+      <div>${link(url,I18n.t('directory.source'))} ${profilesFor(name,article,role)}</div></article>`;
     box.innerHTML = `<p class="mute">${I18n.esc(I18n.t('directory.december_2026_snapshot_partial_coverage_'))}</p>`;
     if (!people.length && !matches.length) box.insertAdjacentHTML('beforeend',`<p>${I18n.esc(I18n.t('directory.no_representatives_matched_this_area'))}</p>`);
     if (people.length + matches.length > 3) {

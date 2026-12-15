@@ -1,4 +1,6 @@
 {
+ "directory.profile_individual": "Persoon",
+ "directory.profile_office": "Kantoor",
  "directory.profile_search": "Zoeken",
  "directory.named_places_inside_this_boundary_from": "Genoemde plaatsen binnen deze grens vanaf ©",
  "directory.odbl_coverage_varies_and_can_differ_from": "(ODbL). De dekking varieert en kan afwijken van de voorzieningentellingen.",

@@ -1,4 +1,6 @@
 {
+ "directory.profile_individual": "Személy",
+ "directory.profile_office": "Hivatal",
  "directory.profile_search": "Keresés",
  "directory.named_places_inside_this_boundary_from": "Elnevezett helyek ebben a határban ©",
  "directory.odbl_coverage_varies_and_can_differ_from": "(ODbL). A lefedettség változó, és eltérhet a kényelemszámtól.",

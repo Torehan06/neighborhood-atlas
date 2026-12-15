@@ -1,4 +1,6 @@
 {
+ "directory.profile_individual": "Особа",
+ "directory.profile_office": "Установа",
  "directory.profile_search": "Пошук",
  "directory.named_places_inside_this_boundary_from": "Названі місця всередині цієї межі від ©",
  "directory.odbl_coverage_varies_and_can_differ_from": "(ODbL). Покриття варіюється і може відрізнятися від кількості слабких місць.",

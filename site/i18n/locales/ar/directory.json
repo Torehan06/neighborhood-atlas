@@ -1,4 +1,6 @@
 {
+ "directory.profile_individual": "الشخص",
+ "directory.profile_office": "المكتب",
  "directory.profile_search": "بحث",
  "directory.named_places_inside_this_boundary_from": "الأماكن المسماة داخل هذه الحدود من ©",
  "directory.odbl_coverage_varies_and_can_differ_from": "(ODbL). تختلف التغطية ويمكن أن تختلف عن عدد وسائل الراحة.",

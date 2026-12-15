@@ -16,6 +16,10 @@
       "Andres_gberrio",
       "Q125678218"
     ],
+    "ca:Beatriz Silva Gallardo": [
+      "BeaSilva9",
+      "Q46726940"
+    ],
     "ca:David Cid Colomer": [
       "Ciddavid",
       "Q43178505"
@@ -160,6 +164,10 @@
       "GottfriedCurio",
       "Q27917019"
     ],
+    "de:Gregor Gysi": [
+      "gregorgysi",
+      "Q65126"
+    ],
     "de:Hakan Demir (Politiker)": [
       "hakandemirnk",
       "Q108708881"
@@ -219,6 +227,10 @@
     "de:Kurt Wansner": [
       "KWansner",
       "Q1794224"
+    ],
+    "de:Lisa Paus": [
+      "LisaPaus",
+      "Q1827771"
     ],
     "de:Michael Efler": [
       "MichaelEfler",
@@ -340,13 +352,17 @@
       "alejandroTGN",
       "Q19626527"
     ],
+    "en:Alex Burghart": [
+      "alexburghart",
+      "Q30234239"
+    ],
     "en:Alex Hawke": [
       "AlexHawkeMP",
       "Q4717151"
     ],
     "en:Alex Padilla": [
-      "SenAlexPadilla",
-      "P000145"
+      "AlexPadilla4CA",
+      "Q4717593"
     ],
     "en:Alexander Kops": [
       "kopspvv",
@@ -361,12 +377,16 @@
       "Q18202415"
     ],
     "en:Alexandria Ocasio-Cortez": [
-      "RepAOC",
-      "O000172"
+      "AOC",
+      "Q55223040"
     ],
     "en:Alexis Corbière": [
       "alexiscorbiere",
       "Q2834481"
+    ],
+    "en:Ali Ehsassi": [
+      "aliehsassi",
+      "Q21156200"
     ],
     "en:Alicia Hyndman": [
       "AliciaHyndman",
@@ -420,6 +440,10 @@
       "andrewjgiles",
       "Q16214422"
     ],
+    "en:Andrew Rosindell": [
+      "AndrewRosindell",
+      "Q480092"
+    ],
     "en:Andrine Winther": [
       "andrinewinther",
       "Q141503037"
@@ -427,6 +451,10 @@
     "en:André Schulze (politician)": [
       "andreschulze_nk",
       "Q108801590"
+    ],
+    "en:Andy Slaughter": [
+      "hammersmithandy",
+      "Q391341"
     ],
     "en:Anita Bonds": [
       "AnitaBondsDC",
@@ -517,8 +545,8 @@
       "Q114851666"
     ],
     "en:Ayanna Pressley": [
-      "RepPressley",
-      "P000617"
+      "AyannaPressley",
+      "Q13562359"
     ],
     "en:Aymeric Caron": [
       "CaronAymericoff",
@@ -531,6 +559,10 @@
     "en:Barbara Kathmann": [
       "BarbaraKathmann",
       "Q74997605"
+    ],
+    "en:Barry Gardiner": [
+      "BarryGardiner",
+      "Q391169"
     ],
     "en:Bastien Lachaud": [
       "LachaudB",
@@ -612,6 +644,10 @@
       "VoteWorrell",
       "Q115685471"
     ],
+    "en:Brianne Nadeau": [
+      "brianneknadeau",
+      "Q16733107"
+    ],
     "en:Bruce Ayers": [
       "BruceJAyers",
       "Q4977092"
@@ -672,6 +708,9 @@
       "charles_rodwell",
       "Q112518535"
     ],
+    "en:Cherelle Parker": [
+      "CherelleParker9"
+    ],
     "en:Chi Ossé": [
       "OsseChi",
       "Q107503690"
@@ -679,6 +718,9 @@
     "en:Chris Crewther": [
       "ChrisCrewtherMP",
       "Q25756186"
+    ],
+    "en:Chris Minns": [
+      "ChrisMinnsMP"
     ],
     "en:Chris Philp": [
       "CPhilpOfficial",
@@ -701,8 +743,8 @@
       "Q123690332"
     ],
     "en:Chuck Schumer": [
-      "SenSchumer",
-      "S000148"
+      "chuckschumer",
+      "Q380900"
     ],
     "en:Chuy García": [
       "ChuyForCongress",
@@ -735,6 +777,10 @@
     "en:Clare O'Neil": [
       "ClareONeilMP",
       "Q5126228"
+    ],
+    "en:Clive Efford": [
+      "CliveEfford",
+      "Q302939"
     ],
     "en:Clyde Vanel": [
       "clydevanel",
@@ -901,8 +947,8 @@
       "Q153454"
     ],
     "en:Dick Durbin": [
-      "SenatorDurbin",
-      "D000563"
+      "DickDurbin",
+      "Q434804"
     ],
     "en:Dieke van Groningen": [
       "diekevgroningen",
@@ -929,8 +975,8 @@
       "Q296689"
     ],
     "en:Ed Markey": [
-      "SenMarkey",
-      "M000133"
+      "EdMarkey",
+      "Q1282411"
     ],
     "en:Ed Neilson": [
       "RepNeilson",
@@ -953,8 +999,8 @@
       "Q18631923"
     ],
     "en:Elizabeth Warren": [
-      "SenWarren",
-      "W000817"
+      "ewarren",
+      "Q434706"
     ],
     "en:Ellen Sandell": [
       "ellensandell",
@@ -975,6 +1021,10 @@
     "en:Emil Högberg": [
       "hogbergemil",
       "Q5820537"
+    ],
+    "en:Emily Thornberry": [
+      "EmilyThornberry",
+      "Q272408"
     ],
     "en:Emma Best (politician)": [
       "emmabest22",
@@ -1007,6 +1057,10 @@
     "en:Esther Ouwehand": [
       "estherouwehand",
       "Q434842"
+    ],
+    "en:Evan Solomon": [
+      "evanlsolomon",
+      "Q5415550"
     ],
     "en:Fabien Gay": [
       "fabien_gay",
@@ -1084,6 +1138,10 @@
       "gary_srp",
       "Q21160212"
     ],
+    "en:Gavin Newsom": [
+      "GavinNewsom",
+      "Q461391"
+    ],
     "en:Ged Kearney": [
       "gedkearney",
       "Q14954679"
@@ -1121,8 +1179,8 @@
       "Q64223402"
     ],
     "en:Grace Meng": [
-      "RepGraceMeng",
-      "M001188"
+      "Grace4NY",
+      "Q5591303"
     ],
     "en:Greg Piper": [
       "GregPiperMP",
@@ -1171,6 +1229,10 @@
     "en:Heiko Melzer": [
       "HeikoMelzer",
       "Q1594682"
+    ],
+    "en:Helen Hayes (politician)": [
+      "helenhayes_",
+      "Q19874017"
     ],
     "en:Helen Maguire": [
       "helenemaguire",
@@ -1251,6 +1313,10 @@
     "en:J. Gary Pretlow": [
       "JGPretlow",
       "Q6105816"
+    ],
+    "en:JB Pritzker": [
+      "JBPritzker",
+      "Q6103950"
     ],
     "en:Jabari Brisport": [
       "JabariBrisport",
@@ -1376,6 +1442,10 @@
       "RepJerryNadler",
       "Q505598"
     ],
+    "en:Jesse Gabriel": [
+      "jessegabrielca",
+      "Q54861701"
+    ],
     "en:Jesse Klaver": [
       "jesseklaver",
       "Q2354753"
@@ -1480,9 +1550,17 @@
       "joseprull",
       "Q17036721"
     ],
+    "en:Josh Becker (politician)": [
+      "JoshBeckerSV",
+      "Q104380129"
+    ],
     "en:Josh Matlow": [
       "JoshMatlow",
       "Q6289154"
+    ],
+    "en:Josh Shapiro": [
+      "joshshapiropa",
+      "Q6289368"
     ],
     "en:José Luis Martínez-Almeida": [
       "AlmeidaPP_",
@@ -1580,6 +1658,10 @@
       "RepKClark",
       "Q6376330"
     ],
+    "en:Kathy Hochul": [
+      "kathyhochul",
+      "Q45956"
+    ],
     "en:Kati Piri": [
       "KatiPiri",
       "Q17143453"
@@ -1617,8 +1699,8 @@
       "Q55081037"
     ],
     "en:Kirsten Gillibrand": [
-      "GillibrandNY",
-      "G000555"
+      "gillibrandny",
+      "Q22222"
     ],
     "en:Kiyomi Tsujimoto": [
       "tsujimotokiyomi",
@@ -1720,6 +1802,10 @@
       "AsplingLudvig",
       "Q71131688"
     ],
+    "en:Luis R. Sepúlveda": [
+      "LuisSepulvedaNY",
+      "Q16195797"
+    ],
     "en:Luke Taylor (politician)": [
       "LukeTaylorLD",
       "Q75838757"
@@ -1733,8 +1819,8 @@
       "Q112526631"
     ],
     "en:Madeleine Dean": [
-      "RepDean",
-      "D000631"
+      "MadeleineDean",
+      "Q6726900"
     ],
     "en:Magdalena Andersson": [
       "magdandersson",
@@ -1747,6 +1833,10 @@
     "en:Maja Lasić": [
       "LasicMaja",
       "Q27044310"
+    ],
+    "en:Malcolm Kenyatta": [
+      "malcolmforpa",
+      "Q58972438"
     ],
     "en:Manuel Jesús Acosta Elías": [
       "ManuelAcosta69",
@@ -1884,6 +1974,10 @@
       "MatthewGuyMP",
       "Q6790609"
     ],
+    "en:Matthew Pennycook": [
+      "mtpennycook",
+      "Q20203414"
+    ],
     "en:Maud Petit": [
       "MaudPetit_AN94",
       "Q30511580"
@@ -1897,8 +1991,12 @@
       "Q112652777"
     ],
     "en:Maxine Waters": [
-      "RepMaxineWaters",
-      "W000187"
+      "MaxineWaters",
+      "Q461727"
+    ],
+    "en:Meg Hillier": [
+      "Meg_HillierMP",
+      "Q676658"
     ],
     "en:Melissa Lantsman": [
       "MelissaLantsman",
@@ -1923,6 +2021,10 @@
     "en:Michaelle C. Solages": [
       "solagesNY",
       "Q6835648"
+    ],
+    "en:Michel Barnier": [
+      "michelbarnier",
+      "Q438465"
     ],
     "en:Michel Herbillon": [
       "MichelHerbillon",
@@ -1987,6 +2089,14 @@
     "en:Munira Wilson": [
       "munirawilson",
       "Q75838676"
+    ],
+    "en:Muriel Bowser": [
+      "MurielBowser",
+      "Q6938597"
+    ],
+    "en:Mónica García": [
+      "Monica_Garcia_G",
+      "Q62591710"
     ],
     "en:Mónica Lora": [
       "MonicaLora_",
@@ -2107,6 +2217,10 @@
     "en:Oliver Dowden": [
       "OliverDowden",
       "Q19957590"
+    ],
+    "en:Olivia Chow": [
+      "oliviachow",
+      "Q3350703"
     ],
     "en:Olivia Grégoire": [
       "oliviagregoire",
@@ -2292,6 +2406,10 @@
       "Matsukawa_Rui",
       "Q26044243"
     ],
+    "en:Rupa Huq": [
+      "RupaHuq",
+      "Q7380182"
+    ],
     "en:Rushanara Ali": [
       "rushanaraali",
       "Q259423"
@@ -2344,6 +2462,10 @@
       "sarahfortarneit",
       "Q59177932"
     ],
+    "en:Sarah Jones (politician)": [
+      "LabourSJ",
+      "Q30179052"
+    ],
     "en:Sarah Legrain": [
       "slegrain75",
       "Q112448632"
@@ -2365,12 +2487,16 @@
       "Q7437504"
     ],
     "en:Sean Casten": [
-      "RepCasten",
-      "C001117"
+      "SeanCasten",
+      "Q55386655"
     ],
     "en:Sebastiaan Stöteler": [
       "stoteler_pvv",
       "Q106133800"
+    ],
+    "en:Seema Malhotra": [
+      "SeemaMalhotra1",
+      "Q694984"
     ],
     "en:Sem Moema": [
       "Semakaleng",
@@ -2460,6 +2586,14 @@
       "scsherrill",
       "Q131467292"
     ],
+    "en:Stephen Timms": [
+      "stephenctimms",
+      "Q272346"
+    ],
+    "en:Steve Reed (politician)": [
+      "SteveReedMP",
+      "Q7613711"
+    ],
     "en:Steve Whan": [
       "SteveWhan",
       "Q7614277"
@@ -2501,8 +2635,8 @@
       "Q109852791"
     ],
     "en:Tammy Duckworth": [
-      "SenDuckworth",
-      "D000622"
+      "TammyDuckworth",
+      "Q3036410"
     ],
     "en:Tanya Plibersek": [
       "tanya_plibersek",
@@ -2513,8 +2647,8 @@
       "Q108807607"
     ],
     "en:Ted Lieu": [
-      "RepTedLieu",
-      "L000582"
+      "tedlieu",
+      "Q7693450"
     ],
     "en:Thomas Lam (politician)": [
       "thomaslam92",
@@ -2561,8 +2695,8 @@
       "Q54862577"
     ],
     "en:Tom Suozzi": [
-      "reptomsuozzi",
-      "S001201"
+      "tom_suozzi",
+      "Q7794276"
     ],
     "en:Tom van der Lee": [
       "TomvanderLee",
@@ -2576,6 +2710,9 @@
       "TommyVitolo",
       "Q60544316"
     ],
+    "en:Toni Preckwinkle": [
+      "ToniPreckwinkle"
+    ],
     "en:Tonka Wojahn": [
       "TonkaWojahn",
       "Q117319816"
@@ -2583,6 +2720,10 @@
     "en:Trayon White": [
       "trayonwhite",
       "Q24702894"
+    ],
+    "en:Tulip Siddiq": [
+      "TulipSiddiq",
+      "Q7852071"
     ],
     "en:Ulysse Ellian": [
       "UlysseEllian",
@@ -2608,6 +2749,10 @@
       "CMvpaladino",
       "Q118525516"
     ],
+    "en:Vicky Foxcroft": [
+      "vickyfoxcroft",
+      "Q19957802"
+    ],
     "en:Vicky Maeijer": [
       "VickyMaeijer",
       "Q17166729"
@@ -2623,6 +2768,10 @@
     "en:Vincent Hughes": [
       "SenatorHughes",
       "Q7931849"
+    ],
+    "en:Wes Streeting": [
+      "wesstreeting",
+      "Q7983764"
     ],
     "en:Wieke Paulusma": [
       "wiepau",
@@ -2661,8 +2810,8 @@
       "Q17180515"
     ],
     "en:Yvette Clarke": [
-      "RepYvetteClarke",
-      "C001067"
+      "YvetteClarke",
+      "Q461679"
     ],
     "en:Zack Polanski": [
       "ZackPolanski",
@@ -2675,6 +2824,10 @@
     "en:Zellnor Myrie": [
       "zellnor4ny",
       "Q58333603"
+    ],
+    "en:Zohran Mamdani": [
+      "ZohranKMamdani",
+      "Q28034971"
     ],
     "en:Zoë Garbett": [
       "ZoeGarbett",
@@ -2707,6 +2860,10 @@
     "es:Alberto Núñez Feijóo": [
       "NunezFeijoo",
       "Q2457783"
+    ],
+    "es:Alejandro Sánchez Pérez": [
+      "alesanper",
+      "Q5665536"
     ],
     "es:Alessandra Rojo de la Vega": [
       "AlessandraRdlv",
@@ -2763,6 +2920,10 @@
     "es:Elvira Rodríguez": [
       "erodriguez_2019",
       "Q3051830"
+    ],
+    "es:Emilio Delgado Orgaz": [
+      "EmilioDelgadoOr",
+      "Q47512830"
     ],
     "es:Francesc-Marc Álvaro": [
       "fmarcalvaro",
@@ -3043,6 +3204,10 @@
     "fr:Rachida Dati": [
       "datirachida",
       "Q27182"
+    ],
+    "fr:Rodrigo Arenas (homme politique)": [
+      "arenasrodrigo_",
+      "Q109043455"
     ],
     "fr:Sandrine Lalanne": [
       "SA_LALANNE",
@@ -3502,6 +3667,9 @@
       "muratemirchp",
       "Q28218129"
     ],
+    "tr:Mustafa Bozbey": [
+      "mustafabozbey"
+    ],
     "tr:Mustafa Demir (1959 doğumlu siyasetçi)": [
       "mustafademir",
       "Q17431095"
@@ -3528,6 +3696,13 @@
     "tr:Namık Tan": [
       "NamikTan",
       "Q224488"
+    ],
+    "tr:Numan Kurtulmuş": [
+      "numankurtulmus",
+      "Q982397"
+    ],
+    "tr:Nuri Aslan": [
+      "nuriaslan_tr"
     ],
     "tr:Onursal Adıgüzel": [
       "onursaladiguzel",
@@ -3745,6 +3920,28 @@
       "Åsa Westlund": "sv:Åsa Westlund"
     }
   },
+  "institutions": {
+    "adana": {
+      "Acting metropolitan mayor": "Adana_Bld",
+      "Provincial governor": "TCAdanaValiligi"
+    },
+    "ankara": {
+      "Mayor": "ankarabbld",
+      "Provincial governor": "AnkaraValiligi"
+    },
+    "bursa": {
+      "Acting metropolitan mayor": "bursabuyuksehir",
+      "Provincial governor": "BursaValiligi"
+    },
+    "istanbul": {
+      "Acting metropolitan mayor": "istanbulbld",
+      "Provincial governor": "TC_istanbul"
+    },
+    "izmir": {
+      "Mayor": "izmirbld",
+      "Provincial governor": "izmirvaliligi"
+    }
+  },
   "languages": {
     "adana": "tr",
     "almaty": "ru",
@@ -3766,6 +3963,12 @@
     "tokyo": "ja"
   },
   "local": {
+    "adana": {
+      "Güngör Geçer": "GungorGecer"
+    },
+    "bursa": {
+      "Şahin Biba": "sahinbiba16"
+    },
     "newyork": {
       "Al Taylor": "assemblymanalt1",
       "Alicia Hyndman": "AliciaHyndman",
@@ -3857,6 +4060,36 @@
       "Tony Williams": "SenTonyWilliams",
       "Vincent Hughes": "SenatorHughes"
     }
+  },
+  "offices": {
+    "en:Alex Padilla": "SenAlexPadilla",
+    "en:Alexandria Ocasio-Cortez": "RepAOC",
+    "en:Ayanna Pressley": "RepPressley",
+    "en:Cherelle Parker": "PhillyMayor",
+    "en:Chuck Schumer": "SenSchumer",
+    "en:Dick Durbin": "SenatorDurbin",
+    "en:Ed Markey": "SenMarkey",
+    "en:Elizabeth Warren": "SenWarren",
+    "en:Gavin Newsom": "govpressoffice",
+    "en:Grace Meng": "RepGraceMeng",
+    "en:JB Pritzker": "govpritzker",
+    "en:Jesse Gabriel": "ASMGabriel",
+    "en:Josh Becker (politician)": "senjoshbecker",
+    "en:Josh Shapiro": "GovernorShapiro",
+    "en:Kathy Hochul": "GovKathyHochul",
+    "en:Kirsten Gillibrand": "SenGillibrand",
+    "en:Luis R. Sepúlveda": "nysensepulveda",
+    "en:Madeleine Dean": "RepDean",
+    "en:Malcolm Kenyatta": "RepKenyatta",
+    "en:Maxine Waters": "RepMaxineWaters",
+    "en:Muriel Bowser": "MayorBowser",
+    "en:Olivia Chow": "MayorOliviaChow",
+    "en:Sean Casten": "RepCasten",
+    "en:Tammy Duckworth": "SenDuckworth",
+    "en:Ted Lieu": "RepTedLieu",
+    "en:Tom Suozzi": "RepTomSuozzi",
+    "en:Yvette Clarke": "RepYvetteClarke",
+    "en:Zohran Mamdani": "NYCMayor"
   },
   "redirects": {
     "de:Alexander King": "de:Alexander King (Politiker)",

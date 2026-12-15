@@ -1,4 +1,6 @@
 {
+ "directory.profile_individual": "Osoba",
+ "directory.profile_office": "Úřad",
  "directory.profile_search": "Hledat",
  "directory.named_places_inside_this_boundary_from": "Pojmenovaná místa uvnitř této hranice z ©",
  "directory.odbl_coverage_varies_and_can_differ_from": "(ODbL). Pokrytí se liší a může se lišit od počtu amenity.",

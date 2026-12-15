@@ -1,4 +1,6 @@
 {
+ "directory.profile_individual": "Πρόσωπο",
+ "directory.profile_office": "Γραφείο",
  "directory.profile_search": "Αναζήτηση",
  "directory.named_places_inside_this_boundary_from": "Ονομαζόμενη θέση μέσα σε αυτό το όριο από το ©",
  "directory.odbl_coverage_varies_and_can_differ_from": "(ODbL). Η κάλυψη ποικίλλει και μπορεί να διαφέρει από τον αριθμό των αναιρέσεων.",
