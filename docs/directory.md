@@ -57,3 +57,22 @@ python3 pipeline/world/check_directory.py
 Review the links and dates in `data/leadership.json`, parliamentary term, boundaries, Turkish electoral regions and page counts before refreshing. The constituency join by surname is specific to the 2023 Ankara delegation. Inspect new source formats and changed membership before releasing. Raw rosters can contain unrelated contact details. Keep them under the ignored `data/raw/directory/` and export only public roles and profile links.
 
 The place importer reads `data/raw/world/<slug>/city.osm.pbf` or a prepared `data/raw/directory/<slug>-filtered.osm.pbf`. The latter can be a full city extract or an extract filtered with osmium tags-filter for amenity, tourism, leisure and shop, retaining dependencies. Kazakhstan shares the Almaty-named country extract. Istanbul can use `data/raw/world/pbf/Istanbul-metro.osm.pbf`. Source URLs are in `pipeline/world/cities.json`. The snapshot also used BBBike Philadelphia and Paris and Geofabrik Turkey for Ankara.
+
+### Mexico City election boundaries
+
+The [2018](https://computos2018.ine.mx/20180708_2130_CW.zip) and [2024](https://computos2024.ine.mx/20240608_2030_COMPUTOS.zip) INE files supply the federal votes. Totals below include null votes and exclude special casillas. The 2024 Chamber and Senate use acta types 4 and 3 respectively. The presidential tally retains INE's overseas records, coded 0 in 2018 and 4074 in 2024. The latter can distort neighborhood results near the counting site.
+
+| Contest | INE votes after filters | Votes without a polygon | Votes in sections 5562–5625 |
+| --- | ---: | ---: | ---: |
+| 2018 presidency | 5,384,130 | 28,631 | — |
+| 2018 Chamber | 5,355,846 | 4,811 | — |
+| 2018 Senate | 5,381,839 | 27,254 | — |
+| 2024 presidency | 5,563,815 | 0 | 93,006 |
+| 2024 Chamber | 5,509,485 | 0 | 92,983 |
+| 2024 Senate | 5,500,397 | 0 | 92,689 |
+
+For 2018 the [INE 2021 layer mirrored by emagar](https://github.com/emagar/mxDistritos/tree/master/mapasComparados/sec/shp/sec2021/df) remains a proxy. Sections 3096 and 3600 lack polygons. Code 0 accounts for 23,842 presidential and 22,403 Senate votes.
+
+For 2024 the adapter reads geometry and IDs from [Eriana-129’s archived election map](https://github.com/Eriana-129/Elecciones_alcaldias_2024_CDMX/tree/5d407d723943472fe0aa428a1e5a2a277bb2a423). The map matches [IECM’s documented change](https://www.iecm.mx/www/taip/cg/inf/2024/INF-041-24.pdf#page=158) from 5,535 to 5,575 sections, with 24 retired and 64 added. All 5,568 INE result IDs match. The [IECM open-data KML](https://datos.cdmx.gob.mx/dataset/marco-geografico-electoral) could not be retrieved to verify its boundary vintage.
+
+Only 30 of the 64 new sections overlap mapped AGEBs. Each AGEB receives the fraction of votes corresponding to its share of the full section area. Votes outside the atlas footprint remain outside the estimates.

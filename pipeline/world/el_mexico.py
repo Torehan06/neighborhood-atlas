@@ -1,25 +1,20 @@
-"""Mexico City: INE presidential results by casilla (polling station), summed to sección electoral and spread over AGEBs.
+"""Mexico City: INE federal results for presidency, Chamber and Senate by casilla.
+Cómputos cuts: 8 July 2018 21:30 and 8 June 2024 20:30. Keep entity 09, exclude
+special casillas and use 2024 legislative acta types 4 (Chamber) and 3 (Senate).
+Presidential totals include overseas records as coded by INE (0 in 2018, 4074 in 2024).
 
-  2018 presidential   INE Cómputos 2018 database (computos2018.ine.mx, 8 July 2018 21:30 cut, 100% of actas)
-  2024 presidential   INE Cómputos Distritales 2024 database (computos2024.ine.mx, 8 June 2024 20:30 cut, 100% of actas)
-
-Both national files are streamed and only entity 09 (Ciudad de México) rows are kept. Special casillas (tipo S, where anyone in
-transit may vote) are left out of the sección sums: their voters are not residents of the sección and their lista nominal is a
-fixed ballot allotment. Every other casilla is summed to its sección.
-
-Sección polygons: INE Marco Geográfico Electoral, entity 09, 2021 vintage (the latest cut of INE's section shapefile available
-without a login; mirrored in the emagar/mxDistritos repository). Secciones created after that cut have no polygon and are left
-out; both are counted and printed. Each sección's votes go to the AGEBs it overlaps in proportion to the share of the sección's
-area inside each AGEB (EPSG:6372). Shares are of valid votes (candidates plus unregistered candidates; null votes excluded);
-turnout is all votes cast (nulls included) over lista nominal.
-
-Not done: the 2024 Jefatura de Gobierno (IECM publishes no casilla-level file in an easy form that could be found).
+2018 retains the INE 2021 proxy from emagar/mxDistritos. For 2024 use the full
+election map archived by Eriana-129. IECM INF-041-24 p. 158 documents 24 retirements
+and 64 additions (5562–5625), so appending new polygons to the old map is unsafe.
+See https://www.iecm.mx/www/taip/cg/inf/2024/INF-041-24.pdf#page=158
+Allocate by fraction of section area in each mapped AGEB (EPSG:6372), without
+redistributing votes outside the footprint. Report missing boundaries separately.
 """
-import csv, io, struct, zipfile
+import csv, io, json, re, struct, zipfile
 from collections import defaultdict
 import numpy as np, shapely
 from pyproj import Transformer
-from shapely.geometry import Polygon
+from shapely.geometry import MultiPolygon, Polygon
 from wcommon import ROOT, get
 
 RAW = ROOT / "data" / "raw" / "world" / "mx_votes"
@@ -48,7 +43,7 @@ G18_LEG = {"Morena–PT–PES": G18["López Obrador"], "PAN–PRD–MC": G18["An
            "PRI–PVEM–NA": G18["Meade"], "Other": G18["Other"]}
 
 
-def sections():
+def sections_2021():
     """INE sección polygons for entity 09: {sección: geometry in EPSG:6372}."""
     p = {e: get(SHP + e, RAW / f"SECCION.{e}", headers=A) for e in ("shp", "dbf", "prj")}
     dbf = open(p["dbf"], "rb").read()
@@ -80,6 +75,33 @@ def sections():
     for s, e, g in zip(sec, ent, geoms):
         if e == 9 and g is not None and not g.is_empty:
             out[s] = shapely.transform(g, lambda a: np.column_stack(tr.transform(a[:, 0], a[:, 1])))
+    return out
+
+
+def sections_2024(project):
+    """Read only geometry and section labels from the pinned R Leaflet widget."""
+    url = ("https://raw.githubusercontent.com/Eriana-129/Elecciones_alcaldias_2024_CDMX/"
+           "5d407d723943472fe0aa428a1e5a2a277bb2a423/resultados_electorales_alcaldes_2024.html")
+    html = get(url, RAW / "alcaldias-5d407d7.html", headers=A).read_text(encoding="utf-8")
+    widget = next(x for x in re.findall(r'<script type="application/json"[^>]*>(.*?)</script>', html, re.S)
+                  if '"addPolygons"' in x)
+    args = next(c["args"] for c in json.loads(widget)["x"]["calls"]
+                if c["method"] == "addPolygons" and c["args"][2] == "Secciones electorales")
+
+    def ring(r):
+        return list(zip(r["lng"], r["lat"], strict=True))
+
+    out = {}
+    for parts, label in zip(args[0], args[4], strict=True):
+        # Local races without returns have a shorter label, including federal section 483.
+        match = re.match(r"<b>(?:Alcaldía/Sección: .*?-|Sección )(\d+)</b>", label)
+        if not match:
+            raise ValueError(f"Unknown section label: {label[:80]}")
+        sec = int(match[1])
+        geom = MultiPolygon([Polygon(ring(p[0]), [ring(r) for r in p[1:]]) for p in parts])
+        if sec in out or not geom.is_valid or geom.area <= 0:
+            raise ValueError(f"Duplicate or invalid 2024 section {sec}")
+        out[sec] = project(geom)
     return out
 
 
@@ -116,12 +138,17 @@ def mexico(c, U):
     proj = Transformer.from_crs(4326, 6372, always_xy=True)
     tf = lambda g: shapely.transform(g, lambda a: np.column_stack(proj.transform(a[:, 0], a[:, 1])))
     ids = [u["id"] for u in U]; ug = [tf(u["geometry"]) for u in U]; tree = shapely.STRtree(ug)
-    secs = sections(); print(f"  {len(secs)} sección polygons (INE 2021 cut)")
-    w = {}
-    for s, g in secs.items():
-        a = g.area
-        if a > 0: w[s] = [(ids[j], ug[j].intersection(g).area / a) for j in tree.query(g, predicate="intersects")]
     RAW.mkdir(parents=True, exist_ok=True)
+    old, new = sections_2021(), sections_2024(tf)
+    added = set(range(5562, 5626))
+    if len(new) != 5575 or new.keys() - old.keys() != added or len(old.keys() - new.keys()) != 24:
+        raise ValueError("Unexpected CDMX section vintage (expected 24 retired and 64 new sections)")
+
+    def weights(secs):
+        return {s: [(ids[j], ug[j].intersection(g).area / g.area)
+                    for j in tree.query(g, predicate="intersects")] for s, g in secs.items() if g.area > 0}
+
+    by_year = {"18": weights(old), "24": weights(new)}
     f24 = get("https://computos2024.ine.mx/20240608_2030_COMPUTOS.zip", RAW / "c24.zip", headers=A)
     f18 = get("https://computos2018.ine.mx/20180708_2130_CW.zip", RAW / "c18.zip", headers=A)
     raw = {"pres24": (casillas(f24, "20240608_2030_COMPUTOS_PRES.zip", "PRES_2024.csv", "ID_ENTIDAD", G24), G24),
@@ -130,9 +157,17 @@ def mexico(c, U):
            "pres18": (casillas(f18, "20180708_2130_CW_presidencia.zip", "20180708_2130_CW_presidencia/presidencia.csv", "ID_ESTADO", G18), G18),
            "dip18": (casillas(f18, "20180708_2130_CW_diputaciones.zip", "20180708_2130_CW_diputaciones/diputaciones.csv", "ID_ESTADO", G18_LEG), G18_LEG),
            "sen18": (casillas(f18, "20180708_2130_CW_senadurias.zip", "20180708_2130_CW_senadurias/senadurias.csv", "ID_ESTADO", G18_LEG), G18_LEG)}
-    M, tot, miss = defaultdict(dict), {}, {}
+    M, tot = defaultdict(dict), {}
     for eid, (acc, groups) in raw.items():
-        miss[eid] = sorted(set(acc) - set(w))
+        w = by_year[eid[-2:]]
+        missing = acc.keys() - w.keys()
+        if eid.endswith("24"):
+            if missing or len(acc) != 5568 or not added <= acc.keys():
+                raise ValueError(f"{eid}: unexpected INE coverage, missing polygons {sorted(missing)}")
+            covered = {s: sum(f for _, f in w[s]) for s in added}
+            allocated = sum(acc[s]["_total"] * covered[s] for s in added)
+            print(f"  {eid}: {sum(acc[s]['_total'] for s in added):.0f} votes in 64 new sections, "
+                  f"{sum(f > 0 for f in covered.values())} intersect mapped AGEBs ({allocated:.1f} votes by area)")
         t = defaultdict(lambda: defaultdict(float)); out = defaultdict(float)
         for s, a in acc.items():
             for g in (*groups, "_total", "_ln"): out[g] += a[g]
@@ -144,7 +179,12 @@ def mexico(c, U):
             if valid >= 30 and d["_ln"] > 0 and d["_total"] / d["_ln"] <= 1:
                 M[uid][eid] = [round(100 * d["_total"] / d["_ln"], 1), round(d["_ln"]),
                                {g: round(100 * d[g] / valid, 1) for g in sorted(groups, key=lambda g: -d[g])}]
-        print(f"  {eid}: {len(miss[eid])} secciones with votes but no 2021 polygon: {sum(acc[s]['_total'] for s in miss[eid]):.0f} votes")
+        unmatched = {s: int(acc[s]["_total"]) for s in sorted(missing)}
+        mapped = sum(d["_total"] for d in t.values())
+        if not 0 < mapped <= out["_total"] - sum(unmatched.values()):
+            raise ValueError(f"{eid}: invalid AGEB allocation {mapped}")
+        print(f"  {eid}: votes without polygon {unmatched}, {sum(unmatched.values())} total; "
+              f"{mapped:.1f} votes allocated by area before display filters")
     print("  CDMX totals (non-special casillas, votes):", {e: {k: round(v) for k, v in t.items()} for e, t in tot.items()})
     D = {}
     for uid, m in M.items():
@@ -162,5 +202,7 @@ def mexico(c, U):
                         {"id": "morena_chg", "label": "Change in the Morena-bloc vote 2018→24", "fmt": "pp", "div": 10}],
             "m": dict(M), "d": D,
             "source": "INE federal results by casilla (Cómputos 2018 and Cómputos Distritales 2024, 100% of actas: presidency, Senate and Chamber of Deputies), summed to sección electoral "
-                      "and spread over AGEBs by area using INE's Marco Geográfico Electoral section outlines (2021 cut). Special casillas are left out. "
+                      "and allocated by area within mapped AGEBs. Boundaries: INE 2021 via emagar/mxDistritos for 2018 (no polygon for overseas code 0 or sections 3096 and 3600), "
+                      "2024 election sections via Eriana-129/Elecciones_alcaldias_2024_CDMX for 2024. Special casillas excluded. "
+                      "INE assigns overseas presidential votes to section 4074 in 2024. "
                       "Turnout is votes cast over lista nominal; shares are of valid votes (null votes excluded)."}
