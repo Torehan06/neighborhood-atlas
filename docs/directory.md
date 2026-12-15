@@ -1,6 +1,6 @@
 # Neighborhood profile coverage
 
-The December 2026 snapshot includes 29 cities. Of 16,966 mapped areas, 14,986 have 482,537 named places (including 15,388 Wikipedia tags and 33,961 Wikidata links), 13,708 have unit-level election returns (with additional section archives in Madrid/Barcelona, pre-2009 district archives in the 5 Turkish cities back to 1991, and ward archives in Tokyo and Osaka), and 5,138 have legislative district overlays. An area can be a census unit or grid cell. None of these numbers implies complete coverage of the people or places in an area.
+The December 2026 snapshot includes 29 cities. Of 16,966 mapped areas, 14,986 have 482,537 named places (including 23,655 Wikipedia tags and 33,961 Wikidata links), 13,708 have unit-level election returns (with additional section archives in Madrid/Barcelona, pre-2009 district archives in the 5 Turkish cities back to 1991, and ward archives in Tokyo and Osaka), and 5,138 have legislative district overlays. An area can be a census unit or grid cell. None of these numbers implies complete coverage of the people or places in an area.
 
 ## Election results
 
@@ -55,6 +55,7 @@ node pipeline/world/istanbul_council.cjs  # requires playwright-core and Chrome
 python3 pipeline/world/europe_rosters.py
 python3 pipeline/world/turkish_rosters.py
 python3 pipeline/world/directory.py london
+python3 pipeline/world/enrich_wiki.py
 python3 pipeline/world/w_elections.py losangeles sanfrancisco boston istanbul bursa izmir adana
 python3 pipeline/world/el_boston_archive.py
 python3 pipeline/world/el_kazakhstan.py

@@ -31,10 +31,21 @@ def check():
             directory = read(folder/'seats.json')
             assert directory['units'].keys() == rows.keys(), slug
             assert all(directory['seats'].values()), (slug, [k for k,v in directory['seats'].items() if not v])
+            for rec in list(directory.get('city', [])) + list(directory['seats'].values()):
+                if rec.get('wiki'):
+                    assert re.fullmatch(r'[a-z-]+:.+', rec['wiki']), (slug, rec)
+            if slug == 'london':
+                assert sum(1 for v in directory['seats'].values() if v.get('wiki')) >= 85
+            if slug == 'paris':
+                assert sum(1 for v in directory['seats'].values() if v.get('wiki')) >= 65
             for matches in directory['units'].values():
                 assert matches and len({k for k,_ in matches}) == len(matches)
                 assert all(k in directory['seats'] and 0 <= share <= 100 for k,share in matches)
             seats += len(directory['units'])
+        for ppl in [data.get('city', [])] + list(data.get('groups', {}).values()) + list(data.get('units', {}).values()):
+            for rec in ppl:
+                if rec.get('wiki'):
+                    assert re.fullmatch(r'[a-z-]+:.+', rec['wiki']), (slug, rec)
         for uid,p in rows.items():
             assert data['city'] or data.get('seats') or data.get('groups',{}).get(p.get('group')), (slug,uid)
         if (base/'elections.json').exists():
@@ -158,7 +169,9 @@ def check():
         for items in listings.values():
             for name,category,lat,lon,*article in items:
                 assert name.strip() and category and -90 <= lat <= 90 and -180 <= lon <= 180
-                wiki += bool(article and article[0])
+                if article and article[0]:
+                    assert re.fullmatch(r'[a-z-]+:.+', article[0]), (slug, name, article[0])
+                    wiki += 1
                 if len(article) > 1:
                     assert len(article) == 2 and re.fullmatch(r'Q[1-9]\d*', article[1])
                     wikidata += 1
@@ -230,6 +243,7 @@ def check():
     assert len(officials['mexicocity']['groups']) == 13
     assert len(officials['newyork']['groups']) == 5
     assert len(officials['paris']['groups']) == 141
+    assert wiki >= 23500, wiki
     print(f'{len(cities)} cities, {total} units, {named} with {places} named places ({wiki} Wikipedia tags, {wikidata} Wikidata links), '
           f'{seats} with seat overlays, {results} with election returns')
 

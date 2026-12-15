@@ -13,6 +13,7 @@ from shapely.geometry import shape
 
 from adapters import read_shp
 from itertools import chain
+from urllib.parse import unquote as requests_unquote
 from local_seats import COUNCILS, australia, council
 from directory import RAW, SITE, units
 
@@ -45,7 +46,10 @@ def american(slug, citywide):
     if ab != "DC":
         for m in csv.DictReader((RAW / (ab.lower()+".csv")).open()):
             tier = "SLDU" if m["current_chamber"] == "upper" else "SLDL"
-            people[tier, key(m["current_district"])] = person(m["name"], m["current_party"], m["links"].split(";")[0])
+            wiki = next((u for u in m.get("sources", "").split(";") if "en.wikipedia.org/wiki/" in u), None)
+            wiki_tag = "en:" + requests_unquote(wiki.split("/wiki/")[-1]).replace("_", " ") if wiki else None
+            people[tier, key(m["current_district"])] = person(
+                m["name"], m["current_party"], m["links"].split(";")[0], wiki_tag)
         if ab == "NY" and ("SLDU", "12") not in people:
             from local_seats import wiki_district_table
             ny12 = wiki_district_table("wiki-ny-senate.json", 3, 0, 1, 2).get(12)
