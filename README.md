@@ -6,6 +6,29 @@ Beyond the profile, there are about 60 map layers. They cover every vote since 2
 
 `site/` is a static page (Leaflet + one `atlas.json`), deployed to GitHub Pages by `.github/workflows/build-deploy.yml` on every push to `main`. Locally: `python3 -m http.server -d site`.
 
+## Interface and translations
+
+English is the default. Choose a language from the globe menu, or open a URL with
+`?lang=tr`. The selection is remembered across pages. Use `/` or Ctrl/⌘ K to
+search, `[` and `]` to change layers and `?` for keyboard help.
+
+For the previous layout, append `?ui=classic` (or `&ui=classic` after another
+query parameter). Switch back with `?ui=new` or the interface link under the
+data notes. This changes the layout while keeping the current data and runtime.
+For a full code rollback, revert the atlas UI merge and rebuild the site.
+
+Edit the world map template in `pipeline/world/city.html` and the separate
+Ankara map in `site/ankara/index.html`. Locale files live under
+`site/i18n/locales/<language>/`. Keep original names, code literals and
+placeholders intact. The English profiles retain their detailed source narratives.
+Other languages generate a shorter summary from available measurements.
+Many translations are machine-assisted and need native-speaker review,
+particularly statistical terminology and local election notes.
+
+Run `python3 pipeline/i18n_check.py --strict` and `node pipeline/i18n_smoke.cjs`
+to check key coverage, markup, formatting and summary rendering. These checks
+cannot assess translation quality.
+
 ## Rebuild
 
 ```bash
