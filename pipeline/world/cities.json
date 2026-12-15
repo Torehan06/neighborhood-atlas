@@ -324,6 +324,7 @@
   "group": "Stadsdeel",
   "source": "CBS Kerncijfers wijken en buurten (via PDOK)",
   "adapter": "cbs",
+  "elections": "netherlands",
   "nl": {
    "gm": "GM0363",
    "year": 2023,
@@ -385,6 +386,7 @@
   "group": "Bezirk",
   "source": "Senate Department for Urban Development: Monitoring Soziale Stadtentwicklung 2025; LOR 2021 boundaries (Geoportal Berlin)",
   "adapter": "berlin",
+  "elections": "germany",
   "local_prefix": "Official register data:",
   "notes": [
    "Berlin's register files were not downloadable, so the figures come from the Senate's Monitoring Soziale Stadtentwicklung 2025, which publishes social indicators but no age breakdown."
@@ -404,6 +406,7 @@
   "group": "Municipality",
   "source": "Statistics Sweden (SCB): RegSO population, household, income and education statistics; RegSO 2025 boundaries",
   "adapter": "scb",
+  "elections": "sweden",
   "se": {
    "kommuner": [
     "0180",
@@ -434,6 +437,7 @@
   "group": "Distrito",
   "source": "INE Atlas de distribución de renta de los hogares; INE census section boundaries; OpenStreetMap barrio names",
   "adapter": "ine_es",
+  "elections": "spain",
   "es": {
    "mun": "28079",
    "tables": [
@@ -460,6 +464,7 @@
   "group": "Districte",
   "source": "INE Atlas de distribución de renta de los hogares; INE census section boundaries; OpenStreetMap barri names",
   "adapter": "ine_es",
+  "elections": "spain",
   "es": {
    "mun": "08019",
    "tables": [
@@ -486,6 +491,7 @@
   "group": "City",
   "source": "City of Toronto 2021 Neighbourhood Profiles (Statistics Canada 2021 Census); City of Toronto neighbourhood boundaries",
   "adapter": "toronto",
+  "elections": "canada",
   "notes": [
    "The City of Toronto's 158 social-planning neighbourhoods, from its 2021 Neighbourhood Profiles (25% sample census data)."
   ]
