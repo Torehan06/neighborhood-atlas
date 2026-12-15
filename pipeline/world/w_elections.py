@@ -11,7 +11,7 @@ elections.json:
   d          {unit id: {derived id: value}}
   source     one line for the page
 
-One function per country, chosen by the city config's "elections" key.
+One function per country, chosen by the city config's "elections" key: defined here, or in el_<key>.py next to this file.
 """
 import json, sys
 from pathlib import Path
@@ -688,7 +688,11 @@ def france(c, U):
 
 def main(slug):
     c = city(slug); U = load_units(slug)
-    out = globals()[c["elections"]](c, U)
+    fn = globals().get(c["elections"])
+    if fn is None:                                   # one module per country: pipeline/world/el_<name>.py defines <name>(c, U)
+        import importlib
+        fn = getattr(importlib.import_module(f"el_{c['elections']}"), c["elections"])
+    out = fn(c, U)
     json.dump(out, open(data_dir(slug) / "elections.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     n = {e["id"]: sum(1 for m in out["m"].values() if e["id"] in m) for e in out["elections"]}
     print(f"{slug}: {len(out['m'])} of {len(U)} units with results; per election {n}")
