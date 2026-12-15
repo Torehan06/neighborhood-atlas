@@ -84,7 +84,7 @@ Known gaps. Each was checked against all the sources (ABB, TÜİK, YSK and OSM);
 
 ## World cities
 
-Profiles now include searchable named places, representatives and party chairs, and detailed breakdowns for available elections. [Coverage, sources and refresh instructions](docs/directory.md) describe the gaps by city. The archive does not yet reach 1990.
+Profiles now include searchable named places (380,764 mapped places with Google Maps and Wikipedia links across all 29 cities), representatives and party chairs (including executives, legislative/parliamentary overlays, municipal councils, muhtars, and local party chairs), and detailed election breakdowns (extending to unit, section, district, or ward archives back to 1991 where official open records exist). [Coverage, sources and refresh instructions](docs/directory.md) describe the exact coverage and gaps by city.
 
 `site/<city>/` holds the same kind of atlas for other cities, built by `pipeline/world/` from one config per city
 (`pipeline/world/cities.json`); `site/cities/` lists them all. Two tiers:
