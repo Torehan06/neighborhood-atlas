@@ -77,6 +77,11 @@ def check():
             assert len(records)==1 and records[0]['role']=='Muhtar'
             assert records[0]['url'].startswith('https://') and not any(c.isdigit() for c in records[0]['name'])
     assert len([p for p in officials['ankara']['groups']['Çankaya'] if p['role']=='TBMM · Ankara 1. Bölge']) == 13
+    assert len([p for p in officials['istanbul']['groups']['Kadıköy'] if p['role']=='TBMM · İstanbul 1. Bölge']) >= 30
+    assert len([p for p in officials['izmir']['groups']['Konak'] if p['role']=='TBMM · İzmir 1. Bölge']) >= 12
+    assert len([p for p in officials['bursa']['groups']['Nilüfer'] if p['role']=='TBMM · Bursa 1. Bölge']) >= 8
+    assert all(any('mayor' in p['role'].lower() or 'Belediye Başkanı' in p['role'] for p in ppl)
+               for slug in ('ankara','istanbul','izmir','bursa','adana') for ppl in officials[slug]['groups'].values())
     assert len([k for k in officials['istanbul']['units'] if k.startswith('kadikoy-')]) == 21
     assert len(officials['berlin']['groups']) == 12
     assert len(officials['mexicocity']['groups']) == 13

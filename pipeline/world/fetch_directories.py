@@ -50,6 +50,12 @@ def sources():
     for city in ['ankara','istanbul','izmir','adana','bursa']:
         tr[city+'-chp.html'] = f'https://{city}.chp.org.tr/ilce-baskanlari'
         tr[city+'-il.html'] = f'https://{city}.chp.org.tr/il-yonetimi'
+    tr_wiki = 'https://tr.wikipedia.org/w/api.php?action=parse&prop=text&format=json&page='
+    tr['tr-tbmm28.json'] = tr_wiki + 'TBMM_28._d%C3%B6nem_milletvekilleri_listesi'
+    for city, page in [('ankara',"Ankara'n%C4%B1n_il%C3%A7eleri"), ('istanbul',"%C4%B0stanbul'un_il%C3%A7eleri"),
+                       ('izmir',"%C4%B0zmir'in_il%C3%A7eleri"), ('bursa',"Bursa'n%C4%B1n_il%C3%A7eleri"),
+                       ('adana',"Adana'n%C4%B1n_il%C3%A7eleri")]:
+        tr[f'tr-ilce-{city}.json'] = tr_wiki + page
     uk = {'london.geojson':ONS+'?where=1%3D1&geometry=-0.55,51.2,0.36,51.72&geometryType=esriGeometryEnvelope'
           '&inSR=4326&outSR=4326&outFields=*&geometryPrecision=5&maxAllowableOffset=0.00002&f=geojson'}
     for i in range(33):
