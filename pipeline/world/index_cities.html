@@ -13,14 +13,43 @@ h1{font:700 clamp(30px,5vw,46px)/1.05 "Space Grotesk",system-ui,sans-serif;margi
 p{color:var(--mute)}
 ul{list-style:none;padding:0;margin:24px 0 0}li{padding:12px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
 a{color:inherit;text-underline-offset:3px}li b{font-family:"Space Grotesk",system-ui,sans-serif;font-size:20px}li span{color:var(--mute);font-size:14px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;align-items:center}
+.ctl input,.ctl select{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 10px}
+.ctl input{flex:1 1 220px}.ctl label{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center}
+#count{font-size:13px;color:var(--mute);margin:10px 0 0}li[hidden]{display:none}
+:focus-visible{outline:2px solid #3b82f6;outline-offset:2px}
 </style>
+<script>if(location.hash.length>1)location.replace('ankara/'+location.hash)</script>
 </head>
 <body>
 <main>
 <h1>Neighbourhood atlas</h1>
 <p><!--N--> cities, neighbourhood by neighbourhood. Each city's population and census figures are official; buildings, streets, amenities, transit access, slope and summer heat are measured the same way everywhere, so every neighbourhood has twins in the other cities.</p>
-<ul><!--ROWS--></ul>
+<div class="ctl" role="search">
+<input id="q" type="search" placeholder="Search cities or countries" aria-label="Search cities or countries" autocomplete="off">
+<label>Country <select id="country"><option value="">All</option></select></label>
+<label>Sort <select id="sort"><option value="pop">Population (largest first)</option><option value="name">Name (A–Z)</option><option value="country">Country, then name</option><option value="units">Number of areas</option></select></label>
+</div>
+<p id="count" aria-live="polite"></p>
+<ul id="list"><!--ROWS--></ul>
 <p style="margin-top:28px;font-size:14px">Open data: OpenStreetMap, Overture Maps, Copernicus DEM, Landsat, and each country's statistics office. Code: <a href="https://github.com/Torehan06/neighborhood-atlas">github.com/Torehan06/neighborhood-atlas</a>.</p>
 </main>
+<script>
+const L=document.getElementById('list'),R=[...L.children],q=document.getElementById('q'),cs=document.getElementById('country'),so=document.getElementById('sort'),ct=document.getElementById('count');
+const fold=t=>t.toLocaleLowerCase('en').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
+[...new Set(R.map(r=>r.dataset.c))].sort((a,b)=>a.localeCompare(b)).forEach(c=>cs.add(new Option(`${c} (${R.filter(r=>r.dataset.c===c).length})`,c)));
+const P=new URLSearchParams(location.search);q.value=P.get('q')||'';cs.value=P.get('country')||'';so.value=P.get('sort')||'pop';if(!so.value)so.value='pop';
+function draw(){
+  const t=fold(q.value.trim()),c=cs.value,k=so.value;
+  const cmp={pop:(a,b)=>b.dataset.p-a.dataset.p,name:(a,b)=>a.dataset.n.localeCompare(b.dataset.n),
+    country:(a,b)=>a.dataset.c.localeCompare(b.dataset.c)||a.dataset.n.localeCompare(b.dataset.n),units:(a,b)=>b.dataset.u-a.dataset.u}[k];
+  let n=0;R.sort(cmp).forEach(r=>{const ok=(!c||r.dataset.c===c)&&(!t||fold(r.dataset.n+' '+r.dataset.c).includes(t));r.hidden=!ok;n+=ok;L.appendChild(r)});
+  ct.textContent=n===R.length?`${n} cities`:`${n} of ${R.length} cities`;
+  const u=new URLSearchParams();if(q.value)u.set('q',q.value);if(c)u.set('country',c);if(k!=='pop')u.set('sort',k);
+  history.replaceState(null,'',(u.toString()?'?'+u:location.pathname));
+}
+q.oninput=cs.onchange=so.onchange=draw;draw();
+q.onkeydown=e=>{if(e.key==='Enter'){const f=R.find(r=>!r.hidden);if(f)location.href=f.querySelector('a').href}};
+</script>
 </body>
 </html>

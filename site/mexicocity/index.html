@@ -171,7 +171,7 @@ function legend(){let h=`<b>${esc(cur.label)}</b>`;
   else h+=`<div class="ramp">${SEQ.map(c=>`<i style="background:${c}"></i>`).join('')}</div><div class="rlab"><span>low</span><span>≤${esc(cur.fmt(brk[2]))}</span><span>≤${esc(cur.fmt(brk[4]))}</span><span>high</span></div>`;
   h+='<div class="mute" style="margin-top:4px">Dashed outline = no data or not residential</div>';$('#legend').innerHTML=h}
 function bars(rows,max=100){return '<div class="bars">'+rows.map(([l,v,txt,mark,mx])=>{const M=mx??max;return `<div class="bar"><span>${esc(l)}</span><span class="t"><i style="width:${clip((v??0)/M)*100}%"></i>${mark!=null?`<u style="left:${clip(mark/M)*100}%"></u>`:''}</span><em>${esc(txt)}</em></div>`}).join('')+'</div>'}
-function cityLink(c,id,label){const href=c==='ankara'?'../':`../${c}/#${encodeURIComponent(id)}`;return `<a href="${href}">${esc(label)}</a>`}
+function cityLink(c,id,label){const href=c==='ankara'?'../ankara/':`../${c}/#${encodeURIComponent(id)}`;return `<a href="${href}">${esc(label)}</a>`}
 
 function profile(p){const m=p.m,L=p.land;let h=`<p class="small mute" style="margin:0 0 4px">${esc(p.group)} · ${esc(C.name)}</p><h2>${esc(p.en||p.name)}</h2>`;
   if(p.en)h+=`<p class="mute" style="margin:4px 0 0">${esc(p.name)}</p>`;
@@ -287,7 +287,7 @@ Promise.all([fetch('atlas.json',{cache:'no-cache'}).then(r=>r.json()),fetch('../
   D=d;C=d.city;NAMES=cl.names||{};LAYERS=layers();cur=LAYERS[0];brk=quant(F.length?[]:D.units.features.map(f=>cur.v(f.properties)).filter(v=>v!=null));$('#load').remove();
   document.title=`${C.name} neighbourhood atlas`;$('#title').textContent=`${C.name}, neighbourhood by neighbourhood`;
   $('#city').innerHTML=cl.cities.map(c=>`<option value="${esc(c.slug)}"${c.slug===C.slug?' selected':''}>${esc(c.name)}</option>`).join('');
-  $('#city').onchange=e=>{const c=e.target.value;location.href=c==='ankara'?'../':`../${c}/`};
+  $('#city').onchange=e=>{const c=e.target.value;location.href=`../${c}/`};
   map=L.map('map',{zoomControl:false,zoomSnap:.25,preferCanvas:true}).setView([C.centre[1],C.centre[0]],11);
   L.control.zoom({position:'topright'}).addTo(map);
   map.attributionControl.setPrefix('').addAttribution(`© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL) · Overture Maps · Copernicus DEM · Landsat (USGS) · ${esc(C.source)}`);
