@@ -385,6 +385,7 @@
   "group": "Bezirk",
   "source": "Senate Department for Urban Development: Monitoring Soziale Stadtentwicklung 2025; LOR 2021 boundaries (Geoportal Berlin)",
   "adapter": "berlin",
+  "elections": "germany",
   "local_prefix": "Official register data:",
   "notes": [
    "Berlin's register files were not downloadable, so the figures come from the Senate's Monitoring Soziale Stadtentwicklung 2025, which publishes social indicators but no age breakdown."
