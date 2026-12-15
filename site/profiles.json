@@ -24,6 +24,10 @@
       "Ciddavid",
       "Q43178505"
     ],
+    "ca:David González Chanca": [
+      "DGChanca",
+      "Q105815924"
+    ],
     "ca:Elena Díaz i Torrevejano": [
       "torrevejana",
       "Q105815815"
@@ -448,6 +452,10 @@
       "andrinewinther",
       "Q141503037"
     ],
+    "en:André Flach": [
+      "ajflach",
+      "tweedekamer-api"
+    ],
     "en:André Schulze (politician)": [
       "andreschulze_nk",
       "Q108801590"
@@ -520,6 +528,10 @@
       "Aris_Babikian",
       "Q55081059"
     ],
+    "en:Arnaud Le Gall": [
+      "Arnaud_LeGall",
+      "Q112654178"
+    ],
     "en:Art Haywood": [
       "SenatorHaywood",
       "Q18686632"
@@ -567,6 +579,10 @@
     "en:Bastien Lachaud": [
       "LachaudB",
       "Q30349862"
+    ],
+    "en:Becca Rausch": [
+      "BeccaRauschMA",
+      "Q68336816"
     ],
     "en:Bell Ribeiro-Addy": [
       "BellRibeiroAddy",
@@ -685,7 +701,7 @@
       "Q24039485"
     ],
     "en:Caroline van der Plas": [
-      "llientje1967",
+      "lientje1967",
       "Q106044088"
     ],
     "en:Catalina Cruz": [
@@ -718,6 +734,10 @@
     "en:Chris Crewther": [
       "ChrisCrewtherMP",
       "Q25756186"
+    ],
+    "en:Chris Jansen": [
+      "eerlijkzeggen",
+      "tweedekamer-api"
     ],
     "en:Chris Minns": [
       "ChrisMinnsMP"
@@ -874,6 +894,10 @@
       "docdanielle",
       "Q16728371"
     ],
+    "en:Danielle Simonnet": [
+      "SimonnetDeputee",
+      "PA796018"
+    ],
     "en:Danilo Burgos": [
       "RepBurgos",
       "Q106774636"
@@ -893,6 +917,14 @@
     "en:Darisha Parker": [
       "RepDarisha",
       "Q106705748"
+    ],
+    "en:Darlene Mealy": [
+      "cmdarlenemealy",
+      "wiki-extlink"
+    ],
+    "en:Dave McCormick": [
+      "DaveMcCormickPA",
+      "Q5234544"
     ],
     "en:David Biele": [
       "david_biele",
@@ -955,7 +987,7 @@
       "Q123175905"
     ],
     "en:Dion Graus": [
-      "RidderDionGraus",
+      "realdiongraus",
       "Q2285105"
     ],
     "en:Doly Begum": [
@@ -965,6 +997,10 @@
     "en:Doug Ford": [
       "fordnation",
       "Q5300478"
+    ],
+    "en:Doğukan Ergin": [
+      "dknergin",
+      "tweedekamer-api"
     ],
     "en:Dwight Evans (politician)": [
       "RepDwightEvans",
@@ -1013,6 +1049,10 @@
     "en:Elly Baker": [
       "ellyannab",
       "Q106777868"
+    ],
+    "en:Elmar Vlottes": [
+      "elmarvlottes",
+      "tweedekamer-api"
     ],
     "en:Elsa Faucillon": [
       "ElsaFaucillon",
@@ -1121,6 +1161,10 @@
     "en:Gagan Mohindra": [
       "gaganmohindra",
       "Q76364829"
+    ],
+    "en:Gale Brewer": [
+      "galeabrewer",
+      "wiki-extlink"
     ],
     "en:Gareth Bacon": [
       "Gareth_Bacon",
@@ -1241,6 +1285,10 @@
     "en:Hendrikje Klein": [
       "HendrikjeKlein",
       "Q27057459"
+    ],
+    "en:Henk Vermeer": [
+      "henkvermeer",
+      "tweedekamer-api"
     ],
     "en:Herbert Mohr": [
       "herbert_mohr",
@@ -1510,6 +1558,10 @@
       "JohKraft",
       "Q109910321"
     ],
+    "en:John Fetterman": [
+      "JohnFetterman",
+      "Q3181500"
+    ],
     "en:John Liu": [
       "LiuNewYork",
       "Q6244999"
@@ -1714,6 +1766,10 @@
       "KobiShettyGreen",
       "Q117316523"
     ],
+    "en:Kristyn Wong-Tam": [
+      "kristynwongtam",
+      "wiki-extlink"
+    ],
     "en:Krupesh Hirani": [
       "KrupeshHirani",
       "Q106762866"
@@ -1781,6 +1837,10 @@
     "en:Liz Krueger": [
       "LizKrueger",
       "Q6660207"
+    ],
+    "en:Liz Miranda": [
+      "RepLizMiranda",
+      "Q60501747"
     ],
     "en:Louie French": [
       "louie_french",
@@ -1901,6 +1961,10 @@
     "en:Mariëtte Patijn": [
       "mpatijn",
       "Q122395357"
+    ],
+    "en:Marjolein Faber": [
+      "pvvfaber",
+      "tweedekamer-api"
     ],
     "en:Marjolein Moorman": [
       "MarjoleinMoor",
@@ -2234,6 +2298,10 @@
       "orkanoezdemir",
       "Q109570370"
     ],
+    "en:Paul Ainslie": [
+      "cllrainslie",
+      "wiki-extlink"
+    ],
     "en:Paul Kohler (politician)": [
       "PaulKohlerSW19",
       "Q75839085"
@@ -2266,6 +2334,10 @@
       "PeterKhalilMP",
       "Q25756187"
     ],
+    "en:Peter Mason (politician)": [
+      "_petermason",
+      "wiki-extlink"
+    ],
     "en:Peter Tabuns": [
       "Peter_Tabuns",
       "Q7177232"
@@ -2297,6 +2369,10 @@
     "en:Pieter Grinwis": [
       "Pieter_Grinwis",
       "Q28861483"
+    ],
+    "en:Pouria Amirshahi": [
+      "PouriaAmirshahi",
+      "PA610968"
     ],
     "en:Prisca Thevenot": [
       "priscathevenot",
@@ -2642,6 +2718,10 @@
       "tanya_plibersek",
       "Q7684036"
     ],
+    "en:Tarik Khan": [
+      "tarikforpa",
+      "wiki-extlink"
+    ],
     "en:Taylan Kurt": [
       "KurtTaylanz",
       "Q108807607"
@@ -2784,6 +2864,10 @@
     "en:William Colton": [
       "AMWilliamColton",
       "Q8007020"
+    ],
+    "en:William Driscoll": [
+      "BillDriscollJr",
+      "Q65029560"
     ],
     "en:Xavier Iacovelli": [
       "iacovellixavier",
@@ -3241,13 +3325,25 @@
       "hosakanobuto",
       "Q1995136"
     ],
+    "ja:大久保朋果": [
+      "okubo_tomoka",
+      "wiki-extlink"
+    ],
     "ja:山本亨 (政治家)": [
       "yamamoto_tooru",
       "Q60990390"
     ],
+    "ja:山本泰人": [
+      "yamamoto_taito",
+      "wiki-extlink"
+    ],
     "ja:山田加奈子": [
       "y_kana620",
       "Q118696946"
+    ],
+    "ja:岸本聡子": [
+      "satokokishimoto",
+      "Q113566032"
     ],
     "ja:森村隆行": [
       "morimurataka",
@@ -3256,6 +3352,10 @@
     "ja:森澤恭子": [
       "kyokomorisawa",
       "Q116936113"
+    ],
+    "ja:樋口高顕": [
+      "higuchi_takaaki",
+      "wiki-extlink"
     ],
     "ja:横山英幸": [
       "yokoyama_hide",
@@ -3273,6 +3373,10 @@
       "akimasa_suzuki",
       "Q117864122"
     ],
+    "ja:青木克徳": [
+      "katsunoriaoki09",
+      "wiki-extlink"
+    ],
     "ja:高際みゆき": [
       "takagiwa_miyuki",
       "Q118696947"
@@ -3288,6 +3392,10 @@
     "nl:Bart Bikkers": [
       "BartBikkers",
       "Q106119869"
+    ],
+    "nl:Corrie van Brenk": [
+      "CvanBrenk",
+      "tweedekamer-api"
     ],
     "nl:Daniël van den Berg": [
       "JA21Daniel",
@@ -3329,6 +3437,10 @@
       "DessingJohan",
       "Q64590182"
     ],
+    "nl:Joost Eerdmans": [
+      "eerdmans",
+      "tweedekamer-api"
+    ],
     "nl:Joris van den Oetelaar": [
       "JorisOetelaar",
       "Q105710056"
@@ -3357,6 +3469,10 @@
       "MvanToorenburg",
       "Q2779827"
     ],
+    "nl:Maikel Boon": [
+      "maikel_pvv",
+      "tweedekamer-api"
+    ],
     "nl:Martin Bosma": [
       "Martinbosma_pvv",
       "Q3180577"
@@ -3372,6 +3488,10 @@
     "nl:Paul van Meenen": [
       "Paul_van_Meenen",
       "Q7154615"
+    ],
+    "nl:René Claassen": [
+      "claassen_pvv",
+      "tweedekamer-api"
     ],
     "nl:Ruben Brekelmans": [
       "rubenbrekelmans",
@@ -3489,6 +3609,10 @@
       "aefakibaba",
       "Q6064478"
     ],
+    "tr:Ahmet Kılıç (1986 doğumlu siyasetçi)": [
+      "ahmetkilic16",
+      "wiki-extlink"
+    ],
     "tr:Ahmet Zenbilci": [
       "ahmetzenbilci",
       "Q97224113"
@@ -3509,9 +3633,17 @@
       "AyhanBarut01",
       "Q106285410"
     ],
+    "tr:Ayyüce Türkeş": [
+      "ayyuceturkestas",
+      "wiki-extlink"
+    ],
     "tr:Ayşe Sibel Ersoy": [
       "AyseSibelErsoy",
       "Q106285408"
+    ],
+    "tr:Birol Aydın": [
+      "birolaydinSP",
+      "wiki-extlink"
     ],
     "tr:Burak Akburak": [
       "burakakburak",
@@ -3520,6 +3652,10 @@
     "tr:Burhanettin Bulut": [
       "eczburhan",
       "Q97217944"
+    ],
+    "tr:Bülent Kaya": [
+      "avbulentkaya",
+      "wiki-extlink"
     ],
     "tr:Celal Adan": [
       "celal_adan",
@@ -3572,9 +3708,21 @@
       "EToprakCHP",
       "Q6047566"
     ],
+    "tr:Erkan Baş": [
+      "erkbas",
+      "wiki-extlink"
+    ],
     "tr:Erkan Kandemir": [
       "erkankandemir",
       "Q20471298"
+    ],
+    "tr:Evrim Rızvanoğlu": [
+      "RizvanogluEvrim",
+      "wiki-extlink"
+    ],
+    "tr:Fatih Erbakan": [
+      "ErbakanFatih",
+      "wiki-extlink"
     ],
     "tr:Fethi Açıkel": [
       "FethiAcikel",
@@ -3596,6 +3744,14 @@
       "gamzetascier",
       "Q85970652"
     ],
+    "tr:Gökhan Yüksel": [
+      "gokhanyukselist",
+      "wiki-extlink"
+    ],
+    "tr:Gökçe Gökçen": [
+      "GokceGokcen_",
+      "wiki-extlink"
+    ],
     "tr:Halis Dalkılıç": [
       "halisdalkilic",
       "Q106292036"
@@ -3611,6 +3767,10 @@
     "tr:Jülide Sarıeroğlu": [
       "jsarieroglu",
       "Q31188554"
+    ],
+    "tr:Kayıhan Pala": [
+      "KAYIHANPALA",
+      "wiki-extlink"
     ],
     "tr:Kezban Konukçu": [
       "kezbankonukcu",
@@ -3643,9 +3803,17 @@
     "tr:Mansur Yavaş": [
       "mansuryavas06"
     ],
+    "tr:Mehmet Atmaca": [
+      "spmehmetatmaca",
+      "wiki-extlink"
+    ],
     "tr:Mehmet Kasapoğlu": [
       "kasapoglu",
       "Q56127416"
+    ],
+    "tr:Mesut Doğan": [
+      "Mesutdogan060",
+      "wiki-extlink"
     ],
     "tr:Mevlüt Karakaya": [
       "KarakayaMevlut",
@@ -3673,6 +3841,10 @@
     "tr:Mustafa Demir (1959 doğumlu siyasetçi)": [
       "mustafademir",
       "Q17431095"
+    ],
+    "tr:Mustafa Kaya (siyasetçi)": [
+      "AzmiMustafaKaya",
+      "wiki-extlink"
     ],
     "tr:Mustafa Varank": [
       "varank",
@@ -3720,6 +3892,10 @@
       "orhanyegin",
       "Q106292342"
     ],
+    "tr:Orhan Çerkez": [
+      "orhancerkeztr",
+      "wiki-extlink"
+    ],
     "tr:Osman Gökçek": [
       "osmangokcek_",
       "Q118869887"
@@ -3744,6 +3920,10 @@
       "sadullahkisacik",
       "Q20736575"
     ],
+    "tr:Salih Uzun": [
+      "SalihUzunTDV",
+      "wiki-extlink"
+    ],
     "tr:Sera Kadıgil": [
       "serakadigil",
       "Q104721879"
@@ -3751,6 +3931,14 @@
     "tr:Serkan Bayram": [
       "AvSerkanBayram",
       "Q27057592"
+    ],
+    "tr:Sevda Erdan Kılıç": [
+      "SEVDAERDAN",
+      "wiki-extlink"
+    ],
+    "tr:Sinem Dedetaş": [
+      "sdedetas",
+      "wiki-extlink"
     ],
     "tr:Süleyman Elban": [
       "drsuleymanelban"
@@ -3766,6 +3954,10 @@
     "tr:Tekin Bingöl": [
       "TekinBingolCHP",
       "Q6027967"
+    ],
+    "tr:Tevfik Göksu": [
+      "mt_goksu",
+      "wiki-extlink"
     ],
     "tr:Tuncay Özkan": [
       "ATuncayOzkan",
@@ -3798,6 +3990,10 @@
       "yunusemrechp",
       "Q61075850"
     ],
+    "tr:Yücel Arzen Hacıoğulları": [
+      "YucelArzen",
+      "wiki-extlink"
+    ],
     "tr:Yüksel Mansur Kılınç": [
       "yukselmkilinc",
       "Q106292269"
@@ -3814,9 +4010,17 @@
       "zyildiz_",
       "Q65499840"
     ],
+    "tr:Ömer Eşki": [
+      "omereskichp",
+      "wiki-extlink"
+    ],
     "tr:Ömer Çelik": [
       "omerrcelik",
       "Q297516"
+    ],
+    "tr:Ömer İleri": [
+      "DrOmerileri",
+      "wiki-extlink"
     ],
     "tr:Önder Aksakal": [
       "onderaksakal",
@@ -3830,6 +4034,10 @@
       "AvOzlemZengin",
       "Q24572182"
     ],
+    "tr:Ümit Özlale": [
+      "UmitOzlale",
+      "wiki-extlink"
+    ],
     "tr:İbrahim Akın (siyasetçi)": [
       "ibrahimyesilsol",
       "Q119509747"
@@ -3837,6 +4045,10 @@
     "tr:İlhan Kesici": [
       "ilhankesici",
       "Q6053556"
+    ],
+    "tr:İnan Güney": [
+      "inanguney",
+      "wiki-extlink"
     ],
     "tr:İsmail Emrah Karayel": [
       "iekarayel",
@@ -4067,6 +4279,9 @@
     "en:Ayanna Pressley": "RepPressley",
     "en:Cherelle Parker": "PhillyMayor",
     "en:Chuck Schumer": "SenSchumer",
+    "en:Chuy García": "RepChuyGarcia",
+    "en:Dan Goldman": "RepDanGoldman",
+    "en:Dave McCormick": "SenMcCormickPA",
     "en:Dick Durbin": "SenatorDurbin",
     "en:Ed Markey": "SenMarkey",
     "en:Elizabeth Warren": "SenWarren",
@@ -4074,22 +4289,31 @@
     "en:Grace Meng": "RepGraceMeng",
     "en:JB Pritzker": "govpritzker",
     "en:Jesse Gabriel": "ASMGabriel",
+    "en:John Fetterman": "SenFettermanPA",
     "en:Josh Becker (politician)": "senjoshbecker",
     "en:Josh Shapiro": "GovernorShapiro",
     "en:Kathy Hochul": "GovKathyHochul",
     "en:Kirsten Gillibrand": "SenGillibrand",
+    "en:Laura Friedman": "RepFriedmanCA",
+    "en:Laura Gillen": "RepLauraGillen",
     "en:Luis R. Sepúlveda": "nysensepulveda",
+    "en:Luz Rivas": "RepLuzRivas",
     "en:Madeleine Dean": "RepDean",
     "en:Malcolm Kenyatta": "RepKenyatta",
     "en:Maxine Waters": "RepMaxineWaters",
     "en:Muriel Bowser": "MayorBowser",
+    "en:Nicole Malliotakis": "RepNicole",
     "en:Olivia Chow": "MayorOliviaChow",
+    "en:Ritchie Torres": "RepRitchie",
+    "en:Robert Garcia (California congressman)": "RepRobertGarcia",
     "en:Sean Casten": "RepCasten",
+    "en:Sydney Kamlager-Dove": "RepKamlagerDove",
     "en:Tammy Duckworth": "SenDuckworth",
     "en:Ted Lieu": "RepTedLieu",
     "en:Tom Suozzi": "RepTomSuozzi",
     "en:Yvette Clarke": "RepYvetteClarke",
-    "en:Zohran Mamdani": "NYCMayor"
+    "en:Zohran Mamdani": "NYCMayor",
+    "ja:岸本聡子": "satokokishi2022"
   },
   "redirects": {
     "de:Alexander King": "de:Alexander King (Politiker)",
