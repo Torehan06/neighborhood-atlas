@@ -70,7 +70,7 @@ def build_all():
             if not votes:
                 continue
             rem = valid - sum(votes.values())
-            if rem > 0.01 * valid:
+            if rem > 0:
                 votes["Unrecorded / other"] = rem
             shares = {
                 p: round(100 * c / valid, 1)
@@ -81,19 +81,21 @@ def build_all():
             turn_val = round(float(turn), 1) if turn is not None and 0 <= float(turn) <= 100 else None
             sec = rec.get("secmen")
             reg_val = int(sec) if sec is not None and sec >= 0 else None
-            by_plate.setdefault(int(pl), {})[norm(rec["ad"])] = [turn_val, reg_val, shares]
+            counts = {"votes": votes, "valid": valid, "cast": rec.get("oyKullanan"), "boxes": rec.get("sandik")}
+            by_plate.setdefault(int(pl), {})[norm(rec["ad"])] = ([turn_val, reg_val, shares], counts)
         parsed_events[eid] = by_plate
 
     for slug, plate in plates.items():
         dmap, _ = load_city_districts(slug)
         districts = {name: {} for name in dmap.values()}
+        counts = {name: {} for name in dmap.values()}
         present_eids = []
         for eid, label, year, rel in ELECTIONS:
             pdata = parsed_events[eid].get(plate, {})
             matched_any = False
             for dnorm, dname in dmap.items():
                 if dnorm in pdata:
-                    districts[dname][eid] = pdata[dnorm]
+                    districts[dname][eid], counts[dname][eid] = pdata[dnorm]
                     matched_any = True
             if matched_any:
                 present_eids.append(
@@ -106,6 +108,7 @@ def build_all():
             "source_url": SOURCE_PAGE,
             "elections": present_eids,
             "districts": districts,
+            "counts": counts,
         }
         (ROOT / "site" / slug / "district_elections.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
         matched_counts = [sum(1 for d in districts.values() if e["id"] in d) for e in present_eids]

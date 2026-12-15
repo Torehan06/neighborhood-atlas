@@ -331,6 +331,7 @@ ELECTIONS = [  # id, label, kind
 ]
 key_of = {(r["district"], r["key"]): r["id"] for r in base}
 EL = {}
+counts = {}
 for eid, _, _ in ELECTIONS:
     fp = RAW / "secim" / f"{eid}.json"
     if not fp.exists(): sys.exit(f"missing {fp}: run pipeline/fetch_sources.sh")
@@ -344,6 +345,7 @@ for eid, _, _ in ELECTIONS:
             if not tot: continue
             shares = {p: round(100 * x["oy"] / tot, 1) for p, x in sorted(v["oy"].items(), key=lambda t: -t[1]["oy"])}
             turn = v.get("katilim")
+            counts.setdefault(mid, {})[eid] = ballot_counts(v)
             EL.setdefault(mid, {})[eid] = [turn if turn is not None and turn <= 100 else None, v.get("secmen"), shares]
 
 def sh(mid, eid, *parties):
@@ -461,7 +463,7 @@ for i, r in enumerate(base):
 
 dump_json(details, BUILD / "details.json")
 dump_json({"stations": st_out, "lines": lines_pop, "cover": cover}, BUILD / "stations.json")
-dump_json({"elections": [{"id": a, "label": b, "kind": c} for a, b, c in ELECTIONS], "m": EL}, BUILD / "elections.json",
+dump_json({"elections": [{"id": a, "label": b, "kind": c} for a, b, c in ELECTIONS], "m": EL, "counts": counts}, BUILD / "elections.json",
           separators=(",", ":"))
 n_el = {eid: sum(1 for m in EL.values() if eid in m) for eid, _, _ in ELECTIONS}
 print("mahalle with results per vote:", n_el)
