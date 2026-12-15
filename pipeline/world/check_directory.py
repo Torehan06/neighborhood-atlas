@@ -150,6 +150,8 @@ def check():
             assert len([p for p in data['city'] if p['role']=='London Assembly · Londonwide']) == 11
             assert set(data['groups']) == groups
             assert len({row[0]['url'] for row in data['groups'].values()}) == 14
+            assert all(any(k in p['role'] for p in ppl for k in ('Council leader', 'Executive mayor', 'Mayor', 'Lady Mayor'))
+                       for ppl in data['groups'].values())
         if slug in ('madrid','barcelona'):
             catalog = read(ROOT/'pipeline/world/section_sources.json')[slug]
             for district in {uid[5:7] for uid in rows}:
@@ -254,6 +256,16 @@ def check():
     assert len(officials['mexicocity']['groups']) == 13
     assert len(officials['newyork']['groups']) == 5
     assert len(officials['paris']['groups']) == 141
+    for kz_city, kz_count in [('almaty', 8), ('astana', 6), ('shymkent', 5)]:
+        assert len(officials[kz_city]['groups']) == kz_count
+        assert all(any('Akim' in p['role'] for p in ppl) for ppl in officials[kz_city]['groups'].values())
+    for party_city in ('berlin', 'london', 'amsterdam', 'madrid', 'barcelona', 'milan',
+                       'toronto', 'sydney', 'melbourne', 'tokyo', 'osaka', 'mexicocity', 'shymkent'):
+        assert any('Party ' in p['role'] for p in officials[party_city]['city']), party_city
+    assert all(any('Party ' in p['role'] for p in officials['stockholm']['groups'][t])
+               for t in ('Stockholm', 'Solna', 'Sundbyberg'))
+    assert any('Party ' in p['role'] for p in officials['paris']['groups']['Paris 1er'])
+    assert 'vertexaisearch' not in (SITE/'officials.json').read_text(encoding='utf8')
     assert wiki >= 23500, wiki
     print(f'{len(cities)} cities, {total} units, {named} with {places} named places ({wiki} Wikipedia tags, {wikidata} Wikidata links), '
           f'{seats} with seat overlays, {results} with election returns')
