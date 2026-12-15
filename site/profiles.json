@@ -3605,6 +3605,14 @@
       "abdullahdogru01",
       "Q97320407"
     ],
+    "tr:Adnan Beker": [
+      "adnanbeker",
+      "tr-mp"
+    ],
+    "tr:Ahmet Cin": [
+      "ahmetcinpendik",
+      "tr-mayor"
+    ],
     "tr:Ahmet Eşref Fakıbaba": [
       "aefakibaba",
       "Q6064478"
@@ -3617,9 +3625,21 @@
       "ahmetzenbilci",
       "Q97224113"
     ],
+    "tr:Ahmet Özer (siyasetçi)": [
+      "profdrahmetozer",
+      "tr-mayor"
+    ],
     "tr:Ahmet Şık": [
       "sahmetsahmet",
       "Q402020"
+    ],
+    "tr:Alaattin Köseler": [
+      "KoselerAlaattin",
+      "tr-mayor"
+    ],
+    "tr:Ali Demirçalı": [
+      "AliDemircali",
+      "tr-mayor"
     ],
     "tr:Alpay Özalan": [
       "alpayozalan35",
@@ -3676,6 +3696,10 @@
       "gul_davut",
       "Q97230555"
     ],
+    "tr:Deniz Demir": [
+      "demirdenizchp",
+      "tr-mp"
+    ],
     "tr:Deniz Yücel (siyasetçi)": [
       "avdenizyucel",
       "Q118497390"
@@ -3708,6 +3732,10 @@
       "EToprakCHP",
       "Q6047566"
     ],
+    "tr:Erkan Aydın (siyasetçi)": [
+      "erkanecz",
+      "tr-mayor"
+    ],
     "tr:Erkan Baş": [
       "erkbas",
       "wiki-extlink"
@@ -3716,9 +3744,17 @@
       "erkankandemir",
       "Q20471298"
     ],
+    "tr:Esin Köymen": [
+      "koymenesin",
+      "tr-bel"
+    ],
     "tr:Evrim Rızvanoğlu": [
       "RizvanogluEvrim",
       "wiki-extlink"
+    ],
+    "tr:Faruk Aytek": [
+      "farukaytek",
+      "tr-mp"
     ],
     "tr:Fatih Erbakan": [
       "ErbakanFatih",
@@ -3756,6 +3792,10 @@
       "halisdalkilic",
       "Q106292036"
     ],
+    "tr:Hasan Akgün (1955 doğumlu siyasetçi)": [
+      "drhasanakgun",
+      "tr-bel"
+    ],
     "tr:Hasan Turan (siyasetçi, 1967)": [
       "hasanturantr",
       "Q106292204"
@@ -3771,6 +3811,10 @@
     "tr:Kayıhan Pala": [
       "KAYIHANPALA",
       "wiki-extlink"
+    ],
+    "tr:Kemal Çebi": [
+      "kemalcebichp",
+      "tr-bel"
     ],
     "tr:Kezban Konukçu": [
       "kezbankonukcu",
@@ -3807,13 +3851,29 @@
       "spmehmetatmaca",
       "wiki-extlink"
     ],
+    "tr:Mehmet Ergün Turan": [
+      "mergun_turan",
+      "tr-bel"
+    ],
     "tr:Mehmet Kasapoğlu": [
       "kasapoglu",
       "Q56127416"
     ],
+    "tr:Mehmet Murat Çalık": [
+      "mmuratcalik",
+      "tr-mayor"
+    ],
     "tr:Mesut Doğan": [
       "Mesutdogan060",
       "wiki-extlink"
+    ],
+    "tr:Mesut Kösedağı": [
+      "mesutkosedagi",
+      "wiki-extlink"
+    ],
+    "tr:Mesut Özarslan": [
+      "ozarslanmesut",
+      "tr-bel"
     ],
     "tr:Mevlüt Karakaya": [
       "KarakayaMevlut",
@@ -3834,6 +3894,10 @@
     "tr:Murat Emir": [
       "muratemirchp",
       "Q28218129"
+    ],
+    "tr:Murat Ercan": [
+      "MuratErcan0606",
+      "tr-mayor"
     ],
     "tr:Mustafa Bozbey": [
       "mustafabozbey"
@@ -3904,13 +3968,25 @@
       "OsmanMesten16",
       "Q106305113"
     ],
+    "tr:Oya Tekin": [
+      "Oyatekin01",
+      "tr-mayor"
+    ],
     "tr:Oğuz Kaan Salıcı": [
       "oguzksalici",
       "Q61075841"
     ],
+    "tr:Resul Emrah Şahan": [
+      "ResulEmrahSahan",
+      "tr-mayor"
+    ],
     "tr:Rümeysa Kadak": [
       "RumeysaKadak",
       "Q58212536"
+    ],
+    "tr:Rıza Akpolat": [
+      "RizaAkpolat",
+      "tr-mayor"
     ],
     "tr:Sadir Durmaz": [
       "sadirdurmaz",
@@ -3939,6 +4015,10 @@
     "tr:Sinem Dedetaş": [
       "sdedetas",
       "wiki-extlink"
+    ],
+    "tr:Sunay Karamık": [
+      "KaramikSunay",
+      "tr-mp"
     ],
     "tr:Süleyman Elban": [
       "drsuleymanelban"
@@ -3971,12 +4051,24 @@
       "tulayhatim",
       "Q106132584"
     ],
+    "tr:Umut Akdoğan": [
+      "AKDOGANumut",
+      "tr-mp"
+    ],
     "tr:Vedat Bilgin": [
       "vedatbilgn",
       "Q6102989"
     ],
+    "tr:Veysel Tiryaki": [
+      "DrVeyselTiryaki",
+      "tr-mayor"
+    ],
     "tr:Yakup Canbolat": [
       "YakupCanbolat"
+    ],
+    "tr:Yasin Kartoğlu": [
+      "yasinkartoglu",
+      "tr-bel"
     ],
     "tr:Yaşar Kırkpınar": [
       "yasarkirkpinarr",
@@ -4009,6 +4101,10 @@
     "tr:Zeynep Yıldız": [
       "zyildiz_",
       "Q65499840"
+    ],
+    "tr:Ömer Arısoy": [
+      "omerrarisoy",
+      "tr-bel"
     ],
     "tr:Ömer Eşki": [
       "omereskichp",
@@ -4062,9 +4158,17 @@
       "buyukataman",
       "Q21528397"
     ],
+    "tr:İsmet Yıldırım": [
+      "ismetyildirimtr",
+      "tr-bel"
+    ],
     "tr:İzzet Ulvi Yönter": [
       "UlviYonter",
       "Q61077872"
+    ],
+    "tr:Şadi Özdemir": [
+      "SadiOzdmr",
+      "tr-mayor"
     ],
     "tr:Şamil Ayrım": [
       "samilayrim",
@@ -4090,7 +4194,11 @@
       "Rona Tietje": "de:Rona Tietje"
     },
     "istanbul": {
+      "Mesut KÖSEDAĞI": "tr:Mesut Kösedağı",
       "Mesut Kösedağı": "tr:Mesut Kösedağı"
+    },
+    "izmir": {
+      "Behice Yıldız İşçimenler Ünsal": "tr:Behice Yıldız Ünsal"
     },
     "milan": {
       "Giulia Pastorella": "it:Giulia Pastorella",
@@ -4176,10 +4284,47 @@
   },
   "local": {
     "adana": {
+      "Bilal Uludağ": "avbilaluludag",
       "Güngör Geçer": "GungorGecer"
     },
+    "ankara": {
+      "ERTUĞRUL ÇETİN": "Ertugrulcetin06",
+      "FETHİ YAŞAR": "fethiyasar",
+      "HÜSEYİN CAN GÜNER": "hcanguner",
+      "VELİ GÜNDÜZ ŞAHİN": "veligunduzsahin",
+      "YAKUP ODABAŞI": "Yakup_ODABASI"
+    },
     "bursa": {
+      "Mustafa Işık": "16mustafaisik",
+      "Oktay Yılmaz": "oktayyilmaz16",
       "Şahin Biba": "sahinbiba16"
+    },
+    "istanbul": {
+      "Abdurrahman Dursun": "avadursun",
+      "Ali Tombaş": "alitombas_",
+      "Alper Yeğin": "alperyegin_",
+      "Ayşegül Özdemir Ovalıoğlu": "AysegulOzOv",
+      "Bünyamin Demir": "drbunyamindemir",
+      "Eren Ali Bingöl": "erenalibingol",
+      "Hakan Bahadır": "DrHakanBahadir",
+      "Hasan Mutlu": "hmutlu34",
+      "Mevlüt Öztekin": "mevlutoztekin",
+      "Mustafa Candaroğlu": "mcandaroglutr",
+      "Mustafa Oktay Aksu": "aksuoktay",
+      "Serdar Orhan": "serdarorhan",
+      "Utku Caner Çaykara": "utkucaykara",
+      "Yasin Yıldız": "yasinyildizbb",
+      "Özlem Vural Gürzel": "ozlemvgurzel"
+    },
+    "izmir": {
+      "Emine Helil İnay Kınay": "Hkinayy",
+      "Erman Uzun": "ermanuzuneu",
+      "Görkem Duman": "gorkemdumanbuca",
+      "Mustafa Günay": "mustafagnyresmi",
+      "Onur Emrah Yıldız": "OnurEmrahYILDIZ",
+      "Onur Yiğit": "onurygtbalcova",
+      "Ünal Işık": "unalisikchp",
+      "İrfan Önal": "irfanonal"
     },
     "newyork": {
       "Al Taylor": "assemblymanalt1",
@@ -4273,6 +4418,49 @@
       "Vincent Hughes": "SenatorHughes"
     }
   },
+  "localOffices": {
+    "adana": {
+      "Bilal Uludağ": "saricambel",
+      "Emrah Kozay": "CukurovaBelTr"
+    },
+    "ankara": {
+      "ERTUĞRUL ÇETİN": "pursaklarbld",
+      "HÜSEYİN CAN GÜNER": "cankayabelediye",
+      "VELİ GÜNDÜZ ŞAHİN": "mamakbelediyesi",
+      "YAKUP ODABAŞI": "golbasibel"
+    },
+    "bursa": {
+      "Ferhat Erol": "KestelBelediye",
+      "Mustafa Işık": "gursubeltr",
+      "Oktay Yılmaz": "yildirimBLD"
+    },
+    "istanbul": {
+      "Abdurrahman Dursun": "sultangazibeled",
+      "Ali Tombaş": "sultanbeylibel",
+      "Ali İkram Tuna": "sislibelediyesi",
+      "Alper Yeğin": "SancaktepeBeltr",
+      "Ayşegül Özdemir Ovalıoğlu": "bkrbld",
+      "Dündar Ziya Gültekin": "uskudarbld",
+      "Eren Ali Bingöl": "TuzlaBelediyesi",
+      "Hakan Bahadır": "BahcelievlerBel",
+      "Kemal Türkyılmaz": "adalarbld",
+      "Mevlüt Öztekin": "KagithaneBelTR",
+      "Mustafa Candaroğlu": "arnavutkoybel",
+      "Serdar Orhan": "atasehirbld",
+      "Ulaş Akhan": "esenyurtbldys",
+      "Utku Caner Çaykara": "avcilarbel",
+      "Özlem Vural Gürzel": "Beykoz_Bld"
+    },
+    "izmir": {
+      "Emine Helil İnay Kınay": "KarabaglarBel",
+      "Erman Uzun": "narliderebel",
+      "Görkem Duman": "BucaBld",
+      "Mustafa Günay": "guzelbahcebld",
+      "Onur Emrah Yıldız": "ciglibelediyesi",
+      "Ünal Işık": "gaziemirbel",
+      "İrfan Önal": "bayraklibld"
+    }
+  },
   "offices": {
     "en:Alex Padilla": "SenAlexPadilla",
     "en:Alexandria Ocasio-Cortez": "RepAOC",
@@ -4313,7 +4501,31 @@
     "en:Tom Suozzi": "RepTomSuozzi",
     "en:Yvette Clarke": "RepYvetteClarke",
     "en:Zohran Mamdani": "NYCMayor",
-    "ja:岸本聡子": "satokokishi2022"
+    "ja:岸本聡子": "satokokishi2022",
+    "tr:Ahmet Cin": "Pendik_Belediye",
+    "tr:Ali Demirçalı": "yuregirbld",
+    "tr:Behice Yıldız Ünsal": "karsiyaka_bel",
+    "tr:Erdal Beşikcioğlu": "etimesgutbld",
+    "tr:Erkan Aydın (siyasetçi)": "osmangazibld",
+    "tr:Esin Köymen": "maltepebeltr",
+    "tr:Gökhan Yüksel": "kartalbld",
+    "tr:Hasan Akgün (1955 doğumlu siyasetçi)": "BuyukcekmeceBld",
+    "tr:Kemal Çebi": "kucukcekmecemiz",
+    "tr:Mehmet Ergün Turan": "FatihBelediye",
+    "tr:Mesut Kösedağı": "kadikoybelediye",
+    "tr:Mesut Özarslan": "keciorenbeltr",
+    "tr:Nilüfer Çınarlı Mutlu": "KonakBel",
+    "tr:Orhan Çerkez": "cekmekoybeltr",
+    "tr:Oya Tekin": "seyhanbelediye",
+    "tr:Rıza Akpolat": "besiktasbel",
+    "tr:Tevfik Göksu": "esenlerbelediye",
+    "tr:Veysel Tiryaki": "altindagbel",
+    "tr:Yasin Kartoğlu": "Basaksehir_Bld",
+    "tr:Ömer Arısoy": "zeytinburnubld",
+    "tr:Ömer Eşki": "bornovabld",
+    "tr:İnan Güney": "BeyogluBld",
+    "tr:İsmet Yıldırım": "umraniyebeltr",
+    "tr:Şadi Özdemir": "NiluferBel"
   },
   "redirects": {
     "de:Alexander King": "de:Alexander King (Politiker)",
