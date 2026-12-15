@@ -1,0 +1,5 @@
+{
+ "census": "Bureau of National Statistics of Kazakhstan: population of the 6 city districts, estimate of 1 January 2026 (as compiled by City Population); spread over grid cells by GHSL GHS-POP 2020 (EU JRC, 3 arc-second); boundaries and place names from OpenStreetMap",
+ "fields": [],
+ "source": "Bureau of National Statistics of Kazakhstan (stat.gov.kz): population by city district, estimate of 1 January 2026, as compiled by City Population; GHSL GHS-POP 2020 (EU JRC); OpenStreetMap district boundaries (Geofabrik Kazakhstan extract)"
+}

@@ -10,7 +10,7 @@ from collections import defaultdict
 from pathlib import Path
 import numpy as np, shapely
 from shapely.geometry import shape, Polygon, MultiPolygon
-from wcommon import ROOT, city, raw_dir, get, save_units, median_from_bins, pct
+from wcommon import ROOT, city, raw_dir, get, save_units, median_from_bins, pct, polygonal
 
 # ------------------------------------------------------------------ London: Census 2021 by MSOA
 NOMIS = "https://www.nomisweb.co.uk/api/v01/dataset/{d}.data.csv?date=latest&geography=2013265927TYPE152&measures=20100&select=GEOGRAPHY_CODE,{dim}_NAME,OBS_VALUE&RecordOffset={o}"
@@ -806,6 +806,161 @@ def japan(c):
               ("owner", "Households owning their home", "pct"), ("private_rent", "Private renters", "pct"),
               ("detached", "Households in detached houses", "pct"), ("highrise", "Households in buildings of 11+ floors", "pct")]
     return units, {"census": "2020 Population Census, small-area tables (e-Stat)", "fields": fields}
+
+
+# ------------------------------------------------------------------ Kazakhstan: district totals + GHSL population on a ~1 km2 hexagon grid
+GHS_POP = ("https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2020_GLOBE_R2023A_4326_3ss/V1-0/tiles/"
+           "GHS_POP_E2020_GLOBE_R2023A_4326_3ss_V1_0_R{r}_C{c}.zip")
+
+def city_extract(c):
+    """The city's own OSM extract (data/raw/world/<slug>/city.osm.pbf, the file w_osm.py reads), cut from the Geofabrik country file."""
+    import subprocess
+    small = raw_dir(c["slug"]) / "city.osm.pbf"
+    if small.exists(): return small
+    big = ROOT / "data" / "raw" / "world" / "pbf" / Path(c["pbf"]).name; big.parent.mkdir(parents=True, exist_ok=True)
+    if not big.exists():
+        subprocess.run(["curl", "-fsSL", "--retry", "5", "--retry-all-errors", "-A", "neighborhood-atlas data pipeline", "-o", str(big) + ".part", c["pbf"]], check=True)
+        Path(str(big) + ".part").rename(big)
+    w, s, e, n = c["kz"]["extract"]
+    subprocess.run(["osmium", "extract", "--overwrite", "-s", "smart", "-b", f"{w},{s},{e},{n}", str(big), "-o", str(small)], check=True)
+    return small
+
+def osm_relation_polygons(pbf, ids):
+    """Boundary relations -> polygons from their member ways (osmium's own area assembly drops some of these). {id: (tags, geometry)}."""
+    import osmium
+    from shapely.geometry import LineString
+    from shapely.ops import polygonize, unary_union
+    rels = {o.id: (dict(o.tags), [(m.ref, m.role) for m in o.members if m.type == "w"]) for o in osmium.FileProcessor(str(pbf), osmium.osm.RELATION) if o.id in ids}
+    need = {w for _, ms in rels.values() for w, _ in ms}; ways = {}
+    for o in osmium.FileProcessor(str(pbf), osmium.osm.NODE | osmium.osm.WAY).with_locations():
+        if o.is_way() and o.id in need: ways[o.id] = LineString([(n.lon, n.lat) for n in o.nodes if n.location.valid()])
+    out = {}
+    for rid, (tags, ms) in rels.items():
+        miss = [w for w, _ in ms if w not in ways]
+        if miss: sys.exit(f"relation {rid} ({tags.get('name')}): {len(miss)} member ways missing from the extract")
+        g = unary_union(list(polygonize(unary_union([ways[w] for w, r in ms if r != "inner"]))))
+        inn = [ways[w] for w, r in ms if r == "inner"]
+        if inn: g = g.difference(unary_union(list(polygonize(unary_union(inn)))))
+        if g.is_empty: sys.exit(f"relation {rid} ({tags.get('name')}): the boundary ways do not close")
+        out[rid] = (tags, shapely.make_valid(g))
+    return out
+
+def osm_place_shapes(pbf):
+    """Named neighbourhood-like places in OSM: (name, name:en, polygon or point). Polygons: place=suburb|neighbourhood|quarter|city_block
+    and named landuse=residential; points: the same place values on nodes."""
+    import osmium
+    wkb = osmium.geom.WKBFactory(); polys, pts = [], []
+    keys = osmium.filter.KeyFilter("place", "landuse")
+    for o in osmium.FileProcessor(str(pbf)).with_areas().with_filter(keys):
+        t = o.tags; nm = t.get("name")
+        if not nm: continue
+        place = t.get("place") in ("suburb", "neighbourhood", "quarter", "city_block")
+        if isinstance(o, osmium.osm.Node):
+            if place and o.location.valid(): pts.append((nm, t.get("name:en", ""), shapely.Point(o.location.lon, o.location.lat)))
+        elif isinstance(o, osmium.osm.Area) and (place or t.get("landuse") == "residential"):
+            try: g = shapely.make_valid(shapely.from_wkb(wkb.create_multipolygon(o)))
+            except Exception: continue
+            if g.geom_type in ("Polygon", "MultiPolygon") and not g.is_empty: polys.append((nm, t.get("name:en", ""), g))
+    return polys, pts
+
+def hexagons(bounds, area_m2):
+    """Pointy-top hexagon tiling (equal-area cells) over a metre box: {(col, row): polygon}."""
+    a = (2 * area_m2 / (3 * 3 ** 0.5)) ** 0.5; w = 3 ** 0.5 * a; x0, y0, x1, y1 = bounds
+    ang = np.radians(np.arange(6) * 60 + 30); out = {}
+    for row in range(int((y1 - y0) / (1.5 * a)) + 2):
+        for col in range(int((x1 - x0) / w) + 2):
+            cx, cy = x0 + w * (col + 0.5 * (row % 2)), y0 + 1.5 * a * row
+            out[(col, row)] = Polygon(np.column_stack([cx + a * np.cos(ang), cy + a * np.sin(ang)]))
+    return out
+
+def largest_remainder(total, weights):
+    w = np.asarray(weights, float); q = total * w / w.sum(); n = np.floor(q).astype(int)
+    for j in np.argsort(-(q - n), kind="stable")[: int(total - n.sum())]: n[j] += 1
+    return n
+
+def kazakhstan(c):
+    """Almaty, Astana, Shymkent. The Bureau of National Statistics publishes population only by city district, and OSM has district
+    boundaries but only patchy neighbourhood polygons, so the units are ~1 km2 hexagons clipped to the districts. Each hexagon's
+    population is its share of the district's GHSL GHS-POP (2020, 3 arc-second), scaled so the district adds up to the official total."""
+    from pyproj import Transformer
+    from w_height import ghsl_window
+    k = c["kz"]; pbf = city_extract(c)
+    fwd = Transformer.from_crs(4326, c["epsg"], always_xy=True); back = Transformer.from_crs(c["epsg"], 4326, always_xy=True)
+    m = lambda g: shapely.transform(g, lambda p: np.column_stack(fwd.transform(p[:, 0], p[:, 1])))
+    ll = lambda g: shapely.transform(g, lambda p: np.column_stack(back.transform(p[:, 0], p[:, 1])))
+    rel = osm_relation_polygons(pbf, {d["rel"] for d in k["districts"]})
+    D, taken = [], None                                     # district polygons in metres, made disjoint
+    for d in k["districts"]:
+        tags, g = rel[d["rel"]]; g = polygonal(m(g))
+        if taken is not None: g = polygonal(g.difference(taken))
+        taken = g if taken is None else shapely.union_all([taken, g])
+        D.append({**d, "name": tags["name"], "en": tags.get("name:en", ""), "g": g})
+    x0, y0, x1, y1 = taken.bounds
+    # GHS-POP cells (centres) over the districts
+    lo0, la0 = back.transform(x0, y0); lo1, la1 = back.transform(x1, y1)
+    A, cx0, cy0, dd = ghsl_window(lo0 - 0.01, la0 - 0.01, lo1 + 0.01, la1 + 0.01, GHS_POP)
+    rr, cc = np.nonzero(A > 0)
+    P = np.column_stack(fwd.transform(cx0 + cc * dd, cy0 - rr * dd)); val = A[rr, cc].astype(float)
+    cells = shapely.points(P[:, 0], P[:, 1]); ctree = shapely.STRtree(cells)
+    # pieces: hexagon x district; slivers (< 0.25 km2) join the district neighbour they share most boundary with
+    HX = hexagons((x0 - 2000, y0 - 2000, x1 + 2000, y1 + 2000), k.get("cell_km2", 1.0) * 1e6)
+    htree = shapely.STRtree(list(HX.values())); hkeys = list(HX)
+    pieces = []
+    for di, d in enumerate(D):
+        for j in htree.query(d["g"], predicate="intersects"):
+            g = polygonal(HX[hkeys[j]].intersection(d["g"]))
+            if g.area > 0: pieces.append({"d": di, "hex": hkeys[j], "g": g})
+    pieces.sort(key=lambda p: (p["d"], p["hex"][1], p["hex"][0]))
+    small = [p for p in pieces if p["g"].area < 0.25e6]
+    for p in sorted(small, key=lambda p: p["g"].area):
+        best, bl = None, 0.0
+        for q in pieces:
+            if q is p or q["d"] != p["d"] or q.get("gone"): continue
+            L = p["g"].intersection(q["g"]).length
+            if L > bl: best, bl = q, L
+        if best is not None and bl > 0: best["g"] = polygonal(shapely.union_all([best["g"], p["g"]])); p["gone"] = True
+    pieces = [p for p in pieces if not p.get("gone")]
+    # GHS-POP in each piece
+    own = np.full(len(cells), -1)
+    ptree = shapely.STRtree([p["g"] for p in pieces]); pi, gi = ptree.query(cells, predicate="within"); own[pi] = gi
+    ghs = np.bincount(own[own >= 0], weights=val[own >= 0], minlength=len(pieces))
+    keep = ghs >= k.get("min_ghs", 20)
+    kept_hex = {pieces[i]["hex"] for i in np.nonzero(keep)[0]}
+    nb = lambda col, row: [(col - 1, row), (col + 1, row)] + [(col + dc, row + dr) for dr in (-1, 1) for dc in ((-1, 0) if row % 2 else (0, 1))]
+    for i, p in enumerate(pieces):                          # fill holes inside the built-up area (parks, rail yards, airfields)
+        if not keep[i] and sum(h in kept_hex for h in nb(*p["hex"])) >= 4: keep[i] = True
+    idx = np.nonzero(keep)[0]
+    # population: official district total shared by GHS-POP
+    pop = np.zeros(len(pieces), int)
+    for di, d in enumerate(D):
+        ii = [i for i in idx if pieces[i]["d"] == di]
+        pop[ii] = largest_remainder(d["pop"], ghs[ii])
+    # names: OSM place polygon containing the centre, else the nearest named place within 600 m
+    polys, pts = osm_place_shapes(pbf)
+    pg = [(nm, en, m(g)) for nm, en, g in polys if g.area < 0.02]; pp = [(nm, en, m(g)) for nm, en, g in pts]
+    ptree2 = shapely.STRtree([g for _, _, g in pg]); ntree = shapely.STRtree([g for _, _, g in pp]) if pp else None
+    units, used, seq = [], defaultdict(int), defaultdict(int)
+    for i in idx:
+        p = pieces[i]; d = D[p["d"]]; rp = p["g"].representative_point()
+        hit = sorted(ptree2.query(rp, predicate="within"), key=lambda j: pg[j][2].area)
+        nm = en = None
+        if hit: nm, en = pg[hit[0]][0], pg[hit[0]][1]
+        elif ntree is not None:
+            j = int(ntree.nearest(rp))
+            if rp.distance(pp[j][2]) <= 600: nm, en = pp[j][0], pp[j][1]
+        seq[d["key"]] += 1
+        if not nm: nm, en = f"{d['name']} {seq[d['key']]}", ""
+        used[nm] += 1
+        if used[nm] > 1: nm = f"{nm} ({used[nm]})"
+        units.append({"id": f"{d['key']}-{p['hex'][0]}-{p['hex'][1]}", "name": nm, "alt": en or "", "group": d["name"], "pop": int(pop[i]),
+                      "res": bool(pop[i] >= 100), "geometry": ll(p["g"]), "local": {}})
+    ids = [u["id"] for u in units]
+    for u in units:
+        if ids.count(u["id"]) > 1: sys.exit(f"duplicate id {u['id']}")
+    for di, d in enumerate(D):
+        tot = sum(u["pop"] for u in units if u["group"] == d["name"]); assert tot == d["pop"], (d["name"], tot, d["pop"])
+        print(f"  {d['name']}: {sum(1 for u in units if u['group'] == d['name'])} units, {tot:,} residents (official {d['pop']:,})")
+    return units, {"census": k["census"], "fields": []}
 
 
 if __name__ == "__main__":

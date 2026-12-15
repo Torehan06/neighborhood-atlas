@@ -226,7 +226,7 @@ function cityLink(c,id,label){const href=c==='ankara'?'../ankara/':`../${c}/#${e
 function profile(p){const m=p.m,L=p.land;let h=`<p class="small mute" style="margin:0 0 4px">${esc(p.group)} · ${esc(C.name)}</p><h2>${esc(p.en||p.name)}</h2>`;
   if(p.en)h+=`<p class="mute" style="margin:4px 0 0">${esc(p.name)}</p>`;
   h+=`<p class="desc">${esc(p.desc)}</p><div class="kpis k4">
-   <div><b>${nf(p.pop)}</b><span>residents (official count)</span></div>
+   <div><b>${nf(p.pop)}</b><span>residents (${esc(C.pop_label||'official count')})</span></div>
    <div><b>${nf(p.density)}</b><span>people per km²</span></div>
    <div><b>${p.area_km2.toFixed(2)}</b><span>km²</span></div>
    <div><b>${p.centre_km.toFixed(1)} km</b><span>from ${esc(C.centre_name)}</span></div></div>`;
