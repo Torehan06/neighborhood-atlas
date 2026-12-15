@@ -127,12 +127,21 @@ def check():
             places += len(items)
         named += len(listings)
         total += len(rows)
-    for slug, minimum in [('ankara',425), ('bursa',230), ('izmir',386)]:
+    for slug, minimum in [('ankara',427), ('adana',163), ('istanbul',71), ('bursa',230), ('izmir',386)]:
         muhtars = officials[slug]['units']
         assert len(muhtars) >= minimum, (slug, len(muhtars))
         for records in muhtars.values():
-            assert len(records)==1 and records[0]['role']=='Muhtar'
+            assert len(records)==1 and records[0]['role'] in ('Muhtar', 'Muhtar · 2025 municipal report')
             assert records[0]['url'].startswith('https://') and not any(c.isdigit() for c in records[0]['name'])
+    for city, count in [('tokyo',23), ('osaka',24)]:
+        groups = officials[city]['groups']
+        assert len(groups) == count
+        assert all(any('ward ' in r['role'].lower() and r['name'] and r['url'].startswith('https://')
+                       for r in members) for members in groups.values())
+    for town, members in officials['istanbul']['groups'].items():
+        council = [r for r in members if r['role'] == town + ' · Metropolitan council']
+        assert council and all(r['party'] and r['url'].startswith('https://ibb.istanbul/') for r in council)
+        assert len({r['url'] for r in council}) == len(council)
     assert len([k for k in officials['istanbul']['units'] if k.startswith('atasehir-')]) == 17
     assert any('Metropolitan council' in p['role'] for p in officials['izmir']['city'])
     assert any('Metropolitan council' in p['role'] for p in officials['bursa']['groups']['Nilüfer'])

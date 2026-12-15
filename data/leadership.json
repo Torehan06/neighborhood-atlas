@@ -180,7 +180,215 @@
     "wiki": "en:Yuriko Koike",
     "role": "Governor · Tokyo"
    }
-  ]
+  ],
+  "groups": {
+   "Chiyoda": [
+    {
+     "name": "樋󠄀口 高顕",
+     "role": "Chiyoda · Special ward mayor",
+     "url": "https://www.tokyo23city-kuchokai.jp/gaiyo/kucho/chiyoda.html",
+     "party": null,
+     "wiki": "ja:樋口高顕"
+    }
+   ],
+   "Chūō": [
+    {
+     "name": "山本 泰人",
+     "role": "Chūō · Special ward mayor",
+     "url": "https://www.tokyo23city-kuchokai.jp/gaiyo/kucho/chuo.html",
+     "party": null,
+     "wiki": "ja:山本泰人"
+    }
+   ],
+   "Minato": [
+    {
+     "name": "清家 愛",
+     "role": "Minato · Special ward mayor",
+     "url": "https://www.tokyo23city-kuchokai.jp/gaiyo/kucho/minato.html",
+     "party": null,
+     "wiki": "ja:清家愛"
+    }
+   ],
+   "Shinjuku": [
+    {
+     "name": "吉住 健一",
+     "role": "Shinjuku · Special ward mayor",
+     "url": "https://www.tokyo23city-kuchokai.jp/gaiyo/kucho/shinjuku.html",
+     "party": null,
+     "wiki": "ja:吉住健一"
+    }
+   ],
+   "Bunkyō": [
+    {
+     "name": "成澤 廣修",
+     "role": "Bunkyō · Special ward mayor",
+     "url": "https://www.tokyo23city-kuchokai.jp/gaiyo/kucho/bunkyo.html",
+     "party": null,
+     "wiki": "ja:成澤廣修"
+    }
+   ],
+   "Taitō": [
+    {
+     "name": "服部 征夫",
+     "role": "Taitō · Special ward mayor",
+     "url": "https://www.tokyo23city-kuchokai.jp/gaiyo/kucho/taito.html",
+     "party": null,
+     "wiki": "ja:服部征夫"
+    }
+   ],
+   "Kita": [
+    {
+     "name": "山田 加奈子",
+     "role": "Kita · Special ward mayor",
+     "url": "https://www.tokyo23city-kuchokai.jp/gaiyo/kucho/kita.html",
+     "party": null,
+     "wiki": "ja:山田加奈子"
+    }
+   ],
+   "Arakawa": [
+    {
+     "name": "滝口 学",
+     "role": "Arakawa · Special ward mayor",
+     "url": "https://www.tokyo23city-kuchokai.jp/gaiyo/kucho/arakawa.html",
+     "party": null,
+     "wiki": "ja:滝口学"
+    }
+   ],
+   "Shinagawa": [
+    {
+     "name": "森澤 恭子",
+     "role": "Shinagawa · Special ward mayor",
+     "url": "https://www.tokyo23city-kuchokai.jp/gaiyo/kucho/shinagawa.html",
+     "party": null,
+     "wiki": "ja:森澤恭子"
+    }
+   ],
+   "Meguro": [
+    {
+     "name": "青木 英二",
+     "role": "Meguro · Special ward mayor",
+     "url": "https://www.tokyo23city-kuchokai.jp/gaiyo/kucho/meguro.html",
+     "party": null,
+     "wiki": "ja:青木英二"
+    }
+   ],
+   "Ōta": [
+    {
+     "name": "鈴木 晶雅",
+     "role": "Ōta · Special ward mayor",
+     "url": "https://www.tokyo23city-kuchokai.jp/gaiyo/kucho/ota.html",
+     "party": null,
+     "wiki": "ja:鈴木晶雅"
+    }
+   ],
+   "Setagaya": [
+    {
+     "name": "保坂 展人",
+     "role": "Setagaya · Special ward mayor",
+     "url": "https://www.tokyo23city-kuchokai.jp/gaiyo/kucho/setagaya.html",
+     "party": null,
+     "wiki": "ja:保坂展人"
+    }
+   ],
+   "Shibuya": [
+    {
+     "name": "長谷部 健",
+     "role": "Shibuya · Special ward mayor",
+     "url": "https://www.tokyo23city-kuchokai.jp/gaiyo/kucho/shibuya.html",
+     "party": null,
+     "wiki": "ja:長谷部健"
+    }
+   ],
+   "Nakano": [
+    {
+     "name": "酒井 直人",
+     "role": "Nakano · Special ward mayor",
+     "url": "https://www.tokyo23city-kuchokai.jp/gaiyo/kucho/nakano.html",
+     "party": null,
+     "wiki": "ja:酒井直人"
+    }
+   ],
+   "Suginami": [
+    {
+     "name": "岸本 聡子",
+     "role": "Suginami · Special ward mayor",
+     "url": "https://www.tokyo23city-kuchokai.jp/gaiyo/kucho/suginami.html",
+     "party": null,
+     "wiki": "ja:岸本聡子"
+    }
+   ],
+   "Toshima": [
+    {
+     "name": "高際 みゆき",
+     "role": "Toshima · Special ward mayor",
+     "url": "https://www.tokyo23city-kuchokai.jp/gaiyo/kucho/toshima.html",
+     "party": null,
+     "wiki": "ja:高際みゆき"
+    }
+   ],
+   "Itabashi": [
+    {
+     "name": "坂本 健",
+     "role": "Itabashi · Special ward mayor",
+     "url": "https://www.tokyo23city-kuchokai.jp/gaiyo/kucho/itabashi.html",
+     "party": null,
+     "wiki": "ja:坂本健"
+    }
+   ],
+   "Nerima": [
+    {
+     "name": "吉田 健一",
+     "role": "Nerima · Special ward mayor",
+     "url": "https://www.tokyo23city-kuchokai.jp/gaiyo/kucho/nerima.html",
+     "party": null,
+     "wiki": "ja:吉田健一 (政治家)"
+    }
+   ],
+   "Sumida": [
+    {
+     "name": "山本 亨",
+     "role": "Sumida · Special ward mayor",
+     "url": "https://www.tokyo23city-kuchokai.jp/gaiyo/kucho/sumida.html",
+     "party": null,
+     "wiki": "ja:山本亨 (政治家)"
+    }
+   ],
+   "Kōtō": [
+    {
+     "name": "大久保 朋果",
+     "role": "Kōtō · Special ward mayor",
+     "url": "https://www.tokyo23city-kuchokai.jp/gaiyo/kucho/koto.html",
+     "party": null,
+     "wiki": "ja:大久保朋果"
+    }
+   ],
+   "Adachi": [
+    {
+     "name": "近藤 やよい",
+     "role": "Adachi · Special ward mayor",
+     "url": "https://www.tokyo23city-kuchokai.jp/gaiyo/kucho/adachi.html",
+     "party": null
+    }
+   ],
+   "Katsushika": [
+    {
+     "name": "青木 克德",
+     "role": "Katsushika · Special ward mayor",
+     "url": "https://www.tokyo23city-kuchokai.jp/gaiyo/kucho/katsushika.html",
+     "party": null,
+     "wiki": "ja:青木克徳"
+    }
+   ],
+   "Edogawa": [
+    {
+     "name": "斉藤 猛",
+     "role": "Edogawa · Special ward mayor",
+     "url": "https://www.tokyo23city-kuchokai.jp/gaiyo/kucho/edogawa.html",
+     "party": null,
+     "wiki": "ja:斉藤猛"
+    }
+   ]
+  }
  },
  "chicago": {
   "city": [
@@ -473,7 +681,201 @@
     "url": "https://www.pref.osaka.lg.jp/",
     "wiki": "en:Hirofumi Yoshimura"
    }
-  ]
+  ],
+  "groups": {
+   "Kita": [
+    {
+     "name": "寺本譲",
+     "role": "Kita · Ward director",
+     "url": "https://www.city.osaka.lg.jp/kita/page/0000079605.html",
+     "party": null
+    }
+   ],
+   "Miyakojima": [
+    {
+     "name": "藤岡慶子",
+     "role": "Miyakojima · Ward director",
+     "url": "https://www.city.osaka.lg.jp/miyakojima/page/0000139197.html",
+     "party": null
+    }
+   ],
+   "Fukushima": [
+    {
+     "name": "工藤誠",
+     "role": "Fukushima · Ward director",
+     "url": "https://www.city.osaka.lg.jp/fukushima/page/0000624353.html",
+     "party": null
+    }
+   ],
+   "Konohana": [
+    {
+     "name": "中島政人",
+     "role": "Konohana · Ward director",
+     "url": "https://www.city.osaka.lg.jp/konohana/page/0000623724.html",
+     "party": null
+    }
+   ],
+   "Chūō": [
+    {
+     "name": "松田彰久",
+     "role": "Chūō · Ward director",
+     "url": "https://www.city.osaka.lg.jp/chuo/page/0000666712.html",
+     "party": null
+    }
+   ],
+   "Nishi": [
+    {
+     "name": "花澤隆博",
+     "role": "Nishi · Ward director",
+     "url": "https://www.city.osaka.lg.jp/nishi/page/0000563691.html",
+     "party": null
+    }
+   ],
+   "Minato": [
+    {
+     "name": "間嶋淳",
+     "role": "Minato · Ward director",
+     "url": "https://www.city.osaka.lg.jp/minato/page/0000675489.html",
+     "party": null
+    }
+   ],
+   "Taishō": [
+    {
+     "name": "村田哲志",
+     "role": "Taishō · Ward director",
+     "url": "https://www.city.osaka.lg.jp/taisho/page/0000394728.html",
+     "party": null
+    }
+   ],
+   "Tennōji": [
+    {
+     "name": "末村祐子",
+     "role": "Tennōji · Ward director",
+     "url": "https://www.city.osaka.lg.jp/tennoji/page/0000499075.html",
+     "party": null
+    }
+   ],
+   "Naniwa": [
+    {
+     "name": "武市佳代",
+     "role": "Naniwa · Ward director",
+     "url": "https://www.city.osaka.lg.jp/naniwa/page/0000553425.html",
+     "party": null
+    }
+   ],
+   "Nishiyodogawa": [
+    {
+     "name": "松田和也",
+     "role": "Nishiyodogawa · Ward director",
+     "url": "https://www.city.osaka.lg.jp/nishiyodogawa/page/0000515431.html",
+     "party": null
+    }
+   ],
+   "Yodogawa": [
+    {
+     "name": "古川吉隆",
+     "role": "Yodogawa · Ward director",
+     "url": "https://www.city.osaka.lg.jp/yodogawa/page/0000532843.html",
+     "party": null
+    }
+   ],
+   "Higashiyodogawa": [
+    {
+     "name": "中谷広美",
+     "role": "Higashiyodogawa · Ward director",
+     "url": "https://www.city.osaka.lg.jp/higashiyodogawa/page/0000675408.html",
+     "party": null
+    }
+   ],
+   "Higashinari": [
+    {
+     "name": "春木卓伸",
+     "role": "Higashinari · Ward director",
+     "url": "https://www.city.osaka.lg.jp/higashinari/page/0000648585.html",
+     "party": null
+    }
+   ],
+   "Ikuno": [
+    {
+     "name": "齋藤直樹",
+     "role": "Ikuno · Ward director",
+     "url": "https://www.city.osaka.lg.jp/ikuno/page/0000676924.html",
+     "party": null
+    }
+   ],
+   "Asahi": [
+    {
+     "name": "福岡弘高",
+     "role": "Asahi · Ward director",
+     "url": "https://www.city.osaka.lg.jp/asahi/page/0000649380.html",
+     "party": null
+    }
+   ],
+   "Jōtō": [
+    {
+     "name": "吉村悟",
+     "role": "Jōtō · Ward director",
+     "url": "https://www.city.osaka.lg.jp/joto/page/0000596404.html",
+     "party": null
+    }
+   ],
+   "Tsurumi": [
+    {
+     "name": "三村浩也",
+     "role": "Tsurumi · Ward director",
+     "url": "https://www.city.osaka.lg.jp/tsurumi/page/0000563753.html",
+     "party": null
+    }
+   ],
+   "Abeno": [
+    {
+     "name": "青柳毅",
+     "role": "Abeno · Ward director",
+     "url": "https://www.city.osaka.lg.jp/abeno/page/0000181874.html",
+     "party": null
+    }
+   ],
+   "Suminoe": [
+    {
+     "name": "藤井秀明",
+     "role": "Suminoe · Ward director",
+     "url": "https://www.city.osaka.lg.jp/suminoe/category/3425-0-0-0-0-0-0-0-0-0.html",
+     "party": null
+    }
+   ],
+   "Sumiyoshi": [
+    {
+     "name": "橘隆義",
+     "role": "Sumiyoshi · Ward director",
+     "url": "https://www.city.osaka.lg.jp/sumiyoshi/page/0000491504.html",
+     "party": null
+    }
+   ],
+   "Higashisumiyoshi": [
+    {
+     "name": "藤原鉄也",
+     "role": "Higashisumiyoshi · Ward director",
+     "url": "https://www.city.osaka.lg.jp/higashisumiyoshi/page/0000213842.html",
+     "party": null
+    }
+   ],
+   "Hirano": [
+    {
+     "name": "東中秀成",
+     "role": "Hirano · Ward director",
+     "url": "https://www.city.osaka.lg.jp/hirano/page/0000531321.html",
+     "party": null
+    }
+   ],
+   "Nishinari": [
+    {
+     "name": "稲嶺一夫",
+     "role": "Nishinari · Ward director",
+     "url": "https://www.city.osaka.lg.jp/nishinari/page/0000648416.html",
+     "party": null
+    }
+   ]
+  }
  },
  "istanbul": {
   "city": [

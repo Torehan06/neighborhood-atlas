@@ -72,6 +72,9 @@ def sources():
         tr[f'izmir-bb-{p}.html'] = f'https://www.izmir.bel.tr/tr/MeclisUyeleri/29?page={p}'
     for d in ('altindag','cankaya','etimesgut','golbasi','kecioren','mamak','pursaklar','sincan','yenimahalle'):
         tr[f'iyi-ank-{d}.html'] = f'https://iyipartiankara.org.tr/ilceler/{d}/index.php'
+    tr['uskudar.html'] = 'https://www.uskudar.bel.tr/tr/main/mahalleler'
+    tr['adana-council.html'] = 'https://www.adana.bel.tr/tr/meclis-ve-encumen/5'
+    tr['adana-m.html'] = 'https://www.adana.bel.tr/tr/muhtar1'
     tr_wiki = 'https://tr.wikipedia.org/w/api.php?action=parse&prop=text&format=json&page='
     tr['tr-tbmm28.json'] = tr_wiki + 'TBMM_28._d%C3%B6nem_milletvekilleri_listesi'
     for city, page in [('ankara',"Ankara'n%C4%B1n_il%C3%A7eleri"), ('istanbul',"%C4%B0stanbul'un_il%C3%A7eleri"),
@@ -102,7 +105,22 @@ if __name__ == '__main__':
         for file,url in sources()[country].items():
             path = RAW/file
             if args.refresh or not path.exists():
-                response = get(url)
+                if file == 'adana-m.html':
+                    import requests
+                    response = requests.post(url, data={'query': ''}, timeout=60)
+                    response.raise_for_status()
+                else:
+                    response = get(url)
                 if not response.content:
                     raise ValueError(url)
                 path.write_bytes(response.content)
+
+        if country == 'tr':
+            from bs4 import BeautifulSoup
+            page = BeautifulSoup((RAW / 'uskudar.html').read_text(), 'html.parser')
+            for a in page.select('a[href^="https://www.uskudar.bel.tr/tr/main/mahalleler/"]'):
+                key = a['href'].split('/')[-1]
+                if key.isdigit():
+                    path = RAW / f'uskudar-{key}.html'
+                    if args.refresh or not path.exists():
+                        path.write_bytes(get(a['href']).content)
