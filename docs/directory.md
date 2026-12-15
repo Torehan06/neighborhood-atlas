@@ -12,6 +12,8 @@ Los Angeles and San Francisco use precinct polygons and statements of vote from 
 
 Sydney and Melbourne combine SA1-based Australian House of Representatives results for 2019–2025 with projected Voronoi polling-place tessellation for the 2007–2016 House elections and the 2023 Indigenous Voice Referendum. Toronto combines 2015–2025 Elections Canada federal poll-by-poll returns with 2010–2026 City of Toronto mayoral poll-by-poll returns mapped onto voting-subdivision boundaries.
 
+Stockholm covers 18 Valmyndigheten valdistrikt contests across 2010–2026 (Riksdag, Region/Landsting, Kommun, and European Parliament). Amsterdam covers 24 Gemeente Amsterdam O&S stembureau contests across 2006–2026 (Tweede Kamer, Gemeenteraad, Provinciale Staten, European Parliament, and the 2016 EU-Ukraine and 2024 Hoofdgroenstructuur referendums). Berlin covers 11 Landeswahlleiterin Wahlbezirk contests across 2016–2026 (Abgeordnetenhaus, BVV, Bundestag, European Parliament, and the 2017 Tegel Airport and 2023 Climate Neutrality 2030 referendums).
+
 ## People
 
 **Representatives & party chairs** combines city, district and unit records. It lists office, name, affiliation and links where recorded. Party chairs are separate from public offices. French parliamentary groups are labelled as groups. A missing name or party does not indicate a vacancy or independence. Officeholders change and the sources have different update schedules.

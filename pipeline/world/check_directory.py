@@ -55,6 +55,15 @@ def check():
             if slug == 'toronto':
                 assert {'tor10','tor14','fed15','tor18','fed19','fed21','tor22','tor23','fed25','tor26'} <= contests
                 assert (base/'elections.json').read_bytes() == (ROOT/'data/world'/slug/'elections.json').read_bytes()
+            if slug == 'stockholm':
+                assert {'rd10','rf10','kf10','ep14','rd14','rd18','ep19','rd22','rf22','kf22','ep24','rd26','rf26','kf26'} <= contests
+                assert (base/'elections.json').read_bytes() == (ROOT/'data/world'/slug/'elections.json').read_bytes()
+            if slug == 'amsterdam':
+                assert {'gr06','tk06','ps07','ep09','tk10','tk12','gr14','ep14','ref16','tk17','ep19','tk21','tk23','ep24','ref24','tk25','gr26'} <= contests
+                assert (base/'elections.json').read_bytes() == (ROOT/'data/world'/slug/'elections.json').read_bytes()
+            if slug == 'berlin':
+                assert {'agh16','bvv16','bt17','ve17','bt21','agh23','ve23','eu24','bt25','agh26','bvv26'} <= contests
+                assert (base/'elections.json').read_bytes() == (ROOT/'data/world'/slug/'elections.json').read_bytes()
             results += len(elections['m'])
         if slug in ('madrid','barcelona'):
             catalog = read(ROOT/'pipeline/world/section_sources.json')[slug]
