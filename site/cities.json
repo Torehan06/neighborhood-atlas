@@ -57,6 +57,14 @@
    "unit": "neighbourhood (MSOA)"
   },
   {
+   "slug": "losangeles",
+   "name": "Los Angeles",
+   "country": "United States",
+   "units": 114,
+   "pop": 3847494,
+   "unit": "neighbourhood"
+  },
+  {
    "slug": "madrid",
    "name": "Madrid",
    "country": "Spain",
@@ -71,6 +79,22 @@
    "units": 250,
    "pop": 3355105,
    "unit": "SA2 area"
+  },
+  {
+   "slug": "mexicocity",
+   "name": "Mexico City",
+   "country": "Mexico",
+   "units": 1730,
+   "pop": 6469009,
+   "unit": "AGEB (census block group)"
+  },
+  {
+   "slug": "milan",
+   "name": "Milan",
+   "country": "Italy",
+   "units": 88,
+   "pop": 1399079,
+   "unit": "NIL (local identity district)"
   },
   {
    "slug": "newyork",
@@ -171,6 +195,7 @@
   "boston": "Boston",
   "washington": "Washington, DC",
   "philadelphia": "Philadelphia",
+  "losangeles": "Los Angeles",
   "sanfrancisco": "San Francisco",
   "osaka": "Osaka",
   "istanbul": "Istanbul",
@@ -182,6 +207,8 @@
   "barcelona": "Barcelona",
   "toronto": "Toronto",
   "sydney": "Sydney",
-  "melbourne": "Melbourne"
+  "melbourne": "Melbourne",
+  "mexicocity": "Mexico City",
+  "milan": "Milan"
  }
 }

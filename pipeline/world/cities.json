@@ -531,5 +531,23 @@
   "notes": [
    "Only Mexico City proper (the 16 alcaldías), urban AGEBs inside the OpenStreetMap extract; the State of México suburbs are not included. AGEBs carry codes, so each is labelled with the nearest colonia in OpenStreetMap."
   ]
+ },
+ "milan": {
+  "name": "Milan",
+  "country": "Italy",
+  "lang": "it",
+  "centre": [
+   9.19,
+   45.4642
+  ],
+  "centre_name": "the Duomo",
+  "pbf": "https://download.geofabrik.de/europe/italy/nord-ovest-latest.osm.pbf",
+  "unit": "NIL (local identity district)",
+  "group": "City",
+  "source": "Comune di Milano open data: population register by NIL; NIL boundaries (PGT 2030)",
+  "adapter": "milan",
+  "notes": [
+   "Figures come from the city's population register (residents on 31 December), not a census, so there is no education or income at this level."
+  ]
  }
 }

@@ -546,6 +546,41 @@ def inegi(c):
                               ("unemployed", "Unemployed (of the economically active 12+)", "pct"), ("car", "Homes with a car", "pct"),
                               ("internet", "Homes with internet", "pct"), ("occupants", "People per home", "num")]}
 
+def milan(c):
+    """Milan: Comune di Milano population register by NIL (age x citizenship, household types), latest year; NIL boundaries (PGT 2030)."""
+    raw = raw_dir(c["slug"]); B = "https://dati.comune.milano.it/dataset/"
+    nil = json.loads(get(B + "e8e765fc-d882-40b8-95d8-16ff3d39eb7c/resource/9c4e0776-56fc-4f3d-8a90-f4992a3be426/download/ds964_nil_wm.geojson", raw / "nil.geojson").read_text())["features"]
+    zc = zipfile.ZipFile(get(B + "36ee65f6-c1a2-4734-84e9-50135bf63b34/resource/6fd7172e-4c9a-48ee-b866-2c74c401c214/download/ds27_pop_sto_quartiere.zip", raw / "cit.zip"))
+    zf = zipfile.ZipFile(get(B + "b0be8c6b-0fa9-4e58-b424-702f295df74a/resource/9d311de2-a5d4-415e-89a6-900485221489/download/ds1441_popolazione_famiglie_tipologia_quartiere.zip", raw / "fam.zip"))
+    rows = list(csv.DictReader(io.TextIOWrapper(zc.open(zc.namelist()[0]), encoding="utf-8-sig"), delimiter=";"))
+    year = max(r["Anno"] for r in rows)
+    ages = defaultdict(lambda: np.zeros(101)); foreign = defaultdict(float)
+    for r in rows:
+        if r["Anno"] != year: continue
+        k = int(r["IdNil"]); n = float(r["Residenti"]); a = 100 if r["Eta"].startswith("100") else int(r["Eta"])
+        ages[k][a] += n
+        if r["Cittadinanza"] != "Italia": foreign[k] += n
+    fam = defaultdict(lambda: defaultdict(float)); fy = None
+    frows = list(csv.DictReader(io.TextIOWrapper(zf.open(zf.namelist()[0]), encoding="utf-8-sig"), delimiter=";"))
+    fy = max(r["Anno"] for r in frows)
+    for r in frows:
+        if r["Anno"] != fy: continue
+        k = int(re.search(r"\((\d+)\)\s*$", r["Quartiere"]).group(1)); fam[k][r["Tipologia_familiare"]] += float(r["Famiglie"]); fam[k]["_"] += float(r["Famiglie"])
+    edges = list(range(0, 101)) + [105]
+    units = []
+    for f in nil:
+        p = f["properties"]; k = int(p["ID_NIL"]); a = ages.get(k, np.zeros(101)); P = float(a.sum()); F = fam.get(k, {})
+        loc = {"median_age": round(median_from_bins(edges, list(a)), 1) if P else None, "p65": pct(a[65:].sum(), P), "u15": pct(a[:15].sum(), P),
+               "foreign": pct(foreign.get(k, 0), P), "one_person": pct(F.get("Monocomponente"), F.get("_")),
+               "couple_kids": pct(F.get("Coppia sposata con figli"), F.get("_")),
+               "single_parent": pct((F.get("Monogenitore con uno o più figli") or 0) + (F.get("Monogenitore con uno o più figli e almeno un convivente") or 0), F.get("_"))}
+        units.append({"id": str(k), "name": p["NIL"].title().replace(" - ", " – "), "alt": "", "group": "Milano", "pop": int(P), "res": P >= 300,
+                      "geometry": shapely.make_valid(shape(f["geometry"])), "local": loc})
+    return units, {"census": f"Comune di Milano population register by NIL, {year} (households {fy}); NIL boundaries PGT 2030",
+                   "fields": [("median_age", "Median age", "age"), ("p65", "Aged 65+", "pct"), ("u15", "Under 15", "pct"),
+                              ("foreign", "Foreign nationals", "pct"), ("one_person", "One-person households", "pct"),
+                              ("couple_kids", "Married couples with children", "pct"), ("single_parent", "Single parents with children", "pct")]}
+
 def newyork(c):
     nta = get("https://data.cityofnewyork.us/resource/9nt8-h7nd.geojson?$limit=1000").json()["features"]
     tr = get("https://data.cityofnewyork.us/resource/63ge-mke6.json?$select=geoid,nta2020&$limit=5000").json()

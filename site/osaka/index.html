@@ -54,6 +54,9 @@ aside{border-left:1px solid var(--line);overflow-y:auto;display:flex;flex-direct
 .lst button{all:unset;cursor:pointer;display:grid;grid-template-columns:1.6em minmax(0,1fr) auto;gap:8px;width:100%;padding:9px 2px;box-sizing:border-box}
 .about p,.about li{font-size:14px}
 .twin{margin:4px 0 10px}.twin b{font-family:var(--hd)}
+.tog{position:absolute;z-index:500;right:10px;top:92px;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.tog label{background:var(--bg);border-radius:999px;padding:6px 12px;box-shadow:0 1px 4px #0002;font-size:13px;display:flex;gap:6px;align-items:center;min-height:36px;cursor:pointer}
+.dlab{font-family:var(--hd);font-weight:700;font-size:12px;color:var(--ink);text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 3px var(--bg);white-space:nowrap;pointer-events:none}
 @media(max-width:900px){.wrap{grid-template-columns:1fr;height:auto}#mapbox{height:66vh;min-height:440px}aside{border-left:0}#legend{bottom:22px;font-size:12px;padding:8px 10px}}
 </style>
 </head>
@@ -75,6 +78,7 @@ aside{border-left:1px solid var(--line);overflow-y:auto;display:flex;flex-direct
     <div id="load">Loading atlas…</div>
     <div class="ctl"><select id="layer" aria-label="Map layer"></select></div>
     <div id="legend"></div>
+    <div class="tog" id="tog"></div>
   </div>
   <aside>
     <nav class="tabs" role="tablist">
@@ -100,10 +104,11 @@ const G=(p,path)=>path.split('.').reduce((o,k)=>o==null?null:o[k],p);
 const KIND={subway:'metro',train:'rail',light_rail:'light rail',tram:'tram',monorail:'monorail'};
 const AMEN=[['food','Restaurants, cafés, bars'],['cafe','Cafés'],['bar','Bars and pubs'],['grocery','Groceries'],['shops','Shops'],['pharmacy','Pharmacies'],['school','Schools'],['health','Clinics and doctors'],['bank','Banks and ATMs'],['worship','Places of worship'],['library','Libraries'],['cinema','Cinemas'],['theatre','Theatres'],['museum','Museums and galleries'],['sport','Sport and gyms']];
 const EVERY=['food','grocery','pharmacy','school','health','bank'];
-let D,C,F=[],byId={},map,lay,sel=null,cur=null,brk=[],NAMES={};
+let D,C,F=[],byId={},map,lay,sel=null,cur=null,brk=[],NAMES={},railL=null,distL=null;
 const money=(sym,cap)=>v=>v==null?'–':cap&&v>=cap?sym+Math.round(cap/1000)+'k+':v>=1e6?sym+(v/1e6).toFixed(v>=1e7?0:1)+'M':v>=1000?sym+Math.round(v/1000)+'k':sym+Math.round(v);
 const fmtF={pct:v=>v.toFixed(1)+'%',age:v=>v.toFixed(1),num:v=>v.toFixed(1),usd:money('$',200000),eur:money('€'),gbp:money('£'),jpy:money('¥'),krw:money('₩'),cad:money('C$'),aud:money('A$'),sek:money('kr '),dkk:money('kr '),mxn:money('MX$'),brl:money('R$'),ars:money('AR$')};
 const fieldMax={};
+const hfmt=v=>v.toFixed(0)+' m · ~'+Math.max(1,Math.round(v/3.3))+' fl';
 const nameOf=p=>p.en?`${p.en} · ${p.name}`:p.name;
 
 function layers(){
@@ -123,7 +128,9 @@ function layers(){
    {grp:'Transit',id:'bus',label:'Residents within 300 m of a bus stop',v:p=>p.res?p.m.bus300:null,fmt:v=>Math.round(v)+'%'},
    {grp:'Transit',id:'centre',label:'Distance from '+C.centre_name,v:p=>p.centre_km,fmt:v=>v.toFixed(1)+' km'},
    {grp:'Buildings',id:'cover',label:'Ground covered by buildings',v:p=>p.m.cover,fmt:v=>v.toFixed(1)+'%'},
-   {grp:'Buildings',id:'floors',label:'Typical floors (where OSM records them)',v:p=>p.m.floors,fmt:v=>v.toFixed(1)},
+   {grp:'Buildings',id:'height',label:'Building height (satellite, built-area average)',v:p=>p.ht?.m??null,fmt:hfmt},
+   {grp:'Buildings',id:'tall',label:'Tallest tenth of built ground (satellite)',v:p=>p.ht?.m90??null,fmt:hfmt},
+   {grp:'Buildings',id:'floors',label:'Typical floors of homes (where OpenStreetMap records them)',v:p=>p.ht?.osm??null,fmt:v=>v.toFixed(1)+' fl'},
    {grp:'Buildings',id:'fp',label:'Typical building footprint',v:p=>p.m.fp_med,fmt:v=>nf(v)+' m²',log:1},
    {grp:'Land and heat',id:'heat',label:'Summer heat: ground temperature vs city',v:p=>p.res&&(p.land.passes||0)>=3?p.land.heat:null,fmt:v=>(v>0?'+':'')+v.toFixed(1)+' °C',div:[-4,4],pal:HEAT,lab:['4 °C cooler','city average','4 °C hotter']},
    {grp:'Land and heat',id:'slope',label:'Slope where people live',v:p=>p.land.slope,fmt:v=>v.toFixed(1)+'%'},
@@ -165,10 +172,11 @@ function profile(p){const m=p.m,L=p.land;let h=`<p class="small mute" style="mar
      <div><b>${m.ess800==null?'–':Math.round(m.ess800)+'%'}</b><span>with grocery, pharmacy, school, park and transit all within 800 m</span></div>
      <div><b>${m.station?esc(m.station.name||'unnamed'):'–'}</b><span>${m.station?`nearest station for most residents (${esc(KIND[m.station.kind]||m.station.kind)}), typical walk ${m.station.m>=1000?(m.station.m/1000).toFixed(1)+' km':m.station.m+' m'}`:'no station nearby'}</span></div></div>`;
   }
-  h+=`<h3>Streets and buildings <span class="est">OSM</span></h3><div class="kpis">
+  h+=`<h3>Streets and buildings <span class="est">OSM · heights GHSL</span></h3><div class="kpis">
    <div><b>${nf(m.bldg)}</b><span>buildings mapped</span></div>
    <div><b>${m.cover.toFixed(1)}%</b><span>of the ground built on</span></div>
-   <div><b>${m.floors==null?'–':m.floors.toFixed(0)}</b><span>typical floors${m.floors_tagged!=null?` (recorded for ${m.floors_tagged}% of homes)`:''}</span></div>
+   <div><b>${p.ht?.m!=null?hfmt(p.ht.m):'–'}</b><span>average building height, satellite (GHSL)${p.ht?.m90!=null?` · tallest tenth ${hfmt(p.ht.m90)}`:''}</span></div>
+   <div><b>${p.ht?.osm!=null?Math.round(p.ht.osm)+' fl':'–'}</b><span>${p.ht?.osm!=null?`typical floors of homes in OpenStreetMap (tagged for ${m.floors_tagged}%) · tallest tenth ${Math.round(p.ht.osm90)} fl`:'floors: too few homes tagged in OpenStreetMap'}</span></div>
    <div><b>${m.fp_med==null?'–':nf(m.fp_med)+' m²'}</b><span>typical footprint of a home building</span></div>
    <div><b>${nf(m.inter_km2)}</b><span>street intersections per km²</span></div>
    <div><b>${m.green_pct.toFixed(1)}%</b><span>public green${m.green_pc!=null?` · ${nf(m.green_pc)} m² per resident`:''}</span></div></div>`;
@@ -201,11 +209,30 @@ function about(){const hp=C.heat_passes||[];$('#about').innerHTML=`<h2>Data & ho
    <li><b>Coverage differs by city.</b> OpenStreetMap is thorough in most of Europe and North America; in Japan and Türkiye shops and restaurants are thinner, so amenity counts there run low compared with other cities. Floors are shown only where OSM records them for at least 30% of homes.</li>
    ${(C.notes||[]).map(n=>`<li><b>${esc(C.name)}:</b> ${esc(n)}</li>`).join('')}
    <li><b>Summer heat</b> is ground (roof, road, soil) temperature on ${hp.length?`${hp.length} clear summer mornings (${hp.map(esc).join(', ')})`:'clear summer mornings'}, relative to the city average of each pass, not air temperature.${hp.length?'':' <b>Not available here:</b> no summer pass from 2023–25 had clear readings for most neighbourhoods.'}</li>
+   <li><b>Building height</b> comes from the EU's GHS-BUILT-H 2018 satellite model (JRC, 100 m grid), the same everywhere: the median and 90th percentile, over the neighbourhood's built cells, of each cell's average building height. Each cell averages by built area, so large buildings count for more than small houses, and a lone tower is diluted by its neighbours. Floors are shown as height ÷ 3.3 m, a rough guide. Where at least 20 homes (and 30% of them) are tagged with <code>building:levels</code> in OpenStreetMap, the page also shows their median floors by building, a separate layer. In Tokyo the two differ most: OSM's typical home has 2 floors, while the satellite average is about 15 m.</li>
+   <li><b>Rail map</b>: metro, light rail, tram and suburban train lines from OpenStreetMap route relations, in the colours mapped there. Intercity trains with fewer than three stops in the city are left out.</li>
    <li><b>Walkability</b> is relative: the average percentile of five measures among this city's neighbourhoods; the cross-city score ranks against every neighbourhood in every city in the atlas.</li>
    <li><b>Twins</b> compare only measures made the same way everywhere. Census fields differ in definition between countries (for example, “degree” is Level 4+ in England and bachelor's or higher in the US), so they are never compared across cities.</li>
    <li><b>Not yet here</b>: commute times (need city transit timetables), and in most cities elections, rents and building age. Ankara's atlas has these; they will come city by city.</li>
   </ul>
   <p class="small mute">Descriptions are generated from the numbers on this page and say nothing the data doesn't show. Source code and method: <a href="https://github.com/Torehan06/neighborhood-atlas">github.com/Torehan06/neighborhood-atlas</a>.</p>`}
+function overlays(HOVER){
+  const dark=matchMedia('(prefers-color-scheme: dark)').matches,tg=[];
+  if(D.districts){distL=L.layerGroup([L.geoJSON(D.districts,{style:{fill:false,color:dark?'#ecebe6':'#0b0b10',weight:1.6,opacity:.7},interactive:false}),
+    ...D.districts.features.map(d=>L.marker([d.properties.lat,d.properties.lon],{interactive:false,icon:L.divIcon({className:'dlab',html:esc(d.properties.name),iconSize:null})}))]);
+    tg.push(`<label><input type="checkbox" id="tdist"> ${esc(C.group||'Districts')}</label>`)}
+  if(C.rail)tg.push(`<label><input type="checkbox" id="trail" checked> Rail</label>`);
+  $('#tog').innerHTML=tg.join('');
+  if(distL){if(D.districts.features.length<=40){$('#tdist').checked=true;distL.addTo(map)}$('#tdist').onchange=e=>e.target.checked?distL.addTo(map):distL.remove()}
+  if(C.rail)fetch('rail.json').then(r=>r.json()).then(R=>{
+    const lines=R.lines;
+    railL=L.layerGroup([...lines.flatMap(l=>l.geometry.map(g=>L.polyline(g,{color:dark?'#0e0f13':'#fff',weight:l.mode==='tram'?4:5.5,opacity:.85,interactive:false}))),
+      ...lines.flatMap(l=>l.geometry.map(g=>L.polyline(g,{color:l.color,weight:l.mode==='tram'?2:3,opacity:.95,interactive:false}))),
+      ...lines.flatMap(l=>l.stops.map(s=>{const m=L.circleMarker([s[1],s[2]],{radius:l.mode==='tram'?2:3,color:l.color,weight:1.5,fillColor:'#fff',fillOpacity:1,interactive:HOVER});
+        return HOVER?m.bindTooltip(`${esc(s[0]||'Stop')} · ${esc(l.ref&&!l.name.includes(l.ref)?l.ref+' ':'')}${esc(l.name)} (${esc(KIND[l.mode]||l.mode)})`):m}))]);
+    if($('#trail').checked)railL.addTo(map);
+    $('#trail').onchange=e=>e.target.checked?railL.addTo(map):railL.remove();
+  }).catch(e=>console.error(e))}
 function tab(t){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));['profile','explore','about'].forEach(x=>$('#'+x).hidden=x!==t);if(t==='explore')explore()}
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.tab)};
 
@@ -222,6 +249,7 @@ Promise.all([fetch('atlas.json',{cache:'no-cache'}).then(r=>r.json()),fetch('../
     if(HOVER)l.bindTooltip(()=>{const v=cur.v(p);return `<b>${esc(p.en||p.name)}</b> · ${esc(p.group)}<br>${v==null?'–':esc(cur.fmt(v))}`},{sticky:true});
     l.on('click',()=>select(p.id,false))}}).addTo(map);
   map.fitBounds(lay.getBounds(),{padding:[10,10]});
+  overlays(HOVER);
   $('#layer').innerHTML=[...new Set(LAYERS.map(l=>l.grp))].map(g=>`<optgroup label="${esc(g)}">${LAYERS.filter(l=>l.grp===g).map(l=>`<option value="${l.id}">${esc(l.label)}</option>`).join('')}</optgroup>`).join('');
   $('#layer').onchange=e=>setLayer(e.target.value);
   $('#names').innerHTML=F.map(f=>`<option value="${esc(nameOf(f.p))} · ${esc(f.p.group)}">`).join('');

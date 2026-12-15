@@ -105,6 +105,8 @@ Known gaps. Each was checked against all the sources (ABB, TÜİK, YSK and OSM);
 | `ine_es` | Madrid, Barcelona | INE Atlas de distribución de renta de los hogares, census sections |
 | `toronto` | Toronto | City of Toronto 2021 Neighbourhood Profiles |
 | `abs_au` | Sydney, Melbourne | ABS Census 2021 (Data API), SA2 |
+| `inegi` | Mexico City | INEGI Censo 2020 by urban AGEB, Marco Geoestadístico 2020; colonia names from OSM |
+| `milan` | Milan | Comune di Milano population register by NIL (age, citizenship, household types) |
 
 | Step | Writes |
 |---|---|
@@ -113,7 +115,9 @@ Known gaps. Each was checked against all the sources (ABB, TÜİK, YSK and OSM);
 | `w_overture.py <city>` | `data/raw/world/<city>/places.csv.gz` (not committed) |
 | `w_measure.py <city>` | `data/world/<city>/measures.json` |
 | `w_land.py <city>` | `data/world/<city>/land.csv` (DEM tiles and Landsat windows read over HTTP) |
-| `w_build.py` | `site/<city>/atlas.json`, `twins.json`, `index.html` (from `city.html`), `site/cities.json`, `site/cities/index.html` |
+| `w_height.py <city>` | `data/world/<city>/heights.json`: GHS-BUILT-H 2018 building height (EU JRC, 100 m) per unit, plus OSM `building:levels` where well tagged |
+| `w_rail.py <city>` | `data/world/<city>/rail.json`: metro, light rail, tram and suburban lines from OSM route relations (one Overpass query) |
+| `w_build.py` | `site/<city>/atlas.json` (with district outlines dissolved from the units), `twins.json`, `rail.json`, `index.html` (from `city.html`), `site/cities.json`, `site/cities/index.html` |
 
 CI reruns `w_build.py` from the committed inputs and fails if the output differs. Adding a city means a config entry
 and an adapter function for its official statistics; everything else is shared.

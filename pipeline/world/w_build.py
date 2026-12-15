@@ -10,7 +10,9 @@ same way everywhere. Descriptions state measured numbers only. Needs only numpy;
 import csv, gzip, json, math, re, shutil
 from bisect import bisect_left, bisect_right
 from collections import defaultdict
-import numpy as np
+import numpy as np, shapely
+from shapely.geometry import shape, mapping
+from shapely.ops import unary_union
 from wcommon import CITIES, ROOT, HERE, data_dir
 
 SITE = ROOT / "site"
@@ -30,12 +32,34 @@ def rank(vals):
     return [None if v is None else 100 * (bisect_left(xs, v) + bisect_right(xs, v)) / 2 / len(xs) for v in vals]
 
 
+STOREY = 3.3      # metres per floor, only to say roughly how many floors a GHSL height is
+
+
+def districts(feats):
+    """Outlines of the city's groups (boroughs, wards, districts), dissolved from the units, with a label point."""
+    by = defaultdict(list)
+    for f in feats: by[f["properties"]["group"]].append(shape(f["geometry"]).buffer(0.00005))
+    if len(by) < 2 or len(by) > 0.5 * len(feats): return None
+    out = []
+    for name, gs in sorted(by.items()):
+        g = shapely.make_valid(unary_union(gs).buffer(-0.00005).simplify(0.0004, preserve_topology=True))
+        parts = [x for x in getattr(g, "geoms", [g]) if x.geom_type == "Polygon" and x.area > 2e-6]
+        if not parts: continue
+        big = max(parts, key=lambda x: x.area); lp = big.representative_point() if big.area < 1e-3 else big.centroid
+        if not big.contains(lp): lp = big.representative_point()
+        geom = mapping(shapely.MultiPolygon(parts) if len(parts) > 1 else parts[0])
+        out.append({"type": "Feature", "properties": {"name": name, "lat": round(lp.y, 4), "lon": round(lp.x, 4)},
+                    "geometry": json.loads(json.dumps(geom), parse_float=lambda v: round(float(v), 5))})
+    return {"type": "FeatureCollection", "features": out}
+
+
 def load_city(slug):
     d = data_dir(slug)
     fc = json.loads(gzip.open(d / "units.geojson.gz", "rt", encoding="utf-8").read())
     meta = json.load(open(d / "meta.json", encoding="utf-8"))
     M = json.load(open(d / "measures.json", encoding="utf-8"))
     land = {r["id"]: r for r in csv.DictReader(open(d / "land.csv"))} if (d / "land.csv").exists() else {}
+    H = json.load(open(d / "heights.json")) if (d / "heights.json").exists() else {}
     num = lambda v, f=float: f(v) if v not in (None, "") else None
     feats = []
     for f in fc["features"]:
@@ -46,6 +70,9 @@ def load_city(slug):
         p["land"] = {"elev_m": num(L.get("elev_m"), int), "slope": num(L.get("slope")), "slope_area": num(L.get("slope_area")),
                      "relief_m": num(L.get("relief_m"), int), "lst_c": num(L.get("lst_c")), "heat": num(L.get("heat")),
                      "passes": num(L.get("passes"), int)}
+        h = H.get(p["id"])
+        if h and (h[0] is not None or h[2] is not None):
+            p["ht"] = {"osm": h[0], "osm90": h[1], "m": h[2], "m90": h[3]}
         feats.append(f)
     return feats, meta
 
@@ -169,8 +196,12 @@ def describe(p, C, pc, cityname, centre_name, fields=(), prefix="Census:"):
                for _, k, v in loc[:3] if k in LOCAL_TXT or k in FK]
         s.append(prefix + " " + "; ".join(txt) + ".")
     m = p["m"]
-    if m.get("floors") is not None and (m.get("floors_tagged") or 0) >= 30:
-        s.append(f"Homes are typically {m['floors']:.0f} floors high ({m['bldg']:,} buildings, {m['cover']:.0f}% of the ground built on).")
+    ht = p.get("ht")
+    if ht and ht.get("osm") is not None:
+        s.append(f"Homes are typically {ht['osm']:.0f} floors high ({m['bldg']:,} buildings, {m['cover']:.0f}% of the ground built on).")
+    elif ht and ht.get("m") is not None:
+        fl = max(1, round(ht["m"] / STOREY))
+        s.append(f"Buildings stand about {ht['m']:.0f} m high on average (roughly {fl} floor{'s' if fl != 1 else ''}, satellite estimate); {m['cover']:.0f}% of the ground is built on.")
     near = m.get("poi_near") or {}
     sl = near.get("food", 0) + near.get("shops", 0); q = pc("streetlife")
     if q is not None and q >= 90: s.append(f"A busy street: {near.get('food', 0):,} places to eat or drink and {near.get('shops', 0):,} shops within 500 m.")
@@ -251,11 +282,13 @@ def main():
         lp = (data_dir(s) / "land_passes.txt").read_text().split() if (data_dir(s) / "land_passes.txt").exists() else []
         atlas = {"city": {**{k: c[k] for k in ("name", "country", "centre", "centre_name", "unit", "group", "source", "lang") if k in c}, "notes": c.get("notes", []), "slug": s,
                           "census": meta["census"], "fields": meta["fields"], "city_avg": {k: (round(v, 1) if v is not None else None) for k, v in C.items()},
-                          "heat_passes": lp},
+                          "heat_passes": lp, "rail": (data_dir(s) / "rail.json").exists()},
+                 "districts": districts(feats),
                  "units": {"type": "FeatureCollection", "features": feats}}
         (out / "atlas.json").write_text(json.dumps(atlas, ensure_ascii=False, separators=(",", ":"), sort_keys=True), encoding="utf-8")
         (out / "twins.json").write_text(json.dumps({"names": TN, "twins": TW}, ensure_ascii=False, separators=(",", ":"), sort_keys=True), encoding="utf-8")
         shutil.copyfile(HERE / "city.html", out / "index.html")
+        if (data_dir(s) / "rail.json").exists(): shutil.copyfile(data_dir(s) / "rail.json", out / "rail.json")
         tp = sum(p["pop"] for p in props)
         summary.append({"slug": s, "name": c["name"], "country": c["country"], "units": len(props), "pop": tp, "unit": c["unit"]})
         print(f"{s}: {len(props)} units, {tp:,} residents, atlas {(out / 'atlas.json').stat().st_size // 1024} KB")
