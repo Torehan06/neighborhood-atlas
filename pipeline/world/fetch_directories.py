@@ -57,7 +57,8 @@ def sources():
                              f'?House=1&IsCurrentMember=true&skip={20*i}&take=20')
     return {'councils':URLS, 'us':us, 'tr':tr, 'uk':uk, 'fr':{
         'fr.csv':FR+'deputes-actifs-de-lassemblee-nationale-informations-et-statistiques/20261116-020518/deputes-active.csv',
-        'fr.geojson':FR+'contours-geographiques-des-circonscriptions-legislatives/20240613-191520/circonscriptions-legislatives-p10.geojson'},
+        'fr.geojson':FR+'contours-geographiques-des-circonscriptions-legislatives/20240613-191520/circonscriptions-legislatives-p10.geojson',
+        'fr-maires.csv':FR+'repertoire-national-des-elus-1/20261120-104746/elus-maire-mai.csv'},
         'ca':{'canada.xml':'https://www.ourcommons.ca/members/en/search/xml?caucusId=all&province=ON&gender=all',
               'pd.zip':'https://www.elections.ca/res/cir/mapsCorner/vector/PollingDivisionBoundaries_2025_SHP.zip',
               'fed.zip':'https://www.elections.ca/res/rep/off/ovrGE45/62/data_donnees/pollresults_resultatsbureau35.zip'}}

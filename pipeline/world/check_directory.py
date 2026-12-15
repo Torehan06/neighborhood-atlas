@@ -78,6 +78,10 @@ def check():
             assert records[0]['url'].startswith('https://') and not any(c.isdigit() for c in records[0]['name'])
     assert len([p for p in officials['ankara']['groups']['Çankaya'] if p['role']=='TBMM · Ankara 1. Bölge']) == 13
     assert len([k for k in officials['istanbul']['units'] if k.startswith('kadikoy-')]) == 21
+    assert len(officials['berlin']['groups']) == 12
+    assert len(officials['mexicocity']['groups']) == 13
+    assert len(officials['newyork']['groups']) == 5
+    assert len(officials['paris']['groups']) == 141
     print(f'{len(cities)} cities, {total} units, {named} with {places} named places ({wiki} Wikipedia tags), '
           f'{seats} with seat overlays, {results} with election returns')
 

@@ -52,7 +52,124 @@
     "Open States",
     "https://openstates.org/"
    ]
-  ]
+  ],
+  "groups": {
+   "Manhattan": [
+    {
+     "role": "Borough president · Manhattan",
+     "name": "Brad Hoylman-Sigal",
+     "party": "Democratic",
+     "url": "https://www.manhattanbp.nyc.gov/",
+     "wiki": "en:Brad Hoylman-Sigal"
+    },
+    {
+     "role": "New York County · Party chair",
+     "name": "Keith L.T. Wright",
+     "party": "Democratic",
+     "url": "https://www.manhattandems.org/",
+     "wiki": "en:Keith L. T. Wright"
+    },
+    {
+     "role": "New York County · Party chair",
+     "name": "Andrea Catsimatidis",
+     "party": "Republican",
+     "url": "https://en.wikipedia.org/wiki/Andrea_Catsimatidis",
+     "wiki": "en:Andrea Catsimatidis"
+    }
+   ],
+   "Brooklyn": [
+    {
+     "role": "Borough president · Brooklyn",
+     "name": "Antonio Reynoso",
+     "party": "Democratic",
+     "url": "https://www.brooklynbp.nyc.gov/",
+     "wiki": "en:Antonio Reynoso"
+    },
+    {
+     "role": "Kings County · Party chair (interim)",
+     "name": "Nydia Velázquez",
+     "party": "Democratic",
+     "url": "https://www.brooklyndems.com/party-leadership",
+     "wiki": "en:Nydia Velázquez"
+    },
+    {
+     "role": "Kings County · Party chair",
+     "name": "Liam McCabe",
+     "party": "Republican",
+     "url": "https://en.wikipedia.org/wiki/Brooklyn_Republican_Party",
+     "wiki": null
+    }
+   ],
+   "Queens": [
+    {
+     "role": "Borough president · Queens",
+     "name": "Donovan Richards",
+     "party": "Democratic",
+     "url": "https://www.queensbp.nyc.gov/",
+     "wiki": "en:Donovan Richards"
+    },
+    {
+     "role": "Queens County · Party chair",
+     "name": "Gregory Meeks",
+     "party": "Democratic",
+     "url": "https://www.queensdems.com/about",
+     "wiki": "en:Gregory Meeks"
+    },
+    {
+     "role": "Queens County · Party chair",
+     "name": "Tony Nunziato",
+     "party": "Republican",
+     "url": "https://www.queenscountygop.com/",
+     "wiki": null
+    }
+   ],
+   "Bronx": [
+    {
+     "role": "Borough president · Bronx",
+     "name": "Vanessa Gibson",
+     "party": "Democratic",
+     "url": "https://bronxboropres.nyc.gov/",
+     "wiki": "en:Vanessa Gibson"
+    },
+    {
+     "role": "Bronx County · Party chair",
+     "name": "Jamaal T. Bailey",
+     "party": "Democratic",
+     "url": "https://www.bronxdems.org/executive",
+     "wiki": "en:Jamaal Bailey"
+    },
+    {
+     "role": "Bronx County · Party chair",
+     "name": "Michael Rendino",
+     "party": "Republican",
+     "url": "https://en.wikipedia.org/wiki/Bronx_Republican_Party",
+     "wiki": null
+    }
+   ],
+   "Staten Island": [
+    {
+     "role": "Borough president · Staten Island",
+     "name": "Vito Fossella",
+     "party": "Republican",
+     "url": "https://www.statenislandusa.com/",
+     "wiki": "en:Vito Fossella"
+    },
+    {
+     "role": "Richmond County · Party chair",
+     "name": "Charles D. Fall",
+     "party": "Democratic",
+     "url": "https://richmondcountydems.com/",
+     "wiki": "en:Charles Fall (politician)"
+    },
+    {
+     "role": "Richmond County · Party chair",
+     "name": "Michael Tannousis",
+     "party": "Republican",
+     "url": "https://en.wikipedia.org/wiki/Staten_Island_Republican_Party",
+     "wiki": "en:Michael Tannousis"
+    }
+   ]
+  }
  },
  "tokyo": {
   "city": [
@@ -80,6 +197,20 @@
     "url": "https://gov.illinois.gov/",
     "wiki": "en:JB Pritzker",
     "role": "Governor · IL"
+   },
+   {
+    "role": "Cook County · Party chair",
+    "name": "Toni Preckwinkle",
+    "party": "Democratic",
+    "url": "https://www.cookcountydems.com/about/",
+    "wiki": "en:Toni Preckwinkle"
+   },
+   {
+    "role": "Cook County · Party chair",
+    "name": "Terrance Carr",
+    "party": "Republican",
+    "url": "https://en.wikipedia.org/wiki/Cook_County_Republican_Party",
+    "wiki": null
    }
   ],
   "seats": true,
@@ -113,6 +244,20 @@
     "url": "https://www.mass.gov/orgs/office-of-the-governor",
     "wiki": "en:Maura Healey",
     "role": "Governor · MA"
+   },
+   {
+    "role": "Massachusetts · State party chair",
+    "name": "Steve Kerrigan",
+    "party": "Democratic",
+    "url": "https://massdems.org/",
+    "wiki": "en:Steve Kerrigan"
+   },
+   {
+    "role": "Massachusetts · State party chair",
+    "name": "Amy Carnevale",
+    "party": "Republican",
+    "url": "https://massgop.com/",
+    "wiki": null
    }
   ],
   "seats": true,
@@ -139,6 +284,20 @@
     "url": "https://mayor.dc.gov/",
     "wiki": "en:Muriel Bowser",
     "role": "Mayor"
+   },
+   {
+    "role": "District of Columbia · Party chair",
+    "name": "Chioma Iwuoha",
+    "party": "Democratic",
+    "url": "https://www.dcdemocraticparty.org/whoweare",
+    "wiki": null
+   },
+   {
+    "role": "District of Columbia · Party chair",
+    "name": "Patrick Mara",
+    "party": "Republican",
+    "url": "https://dcgop.com/partyleadership",
+    "wiki": null
    }
   ],
   "seats": true,
@@ -172,6 +331,20 @@
     "url": "https://www.pa.gov/governor/",
     "wiki": "en:Josh Shapiro",
     "role": "Governor · PA"
+   },
+   {
+    "role": "Philadelphia · Party chair",
+    "name": "Bob Brady",
+    "party": "Democratic",
+    "url": "https://phldems.org/leadership/",
+    "wiki": "en:Bob Brady"
+   },
+   {
+    "role": "Philadelphia · Party chair",
+    "name": "Vince Fenerty",
+    "party": "Republican",
+    "url": "https://phillygop.com/team",
+    "wiki": null
    }
   ],
   "seats": true,
@@ -252,6 +425,20 @@
     "url": "https://www.gov.ca.gov/",
     "wiki": "en:Gavin Newsom",
     "role": "Governor · CA"
+   },
+   {
+    "role": "San Francisco · Party chair",
+    "name": "Nancy Tung",
+    "party": "Democratic",
+    "url": "https://www.sfdemocrats.org/members",
+    "wiki": null
+   },
+   {
+    "role": "San Francisco · Party chair",
+    "name": "Bill Jackson",
+    "party": "Republican",
+    "url": "https://www.sfgop.org/",
+    "wiki": null
    }
   ],
   "seats": true,
@@ -278,6 +465,13 @@
     "url": "https://www.city.osaka.lg.jp/seisakukikakushitsu/page/0000676151.html",
     "wiki": "ja:横山英幸",
     "role": "Mayor"
+   },
+   {
+    "role": "Governor · Osaka Prefecture",
+    "name": "Hirofumi Yoshimura",
+    "party": "Osaka Restoration Association",
+    "url": "https://www.pref.osaka.lg.jp/",
+    "wiki": "en:Hirofumi Yoshimura"
    }
   ]
  },
@@ -285,7 +479,7 @@
   "city": [
    {
     "name": "Nuri Aslan",
-    "party": null,
+    "party": "CHP",
     "url": "https://akom.ibb.istanbul/haberler/akomda-gece-boyu-mesai/",
     "wiki": "tr:Nuri Aslan",
     "role": "Acting metropolitan mayor"
@@ -473,7 +667,7 @@
   "city": [
    {
     "name": "Cemil Tugay",
-    "party": null,
+    "party": "AK Parti",
     "url": "https://www.izmir.bel.tr/",
     "wiki": "tr:Cemil Tugay",
     "role": "Mayor"
@@ -564,11 +758,26 @@
     "url": "https://www.amsterdam.nl/burgemeester-femke-halsema",
     "wiki": "en:Femke Halsema",
     "role": "Mayor"
+   },
+   {
+    "role": "King's Commissioner · North Holland",
+    "name": "Arthur van Dijk",
+    "party": "VVD",
+    "url": "https://www.noord-holland.nl/Bestuur/Commissaris_van_de_Koning",
+    "wiki": "en:Arthur van Dijk"
    }
   ]
  },
  "paris": {
-  "city": [],
+  "city": [
+   {
+    "role": "President · Île-de-France",
+    "name": "Valérie Pécresse",
+    "party": "Soyons libres",
+    "url": "https://www.iledefrance.fr/",
+    "wiki": "en:Valérie Pécresse"
+   }
+  ],
   "seats": true,
   "sources": [
    [
@@ -588,6 +797,13 @@
      "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
      "wiki": "fr:Emmanuel Grégoire",
      "role": "Mayor · Paris"
+    },
+    {
+     "role": "Mayor · Paris Centre",
+     "name": "Ariel Weil",
+     "party": "PS",
+     "url": "https://www.paris.fr/",
+     "wiki": "fr:Ariel Weil"
     }
    ],
    "Paris 2e": [
@@ -597,6 +813,13 @@
      "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
      "wiki": "fr:Emmanuel Grégoire",
      "role": "Mayor · Paris"
+    },
+    {
+     "role": "Mayor · Paris Centre",
+     "name": "Ariel Weil",
+     "party": "PS",
+     "url": "https://www.paris.fr/",
+     "wiki": "fr:Ariel Weil"
     }
    ],
    "Paris 3e": [
@@ -606,6 +829,13 @@
      "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
      "wiki": "fr:Emmanuel Grégoire",
      "role": "Mayor · Paris"
+    },
+    {
+     "role": "Mayor · Paris Centre",
+     "name": "Ariel Weil",
+     "party": "PS",
+     "url": "https://www.paris.fr/",
+     "wiki": "fr:Ariel Weil"
     }
    ],
    "Paris 4e": [
@@ -615,6 +845,13 @@
      "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
      "wiki": "fr:Emmanuel Grégoire",
      "role": "Mayor · Paris"
+    },
+    {
+     "role": "Mayor · Paris Centre",
+     "name": "Ariel Weil",
+     "party": "PS",
+     "url": "https://www.paris.fr/",
+     "wiki": "fr:Ariel Weil"
     }
    ],
    "Paris 5e": [
@@ -624,6 +861,13 @@
      "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
      "wiki": "fr:Emmanuel Grégoire",
      "role": "Mayor · Paris"
+    },
+    {
+     "role": "Mayor · Paris 5e",
+     "name": "Florence Berthout",
+     "party": "HOR",
+     "url": "https://www.paris.fr/",
+     "wiki": "fr:Florence Berthout"
     }
    ],
    "Paris 6e": [
@@ -633,6 +877,13 @@
      "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
      "wiki": "fr:Emmanuel Grégoire",
      "role": "Mayor · Paris"
+    },
+    {
+     "role": "Mayor · Paris 6e",
+     "name": "Jean-Pierre Lecoq",
+     "party": "LR",
+     "url": "https://www.paris.fr/",
+     "wiki": "fr:Jean-Pierre Lecoq"
     }
    ],
    "Paris 7e": [
@@ -642,6 +893,13 @@
      "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
      "wiki": "fr:Emmanuel Grégoire",
      "role": "Mayor · Paris"
+    },
+    {
+     "role": "Mayor · Paris 7e",
+     "name": "Rachida Dati",
+     "party": "LR",
+     "url": "https://www.paris.fr/",
+     "wiki": "fr:Rachida Dati"
     }
    ],
    "Paris 8e": [
@@ -651,6 +909,13 @@
      "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
      "wiki": "fr:Emmanuel Grégoire",
      "role": "Mayor · Paris"
+    },
+    {
+     "role": "Mayor · Paris 8e",
+     "name": "Catherine Lécuyer",
+     "party": "LR",
+     "url": "https://www.paris.fr/",
+     "wiki": null
     }
    ],
    "Paris 9e": [
@@ -660,6 +925,13 @@
      "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
      "wiki": "fr:Emmanuel Grégoire",
      "role": "Mayor · Paris"
+    },
+    {
+     "role": "Mayor · Paris 9e",
+     "name": "Delphine Bürkli",
+     "party": "HOR",
+     "url": "https://www.paris.fr/",
+     "wiki": "fr:Delphine Bürkli"
     }
    ],
    "Paris 10e": [
@@ -669,6 +941,13 @@
      "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
      "wiki": "fr:Emmanuel Grégoire",
      "role": "Mayor · Paris"
+    },
+    {
+     "role": "Mayor · Paris 10e",
+     "name": "Alexandra Cordebard",
+     "party": "PS",
+     "url": "https://www.paris.fr/",
+     "wiki": "fr:Alexandra Cordebard"
     }
    ],
    "Paris 11e": [
@@ -678,6 +957,13 @@
      "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
      "wiki": "fr:Emmanuel Grégoire",
      "role": "Mayor · Paris"
+    },
+    {
+     "role": "Mayor · Paris 11e",
+     "name": "David Belliard",
+     "party": "LE",
+     "url": "https://www.paris.fr/",
+     "wiki": "fr:David Belliard"
     }
    ],
    "Paris 12e": [
@@ -687,6 +973,13 @@
      "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
      "wiki": "fr:Emmanuel Grégoire",
      "role": "Mayor · Paris"
+    },
+    {
+     "role": "Mayor · Paris 12e",
+     "name": "Lucie Castets",
+     "party": "DVG",
+     "url": "https://www.paris.fr/",
+     "wiki": "fr:Lucie Castets"
     }
    ],
    "Paris 13e": [
@@ -696,6 +989,13 @@
      "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
      "wiki": "fr:Emmanuel Grégoire",
      "role": "Mayor · Paris"
+    },
+    {
+     "role": "Mayor · Paris 13e",
+     "name": "Jérôme Coumet",
+     "party": "DVG",
+     "url": "https://www.paris.fr/",
+     "wiki": "fr:Jérôme Coumet"
     }
    ],
    "Paris 14e": [
@@ -705,6 +1005,13 @@
      "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
      "wiki": "fr:Emmanuel Grégoire",
      "role": "Mayor · Paris"
+    },
+    {
+     "role": "Mayor · Paris 14e",
+     "name": "Carine Petit",
+     "party": "LE",
+     "url": "https://www.paris.fr/",
+     "wiki": "fr:Carine Petit"
     }
    ],
    "Paris 15e": [
@@ -714,6 +1021,13 @@
      "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
      "wiki": "fr:Emmanuel Grégoire",
      "role": "Mayor · Paris"
+    },
+    {
+     "role": "Mayor · Paris 15e",
+     "name": "Philippe Goujon",
+     "party": "LR",
+     "url": "https://www.paris.fr/",
+     "wiki": "fr:Philippe Goujon"
     }
    ],
    "Paris 16e": [
@@ -723,6 +1037,13 @@
      "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
      "wiki": "fr:Emmanuel Grégoire",
      "role": "Mayor · Paris"
+    },
+    {
+     "role": "Mayor · Paris 16e",
+     "name": "Jérémy Redler",
+     "party": "LR",
+     "url": "https://www.paris.fr/",
+     "wiki": "fr:Jérémy Redler"
     }
    ],
    "Paris 17e": [
@@ -732,6 +1053,13 @@
      "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
      "wiki": "fr:Emmanuel Grégoire",
      "role": "Mayor · Paris"
+    },
+    {
+     "role": "Mayor · Paris 17e",
+     "name": "Geoffroy Boulard",
+     "party": "LR",
+     "url": "https://www.paris.fr/",
+     "wiki": "fr:Geoffroy Boulard"
     }
    ],
    "Paris 18e": [
@@ -741,6 +1069,13 @@
      "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
      "wiki": "fr:Emmanuel Grégoire",
      "role": "Mayor · Paris"
+    },
+    {
+     "role": "Mayor · Paris 18e",
+     "name": "Éric Lejoindre",
+     "party": "PS",
+     "url": "https://www.paris.fr/",
+     "wiki": "fr:Éric Lejoindre"
     }
    ],
    "Paris 19e": [
@@ -750,6 +1085,13 @@
      "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
      "wiki": "fr:Emmanuel Grégoire",
      "role": "Mayor · Paris"
+    },
+    {
+     "role": "Mayor · Paris 19e",
+     "name": "François Dagnaud",
+     "party": "PS",
+     "url": "https://www.paris.fr/",
+     "wiki": "fr:François Dagnaud"
     }
    ],
    "Paris 20e": [
@@ -759,6 +1101,1102 @@
      "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
      "wiki": "fr:Emmanuel Grégoire",
      "role": "Mayor · Paris"
+    },
+    {
+     "role": "Mayor · Paris 20e",
+     "name": "Éric Pliez",
+     "party": "DVG",
+     "url": "https://www.paris.fr/",
+     "wiki": "fr:Éric Pliez"
+    }
+   ],
+   "Ablon-sur-Seine": [
+    {
+     "role": "Mayor · Ablon-sur-Seine",
+     "name": "Eric Grillon",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Alfortville": [
+    {
+     "role": "Mayor · Alfortville",
+     "name": "Luc Carvounas",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Antony": [
+    {
+     "role": "Mayor · Antony",
+     "name": "Aude Nodé-Langlois",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Arcueil": [
+    {
+     "role": "Mayor · Arcueil",
+     "name": "Sophie Pascal-Lericq",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Asnières-sur-Seine": [
+    {
+     "role": "Mayor · Asnières-sur-Seine",
+     "name": "Manuel Aeschlimann",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Aubervilliers": [
+    {
+     "role": "Mayor · Aubervilliers",
+     "name": "Sofienne Karroumi",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Aulnay-sous-Bois": [
+    {
+     "role": "Mayor · Aulnay-sous-Bois",
+     "name": "Bruno Beschizza",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Bagneux": [
+    {
+     "role": "Mayor · Bagneux",
+     "name": "Hélène Cillieres",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Bagnolet": [
+    {
+     "role": "Mayor · Bagnolet",
+     "name": "Edouard Denouel",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Bobigny": [
+    {
+     "role": "Mayor · Bobigny",
+     "name": "Abdel Sadi",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Bois-Colombes": [
+    {
+     "role": "Mayor · Bois-Colombes",
+     "name": "Pierre Crosnier Leconte",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Boissy-Saint-Léger": [
+    {
+     "role": "Mayor · Boissy-Saint-Léger",
+     "name": "Régis Charbonnier",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Bondy": [
+    {
+     "role": "Mayor · Bondy",
+     "name": "Stephen Hervé",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Bonneuil-sur-Marne": [
+    {
+     "role": "Mayor · Bonneuil-sur-Marne",
+     "name": "Denis Öztorun",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Boulogne-Billancourt": [
+    {
+     "role": "Mayor · Boulogne-Billancourt",
+     "name": "Pierre-Christophe Baguet",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Bourg-la-Reine": [
+    {
+     "role": "Mayor · Bourg-la-Reine",
+     "name": "Patrick Donath",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Bry-sur-Marne": [
+    {
+     "role": "Mayor · Bry-sur-Marne",
+     "name": "Charles Aslangul",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Cachan": [
+    {
+     "role": "Mayor · Cachan",
+     "name": "Hélène De Comarmond",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Champigny-sur-Marne": [
+    {
+     "role": "Mayor · Champigny-sur-Marne",
+     "name": "Laurent Jeanne",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Charenton-le-Pont": [
+    {
+     "role": "Mayor · Charenton-le-Pont",
+     "name": "Hervé Gicquel",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Chaville": [
+    {
+     "role": "Mayor · Chaville",
+     "name": "Thierry Besançon",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Chennevières-sur-Marne": [
+    {
+     "role": "Mayor · Chennevières-sur-Marne",
+     "name": "Laurence Grandjean",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Chevilly-Larue": [
+    {
+     "role": "Mayor · Chevilly-Larue",
+     "name": "Stéphanie Daumin",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Choisy-le-Roi": [
+    {
+     "role": "Mayor · Choisy-le-Roi",
+     "name": "Tonino Panetta",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Châtenay-Malabry": [
+    {
+     "role": "Mayor · Châtenay-Malabry",
+     "name": "Carl Segaud",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Châtillon": [
+    {
+     "role": "Mayor · Châtillon",
+     "name": "Nadège Azzaz",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Clamart": [
+    {
+     "role": "Mayor · Clamart",
+     "name": "Yves Coscas",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Clichy": [
+    {
+     "role": "Mayor · Clichy",
+     "name": "Rémi Muzeau",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Clichy-sous-Bois": [
+    {
+     "role": "Mayor · Clichy-sous-Bois",
+     "name": "Olivier Klein",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Colombes": [
+    {
+     "role": "Mayor · Colombes",
+     "name": "Joakim Giacomoni",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Coubron": [
+    {
+     "role": "Mayor · Coubron",
+     "name": "Ludovic Toro",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Courbevoie": [
+    {
+     "role": "Mayor · Courbevoie",
+     "name": "Jacques Kossowski",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Créteil": [
+    {
+     "role": "Mayor · Créteil",
+     "name": "Laurent Cathala",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Drancy": [
+    {
+     "role": "Mayor · Drancy",
+     "name": "Jean-Christophe Lagarde",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Dugny": [
+    {
+     "role": "Mayor · Dugny",
+     "name": "Quentin Gesell",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Fontenay-aux-Roses": [
+    {
+     "role": "Mayor · Fontenay-aux-Roses",
+     "name": "Pauline Le Fur",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Fontenay-sous-Bois": [
+    {
+     "role": "Mayor · Fontenay-sous-Bois",
+     "name": "Jean-Philippe Gautrais",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Fresnes": [
+    {
+     "role": "Mayor · Fresnes",
+     "name": "Christophe Carlier",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Gagny": [
+    {
+     "role": "Mayor · Gagny",
+     "name": "Rolin Cranoly",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Garches": [
+    {
+     "role": "Mayor · Garches",
+     "name": "Jeanne Bécart",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Gennevilliers": [
+    {
+     "role": "Mayor · Gennevilliers",
+     "name": "Patrice Leclerc",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Gentilly": [
+    {
+     "role": "Mayor · Gentilly",
+     "name": "Fatah Aggoune",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Gournay-sur-Marne": [
+    {
+     "role": "Mayor · Gournay-sur-Marne",
+     "name": "Nicolas Serero",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Issy-les-Moulineaux": [
+    {
+     "role": "Mayor · Issy-les-Moulineaux",
+     "name": "Thierry Lefevre",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Ivry-sur-Seine": [
+    {
+     "role": "Mayor · Ivry-sur-Seine",
+     "name": "Philippe Bouyssou",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Joinville-le-Pont": [
+    {
+     "role": "Mayor · Joinville-le-Pont",
+     "name": "Francis Sellam",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "L'Haÿ-les-Roses": [
+    {
+     "role": "Mayor · L'Haÿ-les-Roses",
+     "name": "Clément Decrouy",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "L'Île-Saint-Denis": [
+    {
+     "role": "Mayor · L'Île-Saint-Denis",
+     "name": "Mohamed Gnabaly",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "La Courneuve": [
+    {
+     "role": "Mayor · La Courneuve",
+     "name": "Aly Diouara",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "La Garenne-Colombes": [
+    {
+     "role": "Mayor · La Garenne-Colombes",
+     "name": "Monique Raimbault",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "La Queue-en-Brie": [
+    {
+     "role": "Mayor · La Queue-en-Brie",
+     "name": "Karine Bastier",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Le Blanc-Mesnil": [
+    {
+     "role": "Mayor · Le Blanc-Mesnil",
+     "name": "Demba Traore",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Le Bourget": [
+    {
+     "role": "Mayor · Le Bourget",
+     "name": "Mehdi Nezzar",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Le Kremlin-Bicêtre": [
+    {
+     "role": "Mayor · Le Kremlin-Bicêtre",
+     "name": "Lionel Zinciroglu",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Le Perreux-sur-Marne": [
+    {
+     "role": "Mayor · Le Perreux-sur-Marne",
+     "name": "Christel Royer",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Le Plessis-Robinson": [
+    {
+     "role": "Mayor · Le Plessis-Robinson",
+     "name": "Philippe Pemezec",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Le Plessis-Trévise": [
+    {
+     "role": "Mayor · Le Plessis-Trévise",
+     "name": "Alexis Marechal",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Le Pré-Saint-Gervais": [
+    {
+     "role": "Mayor · Le Pré-Saint-Gervais",
+     "name": "Laurent Baron",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Le Raincy": [
+    {
+     "role": "Mayor · Le Raincy",
+     "name": "Nicolas Rondepierre",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Les Lilas": [
+    {
+     "role": "Mayor · Les Lilas",
+     "name": "Lionel Benharous",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Les Pavillons-sous-Bois": [
+    {
+     "role": "Mayor · Les Pavillons-sous-Bois",
+     "name": "Philippe Dallier",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Levallois-Perret": [
+    {
+     "role": "Mayor · Levallois-Perret",
+     "name": "Agnès Pottier-Dumas",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Limeil-Brévannes": [
+    {
+     "role": "Mayor · Limeil-Brévannes",
+     "name": "Françoise Lecoufle",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Livry-Gargan": [
+    {
+     "role": "Mayor · Livry-Gargan",
+     "name": "Pierre-Yves Martin",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Maisons-Alfort": [
+    {
+     "role": "Mayor · Maisons-Alfort",
+     "name": "Romain Maria",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Malakoff": [
+    {
+     "role": "Mayor · Malakoff",
+     "name": "Sonia Figueres",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Mandres-les-Roses": [
+    {
+     "role": "Mayor · Mandres-les-Roses",
+     "name": "Nathalie Guesdon",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Marnes-la-Coquette": [
+    {
+     "role": "Mayor · Marnes-la-Coquette",
+     "name": "Christiane Barody-Weiss",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Marolles-en-Brie": [
+    {
+     "role": "Mayor · Marolles-en-Brie",
+     "name": "Alphonse Boye",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Meudon": [
+    {
+     "role": "Mayor · Meudon",
+     "name": "Denis Larghero",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Montfermeil": [
+    {
+     "role": "Mayor · Montfermeil",
+     "name": "Xavier Lemoine",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Montreuil": [
+    {
+     "role": "Mayor · Montreuil",
+     "name": "Patrice Bessac",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Montrouge": [
+    {
+     "role": "Mayor · Montrouge",
+     "name": "Etienne Lengereau",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Nanterre": [
+    {
+     "role": "Mayor · Nanterre",
+     "name": "Raphaël Adam",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Neuilly-Plaisance": [
+    {
+     "role": "Mayor · Neuilly-Plaisance",
+     "name": "Christian Demuynck",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Neuilly-sur-Marne": [
+    {
+     "role": "Mayor · Neuilly-sur-Marne",
+     "name": "Zartoshte Bakhtiari",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Neuilly-sur-Seine": [
+    {
+     "role": "Mayor · Neuilly-sur-Seine",
+     "name": "Jean-Christophe Fromantin",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Nogent-sur-Marne": [
+    {
+     "role": "Mayor · Nogent-sur-Marne",
+     "name": "Gilles Hagege",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Noiseau": [
+    {
+     "role": "Mayor · Noiseau",
+     "name": "Christophe Milot",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Noisy-le-Grand": [
+    {
+     "role": "Mayor · Noisy-le-Grand",
+     "name": "Vincent Monnier",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Noisy-le-Sec": [
+    {
+     "role": "Mayor · Noisy-le-Sec",
+     "name": "Olivier Sarrabeyrouse",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Orly": [
+    {
+     "role": "Mayor · Orly",
+     "name": "Imène Souid",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Ormesson-sur-Marne": [
+    {
+     "role": "Mayor · Ormesson-sur-Marne",
+     "name": "Marie-Christine Ségui",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Pantin": [
+    {
+     "role": "Mayor · Pantin",
+     "name": "Bertrand Kern",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Puteaux": [
+    {
+     "role": "Mayor · Puteaux",
+     "name": "Joëlle Ceccaldi-Raynaud",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Périgny": [
+    {
+     "role": "Mayor · Périgny",
+     "name": "Arnaud Vedie",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Romainville": [
+    {
+     "role": "Mayor · Romainville",
+     "name": "François Dechy",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Rosny-sous-Bois": [
+    {
+     "role": "Mayor · Rosny-sous-Bois",
+     "name": "Magalie Thibault",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Rueil-Malmaison": [
+    {
+     "role": "Mayor · Rueil-Malmaison",
+     "name": "Patrick Ollier",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Rungis": [
+    {
+     "role": "Mayor · Rungis",
+     "name": "Bruno Marcillaud",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Saint-Cloud": [
+    {
+     "role": "Mayor · Saint-Cloud",
+     "name": "Éric Berdoati",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Saint-Denis": [
+    {
+     "role": "Mayor · Saint-Denis",
+     "name": "Bally Bagayoko",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Saint-Mandé": [
+    {
+     "role": "Mayor · Saint-Mandé",
+     "name": "Julien Weil",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Saint-Maur-des-Fossés": [
+    {
+     "role": "Mayor · Saint-Maur-des-Fossés",
+     "name": "Pierre-Michel Delecroix",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Saint-Maurice": [
+    {
+     "role": "Mayor · Saint-Maurice",
+     "name": "Igor Semo",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Saint-Ouen-sur-Seine": [
+    {
+     "role": "Mayor · Saint-Ouen-sur-Seine",
+     "name": "Karim Bouamrane",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Santeny": [
+    {
+     "role": "Mayor · Santeny",
+     "name": "Vincent Bedu",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Sceaux": [
+    {
+     "role": "Mayor · Sceaux",
+     "name": "Philippe Laurent",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Sevran": [
+    {
+     "role": "Mayor · Sevran",
+     "name": "Stéphane Blanchet",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Stains": [
+    {
+     "role": "Mayor · Stains",
+     "name": "Azzédine Taïbi",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Sucy-en-Brie": [
+    {
+     "role": "Mayor · Sucy-en-Brie",
+     "name": "David Perre",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Suresnes": [
+    {
+     "role": "Mayor · Suresnes",
+     "name": "Guillaume Boudy",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Sèvres": [
+    {
+     "role": "Mayor · Sèvres",
+     "name": "Grégoire De La Roncière",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Thiais": [
+    {
+     "role": "Mayor · Thiais",
+     "name": "Richard Dell'Agnola",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Tremblay-en-France": [
+    {
+     "role": "Mayor · Tremblay-en-France",
+     "name": "Virginie De Carvalho",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Valenton": [
+    {
+     "role": "Mayor · Valenton",
+     "name": "Metin Yavuz",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Vanves": [
+    {
+     "role": "Mayor · Vanves",
+     "name": "Bernard Gauducheau",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Vaucresson": [
+    {
+     "role": "Mayor · Vaucresson",
+     "name": "Véronique Jacqueline-Colas",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Vaujours": [
+    {
+     "role": "Mayor · Vaujours",
+     "name": "Inès Merbah",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Ville-d'Avray": [
+    {
+     "role": "Mayor · Ville-d'Avray",
+     "name": "Aline De Marcillac",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Villejuif": [
+    {
+     "role": "Mayor · Villejuif",
+     "name": "Pierre Garzon",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Villemomble": [
+    {
+     "role": "Mayor · Villemomble",
+     "name": "Patrice Calméjane",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Villeneuve-Saint-Georges": [
+    {
+     "role": "Mayor · Villeneuve-Saint-Georges",
+     "name": "Kristell Niasme",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Villeneuve-la-Garenne": [
+    {
+     "role": "Mayor · Villeneuve-la-Garenne",
+     "name": "Pascal Pelain",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Villeneuve-le-Roi": [
+    {
+     "role": "Mayor · Villeneuve-le-Roi",
+     "name": "Didier Gonzales",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Villepinte": [
+    {
+     "role": "Mayor · Villepinte",
+     "name": "Mélissa Youssouf",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Villetaneuse": [
+    {
+     "role": "Mayor · Villetaneuse",
+     "name": "Dieunor Excellent",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Villiers-sur-Marne": [
+    {
+     "role": "Mayor · Villiers-sur-Marne",
+     "name": "Jacques Alain Benisti",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Vincennes": [
+    {
+     "role": "Mayor · Vincennes",
+     "name": "Charlotte Libert",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Vitry-sur-Seine": [
+    {
+     "role": "Mayor · Vitry-sur-Seine",
+     "name": "Pierre Bell-Lloch",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
+    }
+   ],
+   "Épinay-sur-Seine": [
+    {
+     "role": "Mayor · Épinay-sur-Seine",
+     "name": "Hervé Chevreau",
+     "party": null,
+     "url": "https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1/",
+     "wiki": null
     }
    ]
   }
@@ -772,7 +2210,117 @@
     "wiki": "en:Kai Wegner",
     "role": "Governing mayor"
    }
-  ]
+  ],
+  "groups": {
+   "Charlottenburg-Wilmersdorf": [
+    {
+     "role": "Bezirksbürgermeister · Charlottenburg-Wilmersdorf",
+     "name": "Kirstin Bauch",
+     "party": "Grüne",
+     "url": "https://www.berlin.de/ba-charlottenburg-wilmersdorf/",
+     "wiki": "de:Kirstin Bauch"
+    }
+   ],
+   "Friedrichshain-Kreuzberg": [
+    {
+     "role": "Bezirksbürgermeister · Friedrichshain-Kreuzberg",
+     "name": "Clara Herrmann",
+     "party": "Grüne",
+     "url": "https://www.berlin.de/ba-friedrichshain-kreuzberg/",
+     "wiki": "de:Clara Herrmann (Politikerin)"
+    }
+   ],
+   "Lichtenberg": [
+    {
+     "role": "Bezirksbürgermeister · Lichtenberg",
+     "name": "Martin Schaefer",
+     "party": "CDU",
+     "url": "https://www.berlin.de/ba-lichtenberg/",
+     "wiki": "de:Martin Schaefer"
+    }
+   ],
+   "Marzahn-Hellersdorf": [
+    {
+     "role": "Bezirksbürgermeister · Marzahn-Hellersdorf",
+     "name": "Nadja Zivkovic",
+     "party": "CDU",
+     "url": "https://www.berlin.de/ba-marzahn-hellersdorf/",
+     "wiki": "de:Nadja Zivkovic"
+    }
+   ],
+   "Mitte": [
+    {
+     "role": "Bezirksbürgermeister · Mitte",
+     "name": "Stefanie Remlinger",
+     "party": "Grüne",
+     "url": "https://www.berlin.de/ba-mitte/",
+     "wiki": "de:Stefanie Remlinger"
+    }
+   ],
+   "Neukölln": [
+    {
+     "role": "Bezirksbürgermeister · Neukölln",
+     "name": "Martin Hikel",
+     "party": "SPD",
+     "url": "https://www.berlin.de/ba-neukoelln/",
+     "wiki": "de:Martin Hikel"
+    }
+   ],
+   "Pankow": [
+    {
+     "role": "Bezirksbürgermeister · Pankow",
+     "name": "Jonas Teune",
+     "party": "Die Linke",
+     "url": "https://www.berlin.de/ba-pankow/",
+     "wiki": null
+    }
+   ],
+   "Reinickendorf": [
+    {
+     "role": "Bezirksbürgermeister · Reinickendorf",
+     "name": "Sebastian Pieper",
+     "party": "CDU",
+     "url": "https://www.berlin.de/ba-reinickendorf/",
+     "wiki": null
+    }
+   ],
+   "Spandau": [
+    {
+     "role": "Bezirksbürgermeister · Spandau",
+     "name": "Frank Bewig",
+     "party": "CDU",
+     "url": "https://www.berlin.de/ba-spandau/",
+     "wiki": "de:Frank Bewig"
+    }
+   ],
+   "Steglitz-Zehlendorf": [
+    {
+     "role": "Bezirksbürgermeister · Steglitz-Zehlendorf",
+     "name": "Urban Aykal",
+     "party": "Grüne",
+     "url": "https://www.berlin.de/ba-steglitz-zehlendorf/",
+     "wiki": "de:Urban Aykal"
+    }
+   ],
+   "Tempelhof-Schöneberg": [
+    {
+     "role": "Bezirksbürgermeister · Tempelhof-Schöneberg",
+     "name": "Jörn Oltmann",
+     "party": "Grüne",
+     "url": "https://www.berlin.de/ba-tempelhof-schoeneberg/",
+     "wiki": "de:Jörn Oltmann"
+    }
+   ],
+   "Treptow-Köpenick": [
+    {
+     "role": "Bezirksbürgermeister · Treptow-Köpenick",
+     "name": "Guido Filips",
+     "party": "Die Linke",
+     "url": "https://www.berlin.de/ba-treptow-koepenick/",
+     "wiki": "de:Guido Filips"
+    }
+   ]
+  }
  },
  "stockholm": {
   "city": [
@@ -793,6 +2341,13 @@
     "url": "https://www.madrid.es/",
     "wiki": "en:José Luis Martínez-Almeida",
     "role": "Mayor"
+   },
+   {
+    "role": "President · Community of Madrid",
+    "name": "Isabel Díaz Ayuso",
+    "party": "Partido Popular",
+    "url": "https://www.comunidad.madrid/",
+    "wiki": "en:Isabel Díaz Ayuso"
    }
   ]
  },
@@ -804,6 +2359,13 @@
     "url": "https://ajuntament.barcelona.cat/alcalde/ca/",
     "wiki": "en:Jaume Collboni",
     "role": "Mayor"
+   },
+   {
+    "role": "President · Generalitat of Catalonia",
+    "name": "Salvador Illa",
+    "party": "PSC",
+    "url": "https://govern.cat/",
+    "wiki": "en:Salvador Illa"
    }
   ]
  },
@@ -903,7 +2465,126 @@
     "wiki": "en:Clara Brugada",
     "role": "Head of government"
    }
-  ]
+  ],
+  "groups": {
+   "Álvaro Obregón": [
+    {
+     "role": "Alcalde · Álvaro Obregón",
+     "name": "Javier Joaquín López Casarín",
+     "party": "Sigamos Haciendo Historia",
+     "url": "https://es.wikipedia.org/wiki/Elecciones_locales_de_la_Ciudad_de_M%C3%A9xico_de_2024",
+     "wiki": "es:Javier López Casarín"
+    }
+   ],
+   "Azcapotzalco": [
+    {
+     "role": "Alcalde · Azcapotzalco",
+     "name": "Nancy Marlene Núñez Reséndiz",
+     "party": "Sigamos Haciendo Historia",
+     "url": "https://es.wikipedia.org/wiki/Elecciones_locales_de_la_Ciudad_de_M%C3%A9xico_de_2024",
+     "wiki": "es:Nancy Marlene Núñez Reséndiz"
+    }
+   ],
+   "Benito Juárez": [
+    {
+     "role": "Alcalde · Benito Juárez",
+     "name": "Luis Alberto Mendoza Acevedo",
+     "party": "Va por la CDMX",
+     "url": "https://es.wikipedia.org/wiki/Elecciones_locales_de_la_Ciudad_de_M%C3%A9xico_de_2024",
+     "wiki": "es:Luis Mendoza Acevedo"
+    }
+   ],
+   "Coyoacán": [
+    {
+     "role": "Alcalde · Coyoacán",
+     "name": "José Giovani Gutiérrez Aguilar",
+     "party": "Va por la CDMX",
+     "url": "https://es.wikipedia.org/wiki/Elecciones_locales_de_la_Ciudad_de_M%C3%A9xico_de_2024",
+     "wiki": "es:Giovani Gutiérrez Aguilar"
+    }
+   ],
+   "Cuajimalpa de Morelos": [
+    {
+     "role": "Alcalde · Cuajimalpa de Morelos",
+     "name": "Carlos Orvañanos Rea",
+     "party": "Va por la CDMX",
+     "url": "https://es.wikipedia.org/wiki/Elecciones_locales_de_la_Ciudad_de_M%C3%A9xico_de_2024",
+     "wiki": "es:Carlos Orvañanos Rea"
+    }
+   ],
+   "Cuauhtémoc": [
+    {
+     "role": "Alcalde · Cuauhtémoc",
+     "name": "Alessandra Rojo de la Vega Piccolo",
+     "party": "Va por la CDMX",
+     "url": "https://es.wikipedia.org/wiki/Elecciones_locales_de_la_Ciudad_de_M%C3%A9xico_de_2024",
+     "wiki": "es:Alessandra Rojo de la Vega"
+    }
+   ],
+   "Gustavo A. Madero": [
+    {
+     "role": "Alcalde · Gustavo A. Madero",
+     "name": "Ricardo Janecarlo Lozano Reynoso",
+     "party": "Sigamos Haciendo Historia",
+     "url": "https://es.wikipedia.org/wiki/Elecciones_locales_de_la_Ciudad_de_M%C3%A9xico_de_2024",
+     "wiki": null
+    }
+   ],
+   "Iztacalco": [
+    {
+     "role": "Alcalde · Iztacalco",
+     "name": "María de Lourdes Paz Reyes",
+     "party": "Sigamos Haciendo Historia",
+     "url": "https://es.wikipedia.org/wiki/Elecciones_locales_de_la_Ciudad_de_M%C3%A9xico_de_2024",
+     "wiki": "es:Lourdes Paz"
+    }
+   ],
+   "Iztapalapa": [
+    {
+     "role": "Alcalde · Iztapalapa",
+     "name": "Aleida Alavez Ruiz",
+     "party": "Sigamos Haciendo Historia",
+     "url": "https://es.wikipedia.org/wiki/Elecciones_locales_de_la_Ciudad_de_M%C3%A9xico_de_2024",
+     "wiki": "es:Aleida Alavez Ruiz"
+    }
+   ],
+   "La Magdalena Contreras": [
+    {
+     "role": "Alcalde · La Magdalena Contreras",
+     "name": "José Fernando Mercado Guaida",
+     "party": "Sigamos Haciendo Historia",
+     "url": "https://es.wikipedia.org/wiki/Elecciones_locales_de_la_Ciudad_de_M%C3%A9xico_de_2024",
+     "wiki": null
+    }
+   ],
+   "Miguel Hidalgo": [
+    {
+     "role": "Alcalde · Miguel Hidalgo",
+     "name": "Mauricio Tabe Echartea",
+     "party": "Va por la CDMX",
+     "url": "https://es.wikipedia.org/wiki/Elecciones_locales_de_la_Ciudad_de_M%C3%A9xico_de_2024",
+     "wiki": "es:Mauricio Tabe Echartea"
+    }
+   ],
+   "Tláhuac": [
+    {
+     "role": "Alcalde · Tláhuac",
+     "name": "Araceli Berenice Hernández Calderón",
+     "party": "Movimiento de Regeneración Nacional",
+     "url": "https://es.wikipedia.org/wiki/Elecciones_locales_de_la_Ciudad_de_M%C3%A9xico_de_2024",
+     "wiki": null
+    }
+   ],
+   "Venustiano Carranza": [
+    {
+     "role": "Alcalde · Venustiano Carranza",
+     "name": "Evelyn Parra Álvarez",
+     "party": "Sigamos Haciendo Historia",
+     "url": "https://es.wikipedia.org/wiki/Elecciones_locales_de_la_Ciudad_de_M%C3%A9xico_de_2024",
+     "wiki": "es:Evelyn Parra Álvarez"
+    }
+   ]
+  }
  },
  "milan": {
   "city": [
@@ -913,6 +2594,13 @@
     "url": "https://www.comune.milano.it/amministrazione/palazzo-marino/il-sindaco",
     "wiki": "en:Giuseppe Sala",
     "role": "Mayor"
+   },
+   {
+    "role": "President · Lombardy",
+    "name": "Attilio Fontana",
+    "party": "Lega",
+    "url": "https://www.regione.lombardia.it/",
+    "wiki": "en:Attilio Fontana"
    }
   ]
  },
@@ -920,7 +2608,7 @@
   "city": [
    {
     "name": "Mansur Yavaş",
-    "party": null,
+    "party": "Bağımsız",
     "url": "https://www.ankara.bel.tr/baskan",
     "wiki": "tr:Mansur Yavaş",
     "role": "Mayor"
