@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neighbourhood atlas</title>
+<script>
+/* Dark by default; a stored choice (shared by every page of the atlas) wins. Runs before first paint. */
+(()=>{const d=document.documentElement,K='atlas-theme';let t=null;try{t=localStorage.getItem(K)}catch(e){}
+d.dataset.theme=t==='light'?'light':'dark';
+const sync=()=>{for(const b of document.querySelectorAll('.theme'))b.setAttribute('aria-pressed',String(d.dataset.theme==='dark'))};
+const set=(t,save)=>{d.dataset.theme=t;if(save)try{localStorage.setItem(K,t)}catch(e){}sync();dispatchEvent(new Event('atlas-theme'))};
+document.addEventListener('DOMContentLoaded',sync);
+document.addEventListener('click',e=>{if(e.target.closest('.theme'))set(d.dataset.theme==='dark'?'light':'dark',1)});
+addEventListener('storage',e=>{if(e.key===K)set(e.newValue==='light'?'light':'dark')})})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+/* One neutral palette, dark first. Blue is the only accent: links, focus, bars. */
+:root{color-scheme:dark;--bg:#141619;--ink:#e6e8ea;--mute:#9da3aa;--line:#2f3338;--soft:#1f2226;--map:#1c1f23;--acc:#8ab4f8;--data:#7fa2c8;--sel:#ffffff;--edge:rgba(0,0,0,.45);--nodata:rgba(255,255,255,.3);--casing:#141619;--f:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root[data-theme=light]{color-scheme:light;--bg:#fcfcfb;--ink:#1b1d20;--mute:#5c6269;--line:#dcdee1;--soft:#f0f1f2;--map:#e8eaec;--acc:#1c5ea8;--data:#4d7299;--sel:#000000;--edge:rgba(0,0,0,.2);--nodata:rgba(0,0,0,.35);--casing:#ffffff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--f);font-variant-numeric:tabular-nums;overflow-x:clip;display:flex;flex-direction:column}
+h1,h2,h3{font-weight:600;line-height:1.25;margin:0}
+button,select,input{font:inherit;color:inherit}
+select,input[type=search],input[type=number]{font-size:16px;height:36px;border:1px solid var(--line);background:var(--bg);border-radius:2px;padding:0 8px}
+button{height:32px;border:1px solid var(--line);background:var(--bg);border-radius:2px;padding:0 12px;cursor:pointer}
+select:hover,input:hover,button:hover{border-color:var(--mute)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+a{color:inherit;text-underline-offset:2px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
+a:hover{text-decoration-color:currentColor}
+.mute{color:var(--mute)}.small{font-size:12px}
+.est{font-size:12px;font-weight:400;color:var(--mute);white-space:nowrap}
+.theme{display:inline-flex;gap:6px;align-items:center;height:36px;font-size:13px;white-space:nowrap;flex:none}
+.theme svg{width:14px;height:14px}
+.theme[aria-pressed=true]{background:var(--soft)}
+@media(min-width:901px){select,input[type=search],input[type=number]{font-size:14px}}
+header{flex:none;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:8px 16px;border-bottom:1px solid var(--line)}
+header h1{font-size:18px}
+header p{margin:0;color:var(--mute);font-size:12px}
+.hctl{flex:none;display:flex;gap:8px;align-items:center}#q{width:280px}
+.wrap{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1fr) 440px;min-height:560px;height:0}
+#mapbox{position:relative;background:var(--map)}
+#map{position:absolute;inset:0;background:var(--map)}
+.ctl{position:absolute;z-index:500;left:12px;top:12px;right:60px;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}
+.ctl>*{pointer-events:auto;max-width:100%}
+#legend{position:absolute;z-index:500;left:12px;bottom:28px;background:var(--bg);border:1px solid var(--line);border-radius:2px;padding:8px 10px;max-width:min(300px,calc(100% - 24px));font-size:12px}
+#legend b{display:block;font-weight:600;margin-bottom:6px}
+.ramp{display:flex;height:8px}.ramp i{flex:1}
+.rlab{display:flex;justify-content:space-between;color:var(--mute);margin-top:4px;gap:8px}
+#load{position:absolute;inset:0;display:grid;place-items:center;z-index:600;color:var(--mute)}
+.leaflet-container{background:var(--map);font:inherit}
+.leaflet-control-attribution{font-size:10px!important;background:color-mix(in srgb,var(--bg) 85%,transparent)!important;color:var(--mute)!important}
+.leaflet-control-attribution a{color:inherit!important}
+.leaflet-top.leaflet-right{top:2px;right:2px}
+.leaflet-bar{border:1px solid var(--line)!important;border-radius:2px!important;box-shadow:none!important}
+.leaflet-bar a{background:var(--bg)!important;color:var(--ink)!important;border-color:var(--line)!important;width:32px!important;height:32px!important;line-height:30px!important}
+.leaflet-bar a:hover{background:var(--soft)!important}
+.leaflet-bar a:first-child,.leaflet-bar a:last-child{border-radius:0!important}
+.leaflet-tooltip{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.2);font:12px/1.4 var(--f);padding:4px 8px}
+.leaflet-tooltip b{font-weight:600}
+.leaflet-tooltip-left::before{border-left-color:var(--line)}.leaflet-tooltip-right::before{border-right-color:var(--line)}
+aside{border-left:1px solid var(--line);overflow-y:auto;display:flex;flex-direction:column;scrollbar-gutter:stable}
+.tabs{flex:none;display:flex;gap:16px;padding:0 16px;border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:0;background:var(--bg);z-index:2}
+.tabs button{flex:none;border:0;border-radius:0;background:none;height:40px;padding:0;color:var(--mute);font-size:13px;font-weight:600;box-shadow:inset 0 -2px 0 transparent}
+.tabs button:hover{color:var(--ink)}
+.tabs button.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+.pane{padding:16px 16px 24px}.pane h2{font-size:18px}
+.pane>p:first-child{margin-top:0}
+.pane h3{font-size:14px;margin:24px 0 8px;padding-top:8px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:baseline;justify-content:space-between}
+.pane p.small{margin:8px 0}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;margin-top:8px}
+.kpis.k4{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 12px}
+.kpis div{border-top:1px solid var(--line);padding:4px 0 8px}
+.kpis b{display:block;font-weight:600;font-size:18px;line-height:1.35;overflow-wrap:anywhere}
+.kpis span{display:block;font-size:12px;line-height:1.35;color:var(--mute)}
+/* bar rows share one grid (subgrid), so labels, tracks and values line up */
+.bars{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(56px,1fr) auto;gap:4px 12px}
+.bar{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center;font-size:12px;line-height:1.3;min-height:20px}
+.bar .t{height:8px;background:var(--soft);position:relative}.bar .t i{display:block;height:100%;background:var(--data)}
+.bar .t u{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--ink)}
+.bar em{font-style:normal;text-align:right}
+.desc{line-height:1.5;margin:8px 0 0;max-width:62ch}
+.sim{margin:4px 0 0;padding-left:20px;columns:2;column-gap:16px}.sim li{break-inside:avoid;padding:2px 0}
+.lst{list-style:none;margin:0;padding:0}.lst li{border-bottom:1px solid var(--line)}
+.lst button{all:unset;cursor:pointer;display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:8px;width:100%;padding:6px 4px;box-sizing:border-box;align-items:baseline}
+.lst button:hover{background:var(--soft)}.lst button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.lst button>b{color:var(--mute);font-weight:400;font-size:12px;text-align:right}
+.lst button>span:last-child{font-weight:600}
+.about p,.about li{max-width:68ch}.about li{margin:0 0 8px}.about ul{padding-left:20px}
+.twin{margin:4px 0 8px;line-height:1.45}.twin b{font-weight:600}
+.tog{position:absolute;z-index:500;right:12px;top:88px;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:2px}
+.tog:empty{display:none}
+.tog label{padding:0 10px 0 8px;font-size:12px;display:flex;gap:6px;align-items:center;min-height:32px;cursor:pointer}
+.tog label+label{border-top:1px solid var(--line)}
+.tog input{accent-color:var(--acc);margin:0}
+.dlab{font-size:12px;font-weight:600;color:var(--ink);text-shadow:0 0 2px var(--bg),0 0 3px var(--bg),0 0 4px var(--bg);white-space:nowrap;pointer-events:none}
+.chart{width:100%;display:block;overflow:visible}
+.chart text{font:11px var(--f);fill:var(--mute)}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;margin-top:4px}.leg span{display:inline-flex;gap:6px;align-items:center}.leg i{width:12px;height:2px;display:inline-block}
+details.el summary{cursor:pointer;font-size:12px;margin-top:12px;color:var(--mute)}
+details.el summary:hover{color:var(--ink)}
+table.el{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}table.el td{padding:4px;border-bottom:1px solid var(--line)}table.el td:nth-child(n+3){text-align:right}
+.dot{display:inline-block;width:8px;height:8px;margin-right:6px}
+@media(max-width:900px){html,body{height:auto}body{display:block}.wrap{grid-template-columns:1fr;height:auto;min-height:0}#mapbox{height:62vh;min-height:420px}aside{border-left:0;border-top:1px solid var(--line)}.leaflet-control-attribution{white-space:nowrap;overflow-x:auto;max-width:calc(100vw - 12px)}#legend{bottom:28px;padding:6px 8px}header{padding:8px 12px}.hctl{width:100%;flex:auto}#city{flex:0 0 34%}#q{flex:1;width:auto}.theme span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.theme{width:36px;padding:0;justify-content:center}.pane{padding:12px 12px 28px}}
+@media(max-width:420px){.kpis.k4{grid-template-columns:repeat(2,minmax(0,1fr))}.bars{column-gap:8px}.sim{columns:1}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1 id="title">Neighbourhood atlas</h1>
+    <p id="sub"></p>
+  </div>
+  <div class="hctl">
+    <select id="city" aria-label="City"></select>
+    <input id="q" type="search" list="names" placeholder="Find a neighbourhood…" aria-label="Find a neighbourhood">
+    <datalist id="names"></datalist>
+    <button type="button" class="theme" aria-pressed="true" aria-label="Dark mode" title="Dark mode on or off"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="currentColor"/></svg><span>Dark mode</span></button>
+  </div>
+</header>
+<div class="wrap">
+  <div id="mapbox">
+    <div id="map" role="img" aria-label="Map of neighbourhoods"></div>
+    <div id="load">Loading atlas…</div>
+    <div class="ctl"><select id="layer" aria-label="Map layer"></select><select id="sublayer" aria-label="Layer option" hidden></select></div>
+    <div id="legend"></div>
+    <div class="tog" id="tog"></div>
+  </div>
+  <aside>
+    <nav class="tabs" role="tablist">
+      <button data-tab="profile" class="on">Profile</button>
+      <button data-tab="explore">Explore</button>
+      <button data-tab="about">Data & honesty</button>
+    </nav>
+    <section class="pane" id="profile"><h2>Tap a neighbourhood</h2></section>
+    <section class="pane" id="explore" hidden></section>
+    <section class="pane about" id="about" hidden></section>
+  </aside>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=n=>n==null?'–':Math.round(n).toLocaleString('en-US');
+const clip=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const SEQ=['#fbf3d5','#f6d98f','#f2b14f','#e4802f','#cc4f25','#a12b1f','#5e1717'];
+const HEAT=['#2166ac','#67a9cf','#d1e5f0','#f7f7f7','#fddbc7','#ef8a62','#b2182b'];
+/* dark theme: lightness runs dark to bright and diverging midpoints are dark, so low values sit back on the dark map */
+const DK=new Map([[SEQ,['#3b2b21','#5f3a22','#874a24','#ae5e27','#d27b31','#eea24c','#fbd48c']],[HEAT,['#5fa2e0','#3b78ad','#2d4a63','#36393d','#6a3a33','#ad503d','#ee7b5c']]]);const R=p=>document.documentElement.dataset.theme==='dark'&&DK.get(p)||p;
+const G=(p,path)=>path.split('.').reduce((o,k)=>o==null?null:o[k],p);
+const KIND={subway:'metro',train:'rail',light_rail:'light rail',tram:'tram',monorail:'monorail'};
+const AMEN=[['food','Restaurants, cafés, bars'],['cafe','Cafés'],['bar','Bars and pubs'],['grocery','Groceries'],['shops','Shops'],['pharmacy','Pharmacies'],['school','Schools'],['health','Clinics and doctors'],['bank','Banks and ATMs'],['worship','Places of worship'],['library','Libraries'],['cinema','Cinemas'],['theatre','Theatres'],['museum','Museums and galleries'],['sport','Sport and gyms']];
+const EVERY=['food','grocery','pharmacy','school','health','bank'];
+let D,C,F=[],byId={},map,lay,sel=null,cur=null,brk=[],NAMES={},railL=null,distL=null,EL=null,ELAB={};
+let TH=null,casings=[],distGeo=null;const T=()=>TH||(TH=(s=>Object.fromEntries(['sel','edge','nodata','ink','casing'].map(k=>[k,s.getPropertyValue('--'+k).trim()])))(getComputedStyle(document.documentElement)));
+addEventListener('atlas-theme',()=>{TH=null;if(lay){lay.setStyle(style);legend()}distGeo?.setStyle({color:T().ink});casings.forEach(l=>l.setStyle({color:T().casing}))});
+const byV=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1));
+const PP=v=>(v>0?'+':'')+v.toFixed(1)+' pp';
+const money=(sym,cap)=>v=>v==null?'–':cap&&v>=cap?sym+Math.round(cap/1000)+'k+':v>=1e6?sym+(v/1e6).toFixed(v>=1e7?0:1)+'M':v>=1000?sym+Math.round(v/1000)+'k':sym+Math.round(v);
+const fmtF={pct:v=>v.toFixed(1)+'%',age:v=>v.toFixed(1),num:v=>v.toFixed(1),usd:money('$',200000),eur:money('€'),gbp:money('£'),jpy:money('¥'),krw:money('₩'),cad:money('C$'),aud:money('A$'),sek:money('kr '),dkk:money('kr '),mxn:money('MX$'),brl:money('R$'),ars:money('AR$')};
+const fieldMax={};
+const hfmt=v=>v.toFixed(0)+' m · ~'+Math.max(1,Math.round(v/3.3))+' fl';
+const nameOf=p=>p.en?`${p.en} · ${p.name}`:p.name;
+
+function layers(){
+  const L=[
+   {grp:'People',id:'density',label:'Population density',v:p=>p.res?p.density:null,fmt:v=>nf(v)+'/km²',log:1},
+   {grp:'People',id:'pop',label:'Residents',v:p=>p.pop,fmt:nf},
+   ...C.fields.map(([k,l,f])=>({grp:'Who lives here',id:'l_'+k,label:l,v:p=>p.res?p.local?.[k]??null:null,fmt:fmtF[f]})),
+   {grp:'Walking and street life',id:'walk',label:'Walkability in '+C.name+' (0–100)',v:p=>p.walk?.score??null,fmt:v=>Math.round(v)},
+   {grp:'Walking and street life',id:'gwalk',label:'Walkability across all cities (0–100)',v:p=>p.walk?.global??null,fmt:v=>Math.round(v)},
+   {grp:'Walking and street life',id:'every',label:'Everyday places within 500 m',v:p=>p.res&&p.m.poi_near?EVERY.reduce((a,k)=>a+(p.m.poi_near[k]||0),0):null,fmt:nf,log:1},
+   {grp:'Walking and street life',id:'food',label:'Restaurants, cafés and bars within 500 m',v:p=>p.res?p.m.poi_near?.food:null,fmt:nf,log:1},
+   {grp:'Walking and street life',id:'inter',label:'Street intersections per km²',v:p=>p.m.inter_km2,fmt:nf},
+   {grp:'Walking and street life',id:'ess',label:'Residents with every essential within 800 m',v:p=>p.res?p.m.ess800:null,fmt:v=>Math.round(v)+'%'},
+   {grp:'Walking and street life',id:'green',label:'Public green space (share of area)',v:p=>p.m.green_pct,fmt:v=>v.toFixed(1)+'%'},
+   {grp:'Walking and street life',id:'greenpc',label:'Public green space per resident',v:p=>p.res?p.m.green_pc:null,fmt:v=>nf(v)+' m²',log:1},
+   {grp:'Transit',id:'rail',label:'Residents within 800 m of a station',v:p=>p.res?p.m.rail800:null,fmt:v=>Math.round(v)+'%'},
+   {grp:'Transit',id:'bus',label:'Residents within 300 m of a bus stop',v:p=>p.res?p.m.bus300:null,fmt:v=>Math.round(v)+'%'},
+   {grp:'Transit',id:'centre',label:'Distance from '+C.centre_name,v:p=>p.centre_km,fmt:v=>v.toFixed(1)+' km'},
+   {grp:'Buildings',id:'cover',label:'Ground covered by buildings',v:p=>p.m.cover,fmt:v=>v.toFixed(1)+'%'},
+   {grp:'Buildings',id:'height',label:'Building height (satellite, built-area average)',v:p=>p.ht?.m??null,fmt:hfmt},
+   {grp:'Buildings',id:'tall',label:'Tallest tenth of built ground (satellite)',v:p=>p.ht?.m90??null,fmt:hfmt},
+   {grp:'Buildings',id:'floors',label:'Typical floors of homes (where OpenStreetMap records them)',v:p=>p.ht?.osm??null,fmt:v=>v.toFixed(1)+' fl'},
+   {grp:'Buildings',id:'fp',label:'Typical building footprint',v:p=>p.m.fp_med,fmt:v=>nf(v)+' m²',log:1},
+   {grp:'Land and heat',id:'heat',label:'Summer heat: ground temperature vs city',v:p=>p.res&&(p.land.passes||0)>=3?p.land.heat:null,fmt:v=>(v>0?'+':'')+v.toFixed(1)+' °C',div:[-4,4],pal:HEAT,lab:['4 °C cooler','city average','4 °C hotter']},
+   {grp:'Land and heat',id:'slope',label:'Slope where people live',v:p=>p.land.slope,fmt:v=>v.toFixed(1)+'%'},
+   {grp:'Land and heat',id:'elev',label:'Height above sea level',v:p=>p.land.elev_m,fmt:v=>Math.round(v)+' m'},
+   {grp:'Land and heat',id:'road',label:'Residents within 100 m of a main road',v:p=>p.res?p.m.road100:null,fmt:v=>Math.round(v)+'%'},
+  ];
+  if(EL){const R=EL.elections.slice().reverse(),res=(p,e)=>EL.m[p.id]?.[e];
+    const sub=[];for(const e of R){const tot={},n=Object.keys(EL.m).length;for(const m of Object.values(EL.m))if(m[e.id])for(const [k,v] of Object.entries(m[e.id][2]))tot[k]=(tot[k]||0)+v;
+      Object.entries(tot).filter(([,v])=>v/n>=3).sort((a,b)=>b[1]-a[1]).forEach(([k])=>sub.push([e.id+'|'+k,e.label+': '+k]))}
+    L.push({grp:'Elections',id:'vote',label:'Vote share',sub,vs:(p,s)=>{const [e,k]=s.split('|'),r=res(p,e);return r?(r[2][k]??0):null},fmt:v=>v.toFixed(1)+'%'});
+    if(Object.values(EL.m).some(m=>Object.values(m).some(r=>r[0]!=null)))L.push({grp:'Elections',id:'turnout',label:'Turnout',sub:R.map(e=>[e.id,e.label]),vs:(p,s)=>res(p,s)?.[0]??null,fmt:v=>v.toFixed(1)+'%'});
+    for(const d of EL.derived||[])L.push({grp:'Elections',id:'d_'+d.id,label:d.label,v:p=>EL.d[p.id]?.[d.id]??null,fmt:d.fmt==='pp'?PP:d.fmt==='pct'?v=>v.toFixed(1)+'%':v=>v.toFixed(2),...(d.div?{div:[-d.div,d.div],pal:HEAT,lab:['−'+d.div+' pp','0','+'+d.div+' pp']}:{})});
+  }
+  return L}
+let LAYERS=[];
+function quant(vals,k=7){const s=vals.slice().sort((a,b)=>a-b);const br=[];for(let i=1;i<=k;i++)br.push(s[Math.min(s.length-1,Math.floor(i*s.length/k)-1)]);return br}
+function setLayer(id,s){let b=LAYERS.find(l=>l.id===id)||LAYERS[0];$('#layer').value=b.id;const ss=$('#sublayer');
+  if(b.sub){ss.hidden=false;const k=b.sub.some(x=>x[0]===s)?s:b.sub[0][0];ss.innerHTML=b.sub.map(([v,l])=>`<option value="${esc(v)}"${v===k?' selected':''}>${esc(l)}</option>`).join('');
+    b={...b,s:k,label:b.label+': '+b.sub.find(x=>x[0]===k)[1],v:p=>b.vs(p,k)}}else ss.hidden=true;
+  cur=b;
+  const vals=F.map(f=>cur.v(f.p)).filter(v=>v!=null&&isFinite(v));brk=cur.div?null:quant(vals);
+  lay.setStyle(style);legend();if(!$('#explore').hidden)explore()}
+function color(v){if(v==null||!isFinite(v))return null;
+  if(cur.div){const t=v<0?3-3*clip(v/cur.div[0]):3+3*clip(v/cur.div[1]);return R(cur.pal)[Math.round(t)]}
+  let i=brk.findIndex(b=>v<=b);if(i<0)i=SEQ.length-1;return R(SEQ)[i]}
+function style(ft){const p=ft.properties,c=color(cur.v(p)),on=p.id===sel;
+  return {color:on?T().sel:(c?T().edge:T().nodata),weight:on?3:.5,dashArray:c?null:'3 3',fillColor:c||'transparent',fillOpacity:c?.82:0}}
+function legend(){let h=`<b>${esc(cur.label)}</b>`;
+  if(cur.div)h+=`<div class="ramp">${R(cur.pal).map(c=>`<i style="background:${c}"></i>`).join('')}</div><div class="rlab">${cur.lab.map(x=>`<span>${x}</span>`).join('')}</div>`;
+  else h+=`<div class="ramp">${R(SEQ).map(c=>`<i style="background:${c}"></i>`).join('')}</div><div class="rlab"><span>low</span><span>≤${esc(cur.fmt(brk[2]))}</span><span>≤${esc(cur.fmt(brk[4]))}</span><span>high</span></div>`;
+  h+='<div class="mute" style="margin-top:4px">Dashed outline = no data or not residential</div>';$('#legend').innerHTML=h}
+function bars(rows,max=100){return '<div class="bars">'+rows.map(([l,v,txt,mark,mx])=>{const M=mx??max;return `<div class="bar"><span>${esc(l)}</span><span class="t"><i style="width:${clip((v??0)/M)*100}%"></i>${mark!=null?`<u style="left:${clip(mark/M)*100}%"></u>`:''}</span><em>${esc(txt)}</em></div>`}).join('')+'</div>'}
+function cityLink(c,id,label){const href=c==='ankara'?'../ankara/':`../${c}/#${encodeURIComponent(id)}`;return `<a href="${href}">${esc(label)}</a>`}
+
+function profile(p){const m=p.m,L=p.land;let h=`<p class="small mute" style="margin:0 0 4px">${esc(p.group)} · ${esc(C.name)}</p><h2>${esc(p.en||p.name)}</h2>`;
+  if(p.en)h+=`<p class="mute" style="margin:4px 0 0">${esc(p.name)}</p>`;
+  h+=`<p class="desc">${esc(p.desc)}</p><div class="kpis k4">
+   <div><b>${nf(p.pop)}</b><span>residents (${esc(C.pop_label||'official count')})</span></div>
+   <div><b>${nf(p.density)}</b><span>people per km²</span></div>
+   <div><b>${p.area_km2.toFixed(2)}</b><span>km²</span></div>
+   <div><b>${p.centre_km.toFixed(1)} km</b><span>from ${esc(C.centre_name)}</span></div></div>`;
+  if(p.res){
+    const lf=C.fields.filter(([k])=>p.local?.[k]!=null);
+    if(lf.length)h+=`<h3>Who lives here <span class="est">${esc(C.local_tag)}</span></h3>${bars(lf.map(([k,l,f])=>{const v=p.local[k],a=C.city_avg[k];return f==='age'?[l,v,v.toFixed(1)+' · '+a.toFixed(1),a,70]:f!=='pct'?[l,v,fmtF[f](v)+' · '+fmtF[f](a),a,fieldMax[k]??=Math.max(...D.units.features.map(u=>u.properties.local?.[k]??0))*1.05]:[l,v,v.toFixed(0)+'% · '+(a??0).toFixed(0)+'%',a,100]}))}`;
+    h+=`<p class="small mute">Value · ${esc(C.name)} average (tick), weighted by residents. ${esc(C.census)}.</p>`;
+    h+=elBlock(p);
+    if(p.walk)h+=`<h3>Walkability <span class="est">${p.walk.score??'–'} / 100 in ${esc(C.name)}${p.walk.global!=null?` · ${p.walk.global} across all cities`:''}</span></h3>${bars(['Street intersections per km²','Everyday places within 500 m','Every essential within 800 m','Bus stop within 300 m','Flat ground'].map((n,i)=>[n,p.walk.parts?.[i],p.walk.parts?.[i]==null?'–':p.walk.parts[i]]),100)}<p class="small mute">Percentile of each measure among ${esc(C.name)}'s neighbourhoods with 1,000+ residents; the score is their average.</p>`;
+    h+=`<h3>Transit <span class="est">OSM</span></h3><div class="kpis">
+     <div><b>${m.rail800==null?'–':Math.round(m.rail800)+'%'}</b><span>of residents within 800 m of a rail, metro or tram station</span></div>
+     <div><b>${m.bus300==null?'–':Math.round(m.bus300)+'%'}</b><span>within 300 m of a bus stop</span></div>
+     <div><b>${m.ess800==null?'–':Math.round(m.ess800)+'%'}</b><span>with grocery, pharmacy, school, park and transit all within 800 m</span></div>
+     <div><b>${m.station?esc(m.station.name||'unnamed'):'–'}</b><span>${m.station?`nearest station for most residents (${esc(KIND[m.station.kind]||m.station.kind)}), typical walk ${m.station.m>=1000?(m.station.m/1000).toFixed(1)+' km':m.station.m+' m'}`:'no station nearby'}</span></div></div>`;
+  }
+  h+=`<h3>Streets and buildings <span class="est">OSM · heights GHSL</span></h3><div class="kpis">
+   <div><b>${nf(m.bldg)}</b><span>buildings mapped</span></div>
+   <div><b>${m.cover.toFixed(1)}%</b><span>of the ground built on</span></div>
+   <div><b>${p.ht?.m!=null?hfmt(p.ht.m):'–'}</b><span>average building height, satellite (GHSL)${p.ht?.m90!=null?` · tallest tenth ${hfmt(p.ht.m90)}`:''}</span></div>
+   <div><b>${p.ht?.osm!=null?Math.round(p.ht.osm)+' fl':'–'}</b><span>${p.ht?.osm!=null?`typical floors of homes in OpenStreetMap (tagged for ${m.floors_tagged}%) · tallest tenth ${Math.round(p.ht.osm90)} fl`:'floors: too few homes tagged in OpenStreetMap'}</span></div>
+   <div><b>${m.fp_med==null?'–':nf(m.fp_med)+' m²'}</b><span>typical footprint of a home building</span></div>
+   <div><b>${nf(m.inter_km2)}</b><span>street intersections per km²</span></div>
+   <div><b>${m.green_pct.toFixed(1)}%</b><span>public green${m.green_pc!=null?` · ${nf(m.green_pc)} m² per resident`:''}</span></div></div>`;
+  if(m.poi){const mx=Math.max(1,...AMEN.map(([k])=>m.poi_near[k]||0));
+    h+=`<h3>Amenities <span class="est">OSM + Overture</span></h3>${bars(AMEN.map(([k,l])=>[l,m.poi_near[k]||0,nf(m.poi[k])+' · '+nf(m.poi_near[k])]),mx)}<p class="small mute">Inside the neighbourhood · within 500 m of its edge. Places of worship, schools, pharmacies, libraries, cinemas, theatres and museums are merged across the two sources; for the rest the higher count is kept.</p>`}
+  h+=`<h3>Land and heat <span class="est">measured</span></h3><div class="kpis">
+   <div><b>${L.elev_m==null?'–':nf(L.elev_m)+' m'}</b><span>above sea level, where people live</span></div>
+   <div><b>${L.slope==null?'–':L.slope.toFixed(1)+'%'}</b><span>average slope where people live${L.relief_m!=null?` · ${nf(L.relief_m)} m of relief`:''}</span></div>
+   <div><b>${L.heat==null?'–':(L.heat>0?'+':'')+L.heat.toFixed(1)+' °C'}</b><span>summer ground temperature vs the city${L.lst_c!=null?` (${L.lst_c.toFixed(0)} °C, ${L.passes} clear Landsat passes)`:''}</span></div>
+   <div><b>${m.road100==null?'–':Math.round(m.road100)+'%'}</b><span>of residents within 100 m of a motorway or main road</span></div></div>`;
+  if(p.similar?.length)h+=`<h3>Like this, in ${esc(C.name)} <span class="est">12+ measures</span></h3><ol class="sim">${p.similar.filter(id=>byId[id]).map(id=>{const q=byId[id].p;return `<li><a href="#${encodeURIComponent(id)}">${esc(q.en||q.name)}</a> <span class="mute small">${esc(q.group)}</span></li>`}).join('')}</ol>`;
+  if(p.res&&p.pop>=1000){h+=`<h3>Its twins elsewhere <span class="est">same measures everywhere</span></h3><div id="twins"><p class="small mute">Loading…</p></div>`;
+    h+=`<p class="small mute">Nearest on density, ground coverage, street grid, shops and restaurants nearby, green space per resident, station, bus and essentials access, slope and distance from the centre. Census fields are left out because each country measures them differently.</p>`}
+  $('#profile').innerHTML=h;
+  if($('#twins'))loadTwins().then(T=>{const t=T.twins[p.id];if(sel!==p.id||!$('#twins'))return;
+    $('#twins').innerHTML=t?Object.entries(t).sort((a,b)=>(NAMES[a[0]]||a[0]).localeCompare(NAMES[b[0]]||b[0])).map(([c,list])=>`<div class="twin"><b>${esc(NAMES[c]||c)}</b>: ${list.map(id=>{const [n,g]=T.names[c][id];return cityLink(c,id,n)+` <span class="mute small">${esc(g)}</span>`}).join(', ')}</div>`).join(''):'<p class="small mute">No twins.</p>'}).catch(()=>{if($('#twins'))$('#twins').innerHTML='<p class="small mute">Could not load the twins.</p>'})}
+let TWP=null;const loadTwins=()=>TWP||(TWP=fetch('twins.json',{cache:'no-cache'}).then(r=>r.json()));
+function select(id,zoom){const f=byId[id];if(!f)return;sel=id;lay.setStyle(style);profile(f.p);tab('profile');
+  if(location.hash.slice(1)!==encodeURIComponent(id))history.replaceState(null,'','#'+encodeURIComponent(id));
+  if(zoom)map.fitBounds(f.layer.getBounds(),{maxZoom:14,padding:[30,30]});
+  if(innerWidth<=900&&!zoom)$('aside').scrollIntoView({behavior:'smooth'})}
+function explore(){const rows=F.map(f=>[cur.v(f.p),f.p]).filter(([v])=>v!=null&&isFinite(v)).sort((a,b)=>b[0]-a[0]);
+  const li=(arr,off)=>arr.map(([v,p],i)=>`<li><button data-id="${esc(p.id)}"><b>${off(i)}</b><span>${esc(p.en||p.name)} <span class="mute small">${esc(p.group)}</span></span><span>${esc(cur.fmt(v))}</span></button></li>`).join('');
+  $('#explore').innerHTML=`<h2>${esc(cur.label)}</h2><p class="small mute">Pick another layer on the map to rank by it.</p><h3>Highest</h3><ol class="lst">${li(rows.slice(0,15),i=>i+1)}</ol><h3>Lowest</h3><ol class="lst">${li(rows.slice(-15).reverse(),i=>rows.length-i)}</ol>`;
+  $('#explore').querySelectorAll('button').forEach(b=>b.onclick=()=>select(b.dataset.id,true))}
+function about(){const hp=C.heat_passes||[];$('#about').innerHTML=`<h2>Data & honesty</h2>
+  <p>${esc(C.name)} is split into ${F.length} ${esc(C.unit)} units. Population and the <b>Who lives here</b> figures are official: ${esc(C.source)}. The tick on each bar is the ${esc(C.name)} average, weighted by residents.</p>
+  <ul>
+   <li><b>Measured the same way in every city</b>, so cities can be compared: buildings, streets, green space, stations and bus stops (OpenStreetMap), amenities (OpenStreetMap + Overture Maps, confidence ≥ 0.5), height and slope (Copernicus GLO-30), summer heat (Landsat 8/9) and main-road exposure. Distances are straight lines from where people live: residential buildings weighted by floor area.</li>
+   <li><b>Coverage differs by city.</b> OpenStreetMap is thorough in most of Europe and North America; in Japan and Türkiye shops and restaurants are thinner, so amenity counts there run low compared with other cities. Floors are shown only where OSM records them for at least 30% of homes.</li>
+   ${(C.notes||[]).map(n=>`<li><b>${esc(C.name)}:</b> ${esc(n)}</li>`).join('')}
+   <li><b>Summer heat</b> is ground (roof, road, soil) temperature on ${hp.length?`${hp.length} clear summer mornings (${hp.map(esc).join(', ')})`:'clear summer mornings'}, relative to the city average of each pass, not air temperature.${hp.length?'':' <b>Not available here:</b> no summer pass from 2023–25 had clear readings for most neighbourhoods.'}</li>
+   <li><b>Building height</b> comes from the EU's GHS-BUILT-H 2018 satellite model (JRC, 100 m grid), the same everywhere: the median and 90th percentile, over the neighbourhood's built cells, of each cell's average building height. Each cell averages by built area, so large buildings count for more than small houses, and a lone tower is diluted by its neighbours. Floors are shown as height ÷ 3.3 m, a rough guide. Where at least 20 homes (and 30% of them) are tagged with <code>building:levels</code> in OpenStreetMap, the page also shows their median floors by building, a separate layer. In Tokyo the two differ most: OSM's typical home has 2 floors, while the satellite average is about 15 m.</li>
+   <li><b>Rail map</b>: metro, light rail, tram and suburban train lines from OpenStreetMap route relations, in the colours mapped there. Intercity trains with fewer than three stops in the city are left out.</li>
+   <li><b>Walkability</b> is relative: the average percentile of five measures among this city's neighbourhoods; the cross-city score ranks against every neighbourhood in every city in the atlas.</li>
+   <li><b>Twins</b> compare only measures made the same way everywhere. Census fields differ in definition between countries (for example, “degree” is Level 4+ in England and bachelor's or higher in the US), so they are never compared across cities.</li>
+   <li><b>Not yet here</b>: commute times (need city transit timetables), and in most cities elections, rents and building age. Ankara's atlas has these; they will come city by city.</li>
+  </ul>
+  <p class="small mute">Descriptions are generated from the numbers on this page and say nothing the data doesn't show. Source code and method: <a href="https://github.com/Torehan06/neighborhood-atlas">github.com/Torehan06/neighborhood-atlas</a>.</p>`}
+function overlays(HOVER){
+  const tg=[];
+  if(D.districts){distGeo=L.geoJSON(D.districts,{style:{fill:false,color:T().ink,weight:1.5,opacity:.7},interactive:false});distL=L.layerGroup([distGeo,
+    ...D.districts.features.map(d=>L.marker([d.properties.lat,d.properties.lon],{interactive:false,icon:L.divIcon({className:'dlab',html:esc(d.properties.name),iconSize:null})}))]);
+    tg.push(`<label><input type="checkbox" id="tdist"> ${esc(C.group||'Districts')}</label>`)}
+  if(C.rail)tg.push(`<label><input type="checkbox" id="trail" checked> Rail</label>`);
+  $('#tog').innerHTML=tg.join('');
+  if(distL){if(D.districts.features.length<=40){$('#tdist').checked=true;distL.addTo(map)}$('#tdist').onchange=e=>e.target.checked?distL.addTo(map):distL.remove()}
+  if(C.rail)fetch('rail.json').then(r=>r.json()).then(R=>{
+    const lines=R.lines;
+    casings=lines.flatMap(l=>l.geometry.map(g=>L.polyline(g,{color:T().casing,weight:l.mode==='tram'?4:5.5,opacity:.85,interactive:false})));
+    railL=L.layerGroup([...casings,
+      ...lines.flatMap(l=>l.geometry.map(g=>L.polyline(g,{color:l.color,weight:l.mode==='tram'?2:3,opacity:.95,interactive:false}))),
+      ...lines.flatMap(l=>l.stops.map(s=>{const m=L.circleMarker([s[1],s[2]],{radius:l.mode==='tram'?2:3,color:l.color,weight:1.5,fillColor:'#fff',fillOpacity:1,interactive:HOVER});
+        return HOVER?m.bindTooltip(`${esc(s[0]||'Stop')} · ${esc(l.ref&&!l.name.includes(l.ref)?l.ref+' ':'')}${esc(l.name)} (${esc(KIND[l.mode]||l.mode)})`):m}))]);
+    if($('#trail').checked)railL.addTo(map);
+    $('#trail').onchange=e=>e.target.checked?railL.addTo(map):railL.remove();
+  }).catch(e=>console.error(e))}
+function lineChart(series,{h=170,ymax=100,ylab=v=>v+'%'}={}){
+  const ds=EL.elections.map(e=>e.date),x0=Math.floor(Math.min(...ds)),x1=Math.max(...ds)+.5;
+  const W=380,L=30,R=8,T=8,B=20,x=t=>L+(t-x0)/(x1-x0)*(W-L-R),y=v=>T+(1-v/ymax)*(h-T-B);
+  const step=x1-x0>10?4:x1-x0>5?2:1;let g='';
+  for(const v of [0,.25,.5,.75,1].map(k=>k*ymax))g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-4}" y="${y(v)+4}" text-anchor="end">${esc(ylab(Math.round(v)))}</text>`;
+  for(let t=x0;t<=x1;t+=step)g+=`<text x="${x(t+.3)}" y="${h-4}" text-anchor="middle">${t}</text>`;
+  for(const s of series){const pts=s.pts.filter(p=>p[1]!=null);if(!pts.length)continue;
+    g+=`<polyline fill="none" stroke="${s.c}" stroke-width="2" ${s.dash?'stroke-dasharray="4 3"':''} points="${pts.map(p=>x(p[0])+','+y(p[1])).join(' ')}"/>`+pts.map(p=>`<circle cx="${x(p[0])}" cy="${y(p[1])}" r="2.6" fill="${s.c}"><title>${esc(s.n)} · ${esc(p[2]||'')}: ${esc(ylab(Math.round(p[1]*10)/10))}</title></circle>`).join('')}
+  return `<svg class="chart" viewBox="0 0 ${W} ${h}" role="img" aria-label="${esc(series.map(s=>s.n).join(', '))}">${g}</svg><div class="leg">${series.map(s=>`<span><i style="background:${s.c}"></i>${esc(s.n)}</span>`).join('')}</div>`}
+function elBlock(p){if(!C.elections)return '';
+  if(!EL)return `<h3>Elections</h3><p class="small mute">Loading results…</p>`;
+  const m=EL.m[p.id];if(!m)return `<h3>Elections</h3><p class="small mute">No results matched this neighbourhood.</p>`;
+  const col=k=>EL.colors?.[k]||'#999',ids=EL.elections.map(e=>e.id).filter(id=>m[id]),last=ids[ids.length-1],[t,,s]=m[last];
+  let h=`<h3>Elections <span class="est">official results</span></h3><p class="small">${esc(ELAB[last].label)}${t!=null?` · turnout ${t.toFixed(0)}%`:''}</p><div class="bars">${byV(s).slice(0,5).map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><span class="t"><i style="width:${v}%;background:${col(k)}"></i></span><em>${v.toFixed(1)}%</em></div>`).join('')}</div>`;
+  const dv=(EL.derived||[]).filter(d=>EL.d[p.id]?.[d.id]!=null);
+  if(dv.length)h+=`<div class="kpis">${dv.map(d=>{const v=EL.d[p.id][d.id];return `<div><b>${d.fmt==='pp'?PP(v):d.fmt==='pct'?v.toFixed(1)+'%':v.toFixed(2)}</b><span>${esc(d.label)}</span></div>`}).join('')}</div>`;
+  const pt=(id,v)=>[ELAB[id].date,v,ELAB[id].label];
+  if(EL.series&&ids.length>=2)h+=`<p class="small" style="margin:14px 0 2px"><b>Vote share over time</b>${EL.series_note?' · '+esc(EL.series_note):''}</p>${lineChart(EL.series.map(sr=>({n:sr.n,c:sr.c,dash:sr.dash,pts:sr.ids.map(id=>pt(id,m[id]?sr.parties.reduce((a,k)=>a+(m[id][2][k]||0),0):null))})))}`;
+  if(ids.length>=3&&ids.some(id=>m[id][0]!=null))h+=`<p class="small" style="margin:14px 0 2px"><b>Turnout</b> · every vote</p>${lineChart([{n:'Turnout',c:'var(--ink)',pts:ids.map(id=>pt(id,m[id][0]))}],{h:120})}`;
+  const vmax=Math.max(...ids.map(id=>m[id][1]||0));
+  if(ids.length>=3&&vmax>0)h+=`<p class="small" style="margin:14px 0 2px"><b>Registered voters</b></p>${lineChart([{n:'Registered voters',c:'var(--acc)',pts:ids.map(id=>pt(id,m[id][1]))}],{h:120,ymax:4*([100,250,500,750,1000,1250,2500,3750,5000,7500,10000,12500,25000,50000,100000].find(st=>4*st>=vmax)||250000),ylab:v=>v>=1000?(v/1000).toFixed(v>=10000?0:1)+'k':String(v)})}`;
+  h+=`<details class="el"><summary>All ${ids.length} votes, winner and runner-up</summary><table class="el">${ids.slice().reverse().map(id=>{const [t,,s]=m[id],e=byV(s);return `<tr><td>${esc(ELAB[id].label)}</td><td><span class="dot" style="background:${col(e[0][0])}"></span>${esc(e[0][0])} ${e[0][1].toFixed(1)}%</td><td>${e[1]?esc(e[1][0])+' '+e[1][1].toFixed(1)+'%':''}</td><td>${t==null?'–':t.toFixed(0)+'%'}</td></tr>`}).join('')}</table></details>
+   <p class="small mute">${esc(EL.source)}</p>`;
+  return h}
+function fillLayers(){const cid=cur?.id,cs=cur?.s;
+  $('#layer').innerHTML=[...new Set(LAYERS.map(l=>l.grp))].map(g=>`<optgroup label="${esc(g)}">${LAYERS.filter(l=>l.grp===g).map(l=>`<option value="${l.id}">${esc(l.label)}</option>`).join('')}</optgroup>`).join('');
+  if(cid)$('#layer').value=cid}
+function tab(t){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));['profile','explore','about'].forEach(x=>$('#'+x).hidden=x!==t);if(t==='explore')explore()}
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.tab)};
+
+Promise.all([fetch('atlas.json',{cache:'no-cache'}).then(r=>r.json()),fetch('../cities.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({cities:[],names:{}}))]).then(([d,cl])=>{
+  D=d;C=d.city;NAMES=cl.names||{};LAYERS=layers();cur=LAYERS[0];brk=quant(F.length?[]:D.units.features.map(f=>cur.v(f.properties)).filter(v=>v!=null));$('#load').remove();
+  document.title=`${C.name} neighbourhood atlas`;$('#title').textContent=`${C.name}, neighbourhood by neighbourhood`;
+  $('#city').innerHTML=cl.cities.map(c=>`<option value="${esc(c.slug)}"${c.slug===C.slug?' selected':''}>${esc(c.name)}</option>`).join('');
+  $('#city').onchange=e=>{const c=e.target.value;location.href=`../${c}/`};
+  map=L.map('map',{zoomControl:false,zoomSnap:.25,preferCanvas:true}).setView([C.centre[1],C.centre[0]],11);
+  L.control.zoom({position:'topright'}).addTo(map);
+  map.attributionControl.setPrefix('').addAttribution(`© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL) · Overture Maps · Copernicus DEM · Landsat (USGS) · ${esc(C.source)}`);
+  const HOVER=matchMedia('(hover: hover)').matches;
+  lay=L.geoJSON(D.units,{style,onEachFeature:(ft,l)=>{const p=ft.properties;F.push({p,layer:l});byId[p.id]={p,layer:l};
+    if(HOVER)l.bindTooltip(()=>{const v=cur.v(p);return `<b>${esc(p.en||p.name)}</b> · ${esc(p.group)}<br>${v==null?'–':esc(cur.fmt(v))}`},{sticky:true});
+    l.on('click',()=>select(p.id,false))}}).addTo(map);
+  map.fitBounds(lay.getBounds(),{padding:[10,10]});
+  overlays(HOVER);
+  fillLayers();
+  $('#layer').onchange=e=>setLayer(e.target.value);
+  $('#sublayer').onchange=e=>setLayer(cur.id,e.target.value);
+  if(C.elections)fetch('elections.json').then(r=>r.json()).then(e=>{EL=e;for(const x of e.elections)ELAB[x.id]=x;LAYERS=layers();fillLayers();if(sel)profile(byId[sel].p)}).catch(e=>console.error(e));
+  $('#names').innerHTML=F.map(f=>`<option value="${esc(nameOf(f.p))} · ${esc(f.p.group)}">`).join('');
+  $('#q').onchange=e=>{const v=e.target.value.toLowerCase();const f=F.find(f=>(nameOf(f.p)+' · '+f.p.group).toLowerCase()===v)||F.find(f=>nameOf(f.p).toLowerCase().includes(v.split(' · ')[0]));if(f)select(f.p.id,true)};
+  const tp=F.reduce((a,f)=>a+(f.p.pop||0),0);$('#sub').textContent=`${F.length} neighbourhoods · ${(tp/1e6).toFixed(2)} million people · ${C.country}`;
+  setLayer('density');about();
+  const h=decodeURIComponent(location.hash.slice(1));
+  if(h&&byId[h])select(h,true);else{const ps=F.filter(f=>f.p.res).map(f=>f.p.pop).sort((a,b)=>a-b),mid=Math.min(5000,ps[ps.length>>1]||0);const top=F.filter(f=>f.p.res&&f.p.pop>=mid).sort((a,b)=>a.p.centre_km-b.p.centre_km)[0];if(top)select(top.p.id,false)}
+  addEventListener('hashchange',()=>{const id=decodeURIComponent(location.hash.slice(1));if(byId[id]&&id!==sel)select(id,true)});
+}).catch(err=>{console.error(err);const l=$('#load');if(l)l.textContent='Could not load the atlas: '+err.message});
+}
+</script>
+</body>
+</html>

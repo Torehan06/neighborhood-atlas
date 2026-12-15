@@ -98,6 +98,7 @@ Known gaps. Each was checked against all the sources (ABB, TÜİK, YSK and OSM);
 | `newyork`, `us` | New York, Chicago, Boston, Washington, Philadelphia, Los Angeles, San Francisco | ACS 2019–23 5-year by tract (Census Reporter), apportioned to each city's neighbourhoods by area |
 | `tokyo`, `japan` | Tokyo, Osaka | 2020 census small-area tables (e-Stat) |
 | `istanbul`, `turkey` | Istanbul, İzmir, Bursa, Adana | TÜİK ADNKS 2023 mahalle population, YSK voter roll, OSM mahalle boundaries; district age groups via İBB (Istanbul) and İzmir BB open data |
+| `kazakhstan` | Almaty, Astana, Shymkent | Bureau of National Statistics population by city district (estimate of 1 January 2026), spread over ~1 km² hexagons by GHSL GHS-POP 2020; OSM district boundaries and place names; no census fields, no elections |
 | `cbs` | Amsterdam | CBS Kerncijfers wijken en buurten (PDOK) |
 | `insee` | Paris | INSEE Recensement 2021 and Filosofi 2021 by IRIS |
 | `berlin` | Berlin | Monitoring Soziale Stadtentwicklung 2025, LOR planning areas |

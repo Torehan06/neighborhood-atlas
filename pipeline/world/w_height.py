@@ -22,16 +22,16 @@ GHSL = ("https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_H_GLOBE
 TOP, LEFT, STEP = 89.09958337888406, -180.00791676310129, 10.0     # tile grid of the 3 arc-second product (10° tiles)
 
 
-def ghsl_window(x0, y0, x1, y1):
-    """Mosaic of the GHSL height grid over a lon/lat box: (array, lon of col 0 centre, lat of row 0 centre, step)."""
+def ghsl_window(x0, y0, x1, y1, url=GHSL):
+    """Mosaic of a GHSL 3 arc-second grid (building height by default) over a lon/lat box: (array, lon of col 0 centre, lat of row 0 centre, step)."""
     d = 1 / 1200
     W, H = int(round((x1 - x0) / d)) + 2, int(round((y1 - y0) / d)) + 2
     out = np.zeros((H, W), np.float32)
     gx0 = LEFT + np.floor((x0 - LEFT) / d) * d; gy0 = TOP - np.floor((TOP - y1) / d) * d    # snap to the grid
     for r in range(int((TOP - y1) // STEP) + 1, int((TOP - y0) // STEP) + 2):
         for c in range(int((x0 - LEFT) // STEP) + 1, int((x1 - LEFT) // STEP) + 2):
-            name = f"R{r}_C{c}"; z = ROOT / "data" / "raw" / "world" / "ghsl" / Path(GHSL.format(r=r, c=c)).name
-            try: get(GHSL.format(r=r, c=c), z)
+            name = f"R{r}_C{c}"; z = ROOT / "data" / "raw" / "world" / "ghsl" / Path(url.format(r=r, c=c)).name
+            try: get(url.format(r=r, c=c), z)
             except Exception as e: print(f"  no GHSL tile {name} ({e})"); continue
             zf = zipfile.ZipFile(z); buf = zf.read(next(n for n in zf.namelist() if n.endswith(".tif")))
             w = tiff.window_from_bytes(buf, x0 - d, y0 - d, x1 + d, y1 + d)

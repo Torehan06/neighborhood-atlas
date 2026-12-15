@@ -283,8 +283,8 @@ def main():
         lp = (data_dir(s) / "land_passes.txt").read_text().split() if (data_dir(s) / "land_passes.txt").exists() else []
         atlas = {"city": {**{k: c[k] for k in ("name", "country", "centre", "centre_name", "unit", "group", "source", "lang") if k in c}, "notes": c.get("notes", []), "slug": s,
                           "census": meta["census"], "fields": meta["fields"], "city_avg": {k: (round(v, 1) if v is not None else None) for k, v in C.items()},
-                          "heat_passes": lp, "rail": (data_dir(s) / "rail.json").exists(),
-                          "elections": (data_dir(s) / "elections.json").exists(), "local_tag": c.get("local_tag", "census")},
+                          "heat_passes": lp, "rail": (data_dir(s) / "rail.json").exists() and bool(json.loads((data_dir(s) / "rail.json").read_text()).get("lines")),
+                          "elections": (data_dir(s) / "elections.json").exists(), "local_tag": c.get("local_tag", "census"), "pop_label": c.get("pop_label", "official count")},
                  "districts": districts(feats),
                  "units": {"type": "FeatureCollection", "features": feats}}
         (out / "atlas.json").write_text(json.dumps(atlas, ensure_ascii=False, separators=(",", ":"), sort_keys=True), encoding="utf-8")

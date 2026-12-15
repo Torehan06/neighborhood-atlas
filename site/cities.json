@@ -9,12 +9,28 @@
    "unit": "mahalle"
   },
   {
+   "slug": "almaty",
+   "name": "Almaty",
+   "country": "Kazakhstan",
+   "units": 552,
+   "pop": 2348103,
+   "unit": "1 km² grid cell"
+  },
+  {
    "slug": "amsterdam",
    "name": "Amsterdam",
    "country": "Netherlands",
    "units": 517,
    "pop": 917890,
    "unit": "buurt"
+  },
+  {
+   "slug": "astana",
+   "name": "Astana",
+   "country": "Kazakhstan",
+   "units": 413,
+   "pop": 1639176,
+   "unit": "1 km² grid cell"
   },
   {
    "slug": "barcelona",
@@ -161,6 +177,14 @@
    "unit": "analysis neighbourhood"
   },
   {
+   "slug": "shymkent",
+   "name": "Shymkent",
+   "country": "Kazakhstan",
+   "units": 694,
+   "pop": 1294050,
+   "unit": "1 km² grid cell"
+  },
+  {
    "slug": "stockholm",
    "name": "Stockholm",
    "country": "Sweden",
@@ -226,6 +250,9 @@
   "izmir": "Izmir",
   "bursa": "Bursa",
   "adana": "Adana",
+  "almaty": "Almaty",
+  "astana": "Astana",
+  "shymkent": "Shymkent",
   "amsterdam": "Amsterdam",
   "paris": "Paris",
   "berlin": "Berlin",

@@ -439,6 +439,203 @@
    37.45
   ]
  },
+ "almaty": {
+  "name": "Almaty",
+  "country": "Kazakhstan",
+  "lang": "kk",
+  "centre": [
+   76.9453,
+   43.238
+  ],
+  "centre_name": "Republic Square",
+  "pbf": "https://download.geofabrik.de/asia/kazakhstan-latest.osm.pbf",
+  "unit": "1 km² grid cell",
+  "group": "District",
+  "adapter": "kazakhstan",
+  "local_tag": "estimates",
+  "source": "Bureau of National Statistics of Kazakhstan (stat.gov.kz): population by city district, estimate of 1 January 2026, as compiled by City Population; GHSL GHS-POP 2020 (EU JRC); OpenStreetMap district boundaries (Geofabrik Kazakhstan extract)",
+  "kz": {
+   "extract": [
+    76.55,
+    42.95,
+    77.35,
+    43.5
+   ],
+   "districts": [
+    {
+     "key": "alatau",
+     "rel": 3072216,
+     "pop": 400953
+    },
+    {
+     "key": "almaly",
+     "rel": 3072807,
+     "pop": 272739
+    },
+    {
+     "key": "auezov",
+     "rel": 3072808,
+     "pop": 360392
+    },
+    {
+     "key": "bostandyk",
+     "rel": 3390291,
+     "pop": 348491
+    },
+    {
+     "key": "zhetysu",
+     "rel": 3072130,
+     "pop": 198881
+    },
+    {
+     "key": "medeu",
+     "rel": 3072217,
+     "pop": 255078
+    },
+    {
+     "key": "nauryzbay",
+     "rel": 5460063,
+     "pop": 240049
+    },
+    {
+     "key": "turksib",
+     "rel": 3072001,
+     "pop": 271520
+    }
+   ],
+   "census": "Bureau of National Statistics of Kazakhstan: population of the 8 city districts, estimate of 1 January 2026 (as compiled by City Population); spread over grid cells by GHSL GHS-POP 2020 (EU JRC, 3 arc-second); boundaries and place names from OpenStreetMap"
+  },
+  "notes": [
+   "Kazakhstan's Bureau of National Statistics publishes population only for the 8 city districts, and OpenStreetMap's neighbourhood polygons cover only part of the city. So the units here are regular hexagons of about 1 km², clipped to the district boundaries from OpenStreetMap. Cells with almost no residents (steppe, mountains) are left out, and gaps inside the built-up area (parks, rail yards) are filled. A cell takes the name of the OpenStreetMap neighbourhood it lies in, else the nearest named one within 600 m, else it is numbered within its district.",
+   "Residents are an estimate. The official anchor is each district's population (Bureau of National Statistics, estimate of 1 January 2026, as compiled by City Population); every district adds up to that figure. Within a district, a cell's share follows the EU's GHSL population grid (GHS-POP 2020, 3 arc-second), which is modelled from satellite-detected buildings and older censuses, so single cells can be off, most in areas built since 2020.",
+   "There are no census fields (age, education, income, tenure): none are published below district level, so they are left out rather than modelled. Buildings, floors, land cover, heat, amenities and public transport come from OpenStreetMap, Overture, GHSL and Landsat as in the other cities.",
+   "Election results by polling station are not published openly."
+  ],
+  "pop_label": "estimate"
+ },
+ "astana": {
+  "name": "Astana",
+  "country": "Kazakhstan",
+  "lang": "kk",
+  "centre": [
+   71.4304,
+   51.1283
+  ],
+  "centre_name": "Bayterek",
+  "pbf": "https://download.geofabrik.de/asia/kazakhstan-latest.osm.pbf",
+  "unit": "1 km² grid cell",
+  "group": "District",
+  "adapter": "kazakhstan",
+  "local_tag": "estimates",
+  "source": "Bureau of National Statistics of Kazakhstan (stat.gov.kz): population by city district, estimate of 1 January 2026, as compiled by City Population; GHSL GHS-POP 2020 (EU JRC); OpenStreetMap district boundaries (Geofabrik Kazakhstan extract)",
+  "kz": {
+   "extract": [
+    70.95,
+    50.8,
+    71.95,
+    51.45
+   ],
+   "districts": [
+    {
+     "key": "almaty",
+     "rel": 3482819,
+     "pop": 250987
+    },
+    {
+     "key": "baikonur",
+     "rel": 8593081,
+     "pop": 218341
+    },
+    {
+     "key": "esil",
+     "rel": 3479876,
+     "pop": 320652
+    },
+    {
+     "key": "nura",
+     "rel": 20593940,
+     "pop": 304136
+    },
+    {
+     "key": "saraishyk",
+     "rel": 19733918,
+     "pop": 192351
+    },
+    {
+     "key": "saryarka",
+     "rel": 3486954,
+     "pop": 352709
+    }
+   ],
+   "census": "Bureau of National Statistics of Kazakhstan: population of the 6 city districts, estimate of 1 January 2026 (as compiled by City Population); spread over grid cells by GHSL GHS-POP 2020 (EU JRC, 3 arc-second); boundaries and place names from OpenStreetMap"
+  },
+  "notes": [
+   "Kazakhstan's Bureau of National Statistics publishes population only for the 6 city districts, and OpenStreetMap's neighbourhood polygons cover only part of the city. So the units here are regular hexagons of about 1 km², clipped to the district boundaries from OpenStreetMap. Cells with almost no residents (steppe, mountains) are left out, and gaps inside the built-up area (parks, rail yards) are filled. A cell takes the name of the OpenStreetMap neighbourhood it lies in, else the nearest named one within 600 m, else it is numbered within its district.",
+   "Residents are an estimate. The official anchor is each district's population (Bureau of National Statistics, estimate of 1 January 2026, as compiled by City Population); every district adds up to that figure. Within a district, a cell's share follows the EU's GHSL population grid (GHS-POP 2020, 3 arc-second), which is modelled from satellite-detected buildings and older censuses, so single cells can be off, most in areas built since 2020.",
+   "There are no census fields (age, education, income, tenure): none are published below district level, so they are left out rather than modelled. Buildings, floors, land cover, heat, amenities and public transport come from OpenStreetMap, Overture, GHSL and Landsat as in the other cities.",
+   "Election results by polling station are not published openly."
+  ],
+  "pop_label": "estimate"
+ },
+ "shymkent": {
+  "name": "Shymkent",
+  "country": "Kazakhstan",
+  "lang": "kk",
+  "centre": [
+   69.5966,
+   42.3156
+  ],
+  "centre_name": "Central Square",
+  "pbf": "https://download.geofabrik.de/asia/kazakhstan-latest.osm.pbf",
+  "unit": "1 km² grid cell",
+  "group": "District",
+  "adapter": "kazakhstan",
+  "local_tag": "estimates",
+  "source": "Bureau of National Statistics of Kazakhstan (stat.gov.kz): population by city district, estimate of 1 January 2026, as compiled by City Population; GHSL GHS-POP 2020 (EU JRC); OpenStreetMap district boundaries (Geofabrik Kazakhstan extract)",
+  "kz": {
+   "extract": [
+    68.95,
+    41.95,
+    70.15,
+    42.7
+   ],
+   "districts": [
+    {
+     "key": "abai",
+     "rel": 5548210,
+     "pop": 259325
+    },
+    {
+     "key": "al-farabi",
+     "rel": 5550509,
+     "pop": 262566
+    },
+    {
+     "key": "enbekshi",
+     "rel": 5551117,
+     "pop": 206679
+    },
+    {
+     "key": "karatau",
+     "rel": 5551119,
+     "pop": 334139
+    },
+    {
+     "key": "turan",
+     "rel": 21588024,
+     "pop": 231341
+    }
+   ],
+   "census": "Bureau of National Statistics of Kazakhstan: population of the 5 city districts, estimate of 1 January 2026 (as compiled by City Population); spread over grid cells by GHSL GHS-POP 2020 (EU JRC, 3 arc-second); boundaries and place names from OpenStreetMap"
+  },
+  "notes": [
+   "Kazakhstan's Bureau of National Statistics publishes population only for the 5 city districts, and OpenStreetMap's neighbourhood polygons cover only part of the city. So the units here are regular hexagons of about 1 km², clipped to the district boundaries from OpenStreetMap. Cells with almost no residents (steppe, mountains) are left out, and gaps inside the built-up area (parks, rail yards) are filled. A cell takes the name of the OpenStreetMap neighbourhood it lies in, else the nearest named one within 600 m, else it is numbered within its district.",
+   "Residents are an estimate. The official anchor is each district's population (Bureau of National Statistics, estimate of 1 January 2026, as compiled by City Population); every district adds up to that figure. Within a district, a cell's share follows the EU's GHSL population grid (GHS-POP 2020, 3 arc-second), which is modelled from satellite-detected buildings and older censuses, so single cells can be off, most in areas built since 2020.",
+   "There are no census fields (age, education, income, tenure): none are published below district level, so they are left out rather than modelled. Buildings, floors, land cover, heat, amenities and public transport come from OpenStreetMap, Overture, GHSL and Landsat as in the other cities.",
+   "Election results by polling station are not published openly."
+  ],
+  "pop_label": "estimate"
+ },
  "amsterdam": {
   "name": "Amsterdam",
   "country": "Netherlands",
