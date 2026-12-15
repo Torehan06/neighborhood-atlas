@@ -194,7 +194,9 @@ const Directory = (() => {
   const cityNames = {
     boston:'Boston', chicago:'Chicago', losangeles:'Los Angeles', newyork:'New York City',
     philadelphia:'Philadelphia', sanfrancisco:'San Francisco', washington:'Washington, D.C.',
-    london:'London', amsterdam:'Amsterdam', berlin:'Berlin', astana:'Astana', almaty:'Almaty', shymkent:'Shymkent',
+    london:'London', amsterdam:'Amsterdam', berlin:'Berlin', paris:'Paris', milan:'Milan',
+    toronto:'Toronto', sydney:'Sydney', melbourne:'Melbourne', mexicocity:'Mexico City',
+    tokyo:'Tokyo', osaka:'Osaka', astana:'Astana', almaty:'Almaty', shymkent:'Shymkent',
   };
   const cityNotes = {
     boston:'Massachusetts Election Statistics. Shares exclude blanks.',
@@ -207,6 +209,14 @@ const Directory = (() => {
     london:'Greater London regional totals covering UK General Elections and London Borough Council elections.',
     amsterdam:'Dutch Electoral Council (Kiesraad) municipal totals for 1990–2005.',
     berlin:'Berlin state-level historical election and referendum totals (1990–2014).',
+    paris:'Paris citywide totals covering the 1992 Maastricht Treaty referendum and 1995 and 2001 municipal lists.',
+    milan:'Comune di Milano mayoral election totals for 1993 and 1997 (First round and Runoff).',
+    toronto:'Metropolitan and amalgamated City of Toronto mayoral totals for 1991–2006.',
+    sydney:'New South Wales House of Representatives first-preference totals for 1990–2004 (statewide prior to 2007 polling-place data).',
+    melbourne:'Victoria House of Representatives first-preference totals for 1990–2004 (statewide prior to 2007 polling-place data).',
+    mexicocity:'Federal District Head of Government (Jefe de Gobierno) citywide totals for 1997–2012.',
+    tokyo:'Tokyo gubernatorial totals for 1991–1999 prior to 2000–2026 special-ward returns.',
+    osaka:'Osaka mayoral (1991–2007) and Osaka Prefecture gubernatorial (1995–2008) totals.',
   };
   function cityArchive(box, events, slug) {
     const note = cityNotes[slug] || 'Election commission returns. Shares use the sum of listed choices, including “Against all” where published. Majilis and Maslikhat returns cover party lists only.';
