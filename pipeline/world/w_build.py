@@ -301,7 +301,7 @@ def main():
     (SITE / "cities.json").write_text(json.dumps({"cities": summary, "names": names}, ensure_ascii=False, indent=1), encoding="utf-8")
     (SITE / "cities").mkdir(exist_ok=True)
     esc = lambda t: t.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
-    rows = "".join(f'<li data-n="{esc(x["name"])}" data-c="{esc(x["country"])}" data-p="{x["pop"]}" data-u="{x["units"]}"><a href="{x["slug"]}/"><b>{x["name"]}</b></a> <span>{x["country"]} · {x["units"]:,} {"neighbourhoods" if x["unit"] == "neighbourhood" else "areas (" + x["unit"] + ")"} · {x["pop"] / 1e6:.1f} million people</span></li>' for x in sorted(summary, key=lambda x: (x["country"], x["name"])))
+    rows = "".join(f'<tr data-n="{esc(x["name"])}" data-c="{esc(x["country"])}" data-p="{x["pop"]}" data-u="{x["units"]}"><td><a href="{x["slug"]}/">{esc(x["name"])}</a></td><td>{esc(x["country"])}</td><td class="n">{x["units"]:,}</td><td class="u">{esc(x["unit"])}</td><td class="n">{x["pop"]:,}</td></tr>' for x in sorted(summary, key=lambda x: (x["country"], x["name"])))
     # the city list is the home page; /cities/ (the old address) forwards to it
     (SITE / "index.html").write_text((HERE / "index_cities.html").read_text().replace("<!--ROWS-->", rows).replace("<!--N-->", str(len(summary))), encoding="utf-8")
     (SITE / "cities" / "index.html").write_text('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Neighbourhood atlas</title>'
