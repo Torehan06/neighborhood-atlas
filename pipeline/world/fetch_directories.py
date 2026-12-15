@@ -59,7 +59,17 @@ def sources():
         'yrp-il.html': 'https://yenidenrefahpartisi.org.tr/page/il-baskanlari/26',
         'anahtar.html': 'https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/',
         'zp-ist-il.html': 'https://istanbulzaferpartisi.com/istanbul-il-divani/',
+        'bursa-bb.html': 'https://www.bursa.bel.tr/meclis-uyeleri',
+        'izmir-bb.html': 'https://www.izmir.bel.tr/tr/MeclisUyeleri/29',
+        'mamak-c.html': 'https://www.mamak.bel.tr/meclis_uyesi/',
+        'pursaklar-c.html': 'https://meclis.pursaklar.bel.tr/',
+        'golbasi-m.html': 'https://www.ankaragolbasi.bel.tr/muhtarliklar',
+        'atasehir-c.html': 'https://www.atasehir.bel.tr/kurumsal/yonetim/meclis-uyeleri',
+        'atasehir-m.html': 'https://www.atasehir.bel.tr/atasehir/muhtarliklar',
+        'seyhan-c.html': 'https://www.seyhan.bel.tr/meclis-uyeleri.php',
     })
+    for p in range(2, 20):
+        tr[f'izmir-bb-{p}.html'] = f'https://www.izmir.bel.tr/tr/MeclisUyeleri/29?page={p}'
     for d in ('altindag','cankaya','etimesgut','golbasi','kecioren','mamak','pursaklar','sincan','yenimahalle'):
         tr[f'iyi-ank-{d}.html'] = f'https://iyipartiankara.org.tr/ilceler/{d}/index.php'
     tr_wiki = 'https://tr.wikipedia.org/w/api.php?action=parse&prop=text&format=json&page='

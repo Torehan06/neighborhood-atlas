@@ -70,12 +70,16 @@ def check():
             places += len(items)
         named += len(listings)
         total += len(rows)
-    for slug, minimum in [('ankara',415), ('bursa',230), ('izmir',386)]:
+    for slug, minimum in [('ankara',425), ('bursa',230), ('izmir',386)]:
         muhtars = officials[slug]['units']
         assert len(muhtars) >= minimum, (slug, len(muhtars))
         for records in muhtars.values():
             assert len(records)==1 and records[0]['role']=='Muhtar'
             assert records[0]['url'].startswith('https://') and not any(c.isdigit() for c in records[0]['name'])
+    assert len([k for k in officials['istanbul']['units'] if k.startswith('atasehir-')]) == 17
+    assert any('Metropolitan council' in p['role'] for p in officials['izmir']['city'])
+    assert any('Metropolitan council' in p['role'] for p in officials['bursa']['groups']['Nilüfer'])
+    assert any('District council' in p['role'] for p in officials['adana']['groups']['Seyhan'])
     assert len([p for p in officials['istanbul']['city'] if p['role']=='Provincial chair']) >= 10
     assert len([p for p in officials['ankara']['city'] if p['role']=='Provincial chair']) >= 10
     assert len([p for p in officials['istanbul']['groups']['Kadıköy'] if p['role']=='Kadıköy · District chair']) >= 6
