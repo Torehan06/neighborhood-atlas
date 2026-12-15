@@ -1,4 +1,6 @@
 {
+ "directory.profile_individual": "व्यक्ति",
+ "directory.profile_office": "कार्यालय",
  "directory.profile_search": "खोजें",
  "directory.named_places_inside_this_boundary_from": "इस सीमा के अंदर नामित स्थान ©",
  "directory.odbl_coverage_varies_and_can_differ_from": "(ओडीबीएल)। कवरेज भिन्न होता है और सुविधा गणना से भिन्न हो सकता है।",

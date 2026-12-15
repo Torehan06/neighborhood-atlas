@@ -1,4 +1,6 @@
 {
+ "directory.profile_individual": "Person",
+ "directory.profile_office": "Kontor",
  "directory.profile_search": "Sök",
  "directory.named_places_inside_this_boundary_from": "Namngivna platser i denna gräns från ©",
  "directory.odbl_coverage_varies_and_can_differ_from": "(Omdirigerad från ODbL). Täckningen varierar och kan skilja sig från amenitetsräkningar.",

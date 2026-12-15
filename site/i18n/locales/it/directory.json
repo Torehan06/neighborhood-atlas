@@ -1,4 +1,6 @@
 {
+ "directory.profile_individual": "Persona",
+ "directory.profile_office": "Ufficio",
  "directory.profile_search": "Cerca",
  "directory.named_places_inside_this_boundary_from": "Nominato luoghi all'interno di questo confine da ©",
  "directory.odbl_coverage_varies_and_can_differ_from": "(ODbL). La copertura varia e può differire dai conteggi degli amenità.",

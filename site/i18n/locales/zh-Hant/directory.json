@@ -1,4 +1,6 @@
 {
+ "directory.profile_individual": "個人",
+ "directory.profile_office": "機構",
  "directory.profile_search": "搜尋",
  "directory.named_places_inside_this_boundary_from": "此邊界內的指定地點©",
  "directory.odbl_coverage_varies_and_can_differ_from": "(ODbL)。 覆蓋範圍各不相同,且可能因年事金額而異。",

@@ -1,4 +1,6 @@
 {
+ "directory.profile_individual": "Persona",
+ "directory.profile_office": "Oficina",
  "directory.profile_search": "Cerca",
  "directory.named_places_inside_this_boundary_from": "Llocs anomenats dins d'aquest límit de ©",
  "directory.odbl_coverage_varies_and_can_differ_from": "(ODbL). La cobertura varia i pot diferir dels recomptes de comoditats.",

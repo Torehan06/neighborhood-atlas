@@ -1,4 +1,6 @@
 {
+ "directory.profile_individual": "개인",
+ "directory.profile_office": "기관",
  "directory.profile_search": "검색",
  "directory.named_places_inside_this_boundary_from": "©에서이 경계 안에 명명 된 장소",
  "directory.odbl_coverage_varies_and_can_differ_from": "(ODBL)입니다. 적용 범위는 다양하며 어메니티 수와 다를 수 있습니다.",

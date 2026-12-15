@@ -1,4 +1,6 @@
 {
+ "directory.profile_individual": "Persoană",
+ "directory.profile_office": "Cabinet",
  "directory.profile_search": "Căutare",
  "directory.named_places_inside_this_boundary_from": "Locuri numite în interiorul acestei limite de la ©",
  "directory.odbl_coverage_varies_and_can_differ_from": "(ODbL). Acoperirea variază și poate diferi de numărul de dotare.",

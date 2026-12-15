@@ -15,7 +15,7 @@ def read(path):
 def audit():
     profiles = read(SITE / "profiles.json")
     writer = csv.writer(sys.stdout)
-    writer.writerow(["city", "unit", "named", "wikipedia", "twitter", "muhtars"])
+    writer.writerow(["city", "unit", "named", "wikipedia", "twitter", "muhtars", "office_accounts"])
     for slug, data in read(SITE / "officials.json").items():
         folder = SITE / slug
         base = SITE if slug == "ankara" else folder
@@ -29,12 +29,12 @@ def audit():
                       + data.get("units", {}).get(uid, []) + seats.get("city", [])
                       + [seats["seats"][key] for key, _ in seats.get("units", {}).get(uid, [])])
             assert people, (slug, uid)
-            muhtars = sum(r.get("role") == "Muhtar" for r in people)
+            muhtars = sum(r.get("role", "").split(" · ")[0] == "Muhtar" for r in people)
             for person in people.copy():
                 if person.get("kayyum"):
                     old = person["kayyum"]
                     people.append(dict(name=old["elected_mayor"], wiki=old.get("elected_wiki")))
-            wiki = twitter = 0
+            wiki = twitter = office_count = 0
             for person in people:
                 name = person["name"].strip()
                 assert name, (slug, uid)
@@ -44,10 +44,17 @@ def audit():
                     assert re.fullmatch(r"[a-z-]+:.+", tag)
                     wiki += 1
                 account = profiles["accounts"].get(tag, [None])[0] or profiles["local"].get(slug, {}).get(name)
+                office = profiles["offices"].get(tag)
+                if person in data.get("city", []):
+                    office = office or profiles["institutions"].get(slug, {}).get(person["role"])
+                if office:
+                    assert re.fullmatch(r"[A-Za-z0-9_]{1,15}", office)
+                    assert office.lower() != (account or "").lower()
+                    office_count += 1
                 if account:
                     assert re.fullmatch(r"[A-Za-z0-9_]{1,15}", account)
                     twitter += 1
-            writer.writerow([slug, uid, len(people), wiki, twitter, muhtars])
+            writer.writerow([slug, uid, len(people), wiki, twitter, muhtars, office_count])
 
 
 if __name__ == "__main__":
