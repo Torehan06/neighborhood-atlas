@@ -37,7 +37,7 @@
       none.hidden = items.length > 0;
     };
     const items = () => [...ul.querySelectorAll('button')];
-    const open = () => { fill(); pop.hidden = false; btn.setAttribute('aria-expanded', 'true'); host.classList.add('open'); q.value = ''; q.focus({ preventScroll: true }); ul.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' }); };
+    const open = () => { q.value = ''; fill(); pop.hidden = false; btn.setAttribute('aria-expanded', 'true'); host.classList.add('open'); q.focus({ preventScroll: true }); ul.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' }); };
     const close = (back) => { if (pop.hidden) return; pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); host.classList.remove('open'); if (back) btn.focus(); };
 
     btn.onclick = () => pop.hidden ? open() : close(true);

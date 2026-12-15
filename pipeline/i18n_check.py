@@ -81,6 +81,12 @@ def names(s):
 def tags(s): return Counter(re.findall(r"</?([a-zA-Z][a-zA-Z0-9]*)", s))
 
 
+def markup(s):
+    # Messages can be rendered as HTML. Attribute values and code literals must
+    # remain identical, even if the translated sentence reorders its clauses.
+    return Counter(re.findall(r"<code>.*?</code>|</?[a-zA-Z][^>]*>", s))
+
+
 def check_msg(lang, key, en, msg):
     errs = []
     try:
@@ -97,6 +103,7 @@ def check_msg(lang, key, en, msg):
         errs.append(str(e))
     te, tm = tags(en), tags(msg)
     if te != tm: errs.append(f"HTML tags differ: en {dict(te)} vs {dict(tm)}")
+    if markup(en) != markup(msg): errs.append("HTML attributes, markup or code literals changed")
     if set(tm) - TAGS: errs.append(f"disallowed tags {sorted(set(tm) - TAGS)}")
     return errs
 

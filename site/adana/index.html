@@ -126,7 +126,7 @@ table.cmp td:first-child,table.cmp th:first-child{text-align:start;color:var(--m
   </div>
   <div class="hctl">
     <select id="city" aria-label="City" data-i18n-attr="aria-label:atlas.header.city_aria"></select>
-    <input id="q" class="classic-only" type="search" list="names" placeholder="Find a neighbourhood…" aria-label="Find a neighbourhood">
+    <input id="q" class="classic-only" type="search" list="names" placeholder="Find a neighbourhood…" aria-label="Find a neighbourhood" data-i18n-attr="aria-label:atlas.search.short;placeholder:atlas.search.short">
     <datalist id="names"></datalist>
     <button type="button" class="cmdk-trigger v2only" id="cmdk-btn"><span>Search…</span><kbd>/</kbd></button>
     <button type="button" class="kbd-btn v2only" id="kbd-btn" aria-label="Keyboard shortcuts">?</button>
@@ -167,7 +167,7 @@ table.cmp td:first-child,table.cmp th:first-child{text-align:start;color:var(--m
 <script>
 (async()=>{
 const I=window.I18n,A=window.AtlasApp,$=s=>document.querySelector(s),esc=I.esc;
-await I.load(['common','cities','atlas','directory']);
+await I.load(['common','cities','atlas','directory','controls']);
 const clip=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const SEQ=['#fbf3d5','#f6d98f','#f2b14f','#e4802f','#cc4f25','#a12b1f','#5e1717'];
 const HEAT=['#2166ac','#67a9cf','#d1e5f0','#f7f7f7','#fddbc7','#ef8a62','#b2182b'];

@@ -56,7 +56,7 @@ header p{margin:0;color:var(--mute);font-size:12px}
   </div>
   <div class="hctl">
     <a href="../" data-i18n="atlas.header.all_cities">All cities</a>
-    <input id="q" class="classic-only" type="search" list="names" placeholder="Find a neighbourhood…" aria-label="Find a neighbourhood">
+    <input id="q" class="classic-only" type="search" list="names" placeholder="Find a neighbourhood…" aria-label="Find a neighbourhood" data-i18n-attr="aria-label:atlas.search.short;placeholder:atlas.search.short">
     <datalist id="names"></datalist>
     <button type="button" class="cmdk-trigger v2only" id="cmdk-btn"><span>Search…</span><kbd>/</kbd></button>
     <button type="button" class="kbd-btn v2only" id="kbd-btn" aria-label="Keyboard shortcuts">?</button>
@@ -185,7 +185,7 @@ svg.sc circle{cursor:pointer}svg.sc text{font:11px var(--f);fill:var(--mute)}
       <button data-tab="match" data-i18n-html="ankara.match_me">Match me</button>
       <button data-tab="compare" data-i18n-html="atlas.tabs.compare">Compare</button>
       <button data-tab="arch" data-i18n-html="ankara.archetypes">Archetypes</button>
-      <button data-tab="about" data-i18n-html="atlas.about.title">Data & honesty</button>
+      <button data-tab="about" data-i18n="atlas.tabs.about">Data & honesty</button>
     </nav>
     <section class="pane" id="profile"><h2 data-i18n-html="ankara.tap_a_mahalle">Tap a mahalle</h2><p class="mute" data-i18n-html="ankara.every_neighbourhood_has_a_full_profile_p">Every neighbourhood has a full profile: population, density, rail and commute times, building heights and era, who lives there, rents, elections, and a 0–100 score on 16 urban archetypes.</p></section>
     <section class="pane" id="match" hidden></section>
@@ -243,7 +243,7 @@ svg.sc circle{cursor:pointer}svg.sc text{font:11px var(--f);fill:var(--mute)}
 <script>
 (async()=>{
 const I=I18n,A=AtlasApp;
-await I.load(['common','atlas','ankara','directory']);
+await I.load(['common','atlas','ankara','directory','controls']);
 I.apply();
 document.title=I.t('atlas.title',{city:'Ankara'});
 document.querySelector('#title').textContent=I.t('atlas.header.title',{city:'Ankara'});
@@ -279,10 +279,10 @@ const per1k=(f,n)=>n!=null&&f.pop2023>=1000?1000*n/f.pop2023:null;
 const pct=v=>I.pct(v);
 const AGEC={low:I18n.t('ankara.low_confidence'),district:I18n.t('ankara.district_average')};
 const LAYERS=[
- {grp:I18n.t('atlas.grp.people'),id:'density',label:I18n.t('atlas.layer.density'),tag:'measured',v:f=>f.pop2023?f.density:null,fmt:v=>nf(v)+'/km²'},
+ {grp:I18n.t('atlas.grp.people'),id:'density',label:I18n.t('atlas.layer.density'),tag:'measured',v:f=>f.pop2023?f.density:null,fmt:v=>I.perKm2(v)},
  {grp:I18n.t('atlas.grp.people'),id:'pop',label:I18n.t('ankara.population_2023'),tag:'measured',v:f=>f.pop2023,fmt:nf},
  {grp:I18n.t('atlas.grp.people'),id:'growth',label:I18n.t('ankara.then_vs_now_voter_growth_2014_24'),tag:'measured',v:f=>f.growth_14_24,fmt:v=>(v>0?'+':'')+v+'%',div:[-40,0,150]},
- {grp:I18n.t('atlas.grp.people'),id:'newc',label:I18n.t('ankara.newcomers_since_2019_net_voter_roll_grow'),tag:'measured',v:f=>f.newcomers,fmt:v=>v+'%',steps:[0,5,10,15,25,40,101]},
+ {grp:I18n.t('atlas.grp.people'),id:'newc',label:I18n.t('ankara.newcomers_since_2019_net_voter_roll_grow'),tag:'measured',v:f=>f.newcomers,fmt:v=>I.pct(v),steps:[0,5,10,15,25,40,101]},
  {grp:I18n.t('atlas.grp.people'),id:'medage',label:I18n.t('ankara.median_age_estimated'),tag:'model',v:f=>f.age&&f.age.conf!=='district'?f.age.median:null,fmt:v=>Math.round(v)+' yrs'},
  {grp:I18n.t('atlas.grp.people'),id:'old65',label:I18n.t('ankara.aged_65_estimated'),tag:'model',v:f=>f.age&&f.age.conf!=='district'?f.age.p65:null,fmt:v=>I.pct(v)},
  {grp:I18n.t('atlas.grp.people'),id:'area',label:I18n.t('atlas.compare.row.area'),tag:'measured',v:f=>f.area_km2,fmt:v=>v<10?I.n(v,2):I.n(v,0)},
@@ -299,14 +299,14 @@ const LAYERS=[
  {grp:I18n.t('atlas.grp.transit'),id:'m5',label:I18n.t('ankara.minutes_saved_when_dikimevi_natoyolu_ope'),tag:'model',sub:()=>Object.entries(D.dests),v:(f,s)=>f.pop2023?(f.commute_built?.[s]!=null?f.commute[s]-f.commute_built[s]:0):null,fmt:v=>v+' min',steps:[0,1,3,5,8,12,99]},
  {grp:I18n.t('atlas.grp.transit'),id:'bus300',label:I18n.t('atlas.layer.bus'),tag:'EGO + TÜİK',v:f=>f.access.bus300,fmt:pct,steps:[20,40,60,75,85,95,100]},
  {grp:I18n.t('atlas.grp.transit'),id:'stops',label:I18n.t('ankara.bus_stops_per_km'),tag:'EGO',v:f=>f.area_km2>0.05?f.urban.bus_stops/f.area_km2:null,fmt:v=>I.n(v,1)},
- {grp:I18n.t('atlas.grp.transit'),id:'rail',label:I18n.t('ankara.area_within_800_m_of_rail'),tag:'model',v:f=>f.pop2023||f.rail.share800?f.rail.share800:null,fmt:v=>v+'%'},
+ {grp:I18n.t('atlas.grp.transit'),id:'rail',label:I18n.t('ankara.area_within_800_m_of_rail'),tag:'model',v:f=>f.pop2023||f.rail.share800?f.rail.share800:null,fmt:v=>I.pct(v)},
  {grp:I18n.t('atlas.grp.transit'),id:'walk',label:I18n.t('ankara.walk_to_nearest_station'),tag:'model',v:f=>f.rail.median_m,fmt:v=>v>=1000?(v/1000).toFixed(1)+' km':v+' m'},
  {grp:I18n.t('atlas.grp.transit'),id:'commute',label:I18n.t('ankara.commute_time_no_car'),tag:'model',sub:()=>Object.entries(D.dests),v:(f,s)=>f.commute[s],fmt:v=>v+' min'},
  {grp:I18n.t('atlas.prof.streets_bldgs'),id:'cover',label:I18n.t('ankara.building_footprint_coverage'),tag:'OSM',v:f=>f.urban.cover,fmt:v=>I.pct(v,1)},
  {grp:I18n.t('atlas.prof.streets_bldgs'),id:'bldg',label:I18n.t('ankara.buildings_per_km'),tag:'ABB',v:f=>f.urban.bldg_km2,fmt:nf},
- {grp:I18n.t('atlas.prof.streets_bldgs'),id:'pre07',label:I18n.t('ankara.buildings_from_before_the_2007_earthquak'),tag:'ABB',v:f=>f.urban.pre2007,fmt:v=>v+'%',steps:[10,25,40,55,70,85,101]},
- {grp:I18n.t('atlas.prof.streets_bldgs'),id:'code18',label:I18n.t('ankara.buildings_under_the_2018_earthquake_code'),tag:'ABB',v:f=>f.urban.code2018,fmt:v=>v+'%',steps:[1,2,5,10,20,30,101]},
- {grp:I18n.t('atlas.prof.streets_bldgs'),id:'osmdone',label:I18n.t('ankara.osm_building_completeness_osm_abb_count'),tag:'OSM + ABB',v:f=>f.urban.osm_done,fmt:v=>v+'%',steps:[20,40,60,70,85,95,101]},
+ {grp:I18n.t('atlas.prof.streets_bldgs'),id:'pre07',label:I18n.t('ankara.buildings_from_before_the_2007_earthquak'),tag:'ABB',v:f=>f.urban.pre2007,fmt:v=>I.pct(v),steps:[10,25,40,55,70,85,101]},
+ {grp:I18n.t('atlas.prof.streets_bldgs'),id:'code18',label:I18n.t('ankara.buildings_under_the_2018_earthquake_code'),tag:'ABB',v:f=>f.urban.code2018,fmt:v=>I.pct(v),steps:[1,2,5,10,20,30,101]},
+ {grp:I18n.t('atlas.prof.streets_bldgs'),id:'osmdone',label:I18n.t('ankara.osm_building_completeness_osm_abb_count'),tag:'OSM + ABB',v:f=>f.urban.osm_done,fmt:v=>I.pct(v),steps:[20,40,60,70,85,95,101]},
  {grp:I18n.t('atlas.prof.streets_bldgs'),id:'fp',label:I18n.t('atlas.layer.fp'),tag:'OSM',v:f=>f.urban.fp_med,fmt:v=>nf(v)+' m²'},
  {grp:I18n.t('atlas.prof.streets_bldgs'),id:'inter',label:I18n.t('atlas.walk.inter'),tag:'OSM',v:f=>f.urban.inter_km2,fmt:v=>nf(v)},
  {grp:I18n.t('atlas.prof.streets_bldgs'),id:'greenpct',label:I18n.t('atlas.layer.green'),tag:'OSM',v:f=>f.urban.green_pct,fmt:v=>I.pct(v,1)},
@@ -373,6 +373,7 @@ function style(feat){
   const c=colorOf(feat.properties);const on=sel&&feat.properties.id===sel;
   return {fillColor:c||'transparent',fillOpacity:c?0.86:0,color:on?T().sel:(c?T().edge:T().nodata),weight:on?3:0.5,dashArray:c?null:'2 3'};
 }
+let collapsed=false;
 function legend(){
   const L=current();let h=`<b>${esc(L.label)}${cur.sub?': '+esc(subName()):''} <span class="est">${esc(I.has('atlas.tag.'+L.tag)?I.t('atlas.tag.'+L.tag):L.tag)}</span></b>`;
   if(L.cat){const used=new Set(F.map(f=>L.cat(f.p,cur.sub)));h+='<div class="cats">'+L.cats().filter(c=>used.has(c[0])).map(c=>`<span><i style="background:${c[2]}"></i>${esc(c[1])}</span>`).join('')+'</div>'}
@@ -380,15 +381,29 @@ function legend(){
   else if(L.pol){h+=`<div class="ramp">${R(POL).map(c=>`<i style="background:${c}"></i>`).join('')}</div><div class="rlab"><span>${I18n.esc(I18n.t('ankara.erdo_an_80'))}</span><span>50/50</span><span>${I18n.esc(I18n.t('ankara.k_l_daro_lu_80'))}</span></div>`}
   else if(L.polE){h+=`<div class="ramp">${R(POL).map(c=>`<i style="background:${c}"></i>`).join('')}</div><div class="rlab"><span>80%+</span><span>50%</span><span>${I18n.esc(I18n.t('ankara.20_or_less'))}</span></div>`}
   else{const b=cur.breaks;const f0=L.fmt;h+=`<div class="ramp">${R(SEQ).map(c=>`<i style="background:${c}"></i>`).join('')}</div><div class="rlab"><span>${I18n.esc(I18n.t('atlas.legend.low'))}</span><span>≤${esc(f0(b[2]))}</span><span>≤${esc(f0(b[4]))}</span><span>${I18n.esc(I18n.t('atlas.legend.high'))}</span></div>`}
-  h+='<div class="rlab"><span>Dashed outline = no data / not applicable</span></div>';
+  h+='<div class="rlab"><span>'+esc(I.t('atlas.legend.nodata'))+'</span></div>';
   if(!L.cat&&document.documentElement.dataset.ui==='2'){
-    if(I.has('atlas.def.'+L.id))h+='<p class="leg-def">'+esc(I.t('atlas.def.'+L.id))+'</p>';
+    // Ankara's "walk" measures distance, whereas the world atlas uses that id for walkability.
+    const key={walkscore:'walk',resrail:'rail',greenpct:'green',density:'density',pop:'pop',heat:'heat',
+      slope:'slope',elev:'elev',road:'road',cover:'cover',inter:'inter',greenpc:'greenpc'}[L.id];
+    if(key)h+='<p class="leg-def">'+esc(I.t('atlas.def.'+key,{city:'Ankara'}))+'</p>';
     h+=A.legendHistogram({values:F.map(f=>L.v(f.p,cur.sub)),selected:byId[sel]?L.v(byId[sel].p,cur.sub):null,colorFn:()=> 'var(--data)'});
   }
-  $('#legend').innerHTML=h;
+  const box=$('#legend');
+  if(document.documentElement.dataset.ui==='2'){
+    const i=h.indexOf('</b>')+4;
+    h='<div class="leg-head">'+h.slice(0,i)+'<button class="leg-toggle" aria-expanded="'+!collapsed+'">'+esc(I.t(collapsed?'atlas.legend.more':'atlas.legend.less'))+'</button></div><div class="leg-body">'+h.slice(i)+'</div>';
+  }
+  box.innerHTML=h;
+  box.classList.toggle('collapsed',collapsed);
+  const toggle=box.querySelector('button');
+  if(toggle)toggle.onclick=()=>{collapsed=!collapsed;window.requestAnimationFrame(()=>{legend();box.querySelector('button').focus()})};
+
 }
 function subName(){const L=current();if(!L.sub)return '';const s=L.sub().find(x=>x[0]===cur.sub);return s?s[1]:''}
+let category='',chips,fillLayers;
 function setLayer(id,sub){
+  if(category&&LAYERS.find(l=>l.id===id)?.grp!==category){category='';fillLayers();chips.render()}
   cur.id=id;const L=current();$('#layer').value=id;
   const ss=$('#sublayer');
   if(L.sub){const opts=L.sub();ss.hidden=false;ss.innerHTML=opts.map(([k,n])=>`<option value="${esc(k)}">${esc(n)}</option>`).join('');cur.sub=sub&&opts.some(o=>o[0]===sub)?sub:opts[0][0];ss.value=cur.sub}
@@ -439,7 +454,7 @@ function transitBlock(p){const a=p.access,u=p.urban;if(!p.pop2023)return '';
    <div><b>${a.rail800==null?'–':a.rail800+'%'}</b><span>${I18n.esc(I18n.t('ankara.of_residents_800_m_from_a_station'))}</span></div>
    <div><b>${a.bus300==null?'–':a.bus300+'%'}</b><span>${I18n.esc(I18n.t('ankara.of_residents_300_m_from_a_bus_stop'))}</span></div>
    <div><b>${nf(u.bus_stops)}</b><span>${I18n.esc(I18n.t('ankara.ego_bus_stops'))}</span></div>
-   <div><b>${a.rail800_built!=null&&a.rail800_built!==a.rail800?a.rail800_built+'%':'no change'}</b><span>${I18n.esc(I18n.t('ankara.800_m_once_dikimevi_natoyolu_opens'))}</span></div></div>`;
+   <div><b>${a.rail800_built!=null&&a.rail800_built!==a.rail800?a.rail800_built+'%':I.t('controls.unchanged')}</b><span>${I18n.esc(I18n.t('ankara.800_m_once_dikimevi_natoyolu_opens'))}</span></div></div>`;
   const g=Object.entries(D.dests).filter(([k])=>p.commute_built?.[k]!=null).map(([k,n])=>`${esc(n)} ${p.commute[k]} → ${p.commute_built[k]} min`);
   if(g.length)h+=`<p class="small">${I18n.esc(I18n.t('ankara.when_dikimevi_natoyolu_opens'))} <span class="est">${I18n.esc(I18n.t('atlas.tag.model'))}</span>: ${g.join(' · ')}</p>`;
   return h}
@@ -456,11 +471,11 @@ function growthBlock(p){
 function landBlock(p){const l=p.land||{},z=p.hazard||{};
   return `<h3>${I18n.esc(I18n.t('ankara.land_heat_and_hazards'))} <span class="est">${I18n.esc(I18n.t('atlas.tag.measured'))}</span></h3><div class="kpis">
    <div><b>${l.elev_m==null?'–':nf(l.elev_m)+' m'}</b><span>${I18n.esc(I18n.t('atlas.prof.elev'))}</span></div>
-   <div><b>${l.slope==null?'–':l.slope.toFixed(1)+'%'}</b><span>${I18n.esc(I18n.t('atlas.prof.slope'))}${l.relief_m!=null?` · ${nf(l.relief_m)} ${I18n.esc(I18n.t('ankara.m_between_low_and_high_ground'))}`:''}</span></div>
-   <div><b>${l.heat==null?'–':(l.heat>0?'+':'')+l.heat.toFixed(1)+' °C'}</b><span>${I18n.esc(I18n.t('ankara.summer_ground_temperature_vs_the_city_av'))}${l.lst_c!=null?` (${l.lst_c.toFixed(0)} °C, ${l.heat_passes} ${I18n.esc(I18n.t('ankara.clear_landsat_passes'))}`:''}</span></div>
+   <div><b>${l.slope==null?'–':I.pct(l.slope,1)}</b><span>${I18n.esc(I18n.t('atlas.prof.slope'))}${l.relief_m!=null?` · ${nf(l.relief_m)} ${I18n.esc(I18n.t('ankara.m_between_low_and_high_ground'))}`:''}</span></div>
+   <div><b>${l.heat==null?'–':(l.heat>0?'+':'')+I.n(l.heat,1)+' °C'}</b><span>${I18n.esc(I18n.t('ankara.summer_ground_temperature_vs_the_city_av'))}${l.lst_c!=null?` (${I.n(l.lst_c,0)} °C, ${l.heat_passes} ${I18n.esc(I18n.t('ankara.clear_landsat_passes'))}`:''}</span></div>
    <div><b>${z.road100==null?'–':z.road100+'%'}</b><span>${I18n.esc(I18n.t('ankara.of_residents_100_m_from_a_motorway_or_ma'))}</span></div>
-   <div><b>${nf(z.flood_calls)}</b><span>${I18n.esc(I18n.t('ankara.fire_brigade_flood_callouts_since_2017'))}${z.flood_per1k!=null?` · ${z.flood_per1k.toFixed(1)} ${I18n.esc(I18n.t('ankara.per_1_000_residents'))}`:''}</span></div>
-   <div><b>${z.fault_km==null?'–':z.fault_km.toFixed(1)+' km'}</b><span>${I18n.esc(I18n.t('ankara.to_the_nearest_mapped_active_fault'))}</span></div></div>
+   <div><b>${nf(z.flood_calls)}</b><span>${I18n.esc(I18n.t('ankara.fire_brigade_flood_callouts_since_2017'))}${z.flood_per1k!=null?` · ${I.n(z.flood_per1k,1)} ${I18n.esc(I18n.t('ankara.per_1_000_residents'))}`:''}</span></div>
+   <div><b>${z.fault_km==null?'–':I.n(z.fault_km,1)+' km'}</b><span>${I18n.esc(I18n.t('ankara.to_the_nearest_mapped_active_fault'))}</span></div></div>
    <p class="small mute">Slope and height: Copernicus 30 m elevation model. Heat: Landsat 8/9 surface temperature on clear July–August mornings, 2023–25 (how hot roofs and roads get, not air temperature). Floods: Ankara fire brigade records. Faults: MTA active-fault map, via ABB.</p>`;
 }
 function walkBlock(p){const w=p.walk;if(!w)return '';
@@ -476,15 +491,15 @@ function urbanBlock(p){const u=p.urban,a=p.access;
   let h=`<h3>${I18n.esc(I18n.t('atlas.prof.streets_bldgs'))} <span class="est">${I18n.esc(I18n.t('ankara.abb_osm'))}</span></h3><div class="kpis">
    <div><b>${nf(u.bldg)}</b><span>${I18n.esc(I18n.t('ankara.buildings_abb'))} ${u.bldg_km2==null?'–':nf(u.bldg_km2)} ${I18n.esc(I18n.t('atlas.explore.col_per_km2'))}</span></div>
    <div><b>${u.pre2007==null?'–':u.pre2007+'%'}</b><span>${I18n.esc(I18n.t('ankara.built_before_the_2007_earthquake_code'))}${u.code2018!=null?` · ${u.code2018}${I18n.esc(I18n.t('ankara.under_the_2018_code'))}`:''}</span></div>
-   <div><b>${u.cover==null?'–':u.cover.toFixed(1)+'%'}</b><span>${I18n.esc(I18n.t('ankara.of_the_ground_covered_by_buildings'))}</span></div>
+   <div><b>${u.cover==null?'–':I.pct(u.cover,1)}</b><span>${I18n.esc(I18n.t('ankara.of_the_ground_covered_by_buildings'))}</span></div>
    <div><b>${u.fp_med==null?'–':nf(u.fp_med)+' m²'}</b><span>${I18n.esc(I18n.t('ankara.typical_building_footprint'))}</span></div>
    <div><b>${u.inter_km2==null?'–':nf(u.inter_km2)}</b><span>${I18n.esc(I18n.t('atlas.prof.inter_km2'))}</span></div>
-   <div><b>${u.green_pct==null?'–':u.green_pct.toFixed(1)+'%'}</b><span>${I18n.esc(I18n.t('ankara.of_the_area_is_public_green_space'))}</span></div>
+   <div><b>${u.green_pct==null?'–':I.pct(u.green_pct,1)}</b><span>${I18n.esc(I18n.t('ankara.of_the_area_is_public_green_space'))}</span></div>
    <div><b>${u.green_pc==null?'–':nf(u.green_pc)+' m²'}</b><span>${I18n.esc(I18n.t('ankara.public_green_space_per_resident'))}</span></div></div>`;
   if(u.osm_done<70)h+=`<p class="small mute">${I18n.esc(I18n.t('ankara.osm_has_only'))} ${u.osm_done}${I18n.esc(I18n.t('ankara.of_the_buildings_abb_counts_here_so_foot'))}</p>`;
   if(p.pop2023>0&&a.ess800!=null)h+=`<h3>${I18n.esc(I18n.t('ankara.everyday_essentials_within_800_m'))} <span class="est">${I18n.esc(I18n.t('ankara.share_of_residents'))}</span></h3>${bars(Object.entries(ESS).map(([k,n])=>[n,a[k],a[k]+'%']),100,1)}`;
   const rows=Object.entries(POI_G).filter(([k])=>k!=='cafe').map(([k,n])=>[n,u.poi[k]??0,nf(u.poi[k])+(u.poi_near?.[k]!=null?` · ${nf(u.poi_near[k])} ≤500 m`:'')]);
-  h+=`<h3>${I18n.esc(I18n.t('atlas.prof.amenities'))} <span class="est">${I18n.esc(I18n.t('ankara.osm_overture'))} ${nf(u.poi_total)} ${I18n.esc(I18n.t('ankara.points'))}${u.poi_div!=null?' · mix '+u.poi_div.toFixed(2):''}</span></h3>${bars(rows,Math.max(1,...rows.map(r=>r[1])),0,'w')}<p class="small mute" style="margin:6px 0 0">${I18n.esc(I18n.t('ankara.first_number_inside_this_mahalle_s_offic'))}</p>`;
+  h+=`<h3>${I18n.esc(I18n.t('atlas.prof.amenities'))} <span class="est">${I18n.esc(I18n.t('ankara.osm_overture'))} ${nf(u.poi_total)} ${I18n.esc(I18n.t('ankara.points'))}${u.poi_div!=null?' · mix '+I.n(u.poi_div,2):''}</span></h3>${bars(rows,Math.max(1,...rows.map(r=>r[1])),0,'w')}<p class="small mute" style="margin:6px 0 0">${I18n.esc(I18n.t('ankara.first_number_inside_this_mahalle_s_offic'))}</p>`;
   return h}
 function profile(p){
   const arch=D.archetypes.map(a=>[a.name,p.arch[a.id]]).sort((a,b)=>b[1]-a[1]);
@@ -496,7 +511,7 @@ function profile(p){
   <div class="row small" style="margin-top:8px"><span class="est">${esc(p.era_main)}</span><span class="est">${I18n.esc(I18n.t('ankara.estimates'))} ${CONF[p.conf]||'–'}</span>${p.institutional?`<span class="est">${I18n.esc(I18n.t('ankara.institutional_population'))}</span>`:''}</div>
   <div class="kpis">
    <div><b>${nf(p.pop2023)}</b><span>${I18n.esc(I18n.t('ankara.people_2023'))}</span></div>
-   <div><b>${p.area_km2<10?p.area_km2.toFixed(2):p.area_km2.toFixed(1)}</b><span>${I18n.esc(I18n.t('ankara.km_in_area'))}</span></div>
+   <div><b>${p.area_km2<10?I.n(p.area_km2,2):I.n(p.area_km2,1)}</b><span>${I18n.esc(I18n.t('ankara.km_in_area'))}</span></div>
    <div><b>${nf(p.density)}</b><span>${I18n.esc(I18n.t('atlas.prof.per_km2'))}</span></div>
    <div><b>${p.age?'~'+Math.round(p.age.median):'–'}</b><span>${I18n.esc(I18n.t('ankara.median_age'))} <i class="estt">${I18n.esc(I18n.t('ankara.estimated'))}${AGEC[p.age?.conf]||''}</i></span></div>
    <div><b>${p.age?'~'+Math.round(p.age.p65)+'%':'–'}</b><span>${I18n.esc(I18n.t('ankara.aged_65'))} <i class="estt">${I18n.esc(I18n.t('ankara.estimated'))}${AGEC[p.age?.conf]||''}</i></span></div>
@@ -523,7 +538,7 @@ function profile(p){
   if(el){const top=Object.entries(el.shares).slice(0,5);h+=`<p class="small">${I18n.esc(I18n.t('ankara.2024_district_mayor_turnout'))} ${el.turnout}%</p><div class="bars">${top.map(([k,s])=>`<div class="bar"><span>${esc(k)}</span><span class="t"><i style="width:${s}%;background:${PARTY[k]||'#999'}"></i></span><em>${s.toFixed(1)}%</em></div>`).join('')}</div>`}
   if(cb){const k=cb.shares['Kemal Kılıçdaroğlu'];h+=`<p class="small" style="margin-top:12px">${I18n.esc(I18n.t('ankara.2023_presidential_runoff_turnout'))} ${cb.turnout}%</p><div class="ramp" style="height:16px"><i style="flex:${100-k};background:#f2a900"></i><i style="flex:${k};background:#d7191c"></i></div><div class="rlab small"><span>Erdoğan ${(100-k).toFixed(1)}%</span><span>Kılıçdaroğlu ${k.toFixed(1)}%</span></div>`}
   if(!el&&!cb)h+=`<p class="mute small">${I18n.esc(I18n.t('ankara.no_ballot_box_data_matched'))}</p>`;
-  const pp=p.pol;if(pp.swing_19_24!=null||pp.enp23!=null)h+=`<div class="kpis"><div><b>${pp.swing_19_24==null?'–':(pp.swing_19_24>0?'+':'')+pp.swing_19_24.toFixed(1)+' pp'}</b><span>${I18n.esc(I18n.t('ankara.akp_mhp_bbp_swing_district_mayor_2019_24'))}</span></div><div><b>${pp.enp23==null?'–':pp.enp23.toFixed(2)}</b><span>${I18n.esc(I18n.t('ankara.effective_number_of_parties_2023'))}</span></div></div>`;
+  const pp=p.pol;if(pp.swing_19_24!=null||pp.enp23!=null)h+=`<div class="kpis"><div><b>${pp.swing_19_24==null?'–':(pp.swing_19_24>0?'+':'')+I.n(pp.swing_19_24,1)+' pp'}</b><span>${I18n.esc(I18n.t('ankara.akp_mhp_bbp_swing_district_mayor_2019_24'))}</span></div><div><b>${pp.enp23==null?'–':I.n(pp.enp23,2)}</b><span>${I18n.esc(I18n.t('ankara.effective_number_of_parties_2023'))}</span></div></div>`;
   h+=`<div id="polhist">${EL?polHistory(p):`<p class="mute small">${I18n.esc(I18n.t('ankara.loading_the_2009_2024_vote_history'))}</p>`}</div>`;
   h+=`<div class="row" style="margin-top:18px"><button id="toA">${I18n.esc(I18n.t('atlas.action.compare_a'))}</button><button id="toB">${I18n.esc(I18n.t('atlas.action.compare_b'))}</button></div>`;
   $('#profile').innerHTML=h;
@@ -533,25 +548,25 @@ function profile(p){
   $('#toA').onclick=()=>{cmp[0]=p.id;tab('compare')};$('#toB').onclick=()=>{cmp[1]=p.id;tab('compare')};
 }
 function select(id,zoom,quiet,stay){
-  sel=id;const f=byId[id];if(!f)return;A.syncUrl({id});lay.setStyle(style);profile(f.p);if(!stay)tab('profile');else if(xv==='scatter')drawScatter();
+  sel=id;const f=byId[id];if(!f)return;A.syncUrl({id});lay.setStyle(style);legend();profile(f.p);if(!stay)tab('profile');else if(xv==='scatter')drawScatter();
   if(zoom){map.fitBounds(f.layer.getBounds(),{maxZoom:14,padding:[30,30]})}
   if(!quiet&&innerWidth<=900)$('aside').scrollIntoView({behavior:'smooth'});
 }
 
 // ------------------------------------------------ match
 const CRIT=[
- ['rail','Rail within walking distance',p=>p.rail.share800/100*.7+p.rail.share1500/100*.3],
- ['commute','Short commute to…',(p,d)=>1-clip((p.commute[d]-12)/70)],
- ['lively','Dense and lively',p=>clip(Math.log10(Math.max(p.density,10))/4.5)],
- ['quiet','Quiet and spacious',p=>1-clip(Math.log10(Math.max(p.density,10))/4.5)],
- ['young','Young crowd (20s–30s)',p=>clip((p.mix.young_pros+p.mix.students*.5)/100)],
- ['families','Families with kids',p=>p.mix.families_kids/100],
- ['affluent','Affluent',p=>p.mix.affluent/100],
- ['cheap','Affordable rent',p=>p.rent_m2?1-clip((p.rent_m2-180)/360):0],
- ['new','Newer buildings',p=>{const e=p.era.split('/');return e[0]in{S:1,T:1,V:1}?1:e.includes('U')||e.includes('S')?.6:e[0]==='K'?.45:.1}],
- ['low','Low-rise',p=>1-clip((p.floors.typ-2)/12)],
- ['high','High-rise living',p=>clip((p.floors.max-4)/26)],
- ['center','Close to Kızılay',p=>1-clip(p.dist_kizilay_km/18)],
+ ['rail',I.t('controls.match.rail'),p=>p.rail.share800/100*.7+p.rail.share1500/100*.3],
+ ['commute',I.t('controls.match.commute'),(p,d)=>1-clip((p.commute[d]-12)/70)],
+ ['lively',I.t('controls.match.lively'),p=>clip(Math.log10(Math.max(p.density,10))/4.5)],
+ ['quiet',I.t('controls.match.quiet'),p=>1-clip(Math.log10(Math.max(p.density,10))/4.5)],
+ ['young',I.t('controls.match.young'),p=>clip((p.mix.young_pros+p.mix.students*.5)/100)],
+ ['families',I.t('controls.match.families'),p=>p.mix.families_kids/100],
+ ['affluent',I.t('controls.match.affluent'),p=>p.mix.affluent/100],
+ ['cheap',I.t('controls.match.cheap'),p=>p.rent_m2?1-clip((p.rent_m2-180)/360):0],
+ ['new',I.t('controls.match.new'),p=>{const e=p.era.split('/');return e[0]in{S:1,T:1,V:1}?1:e.includes('U')||e.includes('S')?.6:e[0]==='K'?.45:.1}],
+ ['low',I.t('controls.match.low'),p=>1-clip((p.floors.typ-2)/12)],
+ ['high',I.t('controls.match.high'),p=>clip((p.floors.max-4)/26)],
+ ['center',I.t('controls.match.center'),p=>1-clip(p.dist_kizilay_km/18)],
 ];
 const PRESETS={
  'Car-free 20s–30s':{rail:3,commute:3,lively:2,young:3,cheap:1,center:2,dest:'kizilay'},
@@ -571,7 +586,7 @@ function runMatch(){
 }
 function buildMatch(){
   $('#match').innerHTML=`<h2>${I18n.esc(I18n.t('ankara.rank_every_mahalle_against_what_you_want'))}</h2><p class="mute small">${I18n.esc(I18n.t('ankara.set_how_much_each_thing_matters_0_3_the_'))}</p>
-  <div class="row" id="pres">${Object.keys(PRESETS).map(k=>`<button>${esc(k)}</button>`).join('')}</div>
+  <div class="row" id="pres">${Object.keys(PRESETS).map((k,i)=>`<button data-preset="${esc(k)}">${esc(I.t("controls.preset."+i))}</button>`).join('')}</div>
   <div id="sls" style="margin-top:12px">${CRIT.map(([k,l])=>`<div class="sl"><label for="w_${k}">${esc(l)}${k==='commute'?` <select id="mdest" aria-label="${I18n.esc(I18n.t('ankara.destination'))}">${Object.entries(D.dests).map(([d,n])=>`<option value="${d}">${esc(n)}</option>`).join('')}</select>`:''}</label><input type="range" min="0" max="3" step="1" id="w_${k}" value="${W[k]||0}"><b id="o_${k}">${W[k]||0}</b></div>`).join('')}</div>
   <div class="row" style="margin-top:8px"><label class="small">${I18n.esc(I18n.t('ankara.max_rent_m'))} <input type="number" id="mrent" min="0" step="10" placeholder="${I18n.esc(I18n.t('ankara.any'))}" style="width:110px"></label><label class="small">${I18n.esc(I18n.t('ankara.min_population'))} <input type="number" id="mpop" min="0" step="500" value="2000" style="width:110px"></label></div>
   <h3>${I18n.esc(I18n.t('ankara.best_matches'))}</h3><ol class="lst" id="mlist"></ol>`;
@@ -579,7 +594,7 @@ function buildMatch(){
   $('#mdest').onchange=e=>{mDest=e.target.value;runMatch()};
   $('#mrent').oninput=e=>{mMaxRent=+e.target.value||0;runMatch()};
   $('#mpop').oninput=e=>{mMinPop=+e.target.value||0;runMatch()};
-  $('#pres').onclick=e=>{const b=e.target.closest('button');if(!b)return;const P=PRESETS[b.textContent];W={};for(const k in P)if(k!=='dest')W[k]=P[k];mDest=P.dest;$('#mdest').value=mDest;for(const [k] of CRIT){$('#w_'+k).value=W[k]||0;$('#o_'+k).textContent=W[k]||0}runMatch()};
+  $('#pres').onclick=e=>{const b=e.target.closest('button');if(!b)return;const P=PRESETS[b.dataset.preset];W={};for(const k in P)if(k!=='dest')W[k]=P[k];mDest=P.dest;$('#mdest').value=mDest;for(const [k] of CRIT){$('#w_'+k).value=W[k]||0;$('#o_'+k).textContent=W[k]||0}runMatch()};
   $('#mlist').onclick=e=>{const b=e.target.closest('button');if(b)select(b.dataset.id,true)};
 }
 
@@ -590,18 +605,18 @@ function buildCompare(){
   const [a,b]=cmp.map(id=>id&&byId[id]?.p);
   let h=`<h2>${I18n.esc(I18n.t('atlas.compare.title'))}</h2><div class="row" style="margin-top:10px"><select id="ca" aria-label="${I18n.esc(I18n.t('ankara.mahalle_a'))}"><option value="">${I18n.esc(I18n.t('atlas.compare.pick_a'))}</option>${opt}</select><select id="cb" aria-label="${I18n.esc(I18n.t('ankara.mahalle_b'))}"><option value="">${I18n.esc(I18n.t('atlas.compare.pick_b'))}</option>${opt}</select></div>`;
   if(a&&b){
-    const rows=[['Population',p=>p.pop2023,nf,0],['Density /km²',p=>p.density,nf,0],['Voter growth 2014→24',p=>p.growth_14_24,v=>v==null?'–':v+'%',0],['Under-18 share',p=>p.adult_share&&p.adult_share>=45&&p.pop2023>=2000?100-p.adult_share:null,v=>v==null?'–':I.pct(v),0],
-      ['Walk to rail',p=>p.rail.median_m,v=>nf(v)+' m',-1],['Area ≤800 m of rail',p=>p.rail.share800,v=>v+'%',1],
-      ['Residents ≤800 m of rail',p=>p.access.rail800,v=>v==null?'–':v+'%',1],['Residents ≤300 m of a bus stop',p=>p.access.bus300,v=>v==null?'–':v+'%',1],['All essentials ≤800 m',p=>p.access.ess800,v=>v==null?'–':v+'%',1],
-      ['Built before the 2007 quake code',p=>p.urban.pre2007,v=>v==null?'–':v+'%',0],['Building coverage',p=>p.urban.cover,v=>v==null?'–':v+'%',0],['Intersections /km²',p=>p.urban.inter_km2,v=>v==null?'–':nf(v),0],['Public green per resident',p=>p.urban.green_pc,v=>v==null?'–':nf(v)+' m²',1],['Amenities (OSM)',p=>p.urban.poi_total,nf,0],
-      ['Erdoğan, 2023 runoff',p=>p.pol.erd['2023cb2tur'],v=>v==null?'–':I.pct(v,1),0],['Swing 2019→24 (AKP+MHP+BBP)',p=>p.pol.swing_19_24,v=>v==null?'–':I.n(v,1)+' pp',0],['Parties (ENP 2023)',p=>p.pol.enp23,v=>v==null?'–':I.n(v,2),0],
-      ...Object.entries(D.dests).map(([k,n])=>['→ '+n,p=>p.commute[k],v=>v+' min',-1]),
-      ['Typical floors',p=>p.floors.typ,v=>v,0],['Tallest',p=>p.floors.max,v=>v,0],['Wealth (1–5)',p=>p.ses,v=>v,0],['Rent ₺/m²',p=>p.rent_m2,v=>v?I.cur(v,'TRY'):'–',-1],['Sale ₺/m²',p=>p.sale_m2,v=>v?I.cur(v,'TRY'):'–',-1],
-      ...Object.entries(MIX).map(([k,n])=>[n,p=>p.mix[k],v=>v,0]),...Object.entries(MIX2).map(([k,[n]])=>[n,p=>p.mix2?.[k]??null,v=>v??'–',0]),
-      ...D.archetypes.map(x=>[x.name,p=>p.arch[x.id],v=>v,0])];
+    const rows=[[I.t('atlas.compare.row.pop'),p=>p.pop2023,nf,0],[I.t('atlas.compare.row.density'),p=>p.density,nf,0],[I.t('ankara.then_vs_now_voter_growth_2014_24'),p=>p.growth_14_24,v=>v==null?'–':I.pct(v),0],[I.t('ankara.under_18_share_proxy'),p=>p.adult_share&&p.adult_share>=45&&p.pop2023>=2000?100-p.adult_share:null,v=>v==null?'–':I.pct(v),0],
+      [I.t('ankara.walk_to_nearest_station'),p=>p.rail.median_m,v=>nf(v)+' m',-1],[I.t('ankara.area_within_800_m_of_rail'),p=>p.rail.share800,v=>I.pct(v),1],
+      [I.t('atlas.compare.row.rail800'),p=>p.access.rail800,v=>v==null?'–':I.pct(v),1],[I.t('atlas.compare.row.bus300'),p=>p.access.bus300,v=>v==null?'–':I.pct(v),1],[I.t('atlas.compare.row.ess800'),p=>p.access.ess800,v=>v==null?'–':I.pct(v),1],
+      [I.t('ankara.buildings_from_before_the_2007_earthquak'),p=>p.urban.pre2007,v=>v==null?'–':I.pct(v),0],[I.t('atlas.compare.row.cover'),p=>p.urban.cover,v=>v==null?'–':I.pct(v),0],[I.t('atlas.compare.row.inter'),p=>p.urban.inter_km2,v=>v==null?'–':nf(v),0],[I.t('atlas.compare.row.green'),p=>p.urban.green_pc,v=>v==null?'–':nf(v)+' m²',1],[I.t('atlas.prof.amenities'),p=>p.urban.poi_total,nf,0],
+      [I.t('ankara.2023_runoff_erdo_an'),p=>p.pol.erd['2023cb2tur'],v=>v==null?'–':I.pct(v,1),0],[I.t('ankara.akp_mhp_bbp_swing_district_mayor_2019_24'),p=>p.pol.swing_19_24,v=>v==null?'–':I.pp(v,1),0],[I.t('ankara.effective_number_of_parties_2023'),p=>p.pol.enp23,v=>v==null?'–':I.n(v,2),0],
+      ...Object.entries(D.dests).map(([k,n])=>['→ '+n,p=>p.commute[k],v=>I.mins(v),-1]),
+      [I.t('ankara.typical_floors_homes'),p=>p.floors.typ,v=>I.n(v),0],[I.t('controls.tallest'),p=>p.floors.max,v=>I.n(v),0],[I.t('ankara.wealth_level_1_5'),p=>p.ses,v=>I.n(v),0],[I.t('ankara.rent_per_m_late_2026'),p=>p.rent_m2,v=>v?I.cur(v,'TRY'):'–',-1],[I.t('ankara.sale_price_per_m'),p=>p.sale_m2,v=>v?I.cur(v,'TRY'):'–',-1],
+      ...Object.entries(MIX).map(([k,n])=>[n,p=>p.mix[k],v=>I.n(v),0]),...Object.entries(MIX2).map(([k,[n]])=>[n,p=>p.mix2?.[k]??null,v=>v??'–',0]),
+      ...D.archetypes.map(x=>[x.name,p=>p.arch[x.id],v=>I.n(v),0])];
     h+=`<table class="cmp" style="margin-top:12px"><tr><th></th><th>${esc(a.name)}</th><th>${esc(b.name)}</th></tr>${rows.map(([l,g,fm,dir])=>{const va=g(a),vb=g(b);let ca='',cb='';if(dir&&va!=null&&vb!=null&&va!==vb){const aw=dir>0?va>vb:va<vb;ca=aw?'win':'';cb=aw?'':'win'}return `<tr><td>${esc(l)}</td><td class="${ca}">${esc(fm(va))}</td><td class="${cb}">${esc(fm(vb))}</td></tr>`}).join('')}
-    <tr><td>${I18n.esc(I18n.t('ankara.era'))}</td><td>${esc(a.era_main)}</td><td>${esc(b.era_main)}</td></tr><tr><td>${I18n.esc(I18n.t('ankara.vibe'))}</td><td>${esc(a.vibe)}</td><td>${esc(b.vibe)}</td></tr></table><p class="small mute">${I18n.esc(I18n.t('ankara.red_marks_the_better_value_where'))} "better" is obvious (shorter trips, closer rail, cheaper rent).</p>`;
-  } else h+=`<p class="mute">${I18n.esc(I18n.t('ankara.pick_two_mahalle_or_use'))} "Compare as A/B" on any profile.</p>`;
+    <tr><td>${I18n.esc(I18n.t('ankara.era'))}</td><td>${esc(a.era_main)}</td><td>${esc(b.era_main)}</td></tr><tr><td>${I18n.esc(I18n.t('ankara.vibe'))}</td><td>${esc(I.lang==='en'?a.vibe:A.description(a))}</td><td>${esc(I.lang==='en'?b.vibe:A.description(b))}</td></tr></table><p class="small mute">${I18n.esc(I18n.t('ankara.red_marks_the_better_value_where'))} "better" is obvious (shorter trips, closer rail, cheaper rent).</p>`;
+  } else h+=`<p class="mute">${esc(I.t('controls.compare'))}</p>`;
   $('#compare').innerHTML=h;
   $('#ca').value=cmp[0]||'';$('#cb').value=cmp[1]||'';
   $('#ca').onchange=e=>{cmp[0]=e.target.value;buildCompare()};$('#cb').onchange=e=>{cmp[1]=e.target.value;buildCompare()};
@@ -654,7 +669,7 @@ ${esc(my.label)}: ${esc(my.fmt(b))}</title></circle>`}
   $('#scat svg').onclick=e=>{const c=e.target.closest('circle[data-id]');if(c)select(c.dataset.id,true,true,true)};
 }
 function buildExplore(){
-  const views=[['scatter','Scatter'],['rank','Rankings'],['dist','Districts'],['stations','Stations'],['dl','Download']];
+  const views=[['scatter',I.t('atlas.explore.scatter')],['rank',I.t('atlas.explore.rank')],['dist',I.t('atlas.overlay.districts')],['stations',I.t('controls.stations')],['dl',I.t('atlas.explore.dl')]];
   let h=`<h2>${I18n.esc(I18n.t('atlas.explore.title'))}</h2><div class="sub">${views.map(([k,n])=>`<button data-xv="${k}" class="${xv===k?'on':''}">${n}</button>`).join('')}</div>`;
   if(xv==='scatter'){
     h+=`<div class="ctl2"><label for="sx">${I18n.esc(I18n.t('atlas.explore.x'))}</label>${metSelect('sx',X.x)}<label for="sy">${I18n.esc(I18n.t('atlas.explore.y'))}</label>${metSelect('sy',X.y)}</div>
@@ -673,9 +688,9 @@ function buildExplore(){
     <h3>${I18n.esc(I18n.t('ankara.every_station'))} <span class="est">${I18n.esc(I18n.t('ankara.residents_800_m_1_5_km'))}</span></h3><ol class="lst" id="stl">${S.map((s,i)=>`<li><button data-st="${i}"><b>${i+1}</b><span>${esc(s.n)} ${chipsFor(s.l)}${s.s!=='open'?` <span class="est">${I18n.esc(I18n.t('ankara.under_construction'))}</span>`:''}<br><span class="mute small">${esc(byId[s.m]?.p.name||'')}</span></span><span>${nf(s.p800)}<br><span class="mute small">${nf(s.p1500)}</span></span></button></li>`).join('')}</ol>`;
     STL=S;
   } else {
-    h+=`<p>Everything on this page, free to reuse with credit (see <i>${I18n.esc(I18n.t('atlas.about.title'))}</i> for sources and licences: ODbL for OSM-derived fields, CC BY-SA 4.0 for election data, CDLA-Permissive-2.0 and others for Overture places).</p>
+    h+=`<p>${esc(I.t('controls.reuse'))} OSM · ODbL / YSK · CC BY-SA 4.0 / Overture · CDLA-Permissive-2.0</p>
     <div class="row"><button id="dcsv">${I18n.esc(I18n.t('atlas.explore.dl_csv'))}</button><button id="dgeo">${I18n.esc(I18n.t('atlas.explore.dl_geo'))}</button></div>
-    <ul class="small"><li><a href="../atlas.json">atlas.json</a>: everything the page uses</li><li><a href="../elections.json">elections.json</a>: all 15 votes since 2009, per mahalle (turnout, registered voters, shares)</li><li>The pipeline that rebuilds it: <a href="https://github.com/Torehan06/neighborhood-atlas">github.com/Torehan06/neighborhood-atlas</a></li></ul>`;
+    <ul class="small"><li><a href="../atlas.json">atlas.json</a> · ${esc(I.t('controls.all'))}</li><li><a href="../elections.json">elections.json</a> · ${esc(I.t('controls.votes'))}</li><li>${esc(I.t('controls.pipeline'))} <a href="https://github.com/Torehan06/neighborhood-atlas">github.com/Torehan06/neighborhood-atlas</a></li></ul>`;
   }
   $('#explore').innerHTML=h;
   $('#explore .sub').onclick=e=>{const b=e.target.closest('button[data-xv]');if(b){xv=b.dataset.xv;buildExplore()}};
@@ -734,9 +749,13 @@ load().then(data=>{
   map.fitBounds(L.featureGroup(F.filter(f=>f.p.density>3000).map(f=>f.layer)).getBounds(),{padding:[10,10]});
   $('#trail').onchange=e=>e.target.checked?railL.addTo(map):railL.remove();
   $('#tdist').onchange=e=>e.target.checked?distL.addTo(map):distL.remove();
-  $('#layer').innerHTML=[...new Set(LAYERS.map(l=>l.grp))].map(g=>`<optgroup label="${esc(g)}">${LAYERS.filter(l=>l.grp===g).map(l=>`<option value="${l.id}">${esc(l.label)}</option>`).join('')}</optgroup>`).join('');
+  fillLayers=()=>{
+  const layers=category?LAYERS.filter(l=>l.grp===category):LAYERS;
+  $('#layer').innerHTML=[...new Set(layers.map(l=>l.grp))].map(g=>`<optgroup label="${esc(g)}">${LAYERS.filter(l=>l.grp===g).map(l=>`<option value="${l.id}">${esc(l.label)}</option>`).join('')}</optgroup>`).join('');
+  }
+  fillLayers();
   $('#layer').onchange=e=>{setLayer(e.target.value);if(e.target.value==='match')runMatch()};
-  $('#sublayer').onchange=e=>{cur.sub=e.target.value;computeBreaks();lay.setStyle(style);legend()};
+  $('#sublayer').onchange=e=>setLayer(cur.id,e.target.value);
   $('#names').innerHTML=F.map(f=>`<option value="${esc(f.p.name)} · ${esc(f.p.district)}">`).join('');
   $('#q').onchange=e=>{const v=e.target.value.toLocaleLowerCase('tr');const f=F.find(f=>(f.p.name+' · '+f.p.district).toLocaleLowerCase('tr')===v)||F.find(f=>f.p.name.toLocaleLowerCase('tr').startsWith(v.split(' · ')[0]));if(f)select(f.p.id,true)};
   const tp=F.reduce((a,f)=>a+(f.p.pop2023||0),0);
@@ -745,8 +764,8 @@ load().then(data=>{
   buildMatch();buildArch();setLayer(LAYERS.some(l=>l.id===url.layer)?url.layer:'density',url.sub);
   const nc=byId[url.id]||F.find(f=>f.p.name==='Kızılay');if(nc)select(nc.p.id,!!byId[url.id],true);
   A.mountOnboarding($('#onboard'));
-  A.mountCategoryChips({host:$('#cats'),getGroups:()=>[...new Set(LAYERS.map(l=>l.grp))].map(label=>({id:label,label})),getActiveGroup:()=>current().grp,
-    onPick:g=>{setLayer(LAYERS.find(l=>!g||l.grp===g).id);$('#layer').focus()}});
+  chips=A.mountCategoryChips({host:$('#cats'),getGroups:()=>[...new Set(LAYERS.map(l=>l.grp))].map(label=>({id:label,label})),getActiveGroup:()=>category,
+    onPick:g=>{category=g;fillLayers();if(g&&current().grp!==g)setLayer(LAYERS.find(l=>l.grp===g).id);else $('#layer').value=cur.id;chips.render();$('#layer').focus()}});
   A.mountCommandPalette({trigger:$('#cmdk-btn'),getGroups:()=>[
     {title:I.t('atlas.cmdk.grp.units'),defaultLimit:5,limit:10,items:F.map(({p})=>({id:p.id,label:p.name,meta:p.district,search:p.name+' '+p.district}))},
     {title:I.t('atlas.cmdk.grp.layers'),defaultLimit:5,limit:10,items:LAYERS.map(l=>({layer:l.id,label:l.label,meta:l.grp,search:l.label+' '+l.grp}))}

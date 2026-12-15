@@ -137,3 +137,15 @@ html[data-ui="2"] .about-foot{margin-top:24px;padding-top:14px;border-top:1px so
   html[data-ui="2"] #legend.collapsed .leg-body{display:none}
   html[data-ui="2"] .pane{padding:14px 14px 32px}
 }
+/* A filtered ancestor would anchor the mobile language sheet to the header. */
+@media(max-width:900px){
+  html[data-ui="2"] header:has(.lang.open){backdrop-filter:none;background:var(--bg)}
+  html[data-ui="2"] .hctl .cmdk-trigger{flex:1 1 72px}
+  html[data-ui="2"] .hctl #city{flex:1 1 78px}
+  html[data-ui="2"] .hctl>a{max-width:24vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  html[data-ui="2"] .ctl-bar select{min-width:0;width:100%}
+  html[data-ui="2"] .ctl-bar{max-width:calc(100% - 12px)}
+  html[data-ui="2"] #mapbox:has(#sublayer:not([hidden])) .tog{top:138px}
+}
+html[data-ui=classic] .ctl-bar{display:contents}
+html[data-ui=classic] .ctl-bar select{pointer-events:auto}

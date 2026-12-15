@@ -87,7 +87,7 @@ const Directory = (() => {
     for (const [title, members] of groups) {
       const cards = members.map(card).join('');
       box.insertAdjacentHTML('beforeend', members.length > 3
-        ? `<details><summary>${text(title)} · ${members.length}</summary>${cards}</details>` : cards);
+        ? `<details><summary>${text(title)} · ${I18n.n(members.length)}</summary>${cards}</details>` : cards);
     }
     if (matches.length) {
       box.insertAdjacentHTML('beforeend',`<p>${I18n.esc(I18n.t('directory.districts_by_approximate_area_overlap_sm'))}</p>`);
@@ -96,13 +96,13 @@ const Directory = (() => {
       box.insertAdjacentHTML('beforeend', matches.filter(([,share])=>share>=1).map(renderSeat).join(''));
       const small = matches.filter(([,share])=>share<1);
       if (small.length) box.insertAdjacentHTML('beforeend',
-        `<details><summary>${I18n.esc(I18n.t('directory.possible_overlaps_below_1'))} ${small.length}</summary>${small.map(renderSeat).join('')}</details>`);
+        `<details><summary>${I18n.esc(I18n.t('directory.possible_overlaps_below_1'))} ${I18n.n(small.length)}</summary>${small.map(renderSeat).join('')}</details>`);
     }
     box.insertAdjacentHTML('beforeend', (data.sources || []).map(([name,url])=>link(url,text(name))).join(' · '));
   }
   function sectionArchive(box, archive, uid) {
     const district = uid.slice(5,7), current = Number(uid.slice(7));
-    box.innerHTML = `<p>${I18n.esc(I18n.t('directory.original_results_for_district'))} ${text(district)}. Section numbers can be reused when boundaries change. A matching code alone does not establish the same territory or voters.</p>
+    box.innerHTML = `<p>${I18n.esc(I18n.t('directory.original_results_for_district'))} ${text(district)}. ${text(I18n.t('controls.section'))}</p>
       <label>${I18n.esc(I18n.t('directory.election'))}<select aria-label="${I18n.esc(I18n.t('directory.historical_election'))}">${Object.keys(archive).map(name=>`<option>${text(name)}</option>`).join('')}</select></label>
       <label>${I18n.esc(I18n.t('directory.historical_section'))}<select aria-label="${I18n.esc(I18n.t('directory.historical_section'))}"></select></label>
       <div aria-live="polite"></div>`;
@@ -166,7 +166,7 @@ const Directory = (() => {
     box.insertAdjacentHTML('beforeend', [...years].map(([year, list]) => `<h4>${text(year)}</h4>${list.map(e => {
       const [turnout, registered, shares] = results[e.id];
       const counts = data.counts?.[group]?.[e.id];
-      const meta = [turnout == null ? '' : `${I18n.esc(I18n.t('atlas.layer.turnout'))} ${turnout}%`, registered == null ? '' : `${registered.toLocaleString(I18n.lang)} ${I18n.esc(I18n.t('directory.registered_44'))}`, link(e.url, I18n.t('directory.source'))].filter(Boolean).join(' · ');
+      const meta = [turnout == null ? '' : `${I18n.esc(I18n.t('atlas.layer.turnout'))} ${I18n.pct(turnout,1)}`, registered == null ? '' : `${registered.toLocaleString(I18n.lang)} ${I18n.esc(I18n.t('directory.registered_44'))}`, link(e.url, I18n.t('directory.source'))].filter(Boolean).join(' · ');
       return `<details><summary>${text(e.label)}</summary>
         ${meta ? `<p class="mute">${meta}</p>` : ''}
         ${resultTable(shares,counts)}</details>`;
@@ -288,13 +288,13 @@ const Directory = (() => {
       years.get(year).push(race);
     }
     return `<div class="directory small"><details><summary>${I18n.esc(I18n.t('directory.detailed_results'))} ${I18n.n(races.length)} ${I18n.esc(I18n.t('directory.contests'))}</summary>
-      <p class="mute">${I18n.esc(I18n.t('directory.earliest_match'))} ${text([...years.keys()].at(-1))}. Coverage back to 1990 is incomplete. Shares may be rounded or grouped. ${el.source?.startsWith('Results split')?'Neighbourhood shares are estimated by area.':''}</p>
+      <p class="mute">${I18n.esc(I18n.t('directory.earliest_match'))} ${text([...years.keys()].at(-1))}. ${text(I18n.t('controls.coverage'))} ${el.source?.startsWith('Results split')?text(I18n.t('controls.split')):''}</p>
       <input data-contest-search type="search" placeholder="${I18n.esc(I18n.t('directory.year_contest_or_choice'))}" aria-label="${I18n.esc(I18n.t('directory.search_election_results'))}"><output aria-live="polite"></output>
       ${[...years].map(([year,items])=>`<div data-election-year><h4>${text(year)}</h4>${items.map(e=>{
         const [turnout,registered,shares] = results[e.id];
         const counts = el.counts?.[id]?.[e.id];
         return `<details><summary>${text(e.label)}</summary>
-          ${turnout==null?'':'Turnout '+turnout+'% '}${registered==null?'':' · '+registered.toLocaleString(I18n.lang)+' registered'}
+          ${turnout==null?'':text(I18n.t('directory.turnout'))+' '+I18n.pct(turnout,1)+' '}${registered==null?'':' · '+registered.toLocaleString(I18n.lang)+' '+text(I18n.t('directory.registered_44'))}
           ${resultTable(shares,counts)}</details>`;
       }).join('')}</div>`).join('')}</details></div>`;
   }

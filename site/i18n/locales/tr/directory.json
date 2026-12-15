@@ -74,13 +74,13 @@
  "directory.representatives_party_chairs": "Temsilciler ve parti başkanları",
  "directory.historical_election_returns_by_section": "Tarihsel seçim bölüme göre geri döndü",
  "directory.citywide_elections": "Belediye genelindeki seçimler",
- "directory.places_maps": "Mekanlar ve haritalar",
+ "directory.places_maps": "Yerler ve haritalar",
  "directory.no_neighborhood_level_results_matched_fr": "1990'dan itibaren mahalle düzeyinde bir sonuç uyuşmadı.",
  "directory.detailed_results": "Detaylı sonuçlar ·",
  "directory.contests": "Yarışmalar",
  "directory.earliest_match": "En erken maç ·",
  "directory.year_contest_or_choice": "Yıl, yarışma veya seçim",
  "directory.search_election_results": "Arama seçimi sonuçları",
- "directory.count": "Gösterme {shown} bir şekilde {total} Kategori: Yerler",
- "directory.matches": "Maçlar: {count}"
+ "directory.count": "{total} yerden {shown} tanesi gösteriliyor",
+ "directory.matches": "Eşleşme sayısı {count}"
 }

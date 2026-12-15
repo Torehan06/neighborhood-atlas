@@ -4,6 +4,50 @@
   const I = window.I18n, $ = (s, r = document) => r.querySelector(s);
   const clip = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 
+  // The selected panel can also change via map clicks and keyboard shortcuts.
+  const tabs = [...document.querySelectorAll('.tabs [data-tab]')];
+  function syncTabs() {
+    for (const button of tabs) {
+      const selected = button.classList.contains('on');
+      button.tabIndex = selected ? 0 : -1;
+      button.setAttribute('aria-selected', String(selected));
+    }
+  }
+  const observer = new MutationObserver(syncTabs);
+  for (const button of tabs) {
+    const panel = document.getElementById(button.dataset.tab);
+    button.id = 'tab-' + panel.id;
+    button.setAttribute('role', 'tab');
+    button.setAttribute('aria-controls', panel.id);
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', button.id);
+    panel.tabIndex = 0;
+    observer.observe(button, { attributes: true, attributeFilter: ['class'] });
+    button.addEventListener('keydown', e => {
+      const step = I.dir === 'rtl' ? -1 : 1;
+      const index = tabs.indexOf(button);
+      const next = { ArrowLeft: index - step, ArrowRight: index + step, Home: 0, End: tabs.length - 1 }[e.key];
+      if (next == null) return;
+      e.preventDefault();
+      const target = tabs[(next + tabs.length) % tabs.length];
+      target.click();
+      target.focus();
+    });
+  }
+  syncTabs();
+
+  function containFocus(dialog) {
+    dialog.addEventListener('keydown', e => {
+      if (e.key !== 'Tab') return;
+      const items = dialog.querySelectorAll('input,button:not([tabindex="-1"])');
+      const first = items[0], last = items[items.length - 1];
+      if (document.activeElement === (e.shiftKey ? first : last)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
+    });
+  }
+
   /* ---------- distribution sparkline in legend ---------- */
   function legendHistogram({ values, selected, colorFn, log = false, div = null }) {
     const clean = values.filter(v => v != null && isFinite(v) && (!log || v > 0));
@@ -82,10 +126,17 @@
     document.body.append(back);
     const dlg = back.firstElementChild, inp = $('input', dlg), list = $('.cmdk-list', dlg), cls = $('.onboard-close', dlg), foot = $('.cmdk-foot', dlg);
     let idx = 0, flat = [], lastFocus = null;
+    containFocus(dlg);
+    list.id = 'atlas-search-options';
+    inp.setAttribute('role', 'combobox');
+    inp.setAttribute('aria-controls', list.id);
+    inp.setAttribute('aria-expanded', 'true');
+    inp.setAttribute('aria-autocomplete', 'list');
 
     const labels = () => {
       dlg.setAttribute('aria-label', I.t('atlas.cmdk.title'));
       inp.placeholder = I.t('atlas.cmdk.placeholder');
+      inp.setAttribute('aria-label', I.t('atlas.cmdk.title'));
       cls.setAttribute('aria-label', I.t('common.close'));
       foot.innerHTML = `<span><kbd>↑</kbd><kbd>↓</kbd> ${I.esc(I.t('atlas.cmdk.nav'))}</span><span><kbd>↵</kbd> ${I.esc(I.t('atlas.cmdk.open'))}</span><span><kbd>Esc</kbd> ${I.esc(I.t('common.close'))}</span>`;
       if (trigger) {
@@ -109,7 +160,7 @@
         for (const it of matches) {
           const i = flat.length;
           flat.push(it);
-          html += `<button type="button" class="cmdk-item" role="option" data-i="${i}" aria-selected="${i === idx}"><span>${I.esc(it.label)}</span><span class="meta">${I.esc(it.meta || '')}</span></button>`;
+          html += `<button type="button" class="cmdk-item" role="option" tabindex="-1" id="atlas-option-${i}" data-i="${i}" aria-selected="${i === idx}"><span>${I.esc(it.label)}</span><span class="meta">${I.esc(it.meta || '')}</span></button>`;
         }
       }
       if (!flat.length) html = `<p class="cmdk-empty">${I.esc(I.t('atlas.cmdk.none'))}</p>`;
@@ -119,6 +170,8 @@
     }
 
     function mark() {
+      if (flat.length) inp.setAttribute('aria-activedescendant', 'atlas-option-' + idx);
+      else inp.removeAttribute('aria-activedescendant');
       list.querySelectorAll('.cmdk-item').forEach((el, i) => {
         el.setAttribute('aria-selected', String(i === idx));
         if (i === idx) el.scrollIntoView({ block: 'nearest' });
@@ -154,6 +207,7 @@
     back.onpointerdown = e => { if (e.target === back) close(); };
     if (trigger) trigger.onclick = open;
     document.addEventListener('keydown', e => {
+      if (back.hidden && document.querySelector('.modal-back:not([hidden]), .lang.open')) return;
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); back.hidden ? open() : close(); return; }
       if (!back.hidden && e.key === 'Escape') { e.preventDefault(); close(); return; }
       if (back.hidden && e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey) {
@@ -183,15 +237,17 @@
       if (btn) { btn.setAttribute('aria-label', I.t('atlas.kbd.title')); btn.title = I.t('atlas.kbd.title'); }
       tbody.innerHTML = rows().map(([key, label]) => `<tr><td>${I.esc(label)}</td><td>${key.split(' ').map(k => `<kbd>${I.esc(k)}</kbd>`).join(' ')}</td></tr>`).join('');
     };
-    const open = () => { render(); back.hidden = false; cls.focus(); };
-    const close = () => { back.hidden = true; };
+    containFocus(dlg);
+    let previous;
+    const open = () => { previous = document.activeElement; render(); back.hidden = false; cls.focus(); };
+    const close = () => { back.hidden = true; previous?.focus(); };
     cls.onclick = close;
     back.onpointerdown = e => { if (e.target === back) close(); };
     if (btn) btn.onclick = open;
     document.addEventListener('keydown', e => {
       if (!back.hidden && e.key === 'Escape') { e.preventDefault(); close(); return; }
       if (e.metaKey || e.ctrlKey || e.altKey) return;
-      if (document.querySelector('.modal-back:not([hidden])')) return;
+      if (e.defaultPrevented || document.querySelector('.modal-back:not([hidden]), .lang.open')) return;
       const tag = document.activeElement?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || document.activeElement?.isContentEditable) return;
       if (e.key === '?') { e.preventDefault(); open(); return; }
