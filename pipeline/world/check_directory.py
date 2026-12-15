@@ -129,6 +129,17 @@ def check():
             members = [p for p in data['city'] if p['role'].startswith(role)]
             assert len(members) == len({p['url'] for p in members}) == expected
             assert all(p['party'] and p['name'] for p in members)
+        if slug == 'madrid':
+            assert len([p for p in data['city'] if p['role'].startswith('Congreso de los Diputados')]) >= 35
+        if slug == 'barcelona':
+            assert len([p for p in data['city'] if p['role'].startswith('Congreso de los Diputados')]) >= 30
+        if slug == 'milan':
+            assert len([p for p in data['city'] if p['role'].startswith('Consiglio Comunale')]) == 48
+        if slug == 'berlin':
+            assert len([p for p in data['city'] if p['role'].startswith('Bundestag')]) >= 20
+            assert all(any(p['role'].startswith('Bundestag') for p in ppl) for ppl in data['groups'].values())
+        if slug == 'paris':
+            assert all(any(p['role'].startswith('Sénat') for p in ppl) for ppl in data['groups'].values())
         if slug == 'stockholm':
             assert not data['city']
             for town, size in [('Stockholm',34),('Solna',43),('Sundbyberg',43)]:
