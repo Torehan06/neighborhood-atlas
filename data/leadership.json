@@ -1,0 +1,911 @@
+{
+ "london": {
+  "city": [
+   {
+    "name": "Sadiq Khan",
+    "party": "Labour",
+    "url": "https://www.london.gov.uk/mayor",
+    "wiki": "en:Sadiq Khan",
+    "role": "Mayor"
+   }
+  ],
+  "seats": true,
+  "sources": [
+   [
+    "ONS boundaries",
+    "https://geoportal.statistics.gov.uk/"
+   ],
+   [
+    "UK Parliament",
+    "https://members.parliament.uk/"
+   ]
+  ]
+ },
+ "newyork": {
+  "city": [
+   {
+    "name": "Zohran Mamdani",
+    "party": "Democratic",
+    "url": "https://www.nyc.gov/mayors-office/",
+    "wiki": "en:Zohran Mamdani",
+    "role": "Mayor"
+   },
+   {
+    "name": "Kathy Hochul",
+    "party": "Democratic",
+    "url": "https://www.governor.ny.gov/",
+    "wiki": "en:Kathy Hochul",
+    "role": "Governor · NY"
+   }
+  ],
+  "seats": true,
+  "sources": [
+   [
+    "US Census TIGER 2025",
+    "https://www2.census.gov/geo/tiger/TIGER2025/"
+   ],
+   [
+    "Congress · 119th",
+    "https://unitedstates.github.io/congress-legislators/"
+   ],
+   [
+    "Open States",
+    "https://openstates.org/"
+   ]
+  ]
+ },
+ "tokyo": {
+  "city": [
+   {
+    "name": "Yuriko Koike",
+    "party": "Tomin First no Kai",
+    "url": "https://www.metro.tokyo.lg.jp/english/governor/",
+    "wiki": "en:Yuriko Koike",
+    "role": "Governor · Tokyo"
+   }
+  ]
+ },
+ "chicago": {
+  "city": [
+   {
+    "name": "Brandon Johnson",
+    "party": "Democratic",
+    "url": "https://www.chicago.gov/city/en/depts/mayor.html",
+    "wiki": "en:Brandon Johnson",
+    "role": "Mayor"
+   },
+   {
+    "name": "JB Pritzker",
+    "party": "Democratic",
+    "url": "https://gov.illinois.gov/",
+    "wiki": "en:JB Pritzker",
+    "role": "Governor · IL"
+   }
+  ],
+  "seats": true,
+  "sources": [
+   [
+    "US Census TIGER 2025",
+    "https://www2.census.gov/geo/tiger/TIGER2025/"
+   ],
+   [
+    "Congress · 119th",
+    "https://unitedstates.github.io/congress-legislators/"
+   ],
+   [
+    "Open States",
+    "https://openstates.org/"
+   ]
+  ]
+ },
+ "boston": {
+  "city": [
+   {
+    "name": "Michelle Wu",
+    "party": "Democratic",
+    "url": "https://www.boston.gov/departments/mayors-office/michelle-wu",
+    "wiki": "en:Michelle Wu",
+    "role": "Mayor"
+   },
+   {
+    "name": "Maura Healey",
+    "party": "Democratic",
+    "url": "https://www.mass.gov/orgs/office-of-the-governor",
+    "wiki": "en:Maura Healey",
+    "role": "Governor · MA"
+   }
+  ],
+  "seats": true,
+  "sources": [
+   [
+    "US Census TIGER 2025",
+    "https://www2.census.gov/geo/tiger/TIGER2025/"
+   ],
+   [
+    "Congress · 119th",
+    "https://unitedstates.github.io/congress-legislators/"
+   ],
+   [
+    "Open States",
+    "https://openstates.org/"
+   ]
+  ]
+ },
+ "washington": {
+  "city": [
+   {
+    "name": "Muriel Bowser",
+    "party": "Democratic",
+    "url": "https://mayor.dc.gov/",
+    "wiki": "en:Muriel Bowser",
+    "role": "Mayor"
+   }
+  ],
+  "seats": true,
+  "sources": [
+   [
+    "US Census TIGER 2025",
+    "https://www2.census.gov/geo/tiger/TIGER2025/"
+   ],
+   [
+    "Congress · 119th",
+    "https://unitedstates.github.io/congress-legislators/"
+   ],
+   [
+    "Open States",
+    "https://openstates.org/"
+   ]
+  ]
+ },
+ "philadelphia": {
+  "city": [
+   {
+    "name": "Cherelle L. Parker",
+    "party": "Democratic",
+    "url": "https://www.phila.gov/departments/mayor/",
+    "wiki": "en:Cherelle Parker",
+    "role": "Mayor"
+   },
+   {
+    "name": "Josh Shapiro",
+    "party": "Democratic",
+    "url": "https://www.pa.gov/governor/",
+    "wiki": "en:Josh Shapiro",
+    "role": "Governor · PA"
+   }
+  ],
+  "seats": true,
+  "sources": [
+   [
+    "US Census TIGER 2025",
+    "https://www2.census.gov/geo/tiger/TIGER2025/"
+   ],
+   [
+    "Congress · 119th",
+    "https://unitedstates.github.io/congress-legislators/"
+   ],
+   [
+    "Open States",
+    "https://openstates.org/"
+   ]
+  ]
+ },
+ "losangeles": {
+  "city": [
+   {
+    "name": "Gavin Newsom",
+    "party": "Democratic",
+    "url": "https://www.gov.ca.gov/",
+    "wiki": "en:Gavin Newsom",
+    "role": "Governor · CA"
+   },
+   {
+    "name": "Nithya Raman",
+    "party": "Democratic",
+    "url": "https://mayor.lacity.gov/about",
+    "wiki": "en:Nithya Raman",
+    "role": "Mayor"
+   },
+   {
+    "name": "Mark Ramos",
+    "party": "Democratic",
+    "url": "https://www.lacdp.org/leadership",
+    "wiki": null,
+    "role": "Los Angeles County · Party chair"
+   },
+   {
+    "name": "Roxanne Hoge",
+    "party": "Republican",
+    "url": "https://www.lagop.org/executive-board",
+    "wiki": null,
+    "role": "Los Angeles County · Party chair"
+   }
+  ],
+  "seats": true,
+  "sources": [
+   [
+    "US Census TIGER 2025",
+    "https://www2.census.gov/geo/tiger/TIGER2025/"
+   ],
+   [
+    "Congress · 119th",
+    "https://unitedstates.github.io/congress-legislators/"
+   ],
+   [
+    "Open States",
+    "https://openstates.org/"
+   ]
+  ]
+ },
+ "sanfrancisco": {
+  "city": [
+   {
+    "name": "Daniel Lurie",
+    "party": "Democratic",
+    "url": "https://www.sf.gov/departments/office-mayor",
+    "wiki": "en:Daniel Lurie",
+    "role": "Mayor"
+   },
+   {
+    "name": "Gavin Newsom",
+    "party": "Democratic",
+    "url": "https://www.gov.ca.gov/",
+    "wiki": "en:Gavin Newsom",
+    "role": "Governor · CA"
+   }
+  ],
+  "seats": true,
+  "sources": [
+   [
+    "US Census TIGER 2025",
+    "https://www2.census.gov/geo/tiger/TIGER2025/"
+   ],
+   [
+    "Congress · 119th",
+    "https://unitedstates.github.io/congress-legislators/"
+   ],
+   [
+    "Open States",
+    "https://openstates.org/"
+   ]
+  ]
+ },
+ "osaka": {
+  "city": [
+   {
+    "name": "横山 英幸",
+    "party": "Osaka Restoration Association",
+    "url": "https://www.city.osaka.lg.jp/seisakukikakushitsu/page/0000676151.html",
+    "wiki": "ja:横山英幸",
+    "role": "Mayor"
+   }
+  ]
+ },
+ "istanbul": {
+  "city": [
+   {
+    "name": "Nuri Aslan",
+    "party": null,
+    "url": "https://akom.ibb.istanbul/haberler/akomda-gece-boyu-mesai/",
+    "wiki": "tr:Nuri Aslan",
+    "role": "Acting metropolitan mayor"
+   },
+   {
+    "name": "Davut Gül",
+    "party": null,
+    "url": "https://istanbul.gov.tr/yoneticilerimiz",
+    "wiki": "tr:Davut Gül",
+    "role": "Provincial governor"
+   }
+  ],
+  "units": {
+   "kadikoy-acibadem": [
+    {
+     "role": "Muhtar · 2025 municipal report",
+     "name": "ERSOY UĞUR",
+     "party": null,
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-fenerbahce": [
+    {
+     "role": "Muhtar · 2025 municipal report",
+     "name": "TUBA ALDENİZ",
+     "party": null,
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-kosuyolu": [
+    {
+     "role": "Muhtar · 2025 municipal report",
+     "name": "EYLEM BİLİR",
+     "party": null,
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-bostanci": [
+    {
+     "role": "Muhtar · 2025 municipal report",
+     "name": "YENER COŞKUN",
+     "party": null,
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-feneryolu": [
+    {
+     "role": "Muhtar · 2025 municipal report",
+     "name": "PERİHAN UMAÇ",
+     "party": null,
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-suadiye": [
+    {
+     "role": "Muhtar · 2025 municipal report",
+     "name": "HİLAL HÜLYA ÖZDEMİR",
+     "party": null,
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-caddebostan": [
+    {
+     "role": "Muhtar · 2025 municipal report",
+     "name": "NİHAL CENGİZ",
+     "party": null,
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-fikirtepe": [
+    {
+     "role": "Muhtar · 2025 municipal report",
+     "name": "SALİH MÜCAHİT TOSUN",
+     "party": null,
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-merdivenkoy": [
+    {
+     "role": "Muhtar · 2025 municipal report",
+     "name": "FİLİZ YILDIZ CELEP",
+     "party": null,
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-caferaga": [
+    {
+     "role": "Muhtar · 2025 municipal report",
+     "name": "HANİFE DAĞISTANLI",
+     "party": null,
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-goztepe": [
+    {
+     "role": "Muhtar · 2025 municipal report",
+     "name": "CEREN SİLLE",
+     "party": null,
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-19mayis": [
+    {
+     "role": "Muhtar · 2025 municipal report",
+     "name": "SONER ARAFAL",
+     "party": null,
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-dumlupinar": [
+    {
+     "role": "Muhtar · 2025 municipal report",
+     "name": "AHMET GEDİZ",
+     "party": null,
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-hasanpasa": [
+    {
+     "role": "Muhtar · 2025 municipal report",
+     "name": "YALÇIN EKŞİ",
+     "party": null,
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-osmanaga": [
+    {
+     "role": "Muhtar · 2025 municipal report",
+     "name": "SERAP TUNCER",
+     "party": null,
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-egitim": [
+    {
+     "role": "Muhtar · 2025 municipal report",
+     "name": "METİN KAYA",
+     "party": null,
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-kozyatagi": [
+    {
+     "role": "Muhtar · 2025 municipal report",
+     "name": "PELİN ŞEN",
+     "party": null,
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-rasimpasa": [
+    {
+     "role": "Muhtar · 2025 municipal report",
+     "name": "SULTAN AKSU KÜTÜK",
+     "party": null,
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-erenkoy": [
+    {
+     "role": "Muhtar · 2025 municipal report",
+     "name": "NECLA CEBESOY ALPÜSTÜN",
+     "party": null,
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-sahrayicedit": [
+    {
+     "role": "Muhtar · 2025 municipal report",
+     "name": "SEVAL ÖZKAN",
+     "party": null,
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-zuhtupasa": [
+    {
+     "role": "Muhtar · 2025 municipal report",
+     "name": "ÇAĞLA GÖKSU",
+     "party": null,
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ]
+  }
+ },
+ "izmir": {
+  "city": [
+   {
+    "name": "Cemil Tugay",
+    "party": null,
+    "url": "https://www.izmir.bel.tr/",
+    "wiki": "tr:Cemil Tugay",
+    "role": "Mayor"
+   },
+   {
+    "name": "Süleyman Elban",
+    "party": null,
+    "url": "https://izmir.gov.tr/yoneticilerimiz",
+    "wiki": "tr:Süleyman Elban",
+    "role": "Provincial governor"
+   }
+  ]
+ },
+ "bursa": {
+  "city": [
+   {
+    "name": "Şahin Biba",
+    "party": null,
+    "url": "https://www.bursa.bel.tr/dosyalar/meclis_kararlari/260410095430_2026-406.pdf",
+    "wiki": null,
+    "role": "Acting metropolitan mayor"
+   },
+   {
+    "name": "Erol Ayyıldız",
+    "party": null,
+    "url": "https://bursa.gov.tr/yoneticilerimiz",
+    "wiki": "tr:Erol Ayyıldız",
+    "role": "Provincial governor"
+   }
+  ]
+ },
+ "adana": {
+  "city": [
+   {
+    "name": "Güngör Geçer",
+    "party": null,
+    "url": "https://www.adana.bel.tr/tr/haber/gungor-gecer--yuregir-ve-saricam-in-muhtarlariyla-bir-araya-geldi",
+    "wiki": null,
+    "role": "Acting metropolitan mayor"
+   },
+   {
+    "name": "Mustafa Yavuz",
+    "party": null,
+    "url": "https://adana.gov.tr/yoneticilerimiz",
+    "wiki": "tr:Mustafa Yavuz",
+    "role": "Provincial governor"
+   }
+  ]
+ },
+ "almaty": {
+  "city": [
+   {
+    "name": "Дархан Сатыбалды",
+    "party": null,
+    "url": "https://www.gov.kz/org/almaty/about/structure?lang=ru",
+    "wiki": null,
+    "role": "Akim"
+   }
+  ]
+ },
+ "astana": {
+  "city": [
+   {
+    "name": "Nurlybek Nalibayev",
+    "party": null,
+    "url": "https://www.gov.kz/org/astana-uir/press/news/details/1343218?lang=en",
+    "wiki": null,
+    "role": "Akim"
+   }
+  ]
+ },
+ "shymkent": {
+  "city": [
+   {
+    "name": "Габит Сыздыкбеков",
+    "party": null,
+    "url": "https://www.gov.kz/org/shymkent/about/structure?lang=ru",
+    "wiki": null,
+    "role": "Akim"
+   }
+  ]
+ },
+ "amsterdam": {
+  "city": [
+   {
+    "name": "Femke Halsema",
+    "party": "GroenLinks",
+    "url": "https://www.amsterdam.nl/burgemeester-femke-halsema",
+    "wiki": "en:Femke Halsema",
+    "role": "Mayor"
+   }
+  ]
+ },
+ "paris": {
+  "city": [],
+  "seats": true,
+  "sources": [
+   [
+    "Constituencies",
+    "https://www.data.gouv.fr/datasets/contours-geographiques-des-circonscriptions-legislatives/"
+   ],
+   [
+    "Member groups",
+    "https://www.data.gouv.fr/datasets/deputes-actifs-de-lassemblee-nationale-informations-et-statistiques/"
+   ]
+  ],
+  "groups": {
+   "Paris 1er": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire",
+     "role": "Mayor · Paris"
+    }
+   ],
+   "Paris 2e": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire",
+     "role": "Mayor · Paris"
+    }
+   ],
+   "Paris 3e": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire",
+     "role": "Mayor · Paris"
+    }
+   ],
+   "Paris 4e": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire",
+     "role": "Mayor · Paris"
+    }
+   ],
+   "Paris 5e": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire",
+     "role": "Mayor · Paris"
+    }
+   ],
+   "Paris 6e": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire",
+     "role": "Mayor · Paris"
+    }
+   ],
+   "Paris 7e": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire",
+     "role": "Mayor · Paris"
+    }
+   ],
+   "Paris 8e": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire",
+     "role": "Mayor · Paris"
+    }
+   ],
+   "Paris 9e": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire",
+     "role": "Mayor · Paris"
+    }
+   ],
+   "Paris 10e": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire",
+     "role": "Mayor · Paris"
+    }
+   ],
+   "Paris 11e": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire",
+     "role": "Mayor · Paris"
+    }
+   ],
+   "Paris 12e": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire",
+     "role": "Mayor · Paris"
+    }
+   ],
+   "Paris 13e": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire",
+     "role": "Mayor · Paris"
+    }
+   ],
+   "Paris 14e": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire",
+     "role": "Mayor · Paris"
+    }
+   ],
+   "Paris 15e": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire",
+     "role": "Mayor · Paris"
+    }
+   ],
+   "Paris 16e": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire",
+     "role": "Mayor · Paris"
+    }
+   ],
+   "Paris 17e": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire",
+     "role": "Mayor · Paris"
+    }
+   ],
+   "Paris 18e": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire",
+     "role": "Mayor · Paris"
+    }
+   ],
+   "Paris 19e": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire",
+     "role": "Mayor · Paris"
+    }
+   ],
+   "Paris 20e": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire",
+     "role": "Mayor · Paris"
+    }
+   ]
+  }
+ },
+ "berlin": {
+  "city": [
+   {
+    "name": "Kai Wegner",
+    "party": "CDU",
+    "url": "https://www.berlin.de/rbmskzl/aktuelles/termine/",
+    "wiki": "en:Kai Wegner",
+    "role": "Governing mayor"
+   }
+  ]
+ },
+ "stockholm": {
+  "city": [
+   {
+    "name": "Emilia Bjuggren",
+    "party": "Socialdemokraterna",
+    "url": "https://start.stockholm/aktuellt/nyheter/2026/10/nytt-politiskt-styre-i-stockholms-stad/",
+    "wiki": "sv:Emilia Bjuggren",
+    "role": "Finansborgarråd"
+   }
+  ]
+ },
+ "madrid": {
+  "city": [
+   {
+    "name": "José Luis Martínez-Almeida",
+    "party": "Partido Popular",
+    "url": "https://www.madrid.es/",
+    "wiki": "en:José Luis Martínez-Almeida",
+    "role": "Mayor"
+   }
+  ]
+ },
+ "barcelona": {
+  "city": [
+   {
+    "name": "Jaume Collboni",
+    "party": "PSC",
+    "url": "https://ajuntament.barcelona.cat/alcalde/ca/",
+    "wiki": "en:Jaume Collboni",
+    "role": "Mayor"
+   }
+  ]
+ },
+ "toronto": {
+  "city": [
+   {
+    "name": "Olivia Chow",
+    "party": null,
+    "url": "https://www.toronto.ca/city-government/council/office-of-the-mayor/",
+    "wiki": "en:Olivia Chow",
+    "role": "Mayor"
+   },
+   {
+    "name": "Doug Ford",
+    "party": "Progressive Conservative",
+    "url": "https://www.ontario.ca/page/premier",
+    "wiki": "en:Doug Ford",
+    "role": "Premier · Ontario"
+   }
+  ],
+  "seats": true,
+  "sources": [
+   [
+    "Elections Canada",
+    "https://www.elections.ca/"
+   ],
+   [
+    "House of Commons",
+    "https://www.ourcommons.ca/members/en/"
+   ]
+  ]
+ },
+ "sydney": {
+  "city": [
+   {
+    "name": "Margaret Beazley",
+    "party": null,
+    "url": "https://www.governor.nsw.gov.au/",
+    "wiki": "en:Margaret Beazley",
+    "role": "Governor · New South Wales"
+   }
+  ]
+ },
+ "melbourne": {
+  "city": [
+   {
+    "name": "Margaret Gardner",
+    "party": null,
+    "url": "https://www.governor.vic.gov.au/",
+    "wiki": "en:Margaret Gardner",
+    "role": "Governor · Victoria"
+   }
+  ]
+ },
+ "mexicocity": {
+  "city": [
+   {
+    "name": "Clara Marina Brugada Molina",
+    "party": "Morena",
+    "url": "https://jefaturadegobierno.cdmx.gob.mx/dependencia/directorio",
+    "wiki": "en:Clara Brugada",
+    "role": "Head of government"
+   }
+  ]
+ },
+ "milan": {
+  "city": [
+   {
+    "name": "Giuseppe Sala",
+    "party": null,
+    "url": "https://www.comune.milano.it/amministrazione/palazzo-marino/il-sindaco",
+    "wiki": "en:Giuseppe Sala",
+    "role": "Mayor"
+   }
+  ]
+ },
+ "ankara": {
+  "city": [
+   {
+    "name": "Mansur Yavaş",
+    "party": null,
+    "url": "https://www.ankara.bel.tr/baskan",
+    "wiki": "tr:Mansur Yavaş",
+    "role": "Mayor"
+   },
+   {
+    "name": "Yakup Canbolat",
+    "party": null,
+    "url": "https://ankara.gov.tr/ankara-valisi-yakup-canbolat",
+    "wiki": "tr:Yakup Canbolat",
+    "role": "Provincial governor"
+   }
+  ],
+  "sources": [
+   [
+    "TBMM",
+    "https://www.tbmm.gov.tr/milletvekili/liste"
+   ],
+   [
+    "Ankara constituencies · 2023",
+    "https://halktv.com.tr/secim-2024/ankarada-hangi-parti-kac-milletvekili-cikardi-14-mayis-2023-genel-secimleri-739185h"
+   ]
+  ]
+ }
+}

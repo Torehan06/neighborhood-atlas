@@ -1,0 +1,6378 @@
+{
+ "adana": {
+  "city": [
+   {
+    "name": "Güngör Geçer",
+    "party": null,
+    "role": "Acting metropolitan mayor",
+    "url": "https://www.adana.bel.tr/tr/haber/gungor-gecer--yuregir-ve-saricam-in-muhtarlariyla-bir-araya-geldi",
+    "wiki": null
+   },
+   {
+    "name": "Mustafa Yavuz",
+    "party": null,
+    "role": "Provincial governor",
+    "url": "https://adana.gov.tr/yoneticilerimiz",
+    "wiki": "tr:Mustafa Yavuz"
+   },
+   {
+    "name": "Orhan Bayram",
+    "party": "CHP",
+    "role": "Provincial chair",
+    "url": "https://adana.chp.org.tr/il-yonetimi"
+   },
+   {
+    "name": "Abdullah DOĞRU",
+    "party": "AK Parti",
+    "role": "TBMM · Adana",
+    "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-dbf7-037b-e050-007f01005610",
+    "wiki": null
+   },
+   {
+    "name": "Ahmet ZENBİLCİ",
+    "party": "BAĞIMSIZ",
+    "role": "TBMM · Adana",
+    "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-dcf5-037b-e050-007f01005610",
+    "wiki": null
+   },
+   {
+    "name": "Ayhan BARUT",
+    "party": "Yeni Parti",
+    "role": "TBMM · Adana",
+    "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-dc00-037b-e050-007f01005610",
+    "wiki": null
+   },
+   {
+    "name": "Ayşe Sibel ERSOY",
+    "party": "MHP",
+    "role": "TBMM · Adana",
+    "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-d981-037b-e050-007f01005610",
+    "wiki": null
+   },
+   {
+    "name": "Ayyüce TÜRKEŞ TAŞ",
+    "party": "İYİ Parti",
+    "role": "TBMM · Adana",
+    "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=4da9b3ef-456a-437f-a087-018866a2ba5c",
+    "wiki": null
+   },
+   {
+    "name": "Bilal BİLİCİ",
+    "party": "Yeni Parti",
+    "role": "TBMM · Adana",
+    "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=0d4cb9a4-04e0-499f-8428-018871b1cbb2",
+    "wiki": null
+   },
+   {
+    "name": "Burhanettin BULUT",
+    "party": "Yeni Parti",
+    "role": "TBMM · Adana",
+    "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-d92b-037b-e050-007f01005610",
+    "wiki": null
+   },
+   {
+    "name": "Faruk AYTEK",
+    "party": "AK Parti",
+    "role": "TBMM · Adana",
+    "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=27d79972-abee-483f-a1b0-01886c909569",
+    "wiki": null
+   },
+   {
+    "name": "Muharrem VARLI",
+    "party": "MHP",
+    "role": "TBMM · Adana",
+    "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-dc04-037b-e050-007f01005610",
+    "wiki": null
+   },
+   {
+    "name": "Müzeyyen ŞEVKİN",
+    "party": "CHP",
+    "role": "TBMM · Adana",
+    "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-dcd3-037b-e050-007f01005610",
+    "wiki": null
+   },
+   {
+    "name": "Orhan SÜMER",
+    "party": "Yeni Parti",
+    "role": "TBMM · Adana",
+    "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-dc50-037b-e050-007f01005610",
+    "wiki": null
+   },
+   {
+    "name": "Ömer ÇELİK",
+    "party": "AK Parti",
+    "role": "TBMM · Adana",
+    "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-d438-037b-e050-007f01005610",
+    "wiki": null
+   },
+   {
+    "name": "Sadullah KISACIK",
+    "party": "YENİ YOL",
+    "role": "TBMM · Adana",
+    "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-d20c-037b-e050-007f01005610",
+    "wiki": null
+   },
+   {
+    "name": "Sunay KARAMIK",
+    "party": "AK Parti",
+    "role": "TBMM · Adana",
+    "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=e72e2415-1f37-4d78-b3bf-01886769eda4",
+    "wiki": null
+   },
+   {
+    "name": "Tulay HATIMOĞULLARI ORUÇ",
+    "party": "DEM PARTİ",
+    "role": "TBMM · Adana",
+    "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-da07-037b-e050-007f01005610",
+    "wiki": null
+   }
+  ],
+  "groups": {
+   "Sarıçam": [
+    {
+     "name": "Celal Güven",
+     "party": "CHP",
+     "role": "Sarıçam · District chair",
+     "url": "https://adana.chp.org.tr/ilce-baskanlari"
+    }
+   ],
+   "Seyhan": [
+    {
+     "name": "Berfu Salıcı Yakıt",
+     "party": "CHP",
+     "role": "Seyhan · District chair",
+     "url": "https://adana.chp.org.tr/ilce-baskanlari"
+    }
+   ],
+   "Yüreğir": [
+    {
+     "name": "Attila Yeşilyurt",
+     "party": "CHP",
+     "role": "Yüreğir · District chair",
+     "url": "https://adana.chp.org.tr/ilce-baskanlari"
+    }
+   ],
+   "Çukurova": [
+    {
+     "name": "Hasan Aslan",
+     "party": "CHP",
+     "role": "Çukurova · District chair",
+     "url": "https://adana.chp.org.tr/ilce-baskanlari"
+    }
+   ]
+  }
+ },
+ "almaty": {
+  "city": [
+   {
+    "name": "Дархан Сатыбалды",
+    "party": null,
+    "role": "Akim",
+    "url": "https://www.gov.kz/org/almaty/about/structure?lang=ru",
+    "wiki": null
+   }
+  ]
+ },
+ "amsterdam": {
+  "city": [
+   {
+    "name": "Femke Halsema",
+    "party": "GroenLinks",
+    "role": "Mayor",
+    "url": "https://www.amsterdam.nl/burgemeester-femke-halsema",
+    "wiki": "en:Femke Halsema"
+   }
+  ]
+ },
+ "ankara": {
+  "city": [
+   {
+    "name": "Mansur Yavaş",
+    "party": null,
+    "role": "Mayor",
+    "url": "https://www.ankara.bel.tr/baskan",
+    "wiki": "tr:Mansur Yavaş"
+   },
+   {
+    "name": "Yakup Canbolat",
+    "party": null,
+    "role": "Provincial governor",
+    "url": "https://ankara.gov.tr/ankara-valisi-yakup-canbolat",
+    "wiki": "tr:Yakup Canbolat"
+   },
+   {
+    "name": "Fahri Yıldırım",
+    "party": "CHP",
+    "role": "Provincial chair",
+    "url": "https://ankara.chp.org.tr/il-yonetimi"
+   }
+  ],
+  "groups": {
+   "Altındağ": [
+    {
+     "name": "Cuma Tutuşuk",
+     "party": "CHP",
+     "role": "Altındağ · District chair",
+     "url": "https://ankara.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Adnan BEKER",
+     "party": "BAĞIMSIZ",
+     "role": "TBMM · Ankara 2. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=75919e5d-3f4b-4182-98cd-0188574d4893",
+     "wiki": "tr:Adnan_Beker"
+    },
+    {
+     "name": "İdris ŞAHİN",
+     "party": "YENİ YOL",
+     "role": "TBMM · Ankara 2. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-d655-037b-e050-007f01005610",
+     "wiki": "tr:İdris_Şahin"
+    },
+    {
+     "name": "Kurtcan ÇELEBİ",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 2. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=0a6ddb60-d406-40e0-b790-018866dae96b",
+     "wiki": "tr:Kurtcan_Çelebi"
+    },
+    {
+     "name": "Lütfiye Selva ÇAM",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 2. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-dd08-037b-e050-007f01005610",
+     "wiki": "tr:Lütfiye_Selva_Çam"
+    },
+    {
+     "name": "Murat EMİR",
+     "party": "Yeni Parti",
+     "role": "TBMM · Ankara 2. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-dcfa-037b-e050-007f01005610",
+     "wiki": "tr:Murat_Emir"
+    },
+    {
+     "name": "Orhan YEGİN",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 2. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-dc39-037b-e050-007f01005610",
+     "wiki": "tr:Orhan_Yegin"
+    },
+    {
+     "name": "Osman GÖKÇEK",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 2. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=fddbefbc-ef87-4dd6-9009-018857426c9e",
+     "wiki": "tr:Osman_Gökçek"
+    },
+    {
+     "name": "Sadir DURMAZ",
+     "party": "MHP",
+     "role": "TBMM · Ankara 2. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-dc2b-037b-e050-007f01005610",
+     "wiki": "tr:Sadir_Durmaz"
+    },
+    {
+     "name": "Semra DİNÇER",
+     "party": "CHP",
+     "role": "TBMM · Ankara 2. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=0b267d14-efad-47a5-a937-01885d09b2f3",
+     "wiki": "tr:Semra_Dinçer_(siyasetçi)"
+    },
+    {
+     "name": "Vedat BİLGİN",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 2. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-cd28-037b-e050-007f01005610",
+     "wiki": "tr:Vedat_Bilgin"
+    },
+    {
+     "name": "Zeynep YILDIZ",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 2. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-dcce-037b-e050-007f01005610",
+     "wiki": "tr:Zeynep_Yıldız"
+    },
+    {
+     "name": "VEYSEL TİRYAKİ",
+     "party": "Adalet ve Kalkınma Partisi",
+     "role": "Altındağ · Metropolitan council · Belediye Başkanı",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "METİN TEPELİ",
+     "party": "Yeni Parti",
+     "role": "Altındağ · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "Oğuz Kağan TANRIVERDİ",
+     "party": "Milliyetçi Hareket Partisi",
+     "role": "Altındağ · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "SERVET AKMAN",
+     "party": "Yeni Parti",
+     "role": "Altındağ · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "Ahmet AHİ",
+     "party": null,
+     "role": "Altındağ · District council",
+     "url": "https://www.altindag.bel.tr/tr/meclis-uyeleri"
+    },
+    {
+     "name": "Ayhan ERDOĞAN",
+     "party": null,
+     "role": "Altındağ · District council",
+     "url": "https://www.altindag.bel.tr/tr/meclis-uyeleri"
+    },
+    {
+     "name": "Betül ÖZKAN",
+     "party": null,
+     "role": "Altındağ · District council",
+     "url": "https://www.altindag.bel.tr/tr/meclis-uyeleri"
+    },
+    {
+     "name": "Demet AKÇADAĞ",
+     "party": null,
+     "role": "Altındağ · District council",
+     "url": "https://www.altindag.bel.tr/tr/meclis-uyeleri"
+    },
+    {
+     "name": "Dönüş GÜRBÜZ",
+     "party": null,
+     "role": "Altındağ · District council",
+     "url": "https://www.altindag.bel.tr/tr/meclis-uyeleri"
+    },
+    {
+     "name": "Erhan İYİAKSU",
+     "party": null,
+     "role": "Altındağ · District council",
+     "url": "https://www.altindag.bel.tr/tr/meclis-uyeleri"
+    },
+    {
+     "name": "Fatih ÇOMOĞLU",
+     "party": null,
+     "role": "Altındağ · District council",
+     "url": "https://www.altindag.bel.tr/tr/meclis-uyeleri"
+    },
+    {
+     "name": "Furkan ALBAYRAK",
+     "party": null,
+     "role": "Altındağ · District council",
+     "url": "https://www.altindag.bel.tr/tr/meclis-uyeleri"
+    },
+    {
+     "name": "Gülizar KAYA",
+     "party": null,
+     "role": "Altındağ · District council",
+     "url": "https://www.altindag.bel.tr/tr/meclis-uyeleri"
+    },
+    {
+     "name": "Gülsen YILMAZ",
+     "party": null,
+     "role": "Altındağ · District council",
+     "url": "https://www.altindag.bel.tr/tr/meclis-uyeleri"
+    },
+    {
+     "name": "Hasan AKYOL",
+     "party": null,
+     "role": "Altındağ · District council",
+     "url": "https://www.altindag.bel.tr/tr/meclis-uyeleri"
+    },
+    {
+     "name": "Mehmet Emin AYAZ",
+     "party": null,
+     "role": "Altındağ · District council",
+     "url": "https://www.altindag.bel.tr/tr/meclis-uyeleri"
+    },
+    {
+     "name": "Miray YARDIMEDİCİ",
+     "party": null,
+     "role": "Altındağ · District council",
+     "url": "https://www.altindag.bel.tr/tr/meclis-uyeleri"
+    },
+    {
+     "name": "Muhammed ARSLAN",
+     "party": null,
+     "role": "Altındağ · District council",
+     "url": "https://www.altindag.bel.tr/tr/meclis-uyeleri"
+    },
+    {
+     "name": "Oğulcan SAĞLAM",
+     "party": null,
+     "role": "Altındağ · District council",
+     "url": "https://www.altindag.bel.tr/tr/meclis-uyeleri"
+    },
+    {
+     "name": "Sait BÖLÜKBAŞ",
+     "party": null,
+     "role": "Altındağ · District council",
+     "url": "https://www.altindag.bel.tr/tr/meclis-uyeleri"
+    },
+    {
+     "name": "Tuğba İPEK",
+     "party": null,
+     "role": "Altındağ · District council",
+     "url": "https://www.altindag.bel.tr/tr/meclis-uyeleri"
+    },
+    {
+     "name": "İsmail ÇETİN",
+     "party": null,
+     "role": "Altındağ · District council",
+     "url": "https://www.altindag.bel.tr/tr/meclis-uyeleri"
+    },
+    {
+     "name": "Ayhan YAZICI",
+     "party": null,
+     "role": "Altındağ · District council",
+     "url": "https://www.altindag.bel.tr/tr/meclis-uyeleri"
+    },
+    {
+     "name": "Oğuz Kağan TANRIVERDİ",
+     "party": null,
+     "role": "Altındağ · District council",
+     "url": "https://www.altindag.bel.tr/tr/meclis-uyeleri"
+    },
+    {
+     "name": "Vedat ATILGAN",
+     "party": null,
+     "role": "Altındağ · District council",
+     "url": "https://www.altindag.bel.tr/tr/meclis-uyeleri"
+    },
+    {
+     "name": "Ümit Altuntaş",
+     "party": null,
+     "role": "Altındağ · District council",
+     "url": "https://www.altindag.bel.tr/tr/meclis-uyeleri"
+    },
+    {
+     "name": "Mehmet Nuri Emre",
+     "party": null,
+     "role": "Altındağ · District council",
+     "url": "https://www.altindag.bel.tr/tr/meclis-uyeleri"
+    },
+    {
+     "name": "Mehmet YILDIRIM",
+     "party": null,
+     "role": "Altındağ · District council",
+     "url": "https://www.altindag.bel.tr/tr/meclis-uyeleri"
+    },
+    {
+     "name": "Ülkü ALTUNDAŞAR",
+     "party": null,
+     "role": "Altındağ · District council",
+     "url": "https://www.altindag.bel.tr/tr/meclis-uyeleri"
+    },
+    {
+     "name": "Ali ECİR",
+     "party": null,
+     "role": "Altındağ · District council",
+     "url": "https://www.altindag.bel.tr/tr/meclis-uyeleri"
+    },
+    {
+     "name": "Ağalar KOCA",
+     "party": null,
+     "role": "Altındağ · District council",
+     "url": "https://www.altindag.bel.tr/tr/meclis-uyeleri"
+    },
+    {
+     "name": "Erdal ATALAY",
+     "party": null,
+     "role": "Altındağ · District council",
+     "url": "https://www.altindag.bel.tr/tr/meclis-uyeleri"
+    },
+    {
+     "name": "Gökçen Benay BİRDOĞAN",
+     "party": null,
+     "role": "Altındağ · District council",
+     "url": "https://www.altindag.bel.tr/tr/meclis-uyeleri"
+    },
+    {
+     "name": "Gülcan KÖMÜRCÜ",
+     "party": null,
+     "role": "Altındağ · District council",
+     "url": "https://www.altindag.bel.tr/tr/meclis-uyeleri"
+    },
+    {
+     "name": "Lale BARUT",
+     "party": null,
+     "role": "Altındağ · District council",
+     "url": "https://www.altindag.bel.tr/tr/meclis-uyeleri"
+    },
+    {
+     "name": "Mehmet ÇOBAN",
+     "party": null,
+     "role": "Altındağ · District council",
+     "url": "https://www.altindag.bel.tr/tr/meclis-uyeleri"
+    },
+    {
+     "name": "Metin TEPELİ",
+     "party": null,
+     "role": "Altındağ · District council",
+     "url": "https://www.altindag.bel.tr/tr/meclis-uyeleri"
+    },
+    {
+     "name": "Olca SULAR",
+     "party": null,
+     "role": "Altındağ · District council",
+     "url": "https://www.altindag.bel.tr/tr/meclis-uyeleri"
+    },
+    {
+     "name": "Servet Akman",
+     "party": null,
+     "role": "Altındağ · District council",
+     "url": "https://www.altindag.bel.tr/tr/meclis-uyeleri"
+    },
+    {
+     "name": "Soner ÖZBEK",
+     "party": null,
+     "role": "Altındağ · District council",
+     "url": "https://www.altindag.bel.tr/tr/meclis-uyeleri"
+    },
+    {
+     "name": "Yusuf BEKTAŞ",
+     "party": null,
+     "role": "Altındağ · District council",
+     "url": "https://www.altindag.bel.tr/tr/meclis-uyeleri"
+    }
+   ],
+   "Etimesgut": [
+    {
+     "name": "Yurdal Gültekin",
+     "party": "CHP",
+     "role": "Etimesgut · District chair",
+     "url": "https://ankara.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Ahmet Fethan BAYKOÇ",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 3. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=d4d6dc2c-05cf-4b41-b209-018866ff30ad",
+     "wiki": "tr:Ahmet_Fethan_Baykoç"
+    },
+    {
+     "name": "Asuman ERDOĞAN",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 3. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-d994-037b-e050-007f01005610",
+     "wiki": "tr:Asuman_Erdoğan"
+    },
+    {
+     "name": "Aylin YAMAN",
+     "party": "Yeni Parti",
+     "role": "TBMM · Ankara 3. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=090f5a9b-7cb7-4f68-bfb1-01885d4fb9f6",
+     "wiki": "tr:Aylin_Yaman"
+    },
+    {
+     "name": "Fuat OKTAY",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 3. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-d996-037b-e050-007f01005610",
+     "wiki": "tr:Fuat_Oktay"
+    },
+    {
+     "name": "Kürşad ZORLU",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 3. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=1449e341-f5b4-49a2-8855-0188573364ca",
+     "wiki": "tr:Kürşad_Zorlu"
+    },
+    {
+     "name": "Leyla ŞAHİN USTA",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 3. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-dc91-037b-e050-007f01005610",
+     "wiki": "tr:Leyla_Şahin_Usta"
+    },
+    {
+     "name": "Mesut DOĞAN",
+     "party": "YENİ YOL",
+     "role": "TBMM · Ankara 3. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=15ee3c32-76cc-4c80-bd94-01886b4acd36",
+     "wiki": "tr:Mesut_Doğan"
+    },
+    {
+     "name": "Ömer İLERİ",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 3. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=57261b4e-3d0e-4b7e-acbd-01886c42e674",
+     "wiki": "tr:Ömer_İleri"
+    },
+    {
+     "name": "Tekin BİNGÖL",
+     "party": "Yeni Parti",
+     "role": "TBMM · Ankara 3. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-d95c-037b-e050-007f01005610",
+     "wiki": "tr:Tekin_Bingöl"
+    },
+    {
+     "name": "Umut AKDOĞAN",
+     "party": "Yeni Parti",
+     "role": "TBMM · Ankara 3. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f2aeaa4a-a64b-48c3-8c89-0188580783c5",
+     "wiki": "tr:Umut_Akdoğan"
+    },
+    {
+     "name": "Yaşar YILDIRIM",
+     "party": "MHP",
+     "role": "TBMM · Ankara 3. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-d9f3-037b-e050-007f01005610",
+     "wiki": "tr:Yaşar_Yıldırım"
+    },
+    {
+     "name": "Yüksel ARSLAN",
+     "party": "İYİ Parti",
+     "role": "TBMM · Ankara 3. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=538bc042-67fd-4e51-82aa-01885c5b1297",
+     "wiki": "tr:Yüksel_Arslan_(siyasetçi)"
+    },
+    {
+     "name": "ERDAL BEŞİKÇİOĞLU",
+     "party": "Cumhuriyet Halk Partisi",
+     "role": "Etimesgut · Metropolitan council · Belediye Başkanı",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "HAMİYET KOÇER",
+     "party": "Cumhuriyet Halk Partisi",
+     "role": "Etimesgut · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "MEMET ÖZDEMİR",
+     "party": "Yeni Parti",
+     "role": "Etimesgut · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "METİN AKYÜZ",
+     "party": "Bağımsız Meclis Üyeleri",
+     "role": "Etimesgut · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "NİHAT YALÇIN",
+     "party": "Adalet ve Kalkınma Partisi",
+     "role": "Etimesgut · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "ÖZKAN DENİZ",
+     "party": "Cumhuriyet Halk Partisi",
+     "role": "Etimesgut · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "TAYLAN ÖZGÜVEN",
+     "party": "Cumhuriyet Halk Partisi",
+     "role": "Etimesgut · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "Taylan Özgüven",
+     "party": "Cumhuriyet Halk Partisi",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Hamiyet Koçer",
+     "party": "Cumhuriyet Halk Partisi",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Özkan Deniz",
+     "party": "Cumhuriyet Halk Partisi",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Eda Koç",
+     "party": "Cumhuriyet Halk Partisi",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Eren Ergün",
+     "party": "Cumhuriyet Halk Partisi",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Neslihan Çuhadaroğlu",
+     "party": "Cumhuriyet Halk Partisi",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Abdullah Erkan",
+     "party": "Cumhuriyet Halk Partisi",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Gültekin Bayındır",
+     "party": "Cumhuriyet Halk Partisi",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Hüseyin Kabadayı",
+     "party": "Cumhuriyet Halk Partisi",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Mutlu Kerimoğlu",
+     "party": "Cumhuriyet Halk Partisi",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Ozan Yiğit",
+     "party": "Cumhuriyet Halk Partisi",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Seda Dilber",
+     "party": "Cumhuriyet Halk Partisi",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Tekin Araç",
+     "party": "Cumhuriyet Halk Partisi",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Hilal Aksoy",
+     "party": "AK Parti",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Nihat Yalçın",
+     "party": "AK Parti",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Yusuf Teceren",
+     "party": "AK Parti",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Sebahattin Doğan",
+     "party": "AK Parti",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Volkan Coşkun",
+     "party": "AK Parti",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Uğur Çağlar",
+     "party": "AK Parti",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Mehmet Yıldız",
+     "party": "Milliyetçi Hareket Partisi",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Nilüfer Tosun",
+     "party": "Milliyetçi Hareket Partisi",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Aynur Çanakçı",
+     "party": "Milliyetçi Hareket Partisi",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Erol Özcan",
+     "party": "Milliyetçi Hareket Partisi",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Rızvan Kayalar",
+     "party": "Milliyetçi Hareket Partisi",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Veysel Murat",
+     "party": "Milliyetçi Hareket Partisi",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Memet Özdemir",
+     "party": "Yeni Parti",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Deniz Dizdar",
+     "party": "Yeni Parti",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Ayhan Yılmaz",
+     "party": "Yeni Parti",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Filiz Durak Elibol",
+     "party": "Yeni Parti",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Cem Gürbüz",
+     "party": "Yeni Parti",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Alpay Derman",
+     "party": "Yeni Parti",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Zülfikar Aslan",
+     "party": "Yeni Parti",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Onur Yolcu",
+     "party": "Yeni Parti",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Seyhan Demirpençe",
+     "party": "Yeni Parti",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Almina Gökbulut Sülün",
+     "party": "Yeni Parti",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Melike Dağcı",
+     "party": "Yeni Parti",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Feyzullah Mert",
+     "party": "Yeni Parti",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Hür Keçeci",
+     "party": "Yeni Parti",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Oyal Çevik",
+     "party": "Yeni Parti",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Remziye Dilek Tuç Aktaş",
+     "party": "Yeni Parti",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Taşkın Ayvaz",
+     "party": "Yeni Parti",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Çağrı Özgür",
+     "party": "Yeni Parti",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Metin Akyüz",
+     "party": "Bağımsız",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Ebru Keyvan",
+     "party": "Bağımsız",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    },
+    {
+     "name": "Selim Sönmez",
+     "party": "Bağımsız",
+     "role": "Etimesgut · District council",
+     "url": "https://www.etimesgut.bel.tr/meclis-uyeleri"
+    }
+   ],
+   "Gölbaşı": [
+    {
+     "name": "Bayram Duman",
+     "party": "CHP",
+     "role": "Gölbaşı · District chair",
+     "url": "https://ankara.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Ahmet Eşref FAKIBABA",
+     "party": "BAĞIMSIZ",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-d061-037b-e050-007f01005610",
+     "wiki": "tr:Ahmet_Eşref_Fakıbaba"
+    },
+    {
+     "name": "Aliye TİMİSİ ERSEVER",
+     "party": "Yeni Parti",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=da2b4534-88b9-4a77-92f2-0188581533ff",
+     "wiki": "tr:Aliye_Timisi_Ersever"
+    },
+    {
+     "name": "Deniz DEMİR",
+     "party": "CHP",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=3dac40d3-b853-46f0-b98b-01886c49e067",
+     "wiki": "tr:Deniz_Demir_(siyasetçi)"
+    },
+    {
+     "name": "Gamze TAŞCIER",
+     "party": "Yeni Parti",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-d9e0-037b-e050-007f01005610",
+     "wiki": "tr:Gamze_Taşcıer"
+    },
+    {
+     "name": "Jülide SARIEROĞLU",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-dccf-037b-e050-007f01005610",
+     "wiki": "tr:Jülide_Sarıeroğlu"
+    },
+    {
+     "name": "Koray AYDIN",
+     "party": "BAĞIMSIZ",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-d9bf-037b-e050-007f01005610",
+     "wiki": "tr:Koray_Aydın"
+    },
+    {
+     "name": "Mevlüt KARAKAYA",
+     "party": "MHP",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-da02-037b-e050-007f01005610",
+     "wiki": "tr:Mevlüt_Karakaya"
+    },
+    {
+     "name": "Murat ALPARSLAN",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-bf8f-037b-e050-007f01005610",
+     "wiki": "tr:Murat_Alparslan"
+    },
+    {
+     "name": "Mustafa Nedim YAMALI",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=96f315c3-250a-455d-91c1-0188570cf766",
+     "wiki": "tr:Mustafa_Nedim_Yamalı"
+    },
+    {
+     "name": "Okan KONURALP",
+     "party": "Yeni Parti",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=eba52a72-ec15-46d1-a30e-0188772340c8",
+     "wiki": "tr:Okan_Konuralp"
+    },
+    {
+     "name": "Sadullah ERGİN",
+     "party": "YENİ YOL",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-d5a8-037b-e050-007f01005610",
+     "wiki": "tr:Sadullah_Ergin"
+    },
+    {
+     "name": "Yıldırım Tuğrul TÜRKEŞ",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-dbfc-037b-e050-007f01005610",
+     "wiki": "tr:Tuğrul_Türkeş"
+    },
+    {
+     "name": "Zehranur AYDEMİR",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=153c73b0-b5d8-48a7-9dbe-018852d2a007",
+     "wiki": "tr:Zehranur_Aydemir"
+    },
+    {
+     "name": "YAKUP ODABAŞI",
+     "party": "Adalet ve Kalkınma Partisi",
+     "role": "Gölbaşı · Metropolitan council · Belediye Başkanı",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "ALİ İHSAN GÜÇLÜ",
+     "party": "Büyük Birlik Partisi",
+     "role": "Gölbaşı · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "HÜMEYRA BUKSUR",
+     "party": "Yeni Parti",
+     "role": "Gölbaşı · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "HÜSEYİN ÇAKMAK",
+     "party": "Yeni Parti",
+     "role": "Gölbaşı · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "NAKİ YÜKSEKER",
+     "party": "Bağımsız Meclis Üyeleri",
+     "role": "Gölbaşı · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "SELÇUK DAĞDELENER",
+     "party": "Bağımsız Meclis Üyeleri",
+     "role": "Gölbaşı · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    }
+   ],
+   "Keçiören": [
+    {
+     "name": "Sadık Erkmen",
+     "party": "CHP",
+     "role": "Keçiören · District chair",
+     "url": "https://ankara.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Adnan BEKER",
+     "party": "BAĞIMSIZ",
+     "role": "TBMM · Ankara 2. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=75919e5d-3f4b-4182-98cd-0188574d4893",
+     "wiki": "tr:Adnan_Beker"
+    },
+    {
+     "name": "İdris ŞAHİN",
+     "party": "YENİ YOL",
+     "role": "TBMM · Ankara 2. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-d655-037b-e050-007f01005610",
+     "wiki": "tr:İdris_Şahin"
+    },
+    {
+     "name": "Kurtcan ÇELEBİ",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 2. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=0a6ddb60-d406-40e0-b790-018866dae96b",
+     "wiki": "tr:Kurtcan_Çelebi"
+    },
+    {
+     "name": "Lütfiye Selva ÇAM",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 2. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-dd08-037b-e050-007f01005610",
+     "wiki": "tr:Lütfiye_Selva_Çam"
+    },
+    {
+     "name": "Murat EMİR",
+     "party": "Yeni Parti",
+     "role": "TBMM · Ankara 2. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-dcfa-037b-e050-007f01005610",
+     "wiki": "tr:Murat_Emir"
+    },
+    {
+     "name": "Orhan YEGİN",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 2. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-dc39-037b-e050-007f01005610",
+     "wiki": "tr:Orhan_Yegin"
+    },
+    {
+     "name": "Osman GÖKÇEK",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 2. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=fddbefbc-ef87-4dd6-9009-018857426c9e",
+     "wiki": "tr:Osman_Gökçek"
+    },
+    {
+     "name": "Sadir DURMAZ",
+     "party": "MHP",
+     "role": "TBMM · Ankara 2. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-dc2b-037b-e050-007f01005610",
+     "wiki": "tr:Sadir_Durmaz"
+    },
+    {
+     "name": "Semra DİNÇER",
+     "party": "CHP",
+     "role": "TBMM · Ankara 2. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=0b267d14-efad-47a5-a937-01885d09b2f3",
+     "wiki": "tr:Semra_Dinçer_(siyasetçi)"
+    },
+    {
+     "name": "Vedat BİLGİN",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 2. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-cd28-037b-e050-007f01005610",
+     "wiki": "tr:Vedat_Bilgin"
+    },
+    {
+     "name": "Zeynep YILDIZ",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 2. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-dcce-037b-e050-007f01005610",
+     "wiki": "tr:Zeynep_Yıldız"
+    },
+    {
+     "name": "MESUT ÖZARSLAN",
+     "party": "Adalet ve Kalkınma Partisi",
+     "role": "Keçiören · Metropolitan council · Belediye Başkanı",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "ATİLLA ÇELİK",
+     "party": "Bağımsız Meclis Üyeleri",
+     "role": "Keçiören · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "FATİH ÜNAL",
+     "party": "Adalet ve Kalkınma Partisi",
+     "role": "Keçiören · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "HÜSEYİN KARABULUT",
+     "party": "Yeni Parti",
+     "role": "Keçiören · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "İBRAHİM MERT BEKTAŞ",
+     "party": "Yeni Parti",
+     "role": "Keçiören · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "İbrahim UYAR",
+     "party": "Adalet ve Kalkınma Partisi",
+     "role": "Keçiören · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "METİN AKDEMİR",
+     "party": "Adalet ve Kalkınma Partisi",
+     "role": "Keçiören · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "ÖMER FARUK İSLAM",
+     "party": "Adalet ve Kalkınma Partisi",
+     "role": "Keçiören · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "TOLGA TURGUT",
+     "party": "Yeni Parti",
+     "role": "Keçiören · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "Abdulkadim Mert DEMİREL",
+     "party": "Adalet Ve Kalkınma Partisi",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Azra CEYLAN ÖZTÜRK",
+     "party": "Adalet Ve Kalkınma Partisi",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Birol KARA",
+     "party": "Adalet Ve Kalkınma Partisi",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Canan BARAN İZGİ",
+     "party": "Adalet Ve Kalkınma Partisi",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Cihan AYHAN",
+     "party": "Adalet Ve Kalkınma Partisi",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Fatih ÜNAL",
+     "party": "Adalet Ve Kalkınma Partisi",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Ferudun ERGÜL",
+     "party": "Adalet Ve Kalkınma Partisi",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Hacı Derviş KAPLAN",
+     "party": "Adalet Ve Kalkınma Partisi",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Halit TUĞCU",
+     "party": "Adalet Ve Kalkınma Partisi",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "İbrahim UYAR",
+     "party": "Adalet Ve Kalkınma Partisi",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Mehmet AYGÜN",
+     "party": "Adalet Ve Kalkınma Partisi",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Metin AKDEMİR",
+     "party": "Adalet Ve Kalkınma Partisi",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Mustafa ŞEN",
+     "party": "Adalet Ve Kalkınma Partisi",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Nurettin YILMAZ",
+     "party": "Adalet Ve Kalkınma Partisi",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Nuri AYDIN",
+     "party": "Adalet Ve Kalkınma Partisi",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Ömer Faruk İSLAM",
+     "party": "Adalet Ve Kalkınma Partisi",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Ramazan KARAGÖZ",
+     "party": "Adalet Ve Kalkınma Partisi",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Rasim AYDIN",
+     "party": "Adalet Ve Kalkınma Partisi",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Şaban BİCAN",
+     "party": "Adalet Ve Kalkınma Partisi",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Serkan BEDİRHANOĞLU",
+     "party": "Adalet Ve Kalkınma Partisi",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Abbas ATAMER",
+     "party": "Cumhuriyet Halk Partisi",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Atila ÇELİK",
+     "party": "Cumhuriyet Halk Partisi",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Aysel KALYON",
+     "party": "Cumhuriyet Halk Partisi",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Eda AKSOYOĞLU",
+     "party": "Cumhuriyet Halk Partisi",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Gürsel DAĞ",
+     "party": "Cumhuriyet Halk Partisi",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Selçuk KARADAĞ",
+     "party": "Cumhuriyet Halk Partisi",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Serpil KOÇ ASIL",
+     "party": "Cumhuriyet Halk Partisi",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Sevtap AKPINAR",
+     "party": "Cumhuriyet Halk Partisi",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Ercan TOSUN",
+     "party": "Milliyetçi Hareket Partisi",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Rafet YILDIZ",
+     "party": "Milliyetçi Hareket Partisi",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Semanur ERDEM",
+     "party": "Milliyetçi Hareket Partisi",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Tekin DOĞAN",
+     "party": "Milliyetçi Hareket Partisi",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Yakup AVCI",
+     "party": "Milliyetçi Hareket Partisi",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Berat Kerem YILMAZ",
+     "party": "Yeni Parti",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Devrim ŞENGÜL",
+     "party": "Yeni Parti",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Emir Can TUNÇ",
+     "party": "Yeni Parti",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Gül YENİLMEZ",
+     "party": "Yeni Parti",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Hakan ATAOĞLU",
+     "party": "Yeni Parti",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Hüseyin KARABULUT",
+     "party": "Yeni Parti",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "İbrahim Mert BEKTAŞ",
+     "party": "Yeni Parti",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Murat COŞKUN",
+     "party": "Yeni Parti",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Naci DEMİR",
+     "party": "Yeni Parti",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Sait KAYA",
+     "party": "Yeni Parti",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Seda SEVİNDİK",
+     "party": "Yeni Parti",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    },
+    {
+     "name": "Tolga TURGUT",
+     "party": "Yeni Parti",
+     "role": "Keçiören · District council",
+     "url": "https://www.kecioren.bel.tr/meclis-uyeleri.html"
+    }
+   ],
+   "Mamak": [
+    {
+     "name": "İlhan Kat",
+     "party": "CHP",
+     "role": "Mamak · District chair",
+     "url": "https://ankara.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Ahmet Eşref FAKIBABA",
+     "party": "BAĞIMSIZ",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-d061-037b-e050-007f01005610",
+     "wiki": "tr:Ahmet_Eşref_Fakıbaba"
+    },
+    {
+     "name": "Aliye TİMİSİ ERSEVER",
+     "party": "Yeni Parti",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=da2b4534-88b9-4a77-92f2-0188581533ff",
+     "wiki": "tr:Aliye_Timisi_Ersever"
+    },
+    {
+     "name": "Deniz DEMİR",
+     "party": "CHP",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=3dac40d3-b853-46f0-b98b-01886c49e067",
+     "wiki": "tr:Deniz_Demir_(siyasetçi)"
+    },
+    {
+     "name": "Gamze TAŞCIER",
+     "party": "Yeni Parti",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-d9e0-037b-e050-007f01005610",
+     "wiki": "tr:Gamze_Taşcıer"
+    },
+    {
+     "name": "Jülide SARIEROĞLU",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-dccf-037b-e050-007f01005610",
+     "wiki": "tr:Jülide_Sarıeroğlu"
+    },
+    {
+     "name": "Koray AYDIN",
+     "party": "BAĞIMSIZ",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-d9bf-037b-e050-007f01005610",
+     "wiki": "tr:Koray_Aydın"
+    },
+    {
+     "name": "Mevlüt KARAKAYA",
+     "party": "MHP",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-da02-037b-e050-007f01005610",
+     "wiki": "tr:Mevlüt_Karakaya"
+    },
+    {
+     "name": "Murat ALPARSLAN",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-bf8f-037b-e050-007f01005610",
+     "wiki": "tr:Murat_Alparslan"
+    },
+    {
+     "name": "Mustafa Nedim YAMALI",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=96f315c3-250a-455d-91c1-0188570cf766",
+     "wiki": "tr:Mustafa_Nedim_Yamalı"
+    },
+    {
+     "name": "Okan KONURALP",
+     "party": "Yeni Parti",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=eba52a72-ec15-46d1-a30e-0188772340c8",
+     "wiki": "tr:Okan_Konuralp"
+    },
+    {
+     "name": "Sadullah ERGİN",
+     "party": "YENİ YOL",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-d5a8-037b-e050-007f01005610",
+     "wiki": "tr:Sadullah_Ergin"
+    },
+    {
+     "name": "Yıldırım Tuğrul TÜRKEŞ",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-dbfc-037b-e050-007f01005610",
+     "wiki": "tr:Tuğrul_Türkeş"
+    },
+    {
+     "name": "Zehranur AYDEMİR",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=153c73b0-b5d8-48a7-9dbe-018852d2a007",
+     "wiki": "tr:Zehranur_Aydemir"
+    },
+    {
+     "name": "ERTAN IŞIK",
+     "party": "Bağımsız Meclis Üyeleri",
+     "role": "Mamak · Metropolitan council · 1. Başkan Vekili",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "VELİ GÜNDÜZ ŞAHİN",
+     "party": "Yeni Parti",
+     "role": "Mamak · Metropolitan council · Belediye Başkanı",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "AYCAN DEMİR",
+     "party": "Yeni Parti",
+     "role": "Mamak · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "BERÇİN HAVA ÖZTÜRK",
+     "party": "Adalet ve Kalkınma Partisi",
+     "role": "Mamak · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "ERDOĞAN DOĞAN",
+     "party": "Yeni Parti",
+     "role": "Mamak · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "FIRAT GÖKÇE",
+     "party": "Yeni Parti",
+     "role": "Mamak · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "MAHİR ALAY",
+     "party": "Büyük Birlik Partisi",
+     "role": "Mamak · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "RAMAZAN TUĞCU",
+     "party": "Milliyetçi Hareket Partisi",
+     "role": "Mamak · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    }
+   ],
+   "Pursaklar": [
+    {
+     "name": "Özkan Oktan",
+     "party": "CHP",
+     "role": "Pursaklar · District chair",
+     "url": "https://ankara.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Adnan BEKER",
+     "party": "BAĞIMSIZ",
+     "role": "TBMM · Ankara 2. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=75919e5d-3f4b-4182-98cd-0188574d4893",
+     "wiki": "tr:Adnan_Beker"
+    },
+    {
+     "name": "İdris ŞAHİN",
+     "party": "YENİ YOL",
+     "role": "TBMM · Ankara 2. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-d655-037b-e050-007f01005610",
+     "wiki": "tr:İdris_Şahin"
+    },
+    {
+     "name": "Kurtcan ÇELEBİ",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 2. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=0a6ddb60-d406-40e0-b790-018866dae96b",
+     "wiki": "tr:Kurtcan_Çelebi"
+    },
+    {
+     "name": "Lütfiye Selva ÇAM",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 2. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-dd08-037b-e050-007f01005610",
+     "wiki": "tr:Lütfiye_Selva_Çam"
+    },
+    {
+     "name": "Murat EMİR",
+     "party": "Yeni Parti",
+     "role": "TBMM · Ankara 2. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-dcfa-037b-e050-007f01005610",
+     "wiki": "tr:Murat_Emir"
+    },
+    {
+     "name": "Orhan YEGİN",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 2. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-dc39-037b-e050-007f01005610",
+     "wiki": "tr:Orhan_Yegin"
+    },
+    {
+     "name": "Osman GÖKÇEK",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 2. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=fddbefbc-ef87-4dd6-9009-018857426c9e",
+     "wiki": "tr:Osman_Gökçek"
+    },
+    {
+     "name": "Sadir DURMAZ",
+     "party": "MHP",
+     "role": "TBMM · Ankara 2. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-dc2b-037b-e050-007f01005610",
+     "wiki": "tr:Sadir_Durmaz"
+    },
+    {
+     "name": "Semra DİNÇER",
+     "party": "CHP",
+     "role": "TBMM · Ankara 2. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=0b267d14-efad-47a5-a937-01885d09b2f3",
+     "wiki": "tr:Semra_Dinçer_(siyasetçi)"
+    },
+    {
+     "name": "Vedat BİLGİN",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 2. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-cd28-037b-e050-007f01005610",
+     "wiki": "tr:Vedat_Bilgin"
+    },
+    {
+     "name": "Zeynep YILDIZ",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 2. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-dcce-037b-e050-007f01005610",
+     "wiki": "tr:Zeynep_Yıldız"
+    },
+    {
+     "name": "ERTUĞRUL ÇETİN",
+     "party": "Adalet ve Kalkınma Partisi",
+     "role": "Pursaklar · Metropolitan council · Belediye Başkanı",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "ABDURRAHMAN ÖZKAN",
+     "party": "Adalet ve Kalkınma Partisi",
+     "role": "Pursaklar · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "MEHMET AYDIN",
+     "party": "Cumhuriyet Halk Partisi",
+     "role": "Pursaklar · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "SEBİLE HANIM AYAR",
+     "party": "Adalet ve Kalkınma Partisi",
+     "role": "Pursaklar · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "YUNUS EMRE YILDIRIM",
+     "party": "Milliyetçi Hareket Partisi",
+     "role": "Pursaklar · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    }
+   ],
+   "Sincan": [
+    {
+     "name": "Ahmet Yılmaz",
+     "party": "CHP",
+     "role": "Sincan · District chair",
+     "url": "https://ankara.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Ahmet Fethan BAYKOÇ",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 3. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=d4d6dc2c-05cf-4b41-b209-018866ff30ad",
+     "wiki": "tr:Ahmet_Fethan_Baykoç"
+    },
+    {
+     "name": "Asuman ERDOĞAN",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 3. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-d994-037b-e050-007f01005610",
+     "wiki": "tr:Asuman_Erdoğan"
+    },
+    {
+     "name": "Aylin YAMAN",
+     "party": "Yeni Parti",
+     "role": "TBMM · Ankara 3. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=090f5a9b-7cb7-4f68-bfb1-01885d4fb9f6",
+     "wiki": "tr:Aylin_Yaman"
+    },
+    {
+     "name": "Fuat OKTAY",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 3. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-d996-037b-e050-007f01005610",
+     "wiki": "tr:Fuat_Oktay"
+    },
+    {
+     "name": "Kürşad ZORLU",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 3. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=1449e341-f5b4-49a2-8855-0188573364ca",
+     "wiki": "tr:Kürşad_Zorlu"
+    },
+    {
+     "name": "Leyla ŞAHİN USTA",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 3. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-dc91-037b-e050-007f01005610",
+     "wiki": "tr:Leyla_Şahin_Usta"
+    },
+    {
+     "name": "Mesut DOĞAN",
+     "party": "YENİ YOL",
+     "role": "TBMM · Ankara 3. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=15ee3c32-76cc-4c80-bd94-01886b4acd36",
+     "wiki": "tr:Mesut_Doğan"
+    },
+    {
+     "name": "Ömer İLERİ",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 3. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=57261b4e-3d0e-4b7e-acbd-01886c42e674",
+     "wiki": "tr:Ömer_İleri"
+    },
+    {
+     "name": "Tekin BİNGÖL",
+     "party": "Yeni Parti",
+     "role": "TBMM · Ankara 3. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-d95c-037b-e050-007f01005610",
+     "wiki": "tr:Tekin_Bingöl"
+    },
+    {
+     "name": "Umut AKDOĞAN",
+     "party": "Yeni Parti",
+     "role": "TBMM · Ankara 3. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f2aeaa4a-a64b-48c3-8c89-0188580783c5",
+     "wiki": "tr:Umut_Akdoğan"
+    },
+    {
+     "name": "Yaşar YILDIRIM",
+     "party": "MHP",
+     "role": "TBMM · Ankara 3. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-d9f3-037b-e050-007f01005610",
+     "wiki": "tr:Yaşar_Yıldırım"
+    },
+    {
+     "name": "Yüksel ARSLAN",
+     "party": "İYİ Parti",
+     "role": "TBMM · Ankara 3. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=538bc042-67fd-4e51-82aa-01885c5b1297",
+     "wiki": "tr:Yüksel_Arslan_(siyasetçi)"
+    },
+    {
+     "name": "MURAT ERCAN",
+     "party": "Adalet ve Kalkınma Partisi",
+     "role": "Sincan · Metropolitan council · Belediye Başkanı",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "BEKİR YILDIZ",
+     "party": "Adalet ve Kalkınma Partisi",
+     "role": "Sincan · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "ÇAĞDAŞ SARIASLAN",
+     "party": "Yeni Parti",
+     "role": "Sincan · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "FETHİ ÇAKMAK",
+     "party": "Adalet ve Kalkınma Partisi",
+     "role": "Sincan · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "NİGAR KOCA",
+     "party": "Adalet ve Kalkınma Partisi",
+     "role": "Sincan · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "ÜNAL UÇAN",
+     "party": "Bağımsız Meclis Üyeleri",
+     "role": "Sincan · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "ZÜLKİFLİ CEYLAN",
+     "party": "Adalet ve Kalkınma Partisi",
+     "role": "Sincan · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    }
+   ],
+   "Yenimahalle": [
+    {
+     "name": "Sedat Şimşek",
+     "party": "CHP",
+     "role": "Yenimahalle · District chair",
+     "url": "https://ankara.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Ahmet Fethan BAYKOÇ",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 3. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=d4d6dc2c-05cf-4b41-b209-018866ff30ad",
+     "wiki": "tr:Ahmet_Fethan_Baykoç"
+    },
+    {
+     "name": "Asuman ERDOĞAN",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 3. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-d994-037b-e050-007f01005610",
+     "wiki": "tr:Asuman_Erdoğan"
+    },
+    {
+     "name": "Aylin YAMAN",
+     "party": "Yeni Parti",
+     "role": "TBMM · Ankara 3. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=090f5a9b-7cb7-4f68-bfb1-01885d4fb9f6",
+     "wiki": "tr:Aylin_Yaman"
+    },
+    {
+     "name": "Fuat OKTAY",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 3. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-d996-037b-e050-007f01005610",
+     "wiki": "tr:Fuat_Oktay"
+    },
+    {
+     "name": "Kürşad ZORLU",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 3. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=1449e341-f5b4-49a2-8855-0188573364ca",
+     "wiki": "tr:Kürşad_Zorlu"
+    },
+    {
+     "name": "Leyla ŞAHİN USTA",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 3. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-dc91-037b-e050-007f01005610",
+     "wiki": "tr:Leyla_Şahin_Usta"
+    },
+    {
+     "name": "Mesut DOĞAN",
+     "party": "YENİ YOL",
+     "role": "TBMM · Ankara 3. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=15ee3c32-76cc-4c80-bd94-01886b4acd36",
+     "wiki": "tr:Mesut_Doğan"
+    },
+    {
+     "name": "Ömer İLERİ",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 3. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=57261b4e-3d0e-4b7e-acbd-01886c42e674",
+     "wiki": "tr:Ömer_İleri"
+    },
+    {
+     "name": "Tekin BİNGÖL",
+     "party": "Yeni Parti",
+     "role": "TBMM · Ankara 3. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-d95c-037b-e050-007f01005610",
+     "wiki": "tr:Tekin_Bingöl"
+    },
+    {
+     "name": "Umut AKDOĞAN",
+     "party": "Yeni Parti",
+     "role": "TBMM · Ankara 3. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f2aeaa4a-a64b-48c3-8c89-0188580783c5",
+     "wiki": "tr:Umut_Akdoğan"
+    },
+    {
+     "name": "Yaşar YILDIRIM",
+     "party": "MHP",
+     "role": "TBMM · Ankara 3. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-d9f3-037b-e050-007f01005610",
+     "wiki": "tr:Yaşar_Yıldırım"
+    },
+    {
+     "name": "Yüksel ARSLAN",
+     "party": "İYİ Parti",
+     "role": "TBMM · Ankara 3. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=538bc042-67fd-4e51-82aa-01885c5b1297",
+     "wiki": "tr:Yüksel_Arslan_(siyasetçi)"
+    },
+    {
+     "name": "NAKİ DEMİR",
+     "party": "Cumhuriyet Halk Partisi",
+     "role": "Yenimahalle · Metropolitan council · 2. Başkan Vekili",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "FETHİ YAŞAR",
+     "party": "Cumhuriyet Halk Partisi",
+     "role": "Yenimahalle · Metropolitan council · Belediye Başkanı",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "ECE YILMAZ",
+     "party": "Yeni Parti",
+     "role": "Yenimahalle · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "FERUDUN GÜNGÖR",
+     "party": "Cumhuriyet Halk Partisi",
+     "role": "Yenimahalle · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "HASAN BAYRAM",
+     "party": "Adalet ve Kalkınma Partisi",
+     "role": "Yenimahalle · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "MUSTAFA ESKİ",
+     "party": "Bağımsız Meclis Üyeleri",
+     "role": "Yenimahalle · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "ÖZGÜR TOSUN",
+     "party": "Yeni Parti",
+     "role": "Yenimahalle · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "SONGÜL GÖLPUNAR",
+     "party": "Cumhuriyet Halk Partisi",
+     "role": "Yenimahalle · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "ÜZEYİR TUNÇ",
+     "party": "Büyük Birlik Partisi",
+     "role": "Yenimahalle · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "YAŞAR NESLİHANOĞLU",
+     "party": "Cumhuriyet Halk Partisi",
+     "role": "Yenimahalle · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    }
+   ],
+   "Çankaya": [
+    {
+     "name": "Halit Mete Oltulu",
+     "party": "CHP",
+     "role": "Çankaya · District chair",
+     "url": "https://ankara.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Ahmet Eşref FAKIBABA",
+     "party": "BAĞIMSIZ",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-d061-037b-e050-007f01005610",
+     "wiki": "tr:Ahmet_Eşref_Fakıbaba"
+    },
+    {
+     "name": "Aliye TİMİSİ ERSEVER",
+     "party": "Yeni Parti",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=da2b4534-88b9-4a77-92f2-0188581533ff",
+     "wiki": "tr:Aliye_Timisi_Ersever"
+    },
+    {
+     "name": "Deniz DEMİR",
+     "party": "CHP",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=3dac40d3-b853-46f0-b98b-01886c49e067",
+     "wiki": "tr:Deniz_Demir_(siyasetçi)"
+    },
+    {
+     "name": "Gamze TAŞCIER",
+     "party": "Yeni Parti",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-d9e0-037b-e050-007f01005610",
+     "wiki": "tr:Gamze_Taşcıer"
+    },
+    {
+     "name": "Jülide SARIEROĞLU",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-dccf-037b-e050-007f01005610",
+     "wiki": "tr:Jülide_Sarıeroğlu"
+    },
+    {
+     "name": "Koray AYDIN",
+     "party": "BAĞIMSIZ",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-d9bf-037b-e050-007f01005610",
+     "wiki": "tr:Koray_Aydın"
+    },
+    {
+     "name": "Mevlüt KARAKAYA",
+     "party": "MHP",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-da02-037b-e050-007f01005610",
+     "wiki": "tr:Mevlüt_Karakaya"
+    },
+    {
+     "name": "Murat ALPARSLAN",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-bf8f-037b-e050-007f01005610",
+     "wiki": "tr:Murat_Alparslan"
+    },
+    {
+     "name": "Mustafa Nedim YAMALI",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=96f315c3-250a-455d-91c1-0188570cf766",
+     "wiki": "tr:Mustafa_Nedim_Yamalı"
+    },
+    {
+     "name": "Okan KONURALP",
+     "party": "Yeni Parti",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=eba52a72-ec15-46d1-a30e-0188772340c8",
+     "wiki": "tr:Okan_Konuralp"
+    },
+    {
+     "name": "Sadullah ERGİN",
+     "party": "YENİ YOL",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-d5a8-037b-e050-007f01005610",
+     "wiki": "tr:Sadullah_Ergin"
+    },
+    {
+     "name": "Yıldırım Tuğrul TÜRKEŞ",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=f72877c2-dbfc-037b-e050-007f01005610",
+     "wiki": "tr:Tuğrul_Türkeş"
+    },
+    {
+     "name": "Zehranur AYDEMİR",
+     "party": "AK Parti",
+     "role": "TBMM · Ankara 1. Bölge",
+     "url": "https://www.tbmm.gov.tr/milletvekili/milletvekilidetay?DonemId=134155f0-c3d6-4d24-893b-f3a2ef695ae7&Id=153c73b0-b5d8-48a7-9dbe-018852d2a007",
+     "wiki": "tr:Zehranur_Aydemir"
+    },
+    {
+     "name": "HALDUN GÜLER",
+     "party": "Yeni Parti",
+     "role": "Çankaya · Metropolitan council · Belediye Başkan V.",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "HÜSEYİN CAN GÜNER",
+     "party": "Yeni Parti",
+     "role": "Çankaya · Metropolitan council · Belediye Başkanı",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "BERKAY GÖKÇINAR",
+     "party": "Yeni Parti",
+     "role": "Çankaya · Metropolitan council · Grup Başkan Vekili",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "EMRE DOĞAN",
+     "party": "Cumhuriyet Halk Partisi",
+     "role": "Çankaya · Metropolitan council · 2. Başkan Vekili",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "EVRİM KÜÇÜK",
+     "party": "Yeni Parti",
+     "role": "Çankaya · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "HASAN ALICI",
+     "party": "Yeni Parti",
+     "role": "Çankaya · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "MUSTAFA KEMAL KÖMÜRCÜ",
+     "party": "Yeni Parti",
+     "role": "Çankaya · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "OKAN CULHA",
+     "party": "Yeni Parti",
+     "role": "Çankaya · Metropolitan council",
+     "url": "https://www.ankara.bel.tr/meclis/uyeler"
+    },
+    {
+     "name": "VELİ ŞAHİN",
+     "party": "Meclis 1. Başkan Vekili YENİ PARTİ",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/veli-sahin"
+    },
+    {
+     "name": "FEVZİ GÜMÜŞ",
+     "party": "Meclis 2. Başkan Vekili YENİ PARTİ",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/fevzi-gumus"
+    },
+    {
+     "name": "ABİDİN IŞILDAK",
+     "party": "YENİ PARTİ",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/abidin-isildak"
+    },
+    {
+     "name": "ALAATTİN ERDOĞAN",
+     "party": "YENİ PARTİ",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/alaattin-erdogan"
+    },
+    {
+     "name": "ANIL ÇETİN",
+     "party": "YENİ PARTİ",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/anil-cetin"
+    },
+    {
+     "name": "AYDIN ÖZSOY",
+     "party": "YENİ PARTİ",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/aydin-ozsoy"
+    },
+    {
+     "name": "AYKUT CANİKLİ",
+     "party": "YENİ PARTİ",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/aykut-canikli"
+    },
+    {
+     "name": "AZİZ SAVAŞ",
+     "party": "YENİ PARTİ",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/aziz-savas"
+    },
+    {
+     "name": "BEKTAŞ DEMİRER",
+     "party": "YENİ PARTİ",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/bektas-demirer"
+    },
+    {
+     "name": "BERKAY GÖKÇINAR",
+     "party": "YENİ PARTİ",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/berkay-gokcinar"
+    },
+    {
+     "name": "BOTAN CİZRELİ",
+     "party": "YENİ PARTİ",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/botan-cizreli"
+    },
+    {
+     "name": "ÇELEBİ YİĞİT",
+     "party": "YENİ PARTİ",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/celebi-yigit"
+    },
+    {
+     "name": "COŞKUN ÖZBEK",
+     "party": "YENİ PARTİ",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/coskun-ozbek"
+    },
+    {
+     "name": "COŞKUN TORUN",
+     "party": "YENİ PARTİ",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/coskun-torun"
+    },
+    {
+     "name": "DURSUN ÇAM",
+     "party": "AK PARTİ",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/dursun-cam"
+    },
+    {
+     "name": "ERTOK ERDAL",
+     "party": "YENİ PARTİ",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/ertok-erdal"
+    },
+    {
+     "name": "ERTUĞRUL CEM CİHAN",
+     "party": "CHP",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/ertugrul-cem-cihan"
+    },
+    {
+     "name": "EVRİM KÜÇÜK",
+     "party": "YENİ PARTİ",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/evrim-kucuk"
+    },
+    {
+     "name": "EYNAR ŞEN",
+     "party": "YENİ PARTİ",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/eynar-sen"
+    },
+    {
+     "name": "FARUK KÖYLÜOĞLU",
+     "party": "BAĞIMSIZ",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/faruk-koyluoglu"
+    },
+    {
+     "name": "FERİZAN FIRAT",
+     "party": "CHP",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/ferizan-firat"
+    },
+    {
+     "name": "FIRAT SEYMAN",
+     "party": "CHP",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/firat-seyman"
+    },
+    {
+     "name": "GÜL EDA HÜR",
+     "party": "CHP",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/gul-eda-hur"
+    },
+    {
+     "name": "GÜLÜZAR ÜZGÜN",
+     "party": "YENİ PARTİ",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/guluzar-uzgun"
+    },
+    {
+     "name": "HALDUN GÜLER",
+     "party": "YENİ PARTİ",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/haldun-guler"
+    },
+    {
+     "name": "HASAN ALICI",
+     "party": "YENİ PARTİ",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/hasan-alici"
+    },
+    {
+     "name": "İLKE BERFİN ATEŞ",
+     "party": "YENİ PARTİ",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/ilke-berfin-ates"
+    },
+    {
+     "name": "MELEK GÜREŞ",
+     "party": "YENİ PARTİ",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/melek-gures"
+    },
+    {
+     "name": "MUSTAFA KEMAL KÖMÜRCÜ",
+     "party": "YENİ PARTİ",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/mustafa-kemal-komurcu"
+    },
+    {
+     "name": "NEVRUZ ELMADAĞ",
+     "party": "AK PARTİ",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/nevruz-elmadag"
+    },
+    {
+     "name": "OKAN CULHA",
+     "party": "YENİ PARTİ",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/okan-culha"
+    },
+    {
+     "name": "OZAN ÜNLÜ",
+     "party": "YENİ PARTİ",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/ozan-unlu"
+    },
+    {
+     "name": "SALİH ELMAS",
+     "party": "YENİ PARTİ",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/salih-elmas"
+    },
+    {
+     "name": "SAMİ İŞEL",
+     "party": "AK PARTİ",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/sami-isel"
+    },
+    {
+     "name": "SERCAN KAVAK",
+     "party": "YENİ PARTİ",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/sercan-kavak"
+    },
+    {
+     "name": "SİNAN USLU",
+     "party": "CHP",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/sinan-uslu"
+    },
+    {
+     "name": "SUNA GÜRSOY",
+     "party": "YENİ PARTİ",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/suna-gursoy"
+    },
+    {
+     "name": "TOLGAY YORULMAZ",
+     "party": "YENİ PARTİ",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/tolgay-yorulmaz"
+    },
+    {
+     "name": "TÜRKAN ÇINAR",
+     "party": "YENİ PARTİ",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/turkan-cinar"
+    },
+    {
+     "name": "TUTKU KURT BAYYURT",
+     "party": "YENİ PARTİ",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/tutku-kurt-bayyurt"
+    },
+    {
+     "name": "VELİ ORHAN",
+     "party": "YENİ PARTİ",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/veli-orhan"
+    },
+    {
+     "name": "YAPRAK ÇOLAK",
+     "party": "YENİ PARTİ",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/yaprak-colak"
+    },
+    {
+     "name": "ZEHRA ERİÇ",
+     "party": "YENİ PARTİ",
+     "role": "Çankaya · District council",
+     "url": "https://www.cankaya.bel.tr/kurumsal/meclis-uyeleri/zehra-eric"
+    }
+   ]
+  },
+  "sources": [
+   [
+    "TBMM",
+    "https://www.tbmm.gov.tr/milletvekili/liste"
+   ],
+   [
+    "Ankara constituencies · 2023",
+    "https://halktv.com.tr/secim-2024/ankarada-hangi-parti-kac-milletvekili-cikardi-14-mayis-2023-genel-secimleri-739185h"
+   ]
+  ],
+  "units": {
+   "altindag-atifbey": [
+    {
+     "name": "Kenan HAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.altindag.bel.tr/tr/muhtarliklar"
+    }
+   ],
+   "altindag-aydincik": [
+    {
+     "name": "İsmail DURSUN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.altindag.bel.tr/tr/muhtarliklar"
+    }
+   ],
+   "altindag-aydinlikevler": [
+    {
+     "name": "Şenol ÖZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.altindag.bel.tr/tr/muhtarliklar"
+    }
+   ],
+   "altindag-baraj": [
+    {
+     "name": "Merve SARI",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.altindag.bel.tr/tr/muhtarliklar"
+    }
+   ],
+   "altindag-baspinar": [
+    {
+     "name": "Muzaffer KUBAŞIK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.altindag.bel.tr/tr/muhtarliklar"
+    }
+   ],
+   "altindag-battalgazi": [
+    {
+     "name": "Habib EROĞUL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.altindag.bel.tr/tr/muhtarliklar"
+    }
+   ],
+   "altindag-besikkaya": [
+    {
+     "name": "Erol KÖRKEM",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.altindag.bel.tr/tr/muhtarliklar"
+    }
+   ],
+   "altindag-dogantepe": [
+    {
+     "name": "Selman EKER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.altindag.bel.tr/tr/muhtarliklar"
+    }
+   ],
+   "altindag-feriduncelik": [
+    {
+     "name": "H. Hüseyin GÜNGÖR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.altindag.bel.tr/tr/muhtarliklar"
+    }
+   ],
+   "altindag-gultepe": [
+    {
+     "name": "Arzu BARAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.altindag.bel.tr/tr/muhtarliklar?page=2"
+    }
+   ],
+   "altindag-gunesevler": [
+    {
+     "name": "Ali ÇOLAK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.altindag.bel.tr/tr/muhtarliklar?page=2"
+    }
+   ],
+   "altindag-hacettepe": [
+    {
+     "name": "Fatih YILDIZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.altindag.bel.tr/tr/muhtarliklar?page=2"
+    }
+   ],
+   "altindag-hacibayram": [
+    {
+     "name": "Asım İMDAT",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.altindag.bel.tr/tr/muhtarliklar?page=2"
+    }
+   ],
+   "altindag-kale": [
+    {
+     "name": "Ali YEŞBEK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.altindag.bel.tr/tr/muhtarliklar?page=2"
+    }
+   ],
+   "altindag-karacaoren": [
+    {
+     "name": "Dilaver GÖKTÜRK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.altindag.bel.tr/tr/muhtarliklar?page=2"
+    }
+   ],
+   "altindag-karapurcek": [
+    {
+     "name": "Emrah BALDIRLIOĞLU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.altindag.bel.tr/tr/muhtarliklar?page=2"
+    }
+   ],
+   "altindag-kavakli": [
+    {
+     "name": "Ahmet TAYLAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.altindag.bel.tr/tr/muhtarliklar?page=2"
+    }
+   ],
+   "altindag-onder": [
+    {
+     "name": "Nuri AYGÜL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.altindag.bel.tr/tr/muhtarliklar?page=2"
+    }
+   ],
+   "altindag-ornek": [
+    {
+     "name": "Muzaffer ÇİFTÇİ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.altindag.bel.tr/tr/muhtarliklar?page=2"
+    }
+   ],
+   "altindag-pecenek": [
+    {
+     "name": "Ali KÖSE",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.altindag.bel.tr/tr/muhtarliklar?page=3"
+    }
+   ],
+   "altindag-solfasol": [
+    {
+     "name": "Ramazan KOLCU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.altindag.bel.tr/tr/muhtarliklar?page=3"
+    }
+   ],
+   "altindag-tatlar": [
+    {
+     "name": "Çağrı TUNCA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.altindag.bel.tr/tr/muhtarliklar?page=3"
+    }
+   ],
+   "altindag-ulubey": [
+    {
+     "name": "Niyazı KÖROĞLU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.altindag.bel.tr/tr/muhtarliklar?page=3"
+    }
+   ],
+   "altindag-yildiztepe": [
+    {
+     "name": "Mesut DOĞAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.altindag.bel.tr/tr/muhtarliklar?page=3"
+    }
+   ],
+   "cankaya-ahlatlibel": [
+    {
+     "name": "Ebru Ersoy",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-akarlar": [
+    {
+     "name": "Muhsin Küçük",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-akpinar": [
+    {
+     "name": "Sibel Kılıç",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-alacaatli": [
+    {
+     "name": "Hülya Erdoğan",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-anittepe": [
+    {
+     "name": "Oya Yakut",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-arkatopraklik": [
+    {
+     "name": "Oğuz Karaçalı",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-asagiimrahor": [
+    {
+     "name": "Mustafa Aytek",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-asagiovecler": [
+    {
+     "name": "Kemal Üngörmüş",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-asikpasa": [
+    {
+     "name": "Mehmet Yıldız",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-ata": [
+    {
+     "name": "Arzu Köse",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-aydinlar": [
+    {
+     "name": "Latife Aydın",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-ayranci": [
+    {
+     "name": "Elif Doğan",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-aziziye": [
+    {
+     "name": "Güldane Tenç",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-bademlidere": [
+    {
+     "name": "Rıfat Yılmaz",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-bagcilar": [
+    {
+     "name": "Duygu Aydos",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-bahcelievler": [
+    {
+     "name": "Ebru Acer",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-balgat": [
+    {
+     "name": "Ümmühan Erbay",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-barbaros": [
+    {
+     "name": "Nuray Aslan Mumcu",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-bayraktar": [
+    {
+     "name": "Barış Cömert",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-beytepe": [
+    {
+     "name": "Taha Fatih Sözeri",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-birlik": [
+    {
+     "name": "Elif Demirdağ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-boztepe": [
+    {
+     "name": "Ali Yıldırım",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-buyukesat": [
+    {
+     "name": "Meltem Çerçibaşı",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-camlitepe": [
+    {
+     "name": "Nesibe Durmaz",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-cankaya": [
+    {
+     "name": "Canan Akman",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-cavuslu": [
+    {
+     "name": "Satılmış Çetin",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-cayyolu": [
+    {
+     "name": "Müzeyyen Bahan",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-cebeci": [
+    {
+     "name": "Ali Osman Taş",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-cevizlidere": [
+    {
+     "name": "Aynur Aydoğan",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-cigdem": [
+    {
+     "name": "Özlem Ergon Cerit",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-cukurambar": [
+    {
+     "name": "Mehmet İhsan Gülbudak",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-cumhuriyet": [
+    {
+     "name": "Sedat Canbolat",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-devlet": [
+    {
+     "name": "Zeynep Dalgın",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-dilekler": [
+    {
+     "name": "Çetin Yüce",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-dodurga": [
+    {
+     "name": "Esin Öztürk",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-dogus": [
+    {
+     "name": "Kenan Sakarya",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-dumlupinar": [
+    {
+     "name": "Aslı Arslan",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-ehlibeyt": [
+    {
+     "name": "Kamil Bayındır",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-emek": [
+    {
+     "name": "Kamer Gözaçık Şen",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-ertugrulgazi": [
+    {
+     "name": "Salih Yiğit",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-erzurum": [
+    {
+     "name": "Kübra Ataman Yıldız",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-esatoglu": [
+    {
+     "name": "Özlem Ersöz",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-eti": [
+    {
+     "name": "Pınar Erdoğan",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-evciler": [
+    {
+     "name": "Halil Özçelik",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-fakulteler": [
+    {
+     "name": "Dilek Erdoğan",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-fidanlik": [
+    {
+     "name": "Cevriye Kaya",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-gaziosmanpasa": [
+    {
+     "name": "İsmail Ertan Bircan",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-gokkusagi": [
+    {
+     "name": "Cengiz Bulut",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-gokturk": [
+    {
+     "name": "Fadime Taşçı",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-guvenevler": [
+    {
+     "name": "Seviye Nuriye Ardıç Çelik",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-guzeltepe": [
+    {
+     "name": "Nurten İşçi",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-harbiye": [
+    {
+     "name": "Aslıhan Kiper",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-hilal": [
+    {
+     "name": "Cansın Kaman Özkan",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-huzur": [
+    {
+     "name": "Sevgül Lökoğlu",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-ileri": [
+    {
+     "name": "İbrahim Güler",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-ilkadim": [
+    {
+     "name": "Ali Asker Zengin",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-ilkbahar": [
+    {
+     "name": "Ali Tatlı",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-ilker": [
+    {
+     "name": "Ali Bal",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-incesu": [
+    {
+     "name": "Demet Arslan",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-iscibloklari": [
+    {
+     "name": "Ayşegül Emekçi",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-karahasanli": [
+    {
+     "name": "Servet Yıldırım",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-karapinar": [
+    {
+     "name": "Nurdan Mercan",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-karatas": [
+    {
+     "name": "Mustafa Ulubey",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-kavaklidere": [
+    {
+     "name": "Feride Gümüşen",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-kazimozalp": [
+    {
+     "name": "Gönül Sönmez",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-keklikpinari": [
+    {
+     "name": "Güler Eroğlu",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-kirkkonaklar": [
+    {
+     "name": "Gülay Karaca",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-kizilay": [
+    {
+     "name": "Erdal Özdemir",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-kizilirmak": [
+    {
+     "name": "Zühal İrgaş",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-kocatepe": [
+    {
+     "name": "Nuran Yıldız",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-komurcu": [
+    {
+     "name": "Mustafa Şimşek",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-konutkent": [
+    {
+     "name": "Mustafa Hacıalioğlu",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-korkutreis": [
+    {
+     "name": "Hülya Altun",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-koru": [
+    {
+     "name": "Türkan Yezer",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-kucukesat": [
+    {
+     "name": "İskender Öztürk",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-kultur": [
+    {
+     "name": "Serpil Erenoğlu",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-malazgirt": [
+    {
+     "name": "Nebahat Koç",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-maltepe": [
+    {
+     "name": "Nilgün Geredelioğlu",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-mebusevleri": [
+    {
+     "name": "Sultan Eda Uluyurt",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-mesrutiyet": [
+    {
+     "name": "Veysel Karaçalı",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-metinakkus": [
+    {
+     "name": "Satı Aktaş",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-metinoktay": [
+    {
+     "name": "Aylin Hasret Otlu",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-mimarsinan": [
+    {
+     "name": "Abidin Otlu",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-muhsinertugrul": [
+    {
+     "name": "Derya Güne",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-murat": [
+    {
+     "name": "Cevdet Şahin",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-murseluluc": [
+    {
+     "name": "Meryem Kurt Çıtak",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-mustafakemal": [
+    {
+     "name": "Selçuk Oğuz",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-mutlukent": [
+    {
+     "name": "Seher Aydın",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-nacicakir": [
+    {
+     "name": "Muharrem İlbaş",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-nasuhakar": [
+    {
+     "name": "Sabiha Alkaya",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-oguzlar": [
+    {
+     "name": "Erhan Mert",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-oncebeci": [
+    {
+     "name": "İsmet Yılmaz",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-oran": [
+    {
+     "name": "Atilla Banyocu",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-ortaimrahor": [
+    {
+     "name": "Uğur Arslan",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-osmantemiz": [
+    {
+     "name": "Serdar Çiftçi",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-ovecler": [
+    {
+     "name": "Haydar Bayındır",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-remzioguzarik": [
+    {
+     "name": "Süleyman Demircan",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-saglik": [
+    {
+     "name": "Abdullah Yavuz Durmuş",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-sancak": [
+    {
+     "name": "Serap Mohammed",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-seyranbaglari": [
+    {
+     "name": "Ozan Serhad Ayaz",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-sogutozu": [
+    {
+     "name": "Hamza Tefiroğlu",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-sokullumehmetpasa": [
+    {
+     "name": "İsmail İlbaş",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-tinaztepe": [
+    {
+     "name": "Burak Karaaslan",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-tohumlar": [
+    {
+     "name": "Aşır Yalçın",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-topraklik": [
+    {
+     "name": "Muzaffer Aşgar",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-umit": [
+    {
+     "name": "Hatice Konur",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-umut": [
+    {
+     "name": "Yüksel Yanıktepe",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-universiteler": [
+    {
+     "name": "Hülya Pehlivan",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-yakupabdal": [
+    {
+     "name": "Neriman Özdemir",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-yasamkent": [
+    {
+     "name": "Ersin Altınsel",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-yayla": [
+    {
+     "name": "Mustafa Karagözerdoğan",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-yesilkent": [
+    {
+     "name": "Ünal Demiray",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-yildizevler": [
+    {
+     "name": "Tuncay Babayiğit",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-yucetepe": [
+    {
+     "name": "Abdullah Dalançıkar",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-yukaribahcelievler": [
+    {
+     "name": "Süleyman Kalyoncuoğlu",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-yukaridikmen": [
+    {
+     "name": "Emel Nazlıcan",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-yukariovecler": [
+    {
+     "name": "Sevinç Erel",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "cankaya-zafertepe": [
+    {
+     "name": "Sonnur Ayhan",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.cankaya.bel.tr/rehber/muhtarlarimiz/muhtarlarimiz"
+    }
+   ],
+   "kecioren-19mayis": [
+    {
+     "name": "ALİ GÖLPUNAR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-23nisan": [
+    {
+     "name": "SEYFETTİN BOLAT",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-adnanmenderes": [
+    {
+     "name": "ŞERAFETTİN AKIL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-aktepe": [
+    {
+     "name": "ŞABAN ÖZDEMİR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-asagieglence": [
+    {
+     "name": "MUHAMMET EKREM KILIÇ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-atapark": [
+    {
+     "name": "ADEM GÖZÜM",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-ayvali": [
+    {
+     "name": "HÜSNİYE AYDIN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-bademlik": [
+    {
+     "name": "SİNAN GÜREL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-baglarbasi": [
+    {
+     "name": "ÖZDEM KARACA YILDIZ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-baglumguzelyurt": [
+    {
+     "name": "CİHAN YÜCEL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-basinevleri": [
+    {
+     "name": "ZEYNEP YILDIRIM",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-caldiran": [
+    {
+     "name": "SEMA ÖZDEMİR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-calseki": [
+    {
+     "name": "ŞAZİYE SARIKAYA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-cicekli": [
+    {
+     "name": "HATİCE ÇALIŞKAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-emrah": [
+    {
+     "name": "MUHABBET AĞTAŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-esertepe": [
+    {
+     "name": "FATMA  SAZAK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-etlik": [
+    {
+     "name": "SABRİ KURU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-guclukaya": [
+    {
+     "name": "HACI BEKİR BECEREN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-gumusdere": [
+    {
+     "name": "GÜLHANIM ÜNAL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-guzelyurt": [
+    {
+     "name": "HÜSEYİN ALVER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-haskoy": [
+    {
+     "name": "ALİ DİNCER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-hisar": [
+    {
+     "name": "MEHMET DEMİRDAĞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-incirli": [
+    {
+     "name": "BEKTAŞ YENER ÇELİK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-kafkas": [
+    {
+     "name": "AHMET  DEMİRTAŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-kalaba": [
+    {
+     "name": "VEYSEL İNCİR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-kamilocak": [
+    {
+     "name": "KEMAL KUŞDOĞAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-kanuni": [
+    {
+     "name": "ARZU ADIGÜZEL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-karakaya": [
+    {
+     "name": "AYŞE SARIÇAM",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-karargahtepe": [
+    {
+     "name": "ALİ BULUT",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-karsiyaka": [
+    {
+     "name": "HAVVA AYDEMİR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-kavaciksubayevleri": [
+    {
+     "name": "MUAMMER  SOYKAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-kosk": [
+    {
+     "name": "ŞENGÜL PEKACAR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-kosrelik": [
+    {
+     "name": "MUSTAFA YAMAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-kuscagiz": [
+    {
+     "name": "EZGİ CANSU AKARSU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-osmangazi": [
+    {
+     "name": "MUSTAFA BİNBİR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-ovacik": [
+    {
+     "name": "HAYDAR KARAMANN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-pinarbasi": [
+    {
+     "name": "MERAL DOĞAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-sancaktepe": [
+    {
+     "name": "İSMAİL USLU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-saribeyler": [
+    {
+     "name": "İSA ÖZER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-sefkat": [
+    {
+     "name": "BURCU YÜKSEL DİNLER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-sehitkubilay": [
+    {
+     "name": "SULTAN BİLECEN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-senlik": [
+    {
+     "name": "SÜLEYMAN ŞAHİN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-senyuva": [
+    {
+     "name": "NURHAN KİZİR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-tepebasi": [
+    {
+     "name": "KEZİBAN ÜNAL GÜR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-ufuktepe": [
+    {
+     "name": "DİLEK SARİ KILIÇ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-uyanis": [
+    {
+     "name": "ZAHİDE USLU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-yakacik": [
+    {
+     "name": "İLKNUR ŞAHİN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-yayla": [
+    {
+     "name": "SELMA BAYRAM",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-yesiloz": [
+    {
+     "name": "MUSTAFA BİRER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-yesiltepe": [
+    {
+     "name": "GÜL ÖZTÜRK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "kecioren-yukseltepe": [
+    {
+     "name": "MUSTAFA ÇİLEK",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.kecioren.bel.tr/kecioren_muhtarliklari.html"
+    }
+   ],
+   "mamak-abidinpasa": [
+    {
+     "name": "Ahmet Kayabaşı",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-akdere": [
+    {
+     "name": "Necati Gönültaş",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-aksemsettin": [
+    {
+     "name": "İbrahim Biçer",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-altiagac": [
+    {
+     "name": "Amir Çime",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-altinevler": [
+    {
+     "name": "Hakan Koçyiğit",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-araplar": [
+    {
+     "name": "Tuncay Tombuloğlu",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-asikveysel": [
+    {
+     "name": "Ömer Yorulmaz",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-bahcelerici": [
+    {
+     "name": "Ayşegül Tektaş",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-bahcelerustu": [
+    {
+     "name": "Murat Serin",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-balkiraz": [
+    {
+     "name": "Ufuk Güneş",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-basak": [
+    {
+     "name": "Süleyman Ataman",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-bogazici": [
+    {
+     "name": "Sami Sipahi",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-bostancik": [
+    {
+     "name": "Ömer Poyraz",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-caglayan": [
+    {
+     "name": "Arap Güneş",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-cengizhan": [
+    {
+     "name": "Çiğdem Sarıtaş",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-demirlibahce": [
+    {
+     "name": "Murat Bölükbaşıoğlu",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-derbent": [
+    {
+     "name": "Ekrem Yalçınkaya",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-dirilis": [
+    {
+     "name": "Dilek Kara Baydar",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-dostlar": [
+    {
+     "name": "Nurten Laçin",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-duralialic": [
+    {
+     "name": "Aydan Yücel",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-dutluk": [
+    {
+     "name": "Mahmut Gürbüz",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-ege": [
+    {
+     "name": "Aziz Duman",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-ekin": [
+    {
+     "name": "Muhsin Şahinkaya",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-fahrikoruturk": [
+    {
+     "name": "Sümmani Kaya",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-generalzekidogan": [
+    {
+     "name": "Sürmeli Kaya",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-gokceyurt": [
+    {
+     "name": "Davut Karataş",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-gulveren": [
+    {
+     "name": "Zeynep Şaşmaz",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-harman": [
+    {
+     "name": "Zeynep Gültekin",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-hurel": [
+    {
+     "name": "Tahsin Çelik",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-huseyingazi": [
+    {
+     "name": "Hakan Zor",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-karaagac": [
+    {
+     "name": "Hacı Aslan Keskin",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-karsiyaka": [
+    {
+     "name": "Mahmut Murat Pınaroğlu",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-kartaltepe": [
+    {
+     "name": "Hasan Hüseyin Tan",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-kayas": [
+    {
+     "name": "Mustafa Özcan",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-kazimorbay": [
+    {
+     "name": "Birol Apalak",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-kizilca": [
+    {
+     "name": "İlter Sarıkaya",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-kostence": [
+    {
+     "name": "Zafer Görücü",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-kucukkayas": [
+    {
+     "name": "Serkan Çetintaş",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-kusunlar": [
+    {
+     "name": "Halit Başkuyu",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-kutlu": [
+    {
+     "name": "Ahmet Karaer",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-kutludugun": [
+    {
+     "name": "Ahmet Akbıyık",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-lalahan": [
+    {
+     "name": "Kemal Apak",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-mehtap": [
+    {
+     "name": "Fazlı Dinçdemir",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-misket": [
+    {
+     "name": "Seyfi Özüpek",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-mutlu": [
+    {
+     "name": "Hüseyin Kara",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-ortakoy": [
+    {
+     "name": "Fatih Şimşek",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-safaktepe": [
+    {
+     "name": "Yasemin Tarla",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-sahapgurler": [
+    {
+     "name": "Mühittin Şenses",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-sahintepe": [
+    {
+     "name": "Hüseyin Börekçi",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-saimekadin": [
+    {
+     "name": "Servet Ertek",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-sehitcengiztopel": [
+    {
+     "name": "Alaattin Sağdıç",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-sirintepe": [
+    {
+     "name": "Arap Aykaç",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-tepecik": [
+    {
+     "name": "Hulusi Güngören",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-turkozu": [
+    {
+     "name": "Doğan Kara",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-tuzlucayir": [
+    {
+     "name": "Zülfikar Odabaşı",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-uregil": [
+    {
+     "name": "Eray Ergün",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-yenibayindir": [
+    {
+     "name": "Yunus Emre Andıç",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-yesilbayir": [
+    {
+     "name": "Mehtap Darı",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "mamak-zirvekent": [
+    {
+     "name": "Mustafa Köşkeroğlu",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.mamak.bel.tr/mamak/muhtarlarimiz/"
+    }
+   ],
+   "pursaklar-abadan": [
+    {
+     "name": "Nafi KILIÇ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.pursaklar.bel.tr/pursaklar/muhtarlar"
+    }
+   ],
+   "pursaklar-altinova": [
+    {
+     "name": "Nuh ARSLAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.pursaklar.bel.tr/pursaklar/muhtarlar"
+    }
+   ],
+   "pursaklar-ayyildiz": [
+    {
+     "name": "İlknur ÖZKAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.pursaklar.bel.tr/pursaklar/muhtarlar"
+    }
+   ],
+   "pursaklar-fatih": [
+    {
+     "name": "Selçuk ŞAHİN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.pursaklar.bel.tr/pursaklar/muhtarlar"
+    }
+   ],
+   "pursaklar-karakoy": [
+    {
+     "name": "Kazım GERÇEKER",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.pursaklar.bel.tr/pursaklar/muhtarlar"
+    }
+   ],
+   "pursaklar-karsiyaka": [
+    {
+     "name": "Hüseyin ERKUL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.pursaklar.bel.tr/pursaklar/muhtarlar"
+    }
+   ],
+   "pursaklar-kosrelikkizigi": [
+    {
+     "name": "Resul TOPÇU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.pursaklar.bel.tr/pursaklar/muhtarlar"
+    }
+   ],
+   "pursaklar-merkez": [
+    {
+     "name": "Mustafa ONAT",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.pursaklar.bel.tr/pursaklar/muhtarlar"
+    }
+   ],
+   "pursaklar-mimarsinan": [
+    {
+     "name": "Ahmet ÇAĞLAR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.pursaklar.bel.tr/pursaklar/muhtarlar"
+    }
+   ],
+   "pursaklar-pecenek": [
+    {
+     "name": "Süleyman ULUSU",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.pursaklar.bel.tr/pursaklar/muhtarlar"
+    }
+   ],
+   "pursaklar-saraycumhuriyet": [
+    {
+     "name": "Sinem KOÇ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.pursaklar.bel.tr/pursaklar/muhtarlar"
+    }
+   ],
+   "pursaklar-sarayfatih": [
+    {
+     "name": "Sedat  ÇALDIRAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.pursaklar.bel.tr/pursaklar/muhtarlar"
+    }
+   ],
+   "pursaklar-saraygumusoluk": [
+    {
+     "name": "Lokman ALDEMİR",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.pursaklar.bel.tr/pursaklar/muhtarlar"
+    }
+   ],
+   "pursaklar-sarayosmangazi": [
+    {
+     "name": "Eyüp DAĞCI",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.pursaklar.bel.tr/pursaklar/muhtarlar"
+    }
+   ],
+   "pursaklar-sirkeliyesilova": [
+    {
+     "name": "Halil GÜMÜŞ",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.pursaklar.bel.tr/pursaklar/muhtarlar"
+    }
+   ],
+   "pursaklar-sirkeliyesilyurt": [
+    {
+     "name": "Furkan BALCI",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.pursaklar.bel.tr/pursaklar/muhtarlar"
+    }
+   ],
+   "pursaklar-tevfikileri": [
+    {
+     "name": "Veysel BALCI",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.pursaklar.bel.tr/pursaklar/muhtarlar"
+    }
+   ],
+   "pursaklar-yenikarakoy": [
+    {
+     "name": "Kamber DEMİRHAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.pursaklar.bel.tr/pursaklar/muhtarlar"
+    }
+   ],
+   "pursaklar-yildirimbeyazit": [
+    {
+     "name": "Seyhan YERLİKAYA",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.pursaklar.bel.tr/pursaklar/muhtarlar"
+    }
+   ],
+   "pursaklar-yunusemre": [
+    {
+     "name": "İsmail AŞAN",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.pursaklar.bel.tr/pursaklar/muhtarlar"
+    }
+   ],
+   "pursaklar-yuva": [
+    {
+     "name": "Veli ÜNAL",
+     "party": null,
+     "role": "Muhtar",
+     "url": "https://www.pursaklar.bel.tr/pursaklar/muhtarlar"
+    }
+   ]
+  }
+ },
+ "astana": {
+  "city": [
+   {
+    "name": "Nurlybek Nalibayev",
+    "party": null,
+    "role": "Akim",
+    "url": "https://www.gov.kz/org/astana-uir/press/news/details/1343218?lang=en",
+    "wiki": null
+   }
+  ]
+ },
+ "barcelona": {
+  "city": [
+   {
+    "name": "Jaume Collboni",
+    "party": "PSC",
+    "role": "Mayor",
+    "url": "https://ajuntament.barcelona.cat/alcalde/ca/",
+    "wiki": "en:Jaume Collboni"
+   }
+  ]
+ },
+ "berlin": {
+  "city": [
+   {
+    "name": "Kai Wegner",
+    "party": "CDU",
+    "role": "Governing mayor",
+    "url": "https://www.berlin.de/rbmskzl/aktuelles/termine/",
+    "wiki": "en:Kai Wegner"
+   }
+  ]
+ },
+ "boston": {
+  "city": [
+   {
+    "name": "Michelle Wu",
+    "party": "Democratic",
+    "role": "Mayor",
+    "url": "https://www.boston.gov/departments/mayors-office/michelle-wu",
+    "wiki": "en:Michelle Wu"
+   },
+   {
+    "name": "Maura Healey",
+    "party": "Democratic",
+    "role": "Governor · MA",
+    "url": "https://www.mass.gov/orgs/office-of-the-governor",
+    "wiki": "en:Maura Healey"
+   }
+  ],
+  "seats": true,
+  "sources": [
+   [
+    "US Census TIGER 2025",
+    "https://www2.census.gov/geo/tiger/TIGER2025/"
+   ],
+   [
+    "Congress · 119th",
+    "https://unitedstates.github.io/congress-legislators/"
+   ],
+   [
+    "Open States",
+    "https://openstates.org/"
+   ]
+  ]
+ },
+ "bursa": {
+  "city": [
+   {
+    "name": "Şahin Biba",
+    "party": null,
+    "role": "Acting metropolitan mayor",
+    "url": "https://www.bursa.bel.tr/dosyalar/meclis_kararlari/260410095430_2026-406.pdf",
+    "wiki": null
+   },
+   {
+    "name": "Erol Ayyıldız",
+    "party": null,
+    "role": "Provincial governor",
+    "url": "https://bursa.gov.tr/yoneticilerimiz",
+    "wiki": "tr:Erol Ayyıldız"
+   },
+   {
+    "name": "Deniz Baykal",
+    "party": "CHP",
+    "role": "Provincial chair",
+    "url": "https://bursa.chp.org.tr/il-yonetimi"
+   }
+  ],
+  "groups": {
+   "Gürsu": [
+    {
+     "name": "Kasım Yıldırım",
+     "party": "CHP",
+     "role": "Gürsu · District chair",
+     "url": "https://bursa.chp.org.tr/ilce-baskanlari"
+    }
+   ],
+   "Kestel": [
+    {
+     "name": "Hatice Doğan",
+     "party": "CHP",
+     "role": "Kestel · District chair",
+     "url": "https://bursa.chp.org.tr/ilce-baskanlari"
+    }
+   ],
+   "Nilüfer": [
+    {
+     "name": "Uğur Kartum",
+     "party": "CHP",
+     "role": "Nilüfer · District chair",
+     "url": "https://bursa.chp.org.tr/ilce-baskanlari"
+    }
+   ],
+   "Osmangazi": [
+    {
+     "name": "Ümit Çelebi",
+     "party": "CHP",
+     "role": "Osmangazi · District chair",
+     "url": "https://bursa.chp.org.tr/ilce-baskanlari"
+    }
+   ],
+   "Yıldırım": [
+    {
+     "name": "Kasım Akdeniz",
+     "party": "CHP",
+     "role": "Yıldırım · District chair",
+     "url": "https://bursa.chp.org.tr/ilce-baskanlari"
+    }
+   ]
+  }
+ },
+ "chicago": {
+  "city": [
+   {
+    "name": "Brandon Johnson",
+    "party": "Democratic",
+    "role": "Mayor",
+    "url": "https://www.chicago.gov/city/en/depts/mayor.html",
+    "wiki": "en:Brandon Johnson"
+   },
+   {
+    "name": "JB Pritzker",
+    "party": "Democratic",
+    "role": "Governor · IL",
+    "url": "https://gov.illinois.gov/",
+    "wiki": "en:JB Pritzker"
+   }
+  ],
+  "seats": true,
+  "sources": [
+   [
+    "US Census TIGER 2025",
+    "https://www2.census.gov/geo/tiger/TIGER2025/"
+   ],
+   [
+    "Congress · 119th",
+    "https://unitedstates.github.io/congress-legislators/"
+   ],
+   [
+    "Open States",
+    "https://openstates.org/"
+   ]
+  ]
+ },
+ "istanbul": {
+  "city": [
+   {
+    "name": "Nuri Aslan",
+    "party": null,
+    "role": "Acting metropolitan mayor",
+    "url": "https://akom.ibb.istanbul/haberler/akomda-gece-boyu-mesai/",
+    "wiki": "tr:Nuri Aslan"
+   },
+   {
+    "name": "Davut Gül",
+    "party": null,
+    "role": "Provincial governor",
+    "url": "https://istanbul.gov.tr/yoneticilerimiz",
+    "wiki": "tr:Davut Gül"
+   },
+   {
+    "name": "Mehmet Ali Yüksel",
+    "party": "CHP",
+    "role": "Provincial chair",
+    "url": "https://istanbul.chp.org.tr/il-yonetimi"
+   },
+   {
+    "name": "Abdullah Özdemir",
+    "party": "AK Parti",
+    "role": "Provincial chair",
+    "url": "https://akpartiistanbul.com/"
+   }
+  ],
+  "groups": {
+   "Adalar": [
+    {
+     "name": "Agop Özdemir",
+     "party": "CHP",
+     "role": "Adalar · District chair",
+     "url": "https://istanbul.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Uğur Sina Şen",
+     "party": "AK Parti",
+     "role": "Adalar · District chair",
+     "url": "https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari"
+    }
+   ],
+   "Arnavutköy": [
+    {
+     "name": "Savaş Aras",
+     "party": "CHP",
+     "role": "Arnavutköy · District chair",
+     "url": "https://istanbul.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Salim Gökhan Gürek",
+     "party": "AK Parti",
+     "role": "Arnavutköy · District chair",
+     "url": "https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari"
+    }
+   ],
+   "Ataşehir": [
+    {
+     "name": "Duran Acar",
+     "party": "CHP",
+     "role": "Ataşehir · District chair",
+     "url": "https://istanbul.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Burak Çifci",
+     "party": "AK Parti",
+     "role": "Ataşehir · District chair",
+     "url": "https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari"
+    }
+   ],
+   "Avcılar": [
+    {
+     "name": "Bülent Kılınç",
+     "party": "CHP",
+     "role": "Avcılar · District chair",
+     "url": "https://istanbul.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Gürkan Aksoy",
+     "party": "AK Parti",
+     "role": "Avcılar · District chair",
+     "url": "https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari"
+    }
+   ],
+   "Bahçelievler": [
+    {
+     "name": "Gökmen Güneş",
+     "party": "CHP",
+     "role": "Bahçelievler · District chair",
+     "url": "https://istanbul.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Emrah Parlak",
+     "party": "AK Parti",
+     "role": "Bahçelievler · District chair",
+     "url": "https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari"
+    }
+   ],
+   "Bakırköy": [
+    {
+     "name": "Ali Türkoğlu",
+     "party": "CHP",
+     "role": "Bakırköy · District chair",
+     "url": "https://istanbul.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Ahmet Faruk Kuran",
+     "party": "AK Parti",
+     "role": "Bakırköy · District chair",
+     "url": "https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari"
+    }
+   ],
+   "Bayrampaşa": [
+    {
+     "name": "Mersin Balkan",
+     "party": "CHP",
+     "role": "Bayrampaşa · District chair",
+     "url": "https://istanbul.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Bayrampaşa",
+     "party": "AK Parti",
+     "role": "Bayrampaşa · District chair",
+     "url": "https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari"
+    }
+   ],
+   "Bağcılar": [
+    {
+     "name": "Mustafa Kurt",
+     "party": "CHP",
+     "role": "Bağcılar · District chair",
+     "url": "https://istanbul.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Mikail Çakır",
+     "party": "AK Parti",
+     "role": "Bağcılar · District chair",
+     "url": "https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari"
+    }
+   ],
+   "Başakşehir": [
+    {
+     "name": "Ergün Eşiyok",
+     "party": "CHP",
+     "role": "Başakşehir · District chair",
+     "url": "https://istanbul.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Feti Ahmet Balin",
+     "party": "AK Parti",
+     "role": "Başakşehir · District chair",
+     "url": "https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari"
+    }
+   ],
+   "Beykoz": [
+    {
+     "name": "Remzi Şen",
+     "party": "CHP",
+     "role": "Beykoz · District chair",
+     "url": "https://istanbul.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Beykoz",
+     "party": "AK Parti",
+     "role": "Beykoz · District chair",
+     "url": "https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari"
+    }
+   ],
+   "Beylikdüzü": [
+    {
+     "name": "Turgay Eminoğlu",
+     "party": "CHP",
+     "role": "Beylikdüzü · District chair",
+     "url": "https://istanbul.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Mustafa Necati ışık",
+     "party": "AK Parti",
+     "role": "Beylikdüzü · District chair",
+     "url": "https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari"
+    }
+   ],
+   "Beyoğlu": [
+    {
+     "name": "Oğuz Ünver",
+     "party": "CHP",
+     "role": "Beyoğlu · District chair",
+     "url": "https://istanbul.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Kasım Fırat",
+     "party": "AK Parti",
+     "role": "Beyoğlu · District chair",
+     "url": "https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari"
+    }
+   ],
+   "Beşiktaş": [
+    {
+     "name": "Serhat Dükel",
+     "party": "CHP",
+     "role": "Beşiktaş · District chair",
+     "url": "https://istanbul.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "M. Yıldırım Turan",
+     "party": "AK Parti",
+     "role": "Beşiktaş · District chair",
+     "url": "https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari"
+    }
+   ],
+   "Büyükçekmece": [
+    {
+     "name": "Hüseyin Remzi Gökbulak",
+     "party": "CHP",
+     "role": "Büyükçekmece · District chair",
+     "url": "https://istanbul.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Rasim Yağar",
+     "party": "AK Parti",
+     "role": "Büyükçekmece · District chair",
+     "url": "https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari"
+    }
+   ],
+   "Esenler": [
+    {
+     "name": "Kemal Şahin",
+     "party": "CHP",
+     "role": "Esenler · District chair",
+     "url": "https://istanbul.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Emrullah Erkuş",
+     "party": "AK Parti",
+     "role": "Esenler · District chair",
+     "url": "https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari"
+    }
+   ],
+   "Esenyurt": [
+    {
+     "name": "Cihan Demir",
+     "party": "CHP",
+     "role": "Esenyurt · District chair",
+     "url": "https://istanbul.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Toğay Çoban",
+     "party": "AK Parti",
+     "role": "Esenyurt · District chair",
+     "url": "https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari"
+    }
+   ],
+   "Eyüpsultan": [
+    {
+     "name": "Aytekin Parmak",
+     "party": "CHP",
+     "role": "Eyüpsultan · District chair",
+     "url": "https://istanbul.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Muhammet Vanlıoğlu",
+     "party": "AK Parti",
+     "role": "Eyüpsultan · District chair",
+     "url": "https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari"
+    }
+   ],
+   "Fatih": [
+    {
+     "name": "Oğuz Polat",
+     "party": "CHP",
+     "role": "Fatih · District chair",
+     "url": "https://istanbul.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Fatih Karaismailoğlu",
+     "party": "AK Parti",
+     "role": "Fatih · District chair",
+     "url": "https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari"
+    }
+   ],
+   "Gaziosmanpaşa": [
+    {
+     "name": "Özge Çamcı",
+     "party": "CHP",
+     "role": "Gaziosmanpaşa · District chair",
+     "url": "https://istanbul.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "İsmail Ergüneş",
+     "party": "AK Parti",
+     "role": "Gaziosmanpaşa · District chair",
+     "url": "https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari"
+    }
+   ],
+   "Güngören": [
+    {
+     "name": "Güven Aydın",
+     "party": "CHP",
+     "role": "Güngören · District chair",
+     "url": "https://istanbul.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Devran Yalçınkaya",
+     "party": "AK Parti",
+     "role": "Güngören · District chair",
+     "url": "https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari"
+    }
+   ],
+   "Kadıköy": [
+    {
+     "name": "Yasemin Özsaraç",
+     "party": "CHP",
+     "role": "Kadıköy · District chair",
+     "url": "https://istanbul.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Orhan Kahya",
+     "party": "AK Parti",
+     "role": "Kadıköy · District chair",
+     "url": "https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari"
+    },
+    {
+     "name": "Mesut KÖSEDAĞI",
+     "party": "YENİ PARTİ",
+     "role": "Kadıköy · District mayor",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    },
+    {
+     "name": "Birgül COŞAR",
+     "party": "YENİ PARTİ",
+     "role": "Kadıköy · District council",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    },
+    {
+     "name": "Meryem Gülsen ATLIHAN",
+     "party": "YENİ PARTİ",
+     "role": "Kadıköy · District council",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    },
+    {
+     "name": "Cem BAYRAM",
+     "party": "BAĞIMSIZ",
+     "role": "Kadıköy · District council",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    },
+    {
+     "name": "Tolga ŞAHLIOĞLU",
+     "party": "BAĞIMSIZ",
+     "role": "Kadıköy · District council",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    },
+    {
+     "name": "İ.Başar NECİPOĞLU",
+     "party": "YENİ PARTİ",
+     "role": "Kadıköy · District council",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    },
+    {
+     "name": "Süleyman İŞLER",
+     "party": "CUMHURİYET HALK PARTİSİ",
+     "role": "Kadıköy · District council",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    },
+    {
+     "name": "Sami Can OKAKIN",
+     "party": "YENİ PARTİ",
+     "role": "Kadıköy · District council",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    },
+    {
+     "name": "Barış ANTİK",
+     "party": "YENİ PARTİ",
+     "role": "Kadıköy · District council",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    },
+    {
+     "name": "Batuhan ERSOY",
+     "party": "YENİ PARTİ",
+     "role": "Kadıköy · District council",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    },
+    {
+     "name": "Ediz ZEYREK",
+     "party": "YENİ PARTİ",
+     "role": "Kadıköy · District council",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    },
+    {
+     "name": "Nesrin KILIÇ",
+     "party": "CUMHURİYET HALK PARTİSİ",
+     "role": "Kadıköy · District council",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    },
+    {
+     "name": "Ayhan ÇAKAS",
+     "party": "YENİ PARTİ",
+     "role": "Kadıköy · District council",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    },
+    {
+     "name": "Günay ÖNALAN",
+     "party": "YENİ PARTİ",
+     "role": "Kadıköy · District council",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    },
+    {
+     "name": "Emir KAYA",
+     "party": "YENİ PARTİ",
+     "role": "Kadıköy · District council",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    },
+    {
+     "name": "Canan AKÇINAR",
+     "party": "(25.07.2026-Vefat)",
+     "role": "Kadıköy · District council",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    },
+    {
+     "name": "Ali İhsan DOĞAN",
+     "party": "CUMHURİYET HALK PARTİSİ",
+     "role": "Kadıköy · District council",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    },
+    {
+     "name": "Fahri TEKEŞİN",
+     "party": "YENİ PARTİ",
+     "role": "Kadıköy · District council",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    },
+    {
+     "name": "Hüdayi DEMİR",
+     "party": "YENİ PARTİ",
+     "role": "Kadıköy · District council",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    },
+    {
+     "name": "Ebru Hurcan KUMRU",
+     "party": "YENİ PARTİ",
+     "role": "Kadıköy · District council",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    },
+    {
+     "name": "Burak ARIKKAN",
+     "party": "YENİ PARTİ",
+     "role": "Kadıköy · District council",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    },
+    {
+     "name": "Elif LALE BİLGİLİ",
+     "party": "ADALET VE KALKINMA PARTİSİ",
+     "role": "Kadıköy · District council",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    },
+    {
+     "name": "Ahmet KURTULUŞ",
+     "party": "YENİ PARTİ",
+     "role": "Kadıköy · District council",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    },
+    {
+     "name": "Ümit Sinan YENİLMEZ",
+     "party": "YENİ PARTİ",
+     "role": "Kadıköy · District council",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    },
+    {
+     "name": "Vildan BALCI",
+     "party": "YENİ PARTİ",
+     "role": "Kadıköy · District council",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    },
+    {
+     "name": "Rasim Emre FIRINCI",
+     "party": "YENİ PARTİ",
+     "role": "Kadıköy · District council",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    },
+    {
+     "name": "Süleyman ŞAHİN",
+     "party": "CUMHURİYET HALK PARTİSİ",
+     "role": "Kadıköy · District council",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    },
+    {
+     "name": "Başak ERPOLAT",
+     "party": "HALKLARIN EŞİTLİK VE DEMOKRASİ PARTİSİ",
+     "role": "Kadıköy · District council",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    },
+    {
+     "name": "Selma KANBAK",
+     "party": "YENİ PARTİ",
+     "role": "Kadıköy · District council",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    },
+    {
+     "name": "Arifhan Mehmet KIZILYALIN",
+     "party": "CUMHURİYET HALK PARTİSİ",
+     "role": "Kadıköy · District council",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    },
+    {
+     "name": "Eyüp ÖZBEY",
+     "party": "YENİ PARTİ",
+     "role": "Kadıköy · District council",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    },
+    {
+     "name": "Ali BAŞYURT",
+     "party": "YENİ PARTİ",
+     "role": "Kadıköy · District council",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    },
+    {
+     "name": "Demet UNGUN",
+     "party": "YENİ PARTİ",
+     "role": "Kadıköy · District council",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    },
+    {
+     "name": "İlke Beltinge SARIYER",
+     "party": "YENİ PARTİ",
+     "role": "Kadıköy · District council",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    },
+    {
+     "name": "İpek DEMİRTAŞ",
+     "party": "YENİ PARTİ",
+     "role": "Kadıköy · District council",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    },
+    {
+     "name": "Nurhan ZABCI",
+     "party": "YENİ PARTİ",
+     "role": "Kadıköy · District council",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    },
+    {
+     "name": "Çisel Ezgi DENİZ",
+     "party": "YENİ PARTİ",
+     "role": "Kadıköy · District council",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    },
+    {
+     "name": "Emir ŞENTÜRK",
+     "party": "YENİ PARTİ",
+     "role": "Kadıköy · District council",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    },
+    {
+     "name": "Pınar TOPKARA",
+     "party": "YENİ PARTİ",
+     "role": "Kadıköy · District council",
+     "url": "https://www.kadikoy.bel.tr/belediye-meclisi"
+    }
+   ],
+   "Kartal": [
+    {
+     "name": "Gülşen Neşe Büklü",
+     "party": "CHP",
+     "role": "Kartal · District chair",
+     "url": "https://istanbul.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Haydar Göksoy",
+     "party": "AK Parti",
+     "role": "Kartal · District chair",
+     "url": "https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari"
+    }
+   ],
+   "Kâğıthane": [
+    {
+     "name": "Gökhan Murat Pektaş",
+     "party": "CHP",
+     "role": "Kâğıthane · District chair",
+     "url": "https://istanbul.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Erkan Yıldırım",
+     "party": "AK Parti",
+     "role": "Kâğıthane · District chair",
+     "url": "https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari"
+    }
+   ],
+   "Küçükçekmece": [
+    {
+     "name": "Halime Totkanlı",
+     "party": "CHP",
+     "role": "Küçükçekmece · District chair",
+     "url": "https://istanbul.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Emin Kaan Kaya",
+     "party": "AK Parti",
+     "role": "Küçükçekmece · District chair",
+     "url": "https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari"
+    }
+   ],
+   "Maltepe": [
+    {
+     "name": "Olcay Yılmaz",
+     "party": "CHP",
+     "role": "Maltepe · District chair",
+     "url": "https://istanbul.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Serkan Bahadır",
+     "party": "AK Parti",
+     "role": "Maltepe · District chair",
+     "url": "https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari"
+    }
+   ],
+   "Pendik": [
+    {
+     "name": "Abidin Ekren",
+     "party": "CHP",
+     "role": "Pendik · District chair",
+     "url": "https://istanbul.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Özer Sarıkaya",
+     "party": "AK Parti",
+     "role": "Pendik · District chair",
+     "url": "https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari"
+    }
+   ],
+   "Sancaktepe": [
+    {
+     "name": "Serdar Doğan",
+     "party": "CHP",
+     "role": "Sancaktepe · District chair",
+     "url": "https://istanbul.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Feyzullah Torlak",
+     "party": "AK Parti",
+     "role": "Sancaktepe · District chair",
+     "url": "https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari"
+    }
+   ],
+   "Sarıyer": [
+    {
+     "name": "Erol Aydın",
+     "party": "CHP",
+     "role": "Sarıyer · District chair",
+     "url": "https://istanbul.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Sarıyer",
+     "party": "AK Parti",
+     "role": "Sarıyer · District chair",
+     "url": "https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari"
+    }
+   ],
+   "Sultanbeyli": [
+    {
+     "name": "Adem Seyitoğlu",
+     "party": "CHP",
+     "role": "Sultanbeyli · District chair",
+     "url": "https://istanbul.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Ayhan Uşdi",
+     "party": "AK Parti",
+     "role": "Sultanbeyli · District chair",
+     "url": "https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari"
+    }
+   ],
+   "Sultangazi": [
+    {
+     "name": "Ali Acar",
+     "party": "CHP",
+     "role": "Sultangazi · District chair",
+     "url": "https://istanbul.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "İmdat Kamacı",
+     "party": "AK Parti",
+     "role": "Sultangazi · District chair",
+     "url": "https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari"
+    }
+   ],
+   "Tuzla": [
+    {
+     "name": "Hasan Uzunyayla",
+     "party": "CHP",
+     "role": "Tuzla · District chair",
+     "url": "https://istanbul.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Şeref Çolak",
+     "party": "AK Parti",
+     "role": "Tuzla · District chair",
+     "url": "https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari"
+    }
+   ],
+   "Zeytinburnu": [
+    {
+     "name": "Taceddin Akdağ",
+     "party": "CHP",
+     "role": "Zeytinburnu · District chair",
+     "url": "https://istanbul.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Mustafa Yalçınkaya",
+     "party": "AK Parti",
+     "role": "Zeytinburnu · District chair",
+     "url": "https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari"
+    }
+   ],
+   "Çekmeköy": [
+    {
+     "name": "Halis Gerbaga",
+     "party": "CHP",
+     "role": "Çekmeköy · District chair",
+     "url": "https://istanbul.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Fatih Sırmacı",
+     "party": "AK Parti",
+     "role": "Çekmeköy · District chair",
+     "url": "https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari"
+    }
+   ],
+   "Ümraniye": [
+    {
+     "name": "Zeynel Kızılkaya",
+     "party": "CHP",
+     "role": "Ümraniye · District chair",
+     "url": "https://istanbul.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Salim Çetinkaya",
+     "party": "AK Parti",
+     "role": "Ümraniye · District chair",
+     "url": "https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari"
+    }
+   ],
+   "Üsküdar": [
+    {
+     "name": "Zerrin Civandağ",
+     "party": "CHP",
+     "role": "Üsküdar · District chair",
+     "url": "https://istanbul.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Taha Sarıcaoğlu",
+     "party": "AK Parti",
+     "role": "Üsküdar · District chair",
+     "url": "https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari"
+    }
+   ],
+   "Şişli": [
+    {
+     "name": "Muhterem Aktaş",
+     "party": "CHP",
+     "role": "Şişli · District chair",
+     "url": "https://istanbul.chp.org.tr/ilce-baskanlari"
+    },
+    {
+     "name": "Serkan Polat",
+     "party": "AK Parti",
+     "role": "Şişli · District chair",
+     "url": "https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari"
+    }
+   ]
+  },
+  "units": {
+   "kadikoy-19mayis": [
+    {
+     "name": "SONER ARAFAL",
+     "party": null,
+     "role": "Muhtar · 2025 municipal report",
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-acibadem": [
+    {
+     "name": "ERSOY UĞUR",
+     "party": null,
+     "role": "Muhtar · 2025 municipal report",
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-bostanci": [
+    {
+     "name": "YENER COŞKUN",
+     "party": null,
+     "role": "Muhtar · 2025 municipal report",
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-caddebostan": [
+    {
+     "name": "NİHAL CENGİZ",
+     "party": null,
+     "role": "Muhtar · 2025 municipal report",
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-caferaga": [
+    {
+     "name": "HANİFE DAĞISTANLI",
+     "party": null,
+     "role": "Muhtar · 2025 municipal report",
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-dumlupinar": [
+    {
+     "name": "AHMET GEDİZ",
+     "party": null,
+     "role": "Muhtar · 2025 municipal report",
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-egitim": [
+    {
+     "name": "METİN KAYA",
+     "party": null,
+     "role": "Muhtar · 2025 municipal report",
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-erenkoy": [
+    {
+     "name": "NECLA CEBESOY ALPÜSTÜN",
+     "party": null,
+     "role": "Muhtar · 2025 municipal report",
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-fenerbahce": [
+    {
+     "name": "TUBA ALDENİZ",
+     "party": null,
+     "role": "Muhtar · 2025 municipal report",
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-feneryolu": [
+    {
+     "name": "PERİHAN UMAÇ",
+     "party": null,
+     "role": "Muhtar · 2025 municipal report",
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-fikirtepe": [
+    {
+     "name": "SALİH MÜCAHİT TOSUN",
+     "party": null,
+     "role": "Muhtar · 2025 municipal report",
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-goztepe": [
+    {
+     "name": "CEREN SİLLE",
+     "party": null,
+     "role": "Muhtar · 2025 municipal report",
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-hasanpasa": [
+    {
+     "name": "YALÇIN EKŞİ",
+     "party": null,
+     "role": "Muhtar · 2025 municipal report",
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-kosuyolu": [
+    {
+     "name": "EYLEM BİLİR",
+     "party": null,
+     "role": "Muhtar · 2025 municipal report",
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-kozyatagi": [
+    {
+     "name": "PELİN ŞEN",
+     "party": null,
+     "role": "Muhtar · 2025 municipal report",
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-merdivenkoy": [
+    {
+     "name": "FİLİZ YILDIZ CELEP",
+     "party": null,
+     "role": "Muhtar · 2025 municipal report",
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-osmanaga": [
+    {
+     "name": "SERAP TUNCER",
+     "party": null,
+     "role": "Muhtar · 2025 municipal report",
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-rasimpasa": [
+    {
+     "name": "SULTAN AKSU KÜTÜK",
+     "party": null,
+     "role": "Muhtar · 2025 municipal report",
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-sahrayicedit": [
+    {
+     "name": "SEVAL ÖZKAN",
+     "party": null,
+     "role": "Muhtar · 2025 municipal report",
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-suadiye": [
+    {
+     "name": "HİLAL HÜLYA ÖZDEMİR",
+     "party": null,
+     "role": "Muhtar · 2025 municipal report",
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ],
+   "kadikoy-zuhtupasa": [
+    {
+     "name": "ÇAĞLA GÖKSU",
+     "party": null,
+     "role": "Muhtar · 2025 municipal report",
+     "url": "https://kadikoyapi.kadikoy.bel.tr/28d612a883874d09ae6a673f3b4d3e73.pdf#page=14"
+    }
+   ]
+  }
+ },
+ "izmir": {
+  "city": [
+   {
+    "name": "Cemil Tugay",
+    "party": null,
+    "role": "Mayor",
+    "url": "https://www.izmir.bel.tr/",
+    "wiki": "tr:Cemil Tugay"
+   },
+   {
+    "name": "Süleyman Elban",
+    "party": null,
+    "role": "Provincial governor",
+    "url": "https://izmir.gov.tr/yoneticilerimiz",
+    "wiki": "tr:Süleyman Elban"
+   },
+   {
+    "name": "Selim Utku Gümrükçü",
+    "party": "CHP",
+    "role": "Provincial chair",
+    "url": "https://izmir.chp.org.tr/il-yonetimi"
+   }
+  ],
+  "groups": {
+   "Balçova": [
+    {
+     "name": "Ferit Arslan",
+     "party": "CHP",
+     "role": "Balçova · District chair",
+     "url": "https://izmir.chp.org.tr/ilce-baskanlari"
+    }
+   ],
+   "Bayraklı": [
+    {
+     "name": "Didem Gültekin",
+     "party": "CHP",
+     "role": "Bayraklı · District chair",
+     "url": "https://izmir.chp.org.tr/ilce-baskanlari"
+    }
+   ],
+   "Bornova": [
+    {
+     "name": "Hüseyin Alkaç",
+     "party": "CHP",
+     "role": "Bornova · District chair",
+     "url": "https://izmir.chp.org.tr/ilce-baskanlari"
+    }
+   ],
+   "Buca": [
+    {
+     "name": "Sinan Yeşilbaş",
+     "party": "CHP",
+     "role": "Buca · District chair",
+     "url": "https://izmir.chp.org.tr/ilce-baskanlari"
+    }
+   ],
+   "Gaziemir": [
+    {
+     "name": "Yüksel Demirsoy",
+     "party": "CHP",
+     "role": "Gaziemir · District chair",
+     "url": "https://izmir.chp.org.tr/ilce-baskanlari"
+    }
+   ],
+   "Güzelbahçe": [
+    {
+     "name": "Fulya Alçay",
+     "party": "CHP",
+     "role": "Güzelbahçe · District chair",
+     "url": "https://izmir.chp.org.tr/ilce-baskanlari"
+    }
+   ],
+   "Karabağlar": [
+    {
+     "name": "Bülent Sözüpek",
+     "party": "CHP",
+     "role": "Karabağlar · District chair",
+     "url": "https://izmir.chp.org.tr/ilce-baskanlari"
+    }
+   ],
+   "Karşıyaka": [
+    {
+     "name": "Adnan Alabay",
+     "party": "CHP",
+     "role": "Karşıyaka · District chair",
+     "url": "https://izmir.chp.org.tr/ilce-baskanlari"
+    }
+   ],
+   "Konak": [
+    {
+     "name": "Emrah Kazımoğlu",
+     "party": "CHP",
+     "role": "Konak · District chair",
+     "url": "https://izmir.chp.org.tr/ilce-baskanlari"
+    }
+   ],
+   "Narlıdere": [
+    {
+     "name": "Yusuf Serkan Çağlar",
+     "party": "CHP",
+     "role": "Narlıdere · District chair",
+     "url": "https://izmir.chp.org.tr/ilce-baskanlari"
+    }
+   ],
+   "Çiğli": [
+    {
+     "name": "Süleyman Karadağ",
+     "party": "CHP",
+     "role": "Çiğli · District chair",
+     "url": "https://izmir.chp.org.tr/ilce-baskanlari"
+    }
+   ]
+  }
+ },
+ "london": {
+  "city": [
+   {
+    "name": "Sadiq Khan",
+    "party": "Labour",
+    "role": "Mayor",
+    "url": "https://www.london.gov.uk/mayor",
+    "wiki": "en:Sadiq Khan"
+   }
+  ],
+  "seats": true,
+  "sources": [
+   [
+    "ONS boundaries",
+    "https://geoportal.statistics.gov.uk/"
+   ],
+   [
+    "UK Parliament",
+    "https://members.parliament.uk/"
+   ]
+  ]
+ },
+ "losangeles": {
+  "city": [
+   {
+    "name": "Gavin Newsom",
+    "party": "Democratic",
+    "role": "Governor · CA",
+    "url": "https://www.gov.ca.gov/",
+    "wiki": "en:Gavin Newsom"
+   },
+   {
+    "name": "Nithya Raman",
+    "party": "Democratic",
+    "role": "Mayor",
+    "url": "https://mayor.lacity.gov/about",
+    "wiki": "en:Nithya Raman"
+   },
+   {
+    "name": "Mark Ramos",
+    "party": "Democratic",
+    "role": "Los Angeles County · Party chair",
+    "url": "https://www.lacdp.org/leadership",
+    "wiki": null
+   },
+   {
+    "name": "Roxanne Hoge",
+    "party": "Republican",
+    "role": "Los Angeles County · Party chair",
+    "url": "https://www.lagop.org/executive-board",
+    "wiki": null
+   }
+  ],
+  "seats": true,
+  "sources": [
+   [
+    "US Census TIGER 2025",
+    "https://www2.census.gov/geo/tiger/TIGER2025/"
+   ],
+   [
+    "Congress · 119th",
+    "https://unitedstates.github.io/congress-legislators/"
+   ],
+   [
+    "Open States",
+    "https://openstates.org/"
+   ]
+  ]
+ },
+ "madrid": {
+  "city": [
+   {
+    "name": "José Luis Martínez-Almeida",
+    "party": "Partido Popular",
+    "role": "Mayor",
+    "url": "https://www.madrid.es/",
+    "wiki": "en:José Luis Martínez-Almeida"
+   }
+  ]
+ },
+ "melbourne": {
+  "city": [
+   {
+    "name": "Margaret Gardner",
+    "party": null,
+    "role": "Governor · Victoria",
+    "url": "https://www.governor.vic.gov.au/",
+    "wiki": "en:Margaret Gardner"
+   }
+  ]
+ },
+ "mexicocity": {
+  "city": [
+   {
+    "name": "Clara Marina Brugada Molina",
+    "party": "Morena",
+    "role": "Head of government",
+    "url": "https://jefaturadegobierno.cdmx.gob.mx/dependencia/directorio",
+    "wiki": "en:Clara Brugada"
+   }
+  ]
+ },
+ "milan": {
+  "city": [
+   {
+    "name": "Giuseppe Sala",
+    "party": null,
+    "role": "Mayor",
+    "url": "https://www.comune.milano.it/amministrazione/palazzo-marino/il-sindaco",
+    "wiki": "en:Giuseppe Sala"
+   }
+  ]
+ },
+ "newyork": {
+  "city": [
+   {
+    "name": "Zohran Mamdani",
+    "party": "Democratic",
+    "role": "Mayor",
+    "url": "https://www.nyc.gov/mayors-office/",
+    "wiki": "en:Zohran Mamdani"
+   },
+   {
+    "name": "Kathy Hochul",
+    "party": "Democratic",
+    "role": "Governor · NY",
+    "url": "https://www.governor.ny.gov/",
+    "wiki": "en:Kathy Hochul"
+   }
+  ],
+  "seats": true,
+  "sources": [
+   [
+    "US Census TIGER 2025",
+    "https://www2.census.gov/geo/tiger/TIGER2025/"
+   ],
+   [
+    "Congress · 119th",
+    "https://unitedstates.github.io/congress-legislators/"
+   ],
+   [
+    "Open States",
+    "https://openstates.org/"
+   ]
+  ]
+ },
+ "osaka": {
+  "city": [
+   {
+    "name": "横山 英幸",
+    "party": "Osaka Restoration Association",
+    "role": "Mayor",
+    "url": "https://www.city.osaka.lg.jp/seisakukikakushitsu/page/0000676151.html",
+    "wiki": "ja:横山英幸"
+   }
+  ]
+ },
+ "paris": {
+  "city": [],
+  "groups": {
+   "Paris 10e": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "role": "Mayor · Paris",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire"
+    }
+   ],
+   "Paris 11e": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "role": "Mayor · Paris",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire"
+    }
+   ],
+   "Paris 12e": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "role": "Mayor · Paris",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire"
+    }
+   ],
+   "Paris 13e": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "role": "Mayor · Paris",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire"
+    }
+   ],
+   "Paris 14e": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "role": "Mayor · Paris",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire"
+    }
+   ],
+   "Paris 15e": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "role": "Mayor · Paris",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire"
+    }
+   ],
+   "Paris 16e": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "role": "Mayor · Paris",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire"
+    }
+   ],
+   "Paris 17e": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "role": "Mayor · Paris",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire"
+    }
+   ],
+   "Paris 18e": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "role": "Mayor · Paris",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire"
+    }
+   ],
+   "Paris 19e": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "role": "Mayor · Paris",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire"
+    }
+   ],
+   "Paris 1er": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "role": "Mayor · Paris",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire"
+    }
+   ],
+   "Paris 20e": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "role": "Mayor · Paris",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire"
+    }
+   ],
+   "Paris 2e": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "role": "Mayor · Paris",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire"
+    }
+   ],
+   "Paris 3e": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "role": "Mayor · Paris",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire"
+    }
+   ],
+   "Paris 4e": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "role": "Mayor · Paris",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire"
+    }
+   ],
+   "Paris 5e": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "role": "Mayor · Paris",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire"
+    }
+   ],
+   "Paris 6e": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "role": "Mayor · Paris",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire"
+    }
+   ],
+   "Paris 7e": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "role": "Mayor · Paris",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire"
+    }
+   ],
+   "Paris 8e": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "role": "Mayor · Paris",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire"
+    }
+   ],
+   "Paris 9e": [
+    {
+     "name": "Emmanuel Grégoire",
+     "party": "Parti socialiste",
+     "role": "Mayor · Paris",
+     "url": "https://www.paris.fr/pages/gregoire-emmanuel-2323",
+     "wiki": "fr:Emmanuel Grégoire"
+    }
+   ]
+  },
+  "seats": true,
+  "sources": [
+   [
+    "Constituencies",
+    "https://www.data.gouv.fr/datasets/contours-geographiques-des-circonscriptions-legislatives/"
+   ],
+   [
+    "Member groups",
+    "https://www.data.gouv.fr/datasets/deputes-actifs-de-lassemblee-nationale-informations-et-statistiques/"
+   ]
+  ]
+ },
+ "philadelphia": {
+  "city": [
+   {
+    "name": "Cherelle L. Parker",
+    "party": "Democratic",
+    "role": "Mayor",
+    "url": "https://www.phila.gov/departments/mayor/",
+    "wiki": "en:Cherelle Parker"
+   },
+   {
+    "name": "Josh Shapiro",
+    "party": "Democratic",
+    "role": "Governor · PA",
+    "url": "https://www.pa.gov/governor/",
+    "wiki": "en:Josh Shapiro"
+   }
+  ],
+  "seats": true,
+  "sources": [
+   [
+    "US Census TIGER 2025",
+    "https://www2.census.gov/geo/tiger/TIGER2025/"
+   ],
+   [
+    "Congress · 119th",
+    "https://unitedstates.github.io/congress-legislators/"
+   ],
+   [
+    "Open States",
+    "https://openstates.org/"
+   ]
+  ]
+ },
+ "sanfrancisco": {
+  "city": [
+   {
+    "name": "Daniel Lurie",
+    "party": "Democratic",
+    "role": "Mayor",
+    "url": "https://www.sf.gov/departments/office-mayor",
+    "wiki": "en:Daniel Lurie"
+   },
+   {
+    "name": "Gavin Newsom",
+    "party": "Democratic",
+    "role": "Governor · CA",
+    "url": "https://www.gov.ca.gov/",
+    "wiki": "en:Gavin Newsom"
+   }
+  ],
+  "seats": true,
+  "sources": [
+   [
+    "US Census TIGER 2025",
+    "https://www2.census.gov/geo/tiger/TIGER2025/"
+   ],
+   [
+    "Congress · 119th",
+    "https://unitedstates.github.io/congress-legislators/"
+   ],
+   [
+    "Open States",
+    "https://openstates.org/"
+   ]
+  ]
+ },
+ "shymkent": {
+  "city": [
+   {
+    "name": "Габит Сыздыкбеков",
+    "party": null,
+    "role": "Akim",
+    "url": "https://www.gov.kz/org/shymkent/about/structure?lang=ru",
+    "wiki": null
+   }
+  ]
+ },
+ "stockholm": {
+  "city": [
+   {
+    "name": "Emilia Bjuggren",
+    "party": "Socialdemokraterna",
+    "role": "Finansborgarråd",
+    "url": "https://start.stockholm/aktuellt/nyheter/2026/10/nytt-politiskt-styre-i-stockholms-stad/",
+    "wiki": "sv:Emilia Bjuggren"
+   }
+  ]
+ },
+ "sydney": {
+  "city": [
+   {
+    "name": "Margaret Beazley",
+    "party": null,
+    "role": "Governor · New South Wales",
+    "url": "https://www.governor.nsw.gov.au/",
+    "wiki": "en:Margaret Beazley"
+   }
+  ]
+ },
+ "tokyo": {
+  "city": [
+   {
+    "name": "Yuriko Koike",
+    "party": "Tomin First no Kai",
+    "role": "Governor · Tokyo",
+    "url": "https://www.metro.tokyo.lg.jp/english/governor/",
+    "wiki": "en:Yuriko Koike"
+   }
+  ]
+ },
+ "toronto": {
+  "city": [
+   {
+    "name": "Olivia Chow",
+    "party": null,
+    "role": "Mayor",
+    "url": "https://www.toronto.ca/city-government/council/office-of-the-mayor/",
+    "wiki": "en:Olivia Chow"
+   },
+   {
+    "name": "Doug Ford",
+    "party": "Progressive Conservative",
+    "role": "Premier · Ontario",
+    "url": "https://www.ontario.ca/page/premier",
+    "wiki": "en:Doug Ford"
+   }
+  ],
+  "seats": true,
+  "sources": [
+   [
+    "Elections Canada",
+    "https://www.elections.ca/"
+   ],
+   [
+    "House of Commons",
+    "https://www.ourcommons.ca/members/en/"
+   ]
+  ]
+ },
+ "washington": {
+  "city": [
+   {
+    "name": "Muriel Bowser",
+    "party": "Democratic",
+    "role": "Mayor",
+    "url": "https://mayor.dc.gov/",
+    "wiki": "en:Muriel Bowser"
+   }
+  ],
+  "seats": true,
+  "sources": [
+   [
+    "US Census TIGER 2025",
+    "https://www2.census.gov/geo/tiger/TIGER2025/"
+   ],
+   [
+    "Congress · 119th",
+    "https://unitedstates.github.io/congress-legislators/"
+   ],
+   [
+    "Open States",
+    "https://openstates.org/"
+   ]
+  ]
+ }
+}

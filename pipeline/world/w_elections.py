@@ -106,14 +106,15 @@ def us_party(code):
 
 def us_ca(c, raw):
     """California Statewide Database (UC Berkeley): statement of vote by SRPREC with matching SRPREC shapes,
-    for every general election 2016-2024: president, U.S. Senate, governor and U.S. House."""
+    for general elections 2002-2024: president, U.S. Senate, governor, U.S. House and propositions."""
     import csv, io, re
     from collections import defaultdict
     from adapters import read_shp
     from wcommon import get
     cty = c["us"]["counties"][0]; d = raw / "swdb"; out = []
     OFF = {"PRS": "PRE", "USS": "USS", "GOV": "GOV", "CNG": "HOU"}
-    for yy in ("16", "18", "20", "22", "24"):
+    for year in range(2002, 2025, 2):
+        yy = str(year)[-2:]
         base = f"https://statewidedatabase.org/pub/data/G{yy}/c{cty}"
         sov = get(f"{base}/c{cty}_g{yy}_sov_data_by_g{yy}_srprec.csv", d / f"sov_{cty}_g{yy}.csv")
         zb = get(f"{base}/srprec_{cty}_g{yy}_v01_shp.zip", d / f"srprec_{cty}_g{yy}.zip").read_bytes()
@@ -130,6 +131,21 @@ def us_ca(c, raw):
                     acc[r["srprec"]][us_party(k[3:6])] += float(x) if x and x.replace(".", "", 1).isdigit() else 0.0   # "***" = suppressed small count
             recs = [(shp[p], v) for p, v in acc.items() if p in shp and v.get("Democratic", 0) > 0 and v.get("Republican", 0) > 0]
             out.append(((2000 + int(yy), off), recs, "California Statewide Database (SRPREC results and shapes; a few suppressed small counts read as 0)"))
+        # Apportion every proposition together, sharing one overlay per precinct.
+        props = [k[:-2] for k in rows[0] if re.fullmatch(r"PR_\d+[A-Z]?_Y", k) and k[:-1]+"N" in rows[0]]
+        ballots = []
+        for r in rows:
+            if r["srprec"] not in shp:
+                continue
+            totals = {}
+            for prop in props:
+                pair = [r[prop+"_"+side] for side in "YN"]
+                if all(x.isdigit() for x in pair):
+                    totals[prop+"Y"], totals[prop+"N"] = map(int, pair)
+            if totals:
+                ballots.append((shp[r["srprec"]], totals))
+        if ballots:
+            out.append(((2000 + int(yy), "PROP"), ballots, "California Statewide Database (suppressed pairs excluded)"))
     return out
 
 
@@ -406,10 +422,20 @@ def usa(c, U):
         if g is not None: rr.append((g, {"Democratic": float(r["DEM"] or 0), "Republican": float(r["REP"] or 0), "Other": float(r["OTH"] or 0)}))
     races[(2024, "PRE")] = apportion(rr); srcs[(2024, "PRE")] = "block groups"
     for key, recs, src in US_EXTRA.get(ab, lambda *a: [])(c, raw):   # precinct files with matching shapes take precedence
-        races[key] = apportion(recs); srcs[key] = src
+        if key[1] == "PROP":
+            combined = apportion(recs)
+            for prop in sorted({k[:-1] for votes in combined.values() for k in votes}):
+                race = (key[0], prop)
+                races[race] = {uid: {"Yes": v.get(prop+"Y", 0), "No": v.get(prop+"N", 0)}
+                               for uid, v in combined.items()}
+                srcs[race] = src
+        else:
+            races[key] = apportion(recs); srcs[key] = src
+    def office_label(off):
+        return "Proposition " + off[3:] if off.startswith("PR_") else US_OFF[off]
     E, M = [], defaultdict(dict)
-    for (y, off) in sorted(races, key=lambda k: (k[0], US_ORDER.index(k[1]))):
-        eid = f"{y}{off.lower()}"; E.append({"id": eid, "label": f"{y} " + ("delegate to the House" if ab == "DC" and off == "HOU" else US_OFF[off]), "kind": off.lower(), "date": y + 0.84})
+    for (y, off) in sorted(races, key=lambda k: (k[0], -1 if k[1].startswith("PR_") else US_ORDER.index(k[1]))):
+        eid = f"{y}{off.lower()}"; E.append({"id": eid, "label": f"{y} " + ("delegate to the House" if ab == "DC" and off == "HOU" else office_label(off)), "kind": off.lower(), "date": y + 0.84})
         for uid, v in races[(y, off)].items():
             t = sum(v.values())
             if t >= 20: M[uid][eid] = [None, None, {k: round(100 * x / t, 1) for k, x in v.items()}]
@@ -420,7 +446,7 @@ def usa(c, U):
     pres = [e["id"] for e in E if e["kind"] == "pre"]; other = [e["id"] for e in E if e["kind"] in ("uss", "gov")]
     hou = [e["id"] for e in E if e["kind"] == "hou"]
     by = defaultdict(list)
-    for (y, off), sname in sorted(srcs.items()): by[sname].append(f"{y} {US_OFF[off]}")
+    for (y, off), sname in sorted(srcs.items()): by[sname].append(f"{y} {office_label(off)}")
     NAME = {"VEST": "VEST precinct results (Harvard Dataverse, CC BY 4.0)",
             "block groups": "2024 presidential results by census block group (Harvard Dataverse, CC0)"}
     used = "; ".join(f"{NAME.get(k, k)}: {', '.join(v)}" for k, v in by.items())

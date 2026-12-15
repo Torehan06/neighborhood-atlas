@@ -43,6 +43,7 @@ a:hover{text-decoration-color:currentColor}
 .sub button[aria-pressed=true],button.on{background:var(--soft);border-color:var(--ink);font-weight:600}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<link rel="stylesheet" href="../directory.css">
 </head>
 <body>
 <style>
@@ -233,6 +234,7 @@ svg.sc circle{cursor:pointer}svg.sc text{font:11px var(--f);fill:var(--mute)}
   </aside>
 </div>
 
+<script src="../directory.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 {
@@ -416,7 +418,7 @@ function polHistory(p){
   <p class="small" style="margin:14px 0 2px"><b>Turnout</b> · every vote</p>${lineChart(turn,{h:120,ymax:100})}
   <p class="small" style="margin:14px 0 2px"><b>Registered voters</b></p>${lineChart([{n:'Registered voters',c:'var(--acc)',pts:ids.map(id=>[EDATE[id],m[id][1],lab[id]])}],{h:120,ymax:4*([100,250,500,750,1000,1250,2500,3750,5000,7500,10000,12500,25000,50000].find(st=>4*st>=vmax)||100000),ylab:v=>v>=1000?(v/1000).toFixed(v>=10000?0:1)+'k':String(v)})}
   <details class="el"><summary>All ${ids.length} votes, winner and runner-up</summary><table class="el">${ids.slice().reverse().map(id=>{const [t,v,s]=m[id];const e=Object.entries(s);return `<tr><td>${esc(lab[id])}</td><td><span class="dot" style="background:${PARTY[e[0][0]]||'#999'}"></span>${esc(e[0][0])} ${e[0][1].toFixed(1)}%</td><td>${e[1]?esc(e[1][0])+' '+e[1][1].toFixed(1)+'%':''}</td><td>${t==null?'–':t.toFixed(0)+'%'}</td></tr>`}).join('')}</table></details>`;
-  return h;
+  return Directory.history(EL,p.id)+h;
 }
 function transitBlock(p){const a=p.access,u=p.urban;if(!p.pop2023)return '';
   let h=`<h3>Transit access <span class="est">EGO + OSM + TÜİK</span></h3><div class="kpis">
@@ -511,6 +513,7 @@ function profile(p){
   h+=`<div id="polhist">${EL?polHistory(p):'<p class="mute small">Loading the 2009–2024 vote history…</p>'}</div>`;
   h+=`<div class="row" style="margin-top:18px"><button id="toA">Compare as A</button><button id="toB">Compare as B</button></div>`;
   $('#profile').innerHTML=h;
+  Directory.mount($('#profile'),'ankara',p);
   if(!EL)loadEl().then(()=>{if(sel===p.id&&$('#polhist'))$('#polhist').innerHTML=polHistory(p)}).catch(()=>{if($('#polhist'))$('#polhist').innerHTML='<p class="mute small">Could not load the vote history.</p>'});
   if($('#simlist'))$('#simlist').onclick=e=>{const b=e.target.closest('button');if(b)select(b.dataset.id,true)};
   $('#toA').onclick=()=>{cmp[0]=p.id;tab('compare')};$('#toB').onclick=()=>{cmp[1]=p.id;tab('compare')};

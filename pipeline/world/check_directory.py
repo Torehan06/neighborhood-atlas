@@ -1,0 +1,68 @@
+"""Offline validation for all committed profile directories and election joins."""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SITE = ROOT / 'site'
+
+
+def read(path):
+    return json.loads(path.read_text(encoding='utf8'))
+
+
+def check():
+    officials = read(SITE/'officials.json')
+    cities = set(read(ROOT/'pipeline/world/cities.json')) | {'ankara'}
+    assert set(officials) == cities
+    total = named = places = wiki = seats = results = 0
+    for slug in sorted(cities):
+        folder = SITE/slug
+        base = SITE if slug == 'ankara' else folder
+        if slug != 'ankara':
+            assert (folder/'index.html').read_bytes() == (ROOT/'pipeline/world/city.html').read_bytes(), slug
+        features = read(base/'atlas.json')['mahalle' if slug == 'ankara' else 'units']['features']
+        rows = {f['properties']['id']: f['properties'] for f in features}
+        groups = {p.get('district') or p.get('group') for p in rows.values()}
+        data = officials[slug]
+        assert data.get('units', {}).keys() <= rows.keys(), slug
+        assert data.get('groups', {}).keys() <= groups, slug
+        if data.get('seats'):
+            directory = read(folder/'seats.json')
+            assert directory['units'].keys() == rows.keys(), slug
+            for matches in directory['units'].values():
+                assert matches and len({k for k,_ in matches}) == len(matches)
+                assert all(k in directory['seats'] and 0 <= share <= 100 for k,share in matches)
+            seats += len(directory['units'])
+        for uid,p in rows.items():
+            assert data['city'] or data.get('seats') or data.get('groups',{}).get(p.get('group')), (slug,uid)
+        if (base/'elections.json').exists():
+            elections = read(base/'elections.json')
+            assert elections['m'].keys() <= rows.keys(), slug
+            contests = {e['id'] for e in elections['elections']}
+            for votes in elections['m'].values():
+                assert votes.keys() <= contests
+                for contest, (_,_,shares) in votes.items():
+                    assert shares and all(0 <= v <= 100 for v in shares.values()), (slug,contest)
+                    if 'pr_' in contest and slug in ('losangeles','sanfrancisco'):
+                        assert set(shares) == {'Yes','No'} and abs(sum(shares.values())-100) < 0.11
+            if slug in ('losangeles','sanfrancisco'):
+                assert '2002gov' in contests and '2024pr_32' in contests
+                assert (base/'elections.json').read_bytes() == (ROOT/'data/world'/slug/'elections.json').read_bytes()
+            results += len(elections['m'])
+        listings = read(folder/'places.json')
+        assert listings and listings.keys() <= rows.keys(), slug
+        for items in listings.values():
+            for name,category,lat,lon,*article in items:
+                assert name.strip() and category and -90 <= lat <= 90 and -180 <= lon <= 180
+                wiki += bool(article)
+            places += len(items)
+        named += len(listings)
+        total += len(rows)
+    assert len([p for p in officials['ankara']['groups']['Çankaya'] if p['role']=='TBMM · Ankara 1. Bölge']) == 13
+    assert len([k for k in officials['istanbul']['units'] if k.startswith('kadikoy-')]) == 21
+    print(f'{len(cities)} cities, {total} units, {named} with {places} named places ({wiki} Wikipedia tags), '
+          f'{seats} with seat overlays, {results} with election returns')
+
+
+if __name__ == '__main__':
+    check()

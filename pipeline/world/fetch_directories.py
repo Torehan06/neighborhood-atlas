@@ -1,0 +1,69 @@
+"""Cache public roster inputs in data/raw/directory. Review changes before updating snapshots."""
+import argparse
+from wcommon import ROOT, get
+
+RAW = ROOT/'data/raw/directory'
+CANKAYA = 'https://www.cankaya.bel.tr'
+ABB = 'https://www.ankara.bel.tr/meclis/uyeler'
+TIGER = 'https://www2.census.gov/geo/tiger/TIGER2025'
+ONS = ('https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/'
+       'Westminster_Parliamentary_Constituencies_July_2024_Boundaries_UK_BFC/FeatureServer/0/query')
+FR = 'https://static.data.gouv.fr/resources/'
+
+
+def sources():
+    us = {'congress.json':'https://unitedstates.github.io/congress-legislators/legislators-current.json'}
+    for st, code in [('06','ca'), ('17','il'), ('25','ma'), ('36','ny'), ('42','pa'), ('11','dc')]:
+        if code != 'dc':
+            us[code+'.csv'] = f'https://data.openstates.org/people/current/{code}.csv'
+        for tier in (['CD'] if code == 'dc' else ['CD','SLDL','SLDU']):
+            suffix = 'cd119' if tier=='CD' else tier.lower()
+            us[f'{st}-{tier}.zip'] = f'{TIGER}/{tier}/tl_2025_{st}_{suffix}.zip'
+    tr = {'abb2.html':ABB, 'mps.html':'https://www.tbmm.gov.tr/milletvekili/AllList',
+          'Ankara30.html':'https://tr.wikipedia.org/wiki/Ankara_milletvekilleri_listesi',
+          'Adana29.html':'https://tr.wikipedia.org/wiki/Adana_milletvekilleri_listesi',
+          'kad-council.html':'https://www.kadikoy.bel.tr/belediye-meclisi',
+          'ist-ak.html':'https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari',
+          'muhtar.html':CANKAYA+'/rehber/muhtarlarimiz/muhtarlarimiz',
+          'council.html':CANKAYA+'/kurumsal/meclis-uyeleri',
+          'mamak-m.html':'https://www.mamak.bel.tr/mamak/muhtarlarimiz/',
+          'pursaklar-m.html':'https://www.pursaklar.bel.tr/pursaklar/muhtarlar',
+          'kecioren-m.html':'https://www.kecioren.bel.tr/kecioren_muhtarliklari.html',
+          'kecioren-c.html':'https://www.kecioren.bel.tr/meclis-uyeleri.html',
+          'etimesgut-c.html':'https://www.etimesgut.bel.tr/meclis-uyeleri',
+          'altindag-c.html':'https://www.altindag.bel.tr/tr/meclis-uyeleri',
+          'altindag-m.html':'https://www.altindag.bel.tr/tr/muhtarliklar'}
+    for i in range(2,9):
+        tr[f'abb-page{i}.html'] = ABB+f'?page={i}'
+    for i in (2,3):
+        tr[f'altindag-m{i}.html'] = tr['altindag-m.html']+f'?page={i}'
+    for city in ['ankara','istanbul','izmir','adana','bursa']:
+        tr[city+'-chp.html'] = f'https://{city}.chp.org.tr/ilce-baskanlari'
+        tr[city+'-il.html'] = f'https://{city}.chp.org.tr/il-yonetimi'
+    uk = {'london.geojson':ONS+'?where=1%3D1&geometry=-0.55,51.2,0.36,51.72&geometryType=esriGeometryEnvelope'
+          '&inSR=4326&outSR=4326&outFields=*&geometryPrecision=5&maxAllowableOffset=0.00002&f=geojson'}
+    for i in range(33):
+        uk[f'uk{i}.json'] = ('https://members-api.parliament.uk/api/Members/Search'
+                             f'?House=1&IsCurrentMember=true&skip={20*i}&take=20')
+    return {'us':us, 'tr':tr, 'uk':uk, 'fr':{
+        'fr.csv':FR+'deputes-actifs-de-lassemblee-nationale-informations-et-statistiques/20261116-020518/deputes-active.csv',
+        'fr.geojson':FR+'contours-geographiques-des-circonscriptions-legislatives/20240613-191520/circonscriptions-legislatives-p10.geojson'},
+        'ca':{'canada.xml':'https://www.ourcommons.ca/members/en/search/xml?caucusId=all&province=ON&gender=all',
+              'pd.zip':'https://www.elections.ca/res/cir/mapsCorner/vector/PollingDivisionBoundaries_2025_SHP.zip',
+              'fed.zip':'https://www.elections.ca/res/rep/off/ovrGE45/62/data_donnees/pollresults_resultatsbureau35.zip'}}
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('countries', nargs='+', choices=sources())
+    parser.add_argument('--refresh', action='store_true')
+    args = parser.parse_args()
+    RAW.mkdir(exist_ok=True, parents=True)
+    for country in args.countries:
+        for file,url in sources()[country].items():
+            path = RAW/file
+            if args.refresh or not path.exists():
+                response = get(url)
+                if not response.content:
+                    raise ValueError(url)
+                path.write_bytes(response.content)

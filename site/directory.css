@@ -1,0 +1,10 @@
+.directory{margin:12px 0;line-height:1.5;overflow-wrap:anywhere}
+.directory details{border-top:1px solid var(--line,#8885)}
+.directory summary{padding:10px 0;cursor:pointer;font-weight:650;font-size:13px}
+.directory details[open]>summary,.directory a{color:var(--acc)}
+.directory article{padding:8px 0;border-bottom:1px solid var(--line,#8885)}
+.directory a{display:inline-block;margin-right:6px;text-decoration:underline}
+.directory input,.directory select{display:block;width:100%;margin:6px 0;min-width:0}
+.directory table{width:100%;margin:6px 0 12px;font-variant-numeric:tabular-nums}
+.directory td:last-child{text-align:right}
+.directory details details summary{font-size:12px}

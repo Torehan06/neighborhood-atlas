@@ -1,0 +1,118 @@
+// Shared by the Ankara and world profiles. Keep city-sized directories off the map's load path.
+const Directory = (() => {
+  const cache = new Map();
+  const text = value => String(value).replace(/[&<>"']/g, c =>
+    ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
+  const link = (url, label) => /^https?:\/\//i.test(url)
+    ? `<a href="${text(url)}" target="_blank" rel="noopener noreferrer">${label}</a>` : '';
+  function wiki(tag) {
+    const match = /^([a-z-]+):(.+)$/.exec(tag || '');
+    return match ? link(`https://${match[1]}.wikipedia.org/wiki/${encodeURIComponent(match[2].replaceAll(' ','_'))}`, 'Wikipedia') : '';
+  }
+  function load(url) {
+    if (!cache.has(url)) cache.set(url, fetch(url).then(r => {
+      if (!r.ok) throw Error(r.status);
+      return r.json();
+    }).catch(e => { cache.delete(url); throw e; }));
+    return cache.get(url);
+  }
+  const fold = s => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ı','i');
+  function places(box, rows) {
+    const types = [...new Set(rows.map(r => r[1]))].sort();
+    const label = type => text(type.replaceAll('_',' '));
+    box.innerHTML = `<p class="mute">Named places inside this boundary from © ${link('https://www.openstreetmap.org/copyright','OpenStreetMap contributors')} (ODbL). Coverage varies and can differ from amenity counts.</p>`;
+    if (!rows.length) {
+      box.insertAdjacentHTML('beforeend','<p>No named places matched this area.</p>');
+      return;
+    }
+    box.insertAdjacentHTML('beforeend', `<input type="search" aria-label="Search places" placeholder="Search by name">
+      <select aria-label="Place category"><option value="">All categories</option>${types.map(t=>`<option value="${text(t)}">${label(t)}</option>`).join('')}</select>
+      <p aria-live="polite"></p><div></div><button>Show more</button>`);
+    const input = box.querySelector('input'), select = box.querySelector('select'), more = box.querySelector('button');
+    let limit = 20;
+    function render() {
+      const query = fold(input.value.trim());
+      const matches = rows.filter(([name,type]) => (!select.value || select.value === type) && fold(name).includes(query));
+      box.querySelector('[aria-live]').textContent = `Showing ${Math.min(matches.length,limit)} of ${matches.length} places`;
+      box.querySelector('div').innerHTML = matches.slice(0,limit).map(([name,type,lat,lon,article]) =>
+        `<article><b>${text(name)}</b> · ${label(type)}<br>${link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(lat+','+lon),'Google Maps')} ${wiki(article)}</article>`).join('');
+      more.hidden = limit >= matches.length;
+    }
+    input.oninput = select.onchange = () => { limit = 20; render(); };
+    more.onclick = () => { limit += 20; render(); };
+    render();
+  }
+  function officials(box, data, seats, p) {
+    const group = p.district || p.group;
+    const people = [...(data.units?.[p.id] || []), ...(data.city || []), ...(seats.city || []), ...(data.groups?.[group] || [])];
+    const matches = seats.units?.[p.id] || [];
+    const card = ({role,name,party,url,wiki:article}) =>
+      `<article><span class="mute">${text(role)}</span><br><b>${text(name || 'Member unavailable')}</b>${party?' · '+text(party):''}
+      <div>${link(url,'Source')} ${wiki(article)}</div></article>`;
+    box.innerHTML = '<p class="mute">December 2026 snapshot · Partial coverage. Offices, parties and local chairs without a verified match are omitted.</p>';
+    if (!people.length && !matches.length) box.insertAdjacentHTML('beforeend','<p>No representatives matched this area.</p>');
+    const groups = new Map();
+    for (const person of people) {
+      const role = person.role.split(' · ');
+      const title = role[1] === 'Metropolitan council' ? role.slice(0,2).join(' · ') : person.role;
+      if (!groups.has(title)) groups.set(title, []);
+      groups.get(title).push(person);
+    }
+    for (const [title, members] of groups) {
+      const cards = members.map(card).join('');
+      box.insertAdjacentHTML('beforeend', members.length > 3
+        ? `<details><summary>${text(title)} · ${members.length}</summary>${cards}</details>` : cards);
+    }
+    if (matches.length) {
+      box.insertAdjacentHTML('beforeend','<p>Districts by approximate area overlap. Small overlaps may reflect boundary differences. Confirm your seat by address.</p>');
+      const renderSeat = ([seat, share]) => card({...seats.seats[seat],
+        role:`${seat} · ${share < 0.01 ? '<0.01' : share}%`});
+      box.insertAdjacentHTML('beforeend', matches.filter(([,share])=>share>=1).map(renderSeat).join(''));
+      const small = matches.filter(([,share])=>share<1);
+      if (small.length) box.insertAdjacentHTML('beforeend',
+        `<details><summary>Possible overlaps below 1% · ${small.length}</summary>${small.map(renderSeat).join('')}</details>`);
+    }
+    box.insertAdjacentHTML('beforeend', (data.sources || []).map(([name,url])=>link(url,text(name))).join(' · '));
+  }
+  function mount(root, slug, p) {
+    const section = document.createElement('div');
+    section.className = 'directory small';
+    root.querySelector('.kpis').after(section);
+    function panel(title, open) {
+      const d = document.createElement('details');
+      d.innerHTML = `<summary>${title}</summary><div>Loading…</div>`;
+      section.append(d);
+      d.ontoggle = async () => {
+        if (!d.open) return;
+        const body = d.querySelector('div');
+        try { await open(body); d.ontoggle = null; }
+        catch { body.textContent = 'Could not load this directory. Reopen to retry.'; }
+      };
+    }
+    panel('Representatives & party chairs', async box => {
+      const data = (await load('../officials.json'))[slug] || {};
+      officials(box, data, data.seats ? await load('seats.json') : {}, p);
+    });
+    panel('Places & maps', async box => places(box, (await load('places.json'))[p.id] || []));
+  }
+  function history(el, id) {
+    const results = el?.m?.[id] || {};
+    const races = (el?.elections || []).filter(e=>results[e.id]).reverse();
+    if (!races.length) return '<p class="small mute">No matched results from 1990 onward.</p>';
+    const years = new Map();
+    for (const race of races) {
+      const year = race.date ? Math.floor(race.date) : race.label.match(/\b(?:19|20)\d{2}\b/)?.[0];
+      if (!years.has(year)) years.set(year, []);
+      years.get(year).push(race);
+    }
+    return `<div class="directory small"><details><summary>Detailed results · ${races.length} contests</summary>
+      <p class="mute">Earliest match · ${text([...years.keys()].at(-1))}. Coverage back to 1990 is incomplete. Shares may be rounded or grouped. ${el.source?.startsWith('Results split')?'Neighbourhood shares are estimated by area.':''}</p>
+      ${[...years].map(([year,items])=>`<h4>${text(year)}</h4>${items.map(e=>{
+        const [turnout,registered,shares] = results[e.id];
+        return `<details><summary>${text(e.label)}</summary>
+          ${turnout==null?'':'Turnout '+turnout+'% '}${registered==null?'':' · '+registered.toLocaleString()+' registered'}
+          <table>${Object.entries(shares).sort((a,b)=>b[1]-a[1]).map(([name,v])=>`<tr><td>${text(name)}</td><td>${v.toFixed(1)}%</td></tr>`).join('')}</table></details>`;
+      }).join('')}`).join('')}</details></div>`;
+  }
+  return {mount, history};
+})();
