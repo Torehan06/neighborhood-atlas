@@ -6,6 +6,12 @@ import sys
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parents[2] / "site"
+RESERVED_HANDLES = {"search", "home", "intent", "share", "explore", "hashtag", "i", "twitter", "x", "status"}
+
+
+def check_handle(handle):
+    assert re.fullmatch(r"[A-Za-z0-9_]{1,15}", handle), handle
+    assert handle.lower() not in RESERVED_HANDLES, handle
 
 
 def read(path):
@@ -14,6 +20,19 @@ def read(path):
 
 def audit():
     profiles = read(SITE / "profiles.json")
+    for rec in profiles.get("accounts", {}).values():
+        check_handle(rec[0])
+    for city_map in profiles.get("local", {}).values():
+        for h in city_map.values():
+            check_handle(h)
+    for h in profiles.get("offices", {}).values():
+        check_handle(h)
+    for city_map in profiles.get("institutions", {}).values():
+        for h in city_map.values():
+            check_handle(h)
+    for city_map in profiles.get("localOffices", {}).values():
+        for h in city_map.values():
+            check_handle(h)
     writer = csv.writer(sys.stdout)
     writer.writerow(["city", "unit", "named", "wikipedia", "twitter", "muhtars", "office_accounts"])
     for slug, data in read(SITE / "officials.json").items():
@@ -44,15 +63,15 @@ def audit():
                     assert re.fullmatch(r"[a-z-]+:.+", tag)
                     wiki += 1
                 account = profiles["accounts"].get(tag, [None])[0] or profiles["local"].get(slug, {}).get(name)
-                office = profiles["offices"].get(tag)
+                office = profiles["offices"].get(tag) or profiles.get("localOffices", {}).get(slug, {}).get(name)
                 if person in data.get("city", []):
                     office = office or profiles["institutions"].get(slug, {}).get(person["role"])
                 if office:
-                    assert re.fullmatch(r"[A-Za-z0-9_]{1,15}", office)
+                    check_handle(office)
                     assert office.lower() != (account or "").lower()
                     office_count += 1
                 if account:
-                    assert re.fullmatch(r"[A-Za-z0-9_]{1,15}", account)
+                    check_handle(account)
                     twitter += 1
             writer.writerow([slug, uid, len(people), wiki, twitter, muhtars, office_count])
 
