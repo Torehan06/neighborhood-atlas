@@ -81,7 +81,10 @@ def check():
                 assert {'agh16','bvv16','bt17','ve17','bt21','agh23','ve23','eu24','bt25','agh26','bvv26'} <= contests
                 assert (base/'elections.json').read_bytes() == (ROOT/'data/world'/slug/'elections.json').read_bytes()
             if slug == 'london':
-                assert {'mayor00','mayor04','lw04','eu04','mayor08','lw08','mayor12','lw12','mayor16','lw16','eu_ref16','mayor21','lw21','mayor24','lw24'} <= contests
+                assert {'mayor00','mayor04','lw04','eu04','mayor08','lw08','mayor12','lw12','mayor16','lw16','eu_ref16','mayor21','lw21','mayor24','lw24','ge24'} <= contests
+                citywide = read(folder/'city_elections.json')
+                assert len(citywide) >= 18 and citywide[0]['year'] == 1990 and citywide[-1]['year'] == 2024
+                assert all(0 < sum(r['votes'].values()) == r['listed'] and r['url'].startswith('https://') for r in citywide)
                 assert (base/'elections.json').read_bytes() == (ROOT/'data/world'/slug/'elections.json').read_bytes()
             if slug == 'paris':
                 assert {'pres02t1','pres02t2','ref05','pres07t1','pres07t2','pres12t1','pres12t2','euro14','pres17t1','pres17t2','euro19','muni20t1','pres22t1','pres22t2','euro24','leg24t1','muni26t1'} <= contests
@@ -163,12 +166,12 @@ def check():
                     for section,(registered,cast,valid,counts) in event['sections'].items():
                         assert section.isdigit() and registered >= 0
                         assert all(v>0 for v in counts.values()) and sum(counts.values()) <= valid <= cast
-        if slug in ('ankara','istanbul','izmir','bursa','adana','tokyo','osaka'):
+        if slug in ('ankara','istanbul','izmir','bursa','adana','tokyo','osaka','stockholm'):
             arch = read(folder/'district_elections.json')
             assert set(arch['districts']) == groups, (slug, set(arch['districts']) ^ groups)
             assert arch['source_url'].startswith('https://')
             events = arch['elections']
-            assert len(events) >= ({'tokyo': 13, 'osaka': 20}.get(slug, 9)), (slug, len(events))
+            assert len(events) >= ({'tokyo': 13, 'osaka': 20, 'stockholm': 19}.get(slug, 9)), (slug, len(events))
             assert all(e['url'].startswith('https://') for e in events)
             eids = {e['id'] for e in events}
             for dist, returns in arch['districts'].items():
