@@ -564,17 +564,17 @@ FR_EURO = {"LFI": "Aubry (LFI)", "LUG": "Glucksmann (PS–PP)", "LENS": "Hayer (
 FR_LEG = {"UG": "Nouveau Front populaire", "ENS": "Ensemble", "HOR": "Ensemble", "RN": "RN and allies", "UXD": "RN and allies",
           "LR": "Les Républicains", "DVD": "Other right", "DVC": "Other centre", "DVG": "Other left", "REC": "Reconquête"}
 FR_COL = {"Macron": "#e8a33d", "Ensemble": "#e8a33d", "Hayer (Renaissance)": "#e8a33d", "Other centre": "#f2cf8c",
-          "Le Pen": "#1b2a5c", "RN and allies": "#1b2a5c", "Bardella (RN)": "#1b2a5c",
-          "Zemmour": "#5b3a29", "Maréchal (Reconquête)": "#5b3a29", "Reconquête": "#5b3a29",
+          "Le Pen": "#4a5fbf", "RN and allies": "#4a5fbf", "Bardella (RN)": "#4a5fbf",
+          "Zemmour": "#8f5e3e", "Maréchal (Reconquête)": "#8f5e3e", "Reconquête": "#8f5e3e",
           "Mélenchon": "#c9302c", "Aubry (LFI)": "#c9302c", "Nouveau Front populaire": "#c9302c",
-          "Hidalgo": "#e06fa0", "Glucksmann (PS–PP)": "#e06fa0", "Roussel": "#8b0000", "Other left": "#e8a0a0",
+          "Hidalgo": "#e06fa0", "Glucksmann (PS–PP)": "#e06fa0", "Roussel": "#b33a3a", "Other left": "#e8a0a0",
           "Jadot": "#2e9e4f", "Toussaint (Écologistes)": "#2e9e4f",
           "Pécresse": "#2b6cb0", "Bellamy (LR)": "#2b6cb0", "Les Républicains": "#2b6cb0", "Other right": "#8db4e2", "Other": "#999999"}
 FR_BLOC = {"Left": (["Mélenchon", "Jadot", "Hidalgo", "Roussel", "Aubry (LFI)", "Glucksmann (PS–PP)", "Toussaint (Écologistes)",
                      "Nouveau Front populaire"], "#c9302c"),
            "Macron's camp": (["Macron", "Hayer (Renaissance)", "Ensemble"], "#e8a33d"),
            "Les Républicains": (["Pécresse", "Bellamy (LR)", "Les Républicains"], "#2b6cb0"),
-           "Far right": (["Le Pen", "Zemmour", "Bardella (RN)", "Maréchal (Reconquête)", "RN and allies", "Reconquête"], "#1b2a5c")}
+           "Far right": (["Le Pen", "Zemmour", "Bardella (RN)", "Maréchal (Reconquête)", "RN and allies", "Reconquête"], "#4a5fbf")}
 
 
 def topo_polys(path, keep):

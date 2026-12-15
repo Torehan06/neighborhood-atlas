@@ -37,7 +37,7 @@ DE_E = [
 ]
 PARTY = {"CDU": "CDU", "SPD": "SPD", "GRÜNE": "Grüne", "DIE LINKE": "Linke", "AFD": "AfD", "FDP": "FDP", "BSW": "BSW"}
 COL = {"CDU": "#555555", "SPD": "#e3000f", "Grüne": "#46962b", "Linke": "#be3075", "AfD": "#009ee0", "FDP": "#ffcc00",
-       "BSW": "#7d254f", "Other": "#999999"}
+       "BSW": "#a8467a", "Other": "#999999"}
 
 
 def grp_key(bez, code):

@@ -21,7 +21,7 @@ FED = [  # id, label, date, results zip, boundary zip, boundary url
 ]
 PARTY = {"Liberal": "Liberal", "Conservative": "Conservative", "NDP-New Democratic Party": "NDP", "Green Party": "Green",
          "People's Party - PPC": "PPC", "Bloc Québécois": "Bloc"}
-COL = {"Liberal": "#d71920", "Conservative": "#1a4782", "NDP": "#f37021", "Green": "#3d9b35", "Bloc": "#33b2cc", "PPC": "#4b306a", "Other": "#999999"}
+COL = {"Liberal": "#d71920", "Conservative": "#3b6fc9", "NDP": "#f37021", "Green": "#3d9b35", "Bloc": "#33b2cc", "PPC": "#7a55b0", "Other": "#999999"}
 
 
 def _base(s):
