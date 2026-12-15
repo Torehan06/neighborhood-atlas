@@ -85,7 +85,55 @@ def turkey(c, U):
 
 
 US_ABBR = {"06": "CA", "11": "DC", "17": "IL", "25": "MA", "36": "NY", "42": "PA"}
-US_OFF = {"PRE": "president", "USS": "U.S. Senate", "GOV": "governor"}
+US_OFF = {"PRE": "president", "USS": "U.S. Senate", "GOV": "governor", "HOU": "U.S. House"}
+US_ORDER = ["GOV", "USS", "HOU", "PRE"]
+
+
+def shp_4326(zb, recs):
+    """Reproject read_shp records to lon/lat when the zip's .prj is a projected system."""
+    import zipfile, io, numpy as np, shapely
+    from pyproj import CRS, Transformer
+    z = zipfile.ZipFile(io.BytesIO(zb))
+    prj = next((z.read(n).decode("latin-1") for n in z.namelist() if n.lower().endswith(".prj")), "")
+    if not prj.startswith("PROJCS"): return recs
+    t2 = Transformer.from_crs(CRS.from_wkt(prj), 4326, always_xy=True)
+    return [(r, None if g is None else shapely.transform(g, lambda a: np.column_stack(t2.transform(a[:, 0], a[:, 1])))) for r, g in recs]
+
+
+def us_party(code):
+    return {"DEM": "Democratic", "REP": "Republican"}.get(code, "Other")
+
+
+def us_ca(c, raw):
+    """California Statewide Database (UC Berkeley): statement of vote by SRPREC with matching SRPREC shapes,
+    for every general election 2016-2024: president, U.S. Senate, governor and U.S. House."""
+    import csv, io, re
+    from collections import defaultdict
+    from adapters import read_shp
+    from wcommon import get
+    cty = c["us"]["counties"][0]; d = raw / "swdb"; out = []
+    OFF = {"PRS": "PRE", "USS": "USS", "GOV": "GOV", "CNG": "HOU"}
+    for yy in ("16", "18", "20", "22", "24"):
+        base = f"https://statewidedatabase.org/pub/data/G{yy}/c{cty}"
+        sov = get(f"{base}/c{cty}_g{yy}_sov_data_by_g{yy}_srprec.csv", d / f"sov_{cty}_g{yy}.csv")
+        zb = get(f"{base}/srprec_{cty}_g{yy}_v01_shp.zip", d / f"srprec_{cty}_g{yy}.zip").read_bytes()
+        shp = {str(r.get("SRPREC") or r.get("srprec")): g for r, g in shp_4326(zb, read_shp(zb, enc="latin-1"))}
+        rows = list(csv.DictReader(open(sov, encoding="latin-1")))
+        cols = [k for k in rows[0] if re.match(r"^(PRS|USS|GOV|CNG)(DEM|REP|[A-Z]{3})\d\d$", k)]
+        for pre, off in OFF.items():
+            cc = [k for k in cols if k.startswith(pre)]
+            if not any(k[3:6] == "DEM" for k in cc) or not any(k[3:6] == "REP" for k in cc): continue   # one-party top-two races
+            acc = defaultdict(lambda: defaultdict(float))
+            for r in rows:
+                for k in cc:
+                    x = r[k]
+                    acc[r["srprec"]][us_party(k[3:6])] += float(x) if x and x.replace(".", "", 1).isdigit() else 0.0   # "***" = suppressed small count
+            recs = [(shp[p], v) for p, v in acc.items() if p in shp and v.get("Democratic", 0) > 0 and v.get("Republican", 0) > 0]
+            out.append(((2000 + int(yy), off), recs, "California Statewide Database (SRPREC results and shapes; a few suppressed small counts read as 0)"))
+    return out
+
+
+US_EXTRA = {"CA": us_ca}
 
 
 def usa(c, U):
@@ -118,14 +166,10 @@ def usa(c, U):
         return out
     PARTY = {"D": "Democratic", "R": "Republican"}
     races = {}                                           # (year, office) -> {unit: {party: votes}}
+    srcs = {}                                            # (year, office) -> source name
     pat = re.compile(r"^G(\d\d)(PRE|USS|GOV)([A-Z])[A-Za-z0-9]{3}$")
     for f in sorted(raw.glob(f"vest_{ab.lower()}_*.zip")):
-        zb = f.read_bytes(); recs = read_shp(zb, enc="latin-1")
-        prj = next((zipfile.ZipFile(io.BytesIO(zb)).read(n).decode() for n in zipfile.ZipFile(io.BytesIO(zb)).namelist() if n.endswith(".prj")), "")
-        if prj.startswith("PROJCS"):                     # some states come in Web Mercator
-            from pyproj import CRS
-            t2 = Transformer.from_crs(CRS.from_wkt(prj), 4326, always_xy=True)
-            recs = [(r, None if g is None else shapely.transform(g, lambda a: np.column_stack(t2.transform(a[:, 0], a[:, 1])))) for r, g in recs]
+        zb = f.read_bytes(); recs = shp_4326(zb, read_shp(zb, enc="latin-1"))   # some states come in Web Mercator
         cols = [k for k in recs[0][0] if pat.match(k)]
         for yy, off in sorted({pat.match(k).groups()[:2] for k in cols}):
             cc = [k for k in cols if k.startswith(f"G{yy}{off}")]
@@ -137,7 +181,7 @@ def usa(c, U):
                 v = defaultdict(float)
                 for k in cc: v[PARTY.get(pat.match(k).group(3), "Other")] += float(r[k] or 0)
                 rr.append((g, v))
-            races[(2000 + int(yy), off)] = apportion(rr)
+            races[(2000 + int(yy), off)] = apportion(rr); srcs[(2000 + int(yy), off)] = "VEST"
     # 2024 president by block group
     bz = get(f"https://www2.census.gov/geo/tiger/GENZ2023/shp/cb_2023_{st}_bg_500k.zip", raw / f"bg_{st}.zip").read_bytes()
     shapes = {r["GEOID"]: g for r, g in read_shp(bz, enc="latin-1")}
@@ -146,9 +190,11 @@ def usa(c, U):
         if r["STATE"] != ab: continue
         g = shapes.get(r["BLOCKGROUP_GEOID"])
         if g is not None: rr.append((g, {"Democratic": float(r["DEM"] or 0), "Republican": float(r["REP"] or 0), "Other": float(r["OTH"] or 0)}))
-    races[(2024, "PRE")] = apportion(rr)
+    races[(2024, "PRE")] = apportion(rr); srcs[(2024, "PRE")] = "block groups"
+    for key, recs, src in US_EXTRA.get(ab, lambda *a: [])(c, raw):   # precinct files with matching shapes take precedence
+        races[key] = apportion(recs); srcs[key] = src
     E, M = [], defaultdict(dict)
-    for (y, off) in sorted(races, key=lambda k: (k[0], ["GOV", "USS", "PRE"].index(k[1]))):
+    for (y, off) in sorted(races, key=lambda k: (k[0], US_ORDER.index(k[1]))):
         eid = f"{y}{off.lower()}"; E.append({"id": eid, "label": f"{y} {US_OFF[off]}", "kind": off.lower(), "date": y + 0.84})
         for uid, v in races[(y, off)].items():
             t = sum(v.values())
@@ -157,20 +203,25 @@ def usa(c, U):
     Dv = {uid: {"margin24": mg(m, "2024pre"),
                 "shift": round(mg(m, "2024pre") - mg(m, "2020pre"), 1) if "2024pre" in m and "2020pre" in m else None}
           for uid, m in M.items()}
-    pres = [e["id"] for e in E if e["kind"] == "pre"]; other = [e["id"] for e in E if e["kind"] != "pre"]
-    yrs = sorted({e["id"][:4] for e in E})
+    pres = [e["id"] for e in E if e["kind"] == "pre"]; other = [e["id"] for e in E if e["kind"] in ("uss", "gov")]
+    hou = [e["id"] for e in E if e["kind"] == "hou"]
+    by = defaultdict(list)
+    for (y, off), sname in sorted(srcs.items()): by[sname].append(f"{y} {US_OFF[off]}")
+    NAME = {"VEST": "VEST precinct results (Harvard Dataverse, CC BY 4.0)",
+            "block groups": "2024 presidential results by census block group (Harvard Dataverse, CC0)"}
+    used = "; ".join(f"{NAME.get(k, k)}: {', '.join(v)}" for k, v in by.items())
     return {"elections": E, "colors": {"Democratic": "#2166ac", "Republican": "#c0392b", "Other": "#999999"},
             "series": [{"n": "Democratic, president", "c": "#2166ac", "ids": pres, "parties": ["Democratic"]},
                        {"n": "Republican, president", "c": "#c0392b", "ids": pres, "parties": ["Republican"]}]
-                      + ([{"n": "Democratic, Senate and governor", "c": "#67a9cf", "dash": 1, "ids": other, "parties": ["Democratic"]}] if other else []),
+                      + ([{"n": "Democratic, Senate and governor", "c": "#67a9cf", "dash": 1, "ids": other, "parties": ["Democratic"]}] if other else [])
+                      + ([{"n": "Democratic, U.S. House", "c": "#5e3c99", "dash": 1, "ids": hou, "parties": ["Democratic"]}] if hou else []),
             "series_note": "share of all votes for the office",
             "derived": [{"id": "margin24", "label": "Harris margin over Trump, 2024", "fmt": "pp", "div": 60},
                         {"id": "shift", "label": "Shift in the Democratic margin, 2020→24", "fmt": "pp", "div": 20}],
             "m": dict(M), "d": Dv,
-            "source": (f"Precinct results from VEST ({', '.join(y for y in yrs if y != '2024')}; Harvard Dataverse, CC BY 4.0) and 2024 presidential results "
-                       "by census block group (Harvard Dataverse, CC0), split across neighbourhoods by area. Statewide races only (president, "
-                       "U.S. Senate, governor); no turnout, because registered voters are not published at this level. U.S. House races and the 2022 "
-                       "midterms are missing: no precinct results with boundaries have been published for them, and VEST lacks some state-years.")}
+            "source": (f"Results split across neighbourhoods by area. {used}. Shares are of all votes for the office; House precincts "
+                       "where only one of the two big parties ran are left out. No turnout, because registered voters are not published "
+                       "at this level.")}
 
 
 AU_EV = {2019: 24310, 2022: 27966, 2025: 31496}

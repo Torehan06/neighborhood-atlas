@@ -648,7 +648,7 @@ WARDS = {13101: "Chiyoda", 13102: "Chūō", 13103: "Minato", 13104: "Shinjuku", 
 
 def read_shp(zbytes, enc="cp932", keep=None):
     z = zipfile.ZipFile(io.BytesIO(zbytes)) if isinstance(zbytes, bytes) else zipfile.ZipFile(zbytes)
-    shp = z.read(next(n for n in z.namelist() if n.endswith(".shp"))); dbf = z.read(next(n for n in z.namelist() if n.endswith(".dbf")))
+    shp = z.read(next(n for n in z.namelist() if n.lower().endswith(".shp"))); dbf = z.read(next(n for n in z.namelist() if n.lower().endswith(".dbf")))
     nrec, hlen, rlen = struct.unpack("<IHH", dbf[4:12])
     flds, o = [], 32
     while dbf[o] != 0x0D:
