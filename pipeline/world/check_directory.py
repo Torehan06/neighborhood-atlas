@@ -73,6 +73,21 @@ def check():
             if slug == 'milan':
                 assert {'eu99','ref01','eu04','pol06','pol08','eu09','com11','ref11','pol13','eu14','com16','ref16','pol18','reg18','eu19','ref20','com21','pol22','reg23','eu24','ref25'} <= contests
                 assert (base/'elections.json').read_bytes() == (ROOT/'data/world'/slug/'elections.json').read_bytes()
+            if slug == 'washington':
+                assert {'2016pre','2016hou','2018may','2018hou','2020pre','2020hou','2022may','2022hou','2024pre','2024hou'} <= contests
+                assert (base/'elections.json').read_bytes() == (ROOT/'data/world'/slug/'elections.json').read_bytes()
+            if slug == 'philadelphia':
+                assert {'2014gov','2014hou','2015may','2016pre','2016uss','2018gov','2018uss','2018hou','2019may','2020pre','2020hou','2022gov','2022uss','2023may','2024pre','2024uss'} <= contests
+                assert (base/'elections.json').read_bytes() == (ROOT/'data/world'/slug/'elections.json').read_bytes()
+            if slug == 'boston':
+                assert {'2002gov','2004pre','2006gov','2008pre','2010gov','2012pre','2014gov','2016pre','2018gov','2020pre','2022gov','2024pre'} <= contests
+                assert (base/'elections.json').read_bytes() == (ROOT/'data/world'/slug/'elections.json').read_bytes()
+            if slug == 'newyork':
+                assert {'2014gov','2016pre','2017may','2018gov','2020pre','2021may','2022gov','2024pre','2025may'} <= contests
+                assert (base/'elections.json').read_bytes() == (ROOT/'data/world'/slug/'elections.json').read_bytes()
+            if slug == 'mexicocity':
+                assert {'pres18','dip18','sen18','pres24','dip24','sen24'} <= contests
+                assert (base/'elections.json').read_bytes() == (ROOT/'data/world'/slug/'elections.json').read_bytes()
             results += len(elections['m'])
         if slug in ('madrid','barcelona'):
             catalog = read(ROOT/'pipeline/world/section_sources.json')[slug]

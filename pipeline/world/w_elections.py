@@ -85,8 +85,8 @@ def turkey(c, U):
 
 
 US_ABBR = {"06": "CA", "11": "DC", "17": "IL", "25": "MA", "36": "NY", "42": "PA"}
-US_OFF = {"PRE": "president", "USS": "U.S. Senate", "GOV": "governor", "HOU": "U.S. House"}
-US_ORDER = ["GOV", "USS", "HOU", "PRE"]
+US_OFF = {"PRE": "president", "USS": "U.S. Senate", "GOV": "governor", "HOU": "U.S. House", "MAY": "mayor"}
+US_ORDER = ["MAY", "GOV", "USS", "HOU", "PRE"]
 
 
 def shp_4326(zb, recs):
@@ -149,11 +149,11 @@ def us_ca(c, raw):
     return out
 
 
-MEDSL_OFF = {"US HOUSE": "HOU", "US SENATE": "USS", "GOVERNOR": "GOV", "US PRESIDENT": "PRE",
+MEDSL_OFF = {"US HOUSE": "HOU", "US SENATE": "USS", "GOVERNOR": "GOV", "US PRESIDENT": "PRE", "MAYOR": "MAY",
              "DELEGATE TO THE HOUSE OF REPRESENTATIVES": "HOU", "DELEGATE TO THE US HOUSE": "HOU"}
 
 
-def medsl(path, keep, key, shapes, year, offices=None):
+def medsl(path, keep, key, shapes, year, offices=None, allow_no_rep=False):
     """MEDSL precinct returns (Harvard Dataverse, CC0) joined to precinct shapes {key: geometry}.
     keep(row) picks the city's rows, key(row) gives the shape key. Uses TOTAL rows where the file has them."""
     import csv
@@ -172,8 +172,8 @@ def medsl(path, keep, key, shapes, year, offices=None):
         except ValueError: pass
     out = []
     for off, pre in acc.items():
-        recs = [(shapes[k], v) for k, v in pre.items() if k in shapes and v.get("Democratic", 0) > 0 and (off != "HOU" or v.get("Republican", 0) > 0)]
-        if not any(v.get("Republican", 0) > 0 for _, v in recs): continue
+        recs = [(shapes[k], v) for k, v in pre.items() if k in shapes and v.get("Democratic", 0) > 0 and (allow_no_rep or off != "HOU" or v.get("Republican", 0) > 0)]
+        if not recs or (not allow_no_rep and not any(v.get("Republican", 0) > 0 for _, v in recs)): continue
         out.append(((year, off), recs, "MEDSL precinct returns (Harvard Dataverse, CC0) on city precinct shapes"))
     return out
 
@@ -198,7 +198,7 @@ def us_il(c, raw):
 
 
 def us_dc(c, raw):
-    """Washington: MEDSL 2022 and 2024 precinct returns (delegate to the House) on DC's precinct shapes (Open Data DC)."""
+    """Washington: MEDSL 2022 and 2024 precinct returns (delegate to the House and mayor) on DC's precinct shapes (Open Data DC)."""
     from wcommon import get
     d = raw / "medsl"
     sh = geo_shapes(get("https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Administrative_Other_Boundaries_WebMercator/MapServer/0/query?where=1%3D1&outFields=NAME&outSR=4326&f=geojson",
@@ -206,7 +206,8 @@ def us_dc(c, raw):
     out = []
     for y in (2022, 2024):
         f = get(f"https://dataverse.harvard.edu/api/access/datafile/{ {2022: 10855175, 2024: 13731137}[y] }?format=original", d / f"dc{y % 100}.csv")
-        out += medsl(f, lambda r: True, lambda r: str(int(float(r["precinct"]))) if r["precinct"].replace(".", "", 1).isdigit() else r["precinct"], sh, y, offices={"HOU"})
+        out += medsl(f, lambda r: True, lambda r: str(int(float(r["precinct"]))) if r["precinct"].replace(".", "", 1).isdigit() else r["precinct"],
+                     sh, y, offices={"HOU", "MAY"} if y == 2022 else {"HOU"}, allow_no_rep=True)
     return out
 
 
@@ -245,22 +246,23 @@ def us_pa(c, raw):
     def office(cn):
         u = cn.upper()
         if "SPECIAL" in u: return None
+        if u == "MAYOR": return "MAY"
         if u.startswith("PRESIDENT AND VICE"): return "PRE"
         if u.startswith("UNITED STATES SENATOR"): return "USS"
         if u.startswith("GOVERNOR AND LIEUT"): return "GOV"
         if u.startswith("REPRESENTATIVE IN CONGRESS"): return "HOU"
         return None
     out = []
-    for y in (2016, 2018, 2020, 2022, 2024):
+    for y in (2014, 2015, 2016, 2018, 2019, 2020, 2022, 2023, 2024):
         rows, off = [], 0
-        where = f"election_name='{y} General' and (contest_name like 'PRESIDENT%' or contest_name like 'UNITED STATES SENATOR%' or contest_name like 'GOVERNOR%' or contest_name like 'REPRESENTATIVE IN CONGRESS%')"
+        where = f"election_name='{y} General' and (contest_name='MAYOR' or contest_name like 'PRESIDENT%' or contest_name like 'UNITED STATES SENATOR%' or contest_name like 'GOVERNOR%' or contest_name like 'REPRESENTATIVE IN CONGRESS%')"
         while True:
             q = urllib.parse.urlencode({"where": where, "outFields": "precinct_code,contest_name,candidate_name,candidate_party,total_votes", "returnGeometry": "false",
                                         "f": "json", "resultOffset": off, "resultRecordCount": 2000, "orderByFields": "objectid"})
             J = json.loads(get(f"{B}/Election_Results/FeatureServer/0/query?{q}", d / f"results_{y}_{off}.json", headers=A).read_text())
             fs = [f["attributes"] for f in J.get("features", [])]; rows += fs; off += len(fs)
             if not fs or not (J.get("exceededTransferLimit") or len(fs) == 2000): break
-        shapes = vintage("2016") if y == 2016 else vintage("2018-08") if y == 2018 else current()
+        shapes = vintage("2016") if y <= 2016 else vintage("2018-08") if y <= 2019 else current()
         acc = defaultdict(lambda: defaultdict(lambda: defaultdict(float)))
         for r in rows:
             o = office(r["contest_name"])
@@ -271,7 +273,8 @@ def us_pa(c, raw):
         for o, pre in acc.items():
             recs = [(shapes[k], v) for k, v in pre.items() if k in shapes and v.get("Democratic", 0) > 0 and (o != "HOU" or v.get("Republican", 0) > 0)]
             print(f"    philadelphia {y} {o}: {len(recs)} of {len(pre)} divisions matched")
-            out.append(((y, o), recs, "City of Philadelphia division results on OpenDataPhilly division boundaries"))
+            if recs and len(recs) >= 0.8 * len(pre):
+                out.append(((y, o), recs, "City of Philadelphia division results on OpenDataPhilly division boundaries"))
     return out
 
 
@@ -288,7 +291,7 @@ def us_ma(c, raw):
                           lambda p: str(p[fld]).zfill(4))
     old, new = shapes("Precincts_2017", "WARD_PRECINCT"), shapes("Boston_Precinct_Boundaries", "WDPCT")
     OFF = {1: "PRE", 3: "GOV", 5: "HOU", 6: "USS"}; out = []
-    for y in (2016, 2018, 2020, 2022, 2024):
+    for y in range(2002, 2025, 2):
         sh = old if y <= 2020 else new
         for oid, off in OFF.items():
             page = get(f"https://electionstats.state.ma.us/elections/search/year_from:{y}/year_to:{y}/office_id:{oid}/stage:General", d / f"search_{y}_{oid}.html", headers=A).read_text()
@@ -307,14 +310,14 @@ def us_ma(c, raw):
                         party = "Democratic" if pty.startswith("Democ") else "Republican" if pty.startswith("Republ") else "Other"
                         acc[k][party] += float((r[j] or "0").replace(",", ""))
             recs = [(sh[k], v) for k, v in acc.items() if k in sh and v.get("Democratic", 0) > 0 and (off != "HOU" or v.get("Republican", 0) > 0)]
-            if recs and any(v.get("Republican", 0) > 0 for _, v in recs):
+            if recs and len(recs) >= 0.8 * len(acc) and any(v.get("Republican", 0) > 0 for _, v in recs):
                 print(f"    boston {y} {off}: {len(recs)} of {len(acc)} precincts matched")
                 out.append(((y, off), recs, "Massachusetts election statistics (precinct results) on City of Boston precinct boundaries"))
     return out
 
 
 def us_ny(c, raw):
-    """New York City: Board of Elections results by election district (vote.nyc, ED-level files), 2016-2024, on the
+    """New York City: Board of Elections results by election district (vote.nyc, ED-level files), 2014-2025, on the
     Department of City Planning election-district boundaries of each election. Fusion ballot lines are summed under
     each candidate's main party."""
     import csv, io, re, urllib.parse
@@ -322,11 +325,15 @@ def us_ny(c, raw):
     from adapters import read_shp
     from wcommon import get
     d = raw / "nyc"; d.mkdir(exist_ok=True); A = {"User-Agent": "neighborhood-atlas data pipeline"}
-    VIN = {2016: "https://www1.nyc.gov/assets/planning/download/zip/data-maps/open-data/nyed_16d.zip",
+    VIN = {2014: "https://s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/election-districts/nyed_14d.zip",
+           2016: "https://www1.nyc.gov/assets/planning/download/zip/data-maps/open-data/nyed_16d.zip",
+           2017: "https://s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/election-districts/nyed_17d.zip",
            2018: "https://www1.nyc.gov/assets/planning/download/zip/data-maps/open-data/nyed_18d.zip",
            2020: "https://www1.nyc.gov/assets/planning/download/zip/data-maps/open-data/nyed_20d.zip",
+           2021: "https://s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/election-districts/nyed_21d.zip",
            2022: "https://s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/election-districts/nyed_22c.zip",
-           2024: "https://s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/election-districts/nyed_24c.zip"}
+           2024: "https://s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/election-districts/nyed_24c.zip",
+           2025: "https://s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/election-districts/nyed_25d.zip"}
     SKIP = {"public counter", "manually counted emergency", "absentee / military", "federal", "affidavit", "scattered",
             "absentee/military", "emergency", "special presidential"}
     out = []
@@ -338,7 +345,8 @@ def us_ny(c, raw):
         files = {}
         for l in links:
             name = l.rsplit("/", 1)[1]
-            if re.search(r"Citywide (President|United States Senator|Governor)", name): off = "PRE" if "President" in name else "USS" if "Senator" in name else "GOV"
+            if re.search(r"Citywide (President|United States Senator|Governor|Mayor)", name):
+                off = "PRE" if "President" in name else "USS" if "Senator" in name else "GOV" if "Governor" in name else "MAY"
             elif "Representative in Congress" in name and not re.search(r"\d(Crossover|Citywide) ", name): off = "HOU"
             else: continue
             files.setdefault(off, []).append(l)
@@ -397,21 +405,24 @@ def usa(c, U):
     PARTY = {"D": "Democratic", "R": "Republican"}
     races = {}                                           # (year, office) -> {unit: {party: votes}}
     srcs = {}                                            # (year, office) -> source name
-    pat = re.compile(r"^G(\d\d)(PRE|USS|GOV)([A-Z])[A-Za-z0-9]{3}$")
+    pat = re.compile(r"^G(\d\d)(PRE|USS|GOV|MAY|DEL)([A-Z])[A-Za-z0-9]{3}$")
     for f in sorted(raw.glob(f"vest_{ab.lower()}_*.zip")):
         zb = f.read_bytes(); recs = shp_4326(zb, read_shp(zb, enc="latin-1"))   # some states come in Web Mercator
         cols = [k for k in recs[0][0] if pat.match(k)]
         for yy, off in sorted({pat.match(k).groups()[:2] for k in cols}):
             cc = [k for k in cols if k.startswith(f"G{yy}{off}")]
-            if ab == "DC" and off != "PRE": continue           # DC's "senator" is a non-voting shadow seat
-            if sum(pat.match(k).group(3) == "R" for k in cc) == 0 or sum(pat.match(k).group(3) == "D" for k in cc) == 0:
+            if ab != "DC" and off in ("MAY", "DEL"): continue
+            if ab == "DC" and off == "USS": continue
+            if sum(pat.match(k).group(3) == "D" for k in cc) == 0: continue
+            if not (ab == "DC" and off in ("MAY", "DEL")) and sum(pat.match(k).group(3) == "R" for k in cc) == 0:
                 continue                                 # top-two races between two candidates of one party
             rr = []
             for r, g in recs:
                 v = defaultdict(float)
                 for k in cc: v[PARTY.get(pat.match(k).group(3), "Other")] += float(r[k] or 0)
                 rr.append((g, v))
-            races[(2000 + int(yy), off)] = apportion(rr); srcs[(2000 + int(yy), off)] = "VEST"
+            out_off = "HOU" if ab == "DC" and off == "DEL" else off
+            races[(2000 + int(yy), out_off)] = apportion(rr); srcs[(2000 + int(yy), out_off)] = "VEST"
     # 2024 president by block group
     bz = get(f"https://www2.census.gov/geo/tiger/GENZ2023/shp/cb_2023_{st}_bg_500k.zip", raw / f"bg_{st}.zip").read_bytes()
     shapes = {r["GEOID"]: g for r, g in read_shp(bz, enc="latin-1")}
