@@ -133,7 +133,68 @@ def us_ca(c, raw):
     return out
 
 
-US_EXTRA = {"CA": us_ca}
+MEDSL_OFF = {"US HOUSE": "HOU", "US SENATE": "USS", "GOVERNOR": "GOV", "US PRESIDENT": "PRE",
+             "DELEGATE TO THE HOUSE OF REPRESENTATIVES": "HOU", "DELEGATE TO THE US HOUSE": "HOU"}
+
+
+def medsl(path, keep, key, shapes, year, offices=None):
+    """MEDSL precinct returns (Harvard Dataverse, CC0) joined to precinct shapes {key: geometry}.
+    keep(row) picks the city's rows, key(row) gives the shape key. Uses TOTAL rows where the file has them."""
+    import csv
+    from collections import defaultdict
+    rows = [r for r in csv.DictReader(open(path, encoding="utf-8-sig")) if keep(r) and r.get("stage", "GEN") == "GEN"
+            and r.get("special", "FALSE") != "TRUE" and MEDSL_OFF.get(r["office"].strip().upper())]
+    has_total = {(r["precinct"], r["office"]) for r in rows if r.get("mode") == "TOTAL"}
+    acc = defaultdict(lambda: defaultdict(lambda: defaultdict(float)))
+    for r in rows:
+        if (r["precinct"], r["office"]) in has_total and r.get("mode") != "TOTAL": continue
+        off = MEDSL_OFF[r["office"].strip().upper()]
+        if offices and off not in offices: continue
+        if any(w in r["candidate"].upper().replace(" ", "") for w in ("UNDERVOTE", "OVERVOTE", "BLANK", "SCATTER")): continue
+        party = {"DEMOCRAT": "Democratic", "REPUBLICAN": "Republican"}.get(r["party_simplified"], "Other")
+        try: acc[off][key(r)][party] += float(r["votes"] or 0)
+        except ValueError: pass
+    out = []
+    for off, pre in acc.items():
+        recs = [(shapes[k], v) for k, v in pre.items() if k in shapes and v.get("Democratic", 0) > 0 and (off != "HOU" or v.get("Republican", 0) > 0)]
+        if not any(v.get("Republican", 0) > 0 for _, v in recs): continue
+        out.append(((year, off), recs, "MEDSL precinct returns (Harvard Dataverse, CC0) on city precinct shapes"))
+    return out
+
+
+def geo_shapes(path, key):
+    from shapely.geometry import shape
+    import shapely
+    return {key(f["properties"]): shapely.make_valid(shape(f["geometry"])) for f in json.load(open(path))["features"] if f["geometry"]}
+
+
+def us_il(c, raw):
+    """Chicago: MEDSL 2022 and 2024 precinct returns on the city's ward-precinct shapes (Chicago data portal)."""
+    import re
+    from wcommon import get
+    d = raw / "medsl"; out = []
+    wp = lambda r: (lambda m: f"{int(m.group(1)):02d}{int(m.group(2)):03d}" if m else None)(re.match(r"(?i)ward\s*(\d+)\s*precinct\s*(\d+)", r["precinct"]))
+    for y, f, sid in ((2022, "il22_chicago.csv", "ruvz-nczq"), (2024, "il24_chicago.csv", "6piy-vbxa")):
+        sh = geo_shapes(get(f"https://data.cityofchicago.org/api/geospatial/{sid}?method=export&format=GeoJSON", d / f"chi_{sid}.geojson"),
+                        lambda p: p["ward_precinct"])
+        out += medsl(d / f, lambda r: r["jurisdiction_name"] == "CITY OF CHICAGO", wp, sh, y, offices=None if y == 2022 else {"HOU", "USS"})
+    return out
+
+
+def us_dc(c, raw):
+    """Washington: MEDSL 2022 and 2024 precinct returns (delegate to the House) on DC's precinct shapes (Open Data DC)."""
+    from wcommon import get
+    d = raw / "medsl"
+    sh = geo_shapes(get("https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Administrative_Other_Boundaries_WebMercator/MapServer/0/query?where=1%3D1&outFields=NAME&outSR=4326&f=geojson",
+                        d / "dc_precincts.geojson"), lambda p: p["NAME"].replace("Precinct", "").strip())
+    out = []
+    for y in (2022, 2024):
+        f = get(f"https://dataverse.harvard.edu/api/access/datafile/{ {2022: 10855175, 2024: 13731137}[y] }?format=original", d / f"dc{y % 100}.csv")
+        out += medsl(f, lambda r: True, lambda r: str(int(float(r["precinct"]))) if r["precinct"].replace(".", "", 1).isdigit() else r["precinct"], sh, y, offices={"HOU"})
+    return out
+
+
+US_EXTRA = {"CA": us_ca, "IL": us_il, "DC": us_dc}
 
 
 def usa(c, U):
@@ -195,7 +256,7 @@ def usa(c, U):
         races[key] = apportion(recs); srcs[key] = src
     E, M = [], defaultdict(dict)
     for (y, off) in sorted(races, key=lambda k: (k[0], US_ORDER.index(k[1]))):
-        eid = f"{y}{off.lower()}"; E.append({"id": eid, "label": f"{y} {US_OFF[off]}", "kind": off.lower(), "date": y + 0.84})
+        eid = f"{y}{off.lower()}"; E.append({"id": eid, "label": f"{y} " + ("delegate to the House" if ab == "DC" and off == "HOU" else US_OFF[off]), "kind": off.lower(), "date": y + 0.84})
         for uid, v in races[(y, off)].items():
             t = sum(v.values())
             if t >= 20: M[uid][eid] = [None, None, {k: round(100 * x / t, 1) for k, x in v.items()}]
