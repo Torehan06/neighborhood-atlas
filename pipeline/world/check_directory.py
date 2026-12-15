@@ -48,7 +48,11 @@ def check():
                     if 'pr_' in contest and slug in ('losangeles','sanfrancisco'):
                         assert set(shares) == {'Yes','No'} and abs(sum(shares.values())-100) < 0.11
             if slug in ('losangeles','sanfrancisco'):
-                assert '2002gov' in contests and '2024pr_32' in contests
+                assert {'2002gov','2002pr_46','2024pr_32','2022ass','2022local_state_superintendent_of_public_instruction',
+                        '2024local_district_attorney'} <= contests
+                if slug == 'losangeles':
+                    mayors = [v['2022local_mayor'][2] for v in elections['m'].values() if '2022local_mayor' in v]
+                    assert mayors and all(set(v) == {'KAREN RUTH BASS','RICK J. CARUSO'} for v in mayors)
                 assert (base/'elections.json').read_bytes() == (ROOT/'data/world'/slug/'elections.json').read_bytes()
             if slug in ('sydney','melbourne'):
                 assert {'2007fp','2010fp','2013fp','2016fp','2019fp','2022fp','2023ref','2025fp'} <= contests
@@ -81,6 +85,10 @@ def check():
                 assert {'2014gov','2014hou','2015may','2016pre','2016uss','2018gov','2018uss','2018hou','2019may','2020pre','2020hou','2022gov','2022uss','2023may','2024pre','2024uss'} <= contests
                 assert (base/'elections.json').read_bytes() == (ROOT/'data/world'/slug/'elections.json').read_bytes()
             if slug == 'boston':
+                citywide = read(folder/'city_elections.json')
+                assert len(citywide) == 67 and citywide[0]['year'] == 1990 and citywide[-1]['year'] == 2024
+                assert all(0 < sum(r['votes'].values()) == r['valid'] <= r['cast'] for r in citywide)
+                assert {'2002sos','2022atg','2022aud'} <= contests
                 assert {'2002gov','2004pre','2006gov','2008pre','2010gov','2012pre','2014gov','2016pre','2018gov','2020pre','2022gov','2024pre'} <= contests
                 assert (base/'elections.json').read_bytes() == (ROOT/'data/world'/slug/'elections.json').read_bytes()
             if slug == 'newyork':
@@ -89,6 +97,14 @@ def check():
             if slug == 'mexicocity':
                 assert {'pres18','dip18','sen18','pres24','dip24','sen24'} <= contests
                 assert (base/'elections.json').read_bytes() == (ROOT/'data/world'/slug/'elections.json').read_bytes()
+            if slug in ('ankara','istanbul','adana','izmir','bursa'):
+                assert elections['counts'].keys() == elections['m'].keys()
+                for uid, races in elections['m'].items():
+                    assert races.keys() == elections['counts'][uid].keys()
+                    for eid, (_, _, shares) in races.items():
+                        counts = elections['counts'][uid][eid]
+                        assert set(counts['votes']) == set(shares)
+                        assert all(round(100*n/counts['valid'],1) == shares[k] for k,n in counts['votes'].items())
             results += len(elections['m'])
         if slug in ('madrid','barcelona'):
             catalog = read(ROOT/'pipeline/world/section_sources.json')[slug]

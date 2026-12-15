@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT / "pipeline"))
 def turkey(c, U):
     """YSK ballot-box results aggregated to mahalle (hamikumbasar/turkiye-secim-haritasi, CC BY-SA 4.0): the same 15
     votes and derived measures as the Ankara atlas. Local races are the district-mayor vote."""
-    from common import norm
+    from common import norm, ballot_counts
     raw = ROOT / "data" / "raw"
     prov = c["tr_province"]
     names = json.load(open(raw / "secim" / f"mahalle_names_{c['tr_plate']}.json"))
@@ -37,7 +37,7 @@ def turkey(c, U):
          ("2019yerel", "2019 local (district mayor)", "local", 2019.24), ("2023", "2023 general", "general", 2023.37),
          ("2023cb1tur", "2023 presidential, round 1", "pres", 2023.37), ("2023cb2tur", "2023 presidential, runoff", "pres", 2023.4),
          ("2024yerel", "2024 local (district mayor)", "local", 2024.25)]
-    M = {}
+    M, counts = {}, {}
     for eid, *_ in E:
         d = json.load(open(raw / "secim" / f"{eid}.json"))
         for k, dn in did.items():
@@ -47,6 +47,7 @@ def turkey(c, U):
                 if uid not in ids or not v.get("gecerliOy"): continue
                 tot = v["gecerliOy"]; turn = v.get("katilim")
                 shares = {p: round(100 * x["oy"] / tot, 1) for p, x in sorted(v["oy"].items(), key=lambda t: (-t[1]["oy"], t[0]))}
+                counts.setdefault(uid, {})[eid] = ballot_counts(v)
                 M.setdefault(uid, {})[eid] = [turn if turn is not None and turn <= 100 else None, v.get("secmen"), shares]
     sh = lambda m, eid, *ps: None if eid not in m else round(sum(m[eid][2].get(p, 0) for p in ps), 1)
     CUM = ("AK Parti", "MHP", "BBP")
@@ -79,14 +80,20 @@ def turkey(c, U):
                     {"id": "erd23", "label": "Erdoğan share, 2023 runoff", "fmt": "pct"},
                     {"id": "enp23", "label": "Effective number of parties, 2023", "fmt": "num"},
                     {"id": "turn_19_24", "label": "Turnout change 2019→24 (district mayor)", "fmt": "pp", "div": 15}],
-        "m": M, "d": Dv,
+        "m": M, "d": Dv, "counts": counts,
         "source": "YSK ballot-box results aggregated to mahalle by hamikumbasar/turkiye-secim-haritasi (CC BY-SA 4.0). Local races are the district-mayor vote.",
     }
 
 
 US_ABBR = {"06": "CA", "11": "DC", "17": "IL", "25": "MA", "36": "NY", "42": "PA"}
 US_OFF = {"PRE": "president", "USS": "U.S. Senate", "GOV": "governor", "HOU": "U.S. House", "MAY": "mayor"}
-US_ORDER = ["MAY", "GOV", "USS", "HOU", "PRE"]
+CA_OFFICES = {"ASS": "State Assembly", "SEN": "State Senate", "LTG": "lieutenant governor",
+              "ATG": "attorney general", "SOS": "secretary of state", "TRS": "treasurer",
+              "CON": "controller", "INS": "insurance commissioner", "BOE": "Board of Equalization",
+              "USP": "U.S. Senate · partial term"}
+US_OFF.update(CA_OFFICES)
+US_OFF["AUD"] = "state auditor"
+US_ORDER = ["MAY", *CA_OFFICES, "AUD", "GOV", "USS", "HOU", "PRE"]
 
 
 def shp_4326(zb, recs):
@@ -102,6 +109,52 @@ def shp_4326(zb, recs):
 
 def us_party(code):
     return {"DEM": "Democratic", "REP": "Republican"}.get(code, "Other")
+
+
+# Nonpartisan candidates in SPINOP01 / SPINOP02 order from each county's
+# Statewide Database Gyy/cNNN/NNN.codes file. 2002 uses unrelated column IDs.
+CA_SUPERINTENDENT = {
+    2010: ("Larry Aceves", "Tom Torlakson"),
+    2014: ("Tom Torlakson", "Marshall Tuck"),
+    2018: ("Marshall Tuck", "Tony K. Thurmond"),
+    2022: ("Lance Ray Christensen", "Tony K. Thurmond"),
+}
+
+
+def ca_local(base, folder, county, yy):
+    """City/county results keyed separately by office, district and candidate."""
+    import csv
+    from collections import defaultdict
+    from wcommon import get
+    sources = {"037": {"city": "City of Los Angeles", "county": "Los Angeles County"},
+               "075": {"county": "San Francisco County"}}
+    votes = defaultdict(dict)
+    suppressed = defaultdict(set)
+    if yy not in ("22", "24") or (county == "075" and yy == "22"):
+        return votes
+    for level, area in sources[county].items():
+        url = f"{base}/c{county}_g{yy}_sov_local_{level}_by_g{yy}_srprec.csv"
+        file = get(url, folder / f"local_{county}_g{yy}_{level}.csv")
+        with file.open(encoding="latin-1", newline="") as f:
+            for row in csv.DictReader(f):
+                if row["jurisdiction"] != area or row["office"] == "Treasurer":
+                    continue  # SF treasurer has one candidate with a corrupted name
+                office = row["office"]
+                if row["district"]:
+                    office += " · District " + row["district"]
+                key = ("local_" + office, row["candidate"])
+                precinct = votes[row["srprec"]]
+                if row["votes"] == "***":
+                    suppressed[row["srprec"]].add(key[0])
+                    continue
+                if key in precinct or not row["votes"].isdigit():
+                    raise ValueError(f"Duplicate or incomplete {key} in {file.name}")
+                precinct[key] = int(row["votes"])
+    for precinct, offices in suppressed.items():
+        votes[precinct] = {k: v for k, v in votes[precinct].items() if k[0] not in offices}
+    if not votes:
+        raise ValueError(f"No local returns for {county} {yy}")
+    return votes
 
 
 def us_ca(c, raw):
@@ -132,16 +185,41 @@ def us_ca(c, raw):
             recs = [(shp[p], v) for p, v in acc.items() if p in shp and v.get("Democratic", 0) > 0 and v.get("Republican", 0) > 0]
             out.append(((2000 + int(yy), off), recs, "California Statewide Database (SRPREC results and shapes; a few suppressed small counts read as 0)"))
         # Apportion every proposition together, sharing one overlay per precinct.
-        props = [k[:-2] for k in rows[0] if re.fullmatch(r"PR_\d+[A-Z]?_Y", k) and k[:-1]+"N" in rows[0]]
+        # 2002 uses PR46Y/N instead of PR_46_Y/N. Skip suppressed pairs.
+        props = {}
+        offices = defaultdict(list)
+        for col in rows[0]:
+            prop = re.fullmatch(r"PR_?(\d+[A-Z]?)_?Y", col)
+            if prop and col[:-1]+"N" in rows[0]:
+                props["PR_"+prop[1]] = (col, col[:-1]+"N")
+            race = re.fullmatch(r"([A-Z]{3})([A-Z]{3})\d{2}", col)
+            if race and race[1] in CA_OFFICES:
+                offices[race[1]].append((col, us_party(race[2])))
+        local = ca_local(base, d, cty, yy)
         ballots = []
         for r in rows:
             if r["srprec"] not in shp:
                 continue
-            totals = {}
-            for prop in props:
-                pair = [r[prop+"_"+side] for side in "YN"]
+            choices = local.get(r["srprec"], {})
+            contested = {k[0] for k, n in choices.items() if n}
+            totals = {k: n for k, n in choices.items() if k[0] in contested}
+            if year in CA_SUPERINTENDENT:
+                pair = [r["SPINOP01"], r["SPINOP02"]]
+                if all(x.isdigit() for x in pair):
+                    for candidate, n in zip(CA_SUPERINTENDENT[year], pair):
+                        totals[("local_State Superintendent of Public Instruction", candidate)] = int(n)
+            for prop, (yes, no) in props.items():
+                pair = [r[yes], r[no]]
                 if all(x.isdigit() for x in pair):
                     totals[prop+"Y"], totals[prop+"N"] = map(int, pair)
+            # Districts may have multiple candidates from one party. Combine by
+            # party across each neighbourhood and never count suppressed cells as zero.
+            for office, fields in offices.items():
+                if all(r[col].isdigit() for col, _ in fields):
+                    for col, party in fields:
+                        if int(r[col]):
+                            key = (office, party)
+                            totals[key] = totals.get(key, 0) + int(r[col])
             if totals:
                 ballots.append((shp[r["srprec"]], totals))
         if ballots:
@@ -279,7 +357,7 @@ def us_pa(c, raw):
 
 
 def us_ma(c, raw):
-    """Boston: Massachusetts Secretary of the Commonwealth precinct results (electionstats.state.ma.us), 2016-2024,
+    """Boston: Massachusetts Secretary of the Commonwealth precinct results (electionstats.state.ma.us), 2002-2024,
     on the city's precinct boundaries (2017 precincts up to 2020, 2022 precincts after; City of Boston ArcGIS)."""
     import csv, io, re, urllib.parse
     from collections import defaultdict
@@ -290,10 +368,11 @@ def us_ma(c, raw):
         return geo_shapes(get(f"https://services.arcgis.com/sFnw0xNflSi8J0uh/arcgis/rest/services/{svc}/FeatureServer/0/query?{q}", d / f"{svc}.geojson", headers=A),
                           lambda p: str(p[fld]).zfill(4))
     old, new = shapes("Precincts_2017", "WARD_PRECINCT"), shapes("Boston_Precinct_Boundaries", "WDPCT")
-    OFF = {1: "PRE", 3: "GOV", 5: "HOU", 6: "USS"}; out = []
+    OFF = {1: "PRE", 3: "GOV", 5: "HOU", 6: "USS", 12: "ATG", 45: "SOS", 53: "TRS", 90: "AUD"}; out = []
     for y in range(2002, 2025, 2):
         sh = old if y <= 2020 else new
         for oid, off in OFF.items():
+            if oid >= 12 and y % 4 != 2: continue
             page = get(f"https://electionstats.state.ma.us/elections/search/year_from:{y}/year_to:{y}/office_id:{oid}/stage:General", d / f"search_{y}_{oid}.html", headers=A).read_text()
             acc = defaultdict(lambda: defaultdict(float))
             for eid in sorted(set(re.findall(r"elections/view/(\d+)", page))):
@@ -435,7 +514,16 @@ def usa(c, U):
     for key, recs, src in US_EXTRA.get(ab, lambda *a: [])(c, raw):   # precinct files with matching shapes take precedence
         if key[1] == "PROP":
             combined = apportion(recs)
-            for prop in sorted({k[:-1] for votes in combined.values() for k in votes}):
+            for uid, votes in combined.items():
+                for field, count in votes.items():
+                    if isinstance(field, tuple):
+                        office, party = field
+                        race = key[0], office
+                        races.setdefault(race, {}).setdefault(uid, {})[party] = count
+                        srcs[race] = ("California Statewide Database (candidate votes by reporting precinct, suppressed contests excluded per precinct, no ranked-choice transfers)"
+                                      if office.startswith("local_") else
+                                      "California Statewide Database (party totals across districts, suppressed rows excluded)")
+            for prop in sorted({k[:-1] for votes in combined.values() for k in votes if isinstance(k, str)}):
                 race = (key[0], prop)
                 races[race] = {uid: {"Yes": v.get(prop+"Y", 0), "No": v.get(prop+"N", 0)}
                                for uid, v in combined.items()}
@@ -443,10 +531,13 @@ def usa(c, U):
         else:
             races[key] = apportion(recs); srcs[key] = src
     def office_label(off):
+        if off.startswith("local_"): return off[6:]
         return "Proposition " + off[3:] if off.startswith("PR_") else US_OFF[off]
     E, M = [], defaultdict(dict)
-    for (y, off) in sorted(races, key=lambda k: (k[0], -1 if k[1].startswith("PR_") else US_ORDER.index(k[1]))):
-        eid = f"{y}{off.lower()}"; E.append({"id": eid, "label": f"{y} " + ("delegate to the House" if ab == "DC" and off == "HOU" else office_label(off)), "kind": off.lower(), "date": y + 0.84})
+    for (y, off) in sorted(races, key=lambda k: (k[0], -1 if k[1].startswith(("PR_", "local_")) else US_ORDER.index(k[1]))):
+        if not any(sum(v.values()) >= 20 for v in races[(y, off)].values()): continue
+        eid = str(y) + re.sub("[^a-z0-9_]+", "_", off.lower())
+        E.append({"id": eid, "label": f"{y} " + ("delegate to the House" if ab == "DC" and off == "HOU" else office_label(off)), "kind": "local" if off.startswith("local_") else off.lower(), "date": y + 0.84})
         for uid, v in races[(y, off)].items():
             t = sum(v.values())
             if t >= 20: M[uid][eid] = [None, None, {k: round(100 * x / t, 1) for k, x in v.items()}]
@@ -471,8 +562,7 @@ def usa(c, U):
                         {"id": "shift", "label": "Shift in the Democratic margin, 2020→24", "fmt": "pp", "div": 20}],
             "m": dict(M), "d": Dv,
             "source": (f"Results split across neighbourhoods by area. {used}. Shares are of all votes for the office; House precincts "
-                       "where only one of the two big parties ran are left out. No turnout, because registered voters are not published "
-                       "at this level.")}
+                       "where only one of the two big parties ran are left out. Turnout is not estimated for these layers.")}
 
 
 AU_EV = {2007: (13745, 0.90), 2010: (15508, 0.64), 2013: (17496, 0.68), 2016: (20499, 0.50),

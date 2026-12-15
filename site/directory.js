@@ -143,13 +143,55 @@ const Directory = (() => {
     }
     box.insertAdjacentHTML('beforeend', [...years].map(([year, list]) => `<h4>${text(year)}</h4>${list.map(e => {
       const [turnout, registered, shares] = results[e.id];
+      const counts = data.counts?.[group]?.[e.id];
       const meta = [turnout == null ? '' : `Turnout ${turnout}%`, registered == null ? '' : `${registered.toLocaleString()} registered`, link(e.url, 'Source')].filter(Boolean).join(' · ');
       return `<details><summary>${text(e.label)}</summary>
         ${meta ? `<p class="mute">${meta}</p>` : ''}
-        <table><thead><tr><th>Party / Candidate</th><th>Share</th></tr></thead><tbody>
-        ${Object.entries(shares).map(([p, s]) => `<tr><td>${text(p)}</td><td>${s}%</td></tr>`).join('')}</tbody></table></details>`;
+        ${resultTable(shares,counts)}</details>`;
     }).join('')}`).join(''));
   }
+  function resultTable(shares, counts) {
+    if (counts) shares = Object.fromEntries(Object.entries(counts.votes).map(([k,v])=>[k,100*v/counts.valid]));
+    const choices = Object.entries(shares).sort((a,b) => b[1]-a[1]);
+    let summary = '';
+    if (counts) {
+      const {votes,valid,cast,boxes} = counts;
+      const numbers = [[boxes,'ballot boxes'],[cast,'cast'],[valid,'valid'],[cast == null ? null : cast-valid,'invalid or blank']];
+      summary = '<p>'+numbers.filter(([n])=>n != null && n>=0).map(([n,label])=>n.toLocaleString()+' '+label).join(' · ')+'</p>';
+      if (Object.values(votes).reduce((a,b)=>a+b,0)!==valid || (cast!=null && cast<valid)) {
+        summary += '<p>Source warning · reported vote counts do not reconcile with the totals.</p>';
+      }
+    }
+    return summary + '<table><thead><tr><th>Choice</th>'+(counts?'<th>Votes</th>':'')+'<th>Share</th></tr></thead><tbody>'+
+      choices.map(([name,v])=>`<tr><td>${text(name)}</td>${counts?'<td>'+counts.votes[name].toLocaleString()+'</td>':''}<td>${v.toFixed(counts?2:1)}%</td></tr>`).join('')+
+      '</tbody></table>';
+  }
+  function cityArchive(box, events) {
+    box.innerHTML = '<p>Boston citywide totals from Massachusetts Election Statistics. These figures cover the whole city. Shares exclude blanks.</p>'+
+      '<label>Election<select aria-label="Citywide election">'+events.map((e,i)=>`<option value="${i}">${text(e.label)}</option>`).reverse().join('')+'</select></label><div aria-live="polite"></div>';
+    const select = box.querySelector('select');
+    select.onchange = () => {
+      const event = events[select.value];
+      const shares = Object.fromEntries(Object.entries(event.votes).map(([key,n])=>[key,n*100/event.valid]));
+      box.querySelector('div').innerHTML = link(event.url,'State results')+resultTable(shares,event);
+    };
+    select.onchange();
+  }
+  document.addEventListener('input', event => {
+    if (!event.target.matches('.directory [data-contest-search]')) return;
+    const parent = event.target.closest('details');
+    const query = fold(event.target.value.trim());
+    let count = 0;
+    for (const year of parent.querySelectorAll('[data-election-year]')) {
+      let found = false;
+      for (const race of year.querySelectorAll('details')) {
+        race.hidden = !fold(race.textContent).includes(query);
+        if (!race.hidden) { found = true; count++; }
+      }
+      year.hidden = !found;
+    }
+    parent.querySelector('output').textContent = count+' matches';
+  });
   function mount(root, slug, p) {
     const section = document.createElement('div');
     section.className = 'directory small';
@@ -173,6 +215,9 @@ const Directory = (() => {
       panel('Historical election returns by section', async box =>
         sectionArchive(box, await load('archive/'+p.id.slice(5,7)+'.json'), p.id));
     }
+    if (slug==='boston') {
+      panel('Citywide elections (1990–2024)', async box => cityArchive(box, await load('city_elections.json')));
+    }
     if (DISTRICT_ARCHIVE[slug]) {
       panel(DISTRICT_ARCHIVE[slug], async box =>
         districtArchive(box, await load('district_elections.json'), p.district || p.group));
@@ -191,12 +236,14 @@ const Directory = (() => {
     }
     return `<div class="directory small"><details><summary>Detailed results · ${races.length} contests</summary>
       <p class="mute">Earliest match · ${text([...years.keys()].at(-1))}. Coverage back to 1990 is incomplete. Shares may be rounded or grouped. ${el.source?.startsWith('Results split')?'Neighbourhood shares are estimated by area.':''}</p>
-      ${[...years].map(([year,items])=>`<h4>${text(year)}</h4>${items.map(e=>{
+      <input data-contest-search type="search" placeholder="Year, contest or choice" aria-label="Search election results"><output aria-live="polite"></output>
+      ${[...years].map(([year,items])=>`<div data-election-year><h4>${text(year)}</h4>${items.map(e=>{
         const [turnout,registered,shares] = results[e.id];
+        const counts = el.counts?.[id]?.[e.id];
         return `<details><summary>${text(e.label)}</summary>
           ${turnout==null?'':'Turnout '+turnout+'% '}${registered==null?'':' · '+registered.toLocaleString()+' registered'}
-          <table>${Object.entries(shares).sort((a,b)=>b[1]-a[1]).map(([name,v])=>`<tr><td>${text(name)}</td><td>${v.toFixed(1)}%</td></tr>`).join('')}</table></details>`;
-      }).join('')}`).join('')}</details></div>`;
+          ${resultTable(shares,counts)}</details>`;
+      }).join('')}</div>`).join('')}</details></div>`;
   }
   return {mount, history};
 })();

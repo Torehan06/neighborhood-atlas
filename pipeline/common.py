@@ -44,3 +44,10 @@ def load_json(p):
 
 def dump_json(obj, p, **kw):
     json.dump(obj, open(p, "w", encoding="utf-8"), ensure_ascii=False, **kw)
+
+
+def ballot_counts(record):
+    """Published Turkish counts, keyed like the share table. Never infer counts from percentages."""
+    votes = {name: item["oy"] for name, item in record["oy"].items()}
+    return {"votes": votes, "valid": record["gecerliOy"], "cast": record.get("oyKullanan"),
+            "boxes": record.get("sandik")}
