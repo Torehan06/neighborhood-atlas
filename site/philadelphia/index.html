@@ -57,6 +57,12 @@ aside{border-left:1px solid var(--line);overflow-y:auto;display:flex;flex-direct
 .tog{position:absolute;z-index:500;right:10px;top:92px;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
 .tog label{background:var(--bg);border-radius:999px;padding:6px 12px;box-shadow:0 1px 4px #0002;font-size:13px;display:flex;gap:6px;align-items:center;min-height:36px;cursor:pointer}
 .dlab{font-family:var(--hd);font-weight:700;font-size:12px;color:var(--ink);text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 3px var(--bg);white-space:nowrap;pointer-events:none}
+.chart{width:100%;display:block;overflow:visible}
+.chart text{font:11px Inter,system-ui,sans-serif;fill:var(--mute)}
+.leg{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:12px;margin-top:4px}.leg span{display:inline-flex;gap:5px;align-items:center}.leg i{width:14px;height:3px;border-radius:2px;display:inline-block}
+details.el summary{cursor:pointer;font-size:13px;margin-top:10px;color:var(--mute)}
+table.el{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}table.el td{padding:4px 3px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}table.el td:nth-child(n+3){text-align:right}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:baseline}
 @media(max-width:900px){.wrap{grid-template-columns:1fr;height:auto}#mapbox{height:66vh;min-height:440px}aside{border-left:0}#legend{bottom:22px;font-size:12px;padding:8px 10px}}
 </style>
 </head>
@@ -76,7 +82,7 @@ aside{border-left:1px solid var(--line);overflow-y:auto;display:flex;flex-direct
   <div id="mapbox">
     <div id="map" role="img" aria-label="Map of neighbourhoods"></div>
     <div id="load">Loading atlas…</div>
-    <div class="ctl"><select id="layer" aria-label="Map layer"></select></div>
+    <div class="ctl"><select id="layer" aria-label="Map layer"></select><select id="sublayer" aria-label="Layer option" hidden></select></div>
     <div id="legend"></div>
     <div class="tog" id="tog"></div>
   </div>
@@ -104,7 +110,9 @@ const G=(p,path)=>path.split('.').reduce((o,k)=>o==null?null:o[k],p);
 const KIND={subway:'metro',train:'rail',light_rail:'light rail',tram:'tram',monorail:'monorail'};
 const AMEN=[['food','Restaurants, cafés, bars'],['cafe','Cafés'],['bar','Bars and pubs'],['grocery','Groceries'],['shops','Shops'],['pharmacy','Pharmacies'],['school','Schools'],['health','Clinics and doctors'],['bank','Banks and ATMs'],['worship','Places of worship'],['library','Libraries'],['cinema','Cinemas'],['theatre','Theatres'],['museum','Museums and galleries'],['sport','Sport and gyms']];
 const EVERY=['food','grocery','pharmacy','school','health','bank'];
-let D,C,F=[],byId={},map,lay,sel=null,cur=null,brk=[],NAMES={},railL=null,distL=null;
+let D,C,F=[],byId={},map,lay,sel=null,cur=null,brk=[],NAMES={},railL=null,distL=null,EL=null,ELAB={};
+const byV=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1));
+const PP=v=>(v>0?'+':'')+v.toFixed(1)+' pp';
 const money=(sym,cap)=>v=>v==null?'–':cap&&v>=cap?sym+Math.round(cap/1000)+'k+':v>=1e6?sym+(v/1e6).toFixed(v>=1e7?0:1)+'M':v>=1000?sym+Math.round(v/1000)+'k':sym+Math.round(v);
 const fmtF={pct:v=>v.toFixed(1)+'%',age:v=>v.toFixed(1),num:v=>v.toFixed(1),usd:money('$',200000),eur:money('€'),gbp:money('£'),jpy:money('¥'),krw:money('₩'),cad:money('C$'),aud:money('A$'),sek:money('kr '),dkk:money('kr '),mxn:money('MX$'),brl:money('R$'),ars:money('AR$')};
 const fieldMax={};
@@ -115,7 +123,7 @@ function layers(){
   const L=[
    {grp:'People',id:'density',label:'Population density',v:p=>p.res?p.density:null,fmt:v=>nf(v)+'/km²',log:1},
    {grp:'People',id:'pop',label:'Residents',v:p=>p.pop,fmt:nf},
-   ...C.fields.map(([k,l,f])=>({grp:'People (census)',id:'l_'+k,label:l,v:p=>p.res?p.local?.[k]??null:null,fmt:fmtF[f]})),
+   ...C.fields.map(([k,l,f])=>({grp:'Who lives here',id:'l_'+k,label:l,v:p=>p.res?p.local?.[k]??null:null,fmt:fmtF[f]})),
    {grp:'Walking and street life',id:'walk',label:'Walkability in '+C.name+' (0–100)',v:p=>p.walk?.score??null,fmt:v=>Math.round(v)},
    {grp:'Walking and street life',id:'gwalk',label:'Walkability across all cities (0–100)',v:p=>p.walk?.global??null,fmt:v=>Math.round(v)},
    {grp:'Walking and street life',id:'every',label:'Everyday places within 500 m',v:p=>p.res&&p.m.poi_near?EVERY.reduce((a,k)=>a+(p.m.poi_near[k]||0),0):null,fmt:nf,log:1},
@@ -136,10 +144,21 @@ function layers(){
    {grp:'Land and heat',id:'slope',label:'Slope where people live',v:p=>p.land.slope,fmt:v=>v.toFixed(1)+'%'},
    {grp:'Land and heat',id:'elev',label:'Height above sea level',v:p=>p.land.elev_m,fmt:v=>Math.round(v)+' m'},
    {grp:'Land and heat',id:'road',label:'Residents within 100 m of a main road',v:p=>p.res?p.m.road100:null,fmt:v=>Math.round(v)+'%'},
-  ];return L}
+  ];
+  if(EL){const R=EL.elections.slice().reverse(),res=(p,e)=>EL.m[p.id]?.[e];
+    const sub=[];for(const e of R){const tot={},n=Object.keys(EL.m).length;for(const m of Object.values(EL.m))if(m[e.id])for(const [k,v] of Object.entries(m[e.id][2]))tot[k]=(tot[k]||0)+v;
+      Object.entries(tot).filter(([,v])=>v/n>=3).sort((a,b)=>b[1]-a[1]).forEach(([k])=>sub.push([e.id+'|'+k,e.label+': '+k]))}
+    L.push({grp:'Elections',id:'vote',label:'Vote share',sub,vs:(p,s)=>{const [e,k]=s.split('|'),r=res(p,e);return r?(r[2][k]??0):null},fmt:v=>v.toFixed(1)+'%'});
+    L.push({grp:'Elections',id:'turnout',label:'Turnout',sub:R.map(e=>[e.id,e.label]),vs:(p,s)=>res(p,s)?.[0]??null,fmt:v=>v.toFixed(1)+'%'});
+    for(const d of EL.derived||[])L.push({grp:'Elections',id:'d_'+d.id,label:d.label,v:p=>EL.d[p.id]?.[d.id]??null,fmt:d.fmt==='pp'?PP:d.fmt==='pct'?v=>v.toFixed(1)+'%':v=>v.toFixed(2),...(d.div?{div:[-d.div,d.div],pal:HEAT,lab:['−'+d.div+' pp','0','+'+d.div+' pp']}:{})});
+  }
+  return L}
 let LAYERS=[];
 function quant(vals,k=7){const s=vals.slice().sort((a,b)=>a-b);const br=[];for(let i=1;i<=k;i++)br.push(s[Math.min(s.length-1,Math.floor(i*s.length/k)-1)]);return br}
-function setLayer(id){cur=LAYERS.find(l=>l.id===id)||LAYERS[0];$('#layer').value=cur.id;
+function setLayer(id,s){let b=LAYERS.find(l=>l.id===id)||LAYERS[0];$('#layer').value=b.id;const ss=$('#sublayer');
+  if(b.sub){ss.hidden=false;const k=b.sub.some(x=>x[0]===s)?s:b.sub[0][0];ss.innerHTML=b.sub.map(([v,l])=>`<option value="${esc(v)}"${v===k?' selected':''}>${esc(l)}</option>`).join('');
+    b={...b,s:k,label:b.label+': '+b.sub.find(x=>x[0]===k)[1],v:p=>b.vs(p,k)}}else ss.hidden=true;
+  cur=b;
   const vals=F.map(f=>cur.v(f.p)).filter(v=>v!=null&&isFinite(v));brk=cur.div?null:quant(vals);
   lay.setStyle(style);legend();if(!$('#explore').hidden)explore()}
 function color(v){if(v==null||!isFinite(v))return null;
@@ -163,8 +182,9 @@ function profile(p){const m=p.m,L=p.land;let h=`<p class="small mute" style="mar
    <div><b>${p.centre_km.toFixed(1)} km</b><span>from ${esc(C.centre_name)}</span></div></div>`;
   if(p.res){
     const lf=C.fields.filter(([k])=>p.local?.[k]!=null);
-    if(lf.length)h+=`<h3>Who lives here <span class="est">census</span></h3>${bars(lf.map(([k,l,f])=>{const v=p.local[k],a=C.city_avg[k];return f==='age'?[l,v,v.toFixed(1)+' · '+a.toFixed(1),a,70]:f!=='pct'?[l,v,fmtF[f](v)+' · '+fmtF[f](a),a,fieldMax[k]??=Math.max(...D.units.features.map(u=>u.properties.local?.[k]??0))*1.05]:[l,v,v.toFixed(0)+'% · '+(a??0).toFixed(0)+'%',a,100]}))}`;
+    if(lf.length)h+=`<h3>Who lives here <span class="est">${esc(C.local_tag)}</span></h3>${bars(lf.map(([k,l,f])=>{const v=p.local[k],a=C.city_avg[k];return f==='age'?[l,v,v.toFixed(1)+' · '+a.toFixed(1),a,70]:f!=='pct'?[l,v,fmtF[f](v)+' · '+fmtF[f](a),a,fieldMax[k]??=Math.max(...D.units.features.map(u=>u.properties.local?.[k]??0))*1.05]:[l,v,v.toFixed(0)+'% · '+(a??0).toFixed(0)+'%',a,100]}))}`;
     h+=`<p class="small mute">Value · ${esc(C.name)} average (red tick), weighted by residents. ${esc(C.census)}.</p>`;
+    h+=elBlock(p);
     if(p.walk)h+=`<h3>Walkability <span class="est">${p.walk.score??'–'} / 100 in ${esc(C.name)}${p.walk.global!=null?` · ${p.walk.global} across all cities`:''}</span></h3>${bars(['Street intersections per km²','Everyday places within 500 m','Every essential within 800 m','Bus stop within 300 m','Flat ground'].map((n,i)=>[n,p.walk.parts?.[i],p.walk.parts?.[i]==null?'–':p.walk.parts[i]]),100)}<p class="small mute">Percentile of each measure among ${esc(C.name)}'s neighbourhoods with 1,000+ residents; the score is their average.</p>`;
     h+=`<h3>Transit <span class="est">OSM</span></h3><div class="kpis">
      <div><b>${m.rail800==null?'–':Math.round(m.rail800)+'%'}</b><span>of residents within 800 m of a rail, metro or tram station</span></div>
@@ -233,6 +253,33 @@ function overlays(HOVER){
     if($('#trail').checked)railL.addTo(map);
     $('#trail').onchange=e=>e.target.checked?railL.addTo(map):railL.remove();
   }).catch(e=>console.error(e))}
+function lineChart(series,{h=170,ymax=100,ylab=v=>v+'%'}={}){
+  const ds=EL.elections.map(e=>e.date),x0=Math.floor(Math.min(...ds)),x1=Math.max(...ds)+.5;
+  const W=380,L=30,R=8,T=8,B=20,x=t=>L+(t-x0)/(x1-x0)*(W-L-R),y=v=>T+(1-v/ymax)*(h-T-B);
+  const step=x1-x0>10?4:x1-x0>5?2:1;let g='';
+  for(const v of [0,.25,.5,.75,1].map(k=>k*ymax))g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-4}" y="${y(v)+4}" text-anchor="end">${esc(ylab(Math.round(v)))}</text>`;
+  for(let t=x0;t<=x1;t+=step)g+=`<text x="${x(t+.3)}" y="${h-4}" text-anchor="middle">${t}</text>`;
+  for(const s of series){const pts=s.pts.filter(p=>p[1]!=null);if(!pts.length)continue;
+    g+=`<polyline fill="none" stroke="${s.c}" stroke-width="2" ${s.dash?'stroke-dasharray="4 3"':''} points="${pts.map(p=>x(p[0])+','+y(p[1])).join(' ')}"/>`+pts.map(p=>`<circle cx="${x(p[0])}" cy="${y(p[1])}" r="2.6" fill="${s.c}"><title>${esc(s.n)} · ${esc(p[2]||'')}: ${esc(ylab(Math.round(p[1]*10)/10))}</title></circle>`).join('')}
+  return `<svg class="chart" viewBox="0 0 ${W} ${h}" role="img" aria-label="${esc(series.map(s=>s.n).join(', '))}">${g}</svg><div class="leg">${series.map(s=>`<span><i style="background:${s.c}"></i>${esc(s.n)}</span>`).join('')}</div>`}
+function elBlock(p){if(!C.elections)return '';
+  if(!EL)return `<h3>Elections</h3><p class="small mute">Loading results…</p>`;
+  const m=EL.m[p.id];if(!m)return `<h3>Elections</h3><p class="small mute">No results matched this neighbourhood.</p>`;
+  const col=k=>EL.colors?.[k]||'#999',ids=EL.elections.map(e=>e.id).filter(id=>m[id]),last=ids[ids.length-1],[t,,s]=m[last];
+  let h=`<h3>Elections <span class="est">official results</span></h3><p class="small">${esc(ELAB[last].label)}${t!=null?` · turnout ${t.toFixed(0)}%`:''}</p><div class="bars">${byV(s).slice(0,5).map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><span class="t"><i style="width:${v}%;background:${col(k)}"></i></span><em>${v.toFixed(1)}%</em></div>`).join('')}</div>`;
+  const dv=(EL.derived||[]).filter(d=>EL.d[p.id]?.[d.id]!=null);
+  if(dv.length)h+=`<div class="kpis">${dv.map(d=>{const v=EL.d[p.id][d.id];return `<div><b>${d.fmt==='pp'?PP(v):d.fmt==='pct'?v.toFixed(1)+'%':v.toFixed(2)}</b><span>${esc(d.label)}</span></div>`}).join('')}</div>`;
+  const pt=(id,v)=>[ELAB[id].date,v,ELAB[id].label];
+  if(EL.series&&ids.length>=3)h+=`<p class="small" style="margin:14px 0 2px"><b>Vote share over time</b>${EL.series_note?' · '+esc(EL.series_note):''}</p>${lineChart(EL.series.map(sr=>({n:sr.n,c:sr.c,dash:sr.dash,pts:sr.ids.map(id=>pt(id,m[id]?sr.parties.reduce((a,k)=>a+(m[id][2][k]||0),0):null))})))}`;
+  if(ids.length>=3)h+=`<p class="small" style="margin:14px 0 2px"><b>Turnout</b> · every vote</p>${lineChart([{n:'Turnout',c:'var(--ink)',pts:ids.map(id=>pt(id,m[id][0]))}],{h:120})}`;
+  const vmax=Math.max(...ids.map(id=>m[id][1]||0));
+  if(ids.length>=3&&vmax>0)h+=`<p class="small" style="margin:14px 0 2px"><b>Registered voters</b></p>${lineChart([{n:'Registered voters',c:'var(--acc)',pts:ids.map(id=>pt(id,m[id][1]))}],{h:120,ymax:4*([100,250,500,750,1000,1250,2500,3750,5000,7500,10000,12500,25000,50000,100000].find(st=>4*st>=vmax)||250000),ylab:v=>v>=1000?(v/1000).toFixed(v>=10000?0:1)+'k':String(v)})}`;
+  h+=`<details class="el"><summary>All ${ids.length} votes, winner and runner-up</summary><table class="el">${ids.slice().reverse().map(id=>{const [t,,s]=m[id],e=byV(s);return `<tr><td>${esc(ELAB[id].label)}</td><td><span class="dot" style="background:${col(e[0][0])}"></span>${esc(e[0][0])} ${e[0][1].toFixed(1)}%</td><td>${e[1]?esc(e[1][0])+' '+e[1][1].toFixed(1)+'%':''}</td><td>${t==null?'–':t.toFixed(0)+'%'}</td></tr>`}).join('')}</table></details>
+   <p class="small mute">${esc(EL.source)}</p>`;
+  return h}
+function fillLayers(){const cid=cur?.id,cs=cur?.s;
+  $('#layer').innerHTML=[...new Set(LAYERS.map(l=>l.grp))].map(g=>`<optgroup label="${esc(g)}">${LAYERS.filter(l=>l.grp===g).map(l=>`<option value="${l.id}">${esc(l.label)}</option>`).join('')}</optgroup>`).join('');
+  if(cid)$('#layer').value=cid}
 function tab(t){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));['profile','explore','about'].forEach(x=>$('#'+x).hidden=x!==t);if(t==='explore')explore()}
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.tab)};
 
@@ -250,8 +297,10 @@ Promise.all([fetch('atlas.json',{cache:'no-cache'}).then(r=>r.json()),fetch('../
     l.on('click',()=>select(p.id,false))}}).addTo(map);
   map.fitBounds(lay.getBounds(),{padding:[10,10]});
   overlays(HOVER);
-  $('#layer').innerHTML=[...new Set(LAYERS.map(l=>l.grp))].map(g=>`<optgroup label="${esc(g)}">${LAYERS.filter(l=>l.grp===g).map(l=>`<option value="${l.id}">${esc(l.label)}</option>`).join('')}</optgroup>`).join('');
+  fillLayers();
   $('#layer').onchange=e=>setLayer(e.target.value);
+  $('#sublayer').onchange=e=>setLayer(cur.id,e.target.value);
+  if(C.elections)fetch('elections.json').then(r=>r.json()).then(e=>{EL=e;for(const x of e.elections)ELAB[x.id]=x;LAYERS=layers();fillLayers();if(sel)profile(byId[sel].p)}).catch(e=>console.error(e));
   $('#names').innerHTML=F.map(f=>`<option value="${esc(nameOf(f.p))} · ${esc(f.p.group)}">`).join('');
   $('#q').onchange=e=>{const v=e.target.value.toLowerCase();const f=F.find(f=>(nameOf(f.p)+' · '+f.p.group).toLowerCase()===v)||F.find(f=>nameOf(f.p).toLowerCase().includes(v.split(' · ')[0]));if(f)select(f.p.id,true)};
   const tp=F.reduce((a,f)=>a+(f.p.pop||0),0);$('#sub').textContent=`${F.length} neighbourhoods · ${(tp/1e6).toFixed(2)} million people · ${C.country}`;

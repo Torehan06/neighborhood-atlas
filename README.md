@@ -117,6 +117,7 @@ Known gaps. Each was checked against all the sources (ABB, TÜİK, YSK and OSM);
 | `w_land.py <city>` | `data/world/<city>/land.csv` (DEM tiles and Landsat windows read over HTTP) |
 | `w_height.py <city>` | `data/world/<city>/heights.json`: GHS-BUILT-H 2018 building height (EU JRC, 100 m) per unit, plus OSM `building:levels` where well tagged |
 | `w_rail.py <city>` | `data/world/<city>/rail.json`: metro, light rail, tram and suburban lines from OSM route relations (one Overpass query) |
+| `w_elections.py <city>` | `data/world/<city>/elections.json`: results per unit for cities with an `elections` adapter (Istanbul: all 15 YSK votes since 2009) |
 | `w_build.py` | `site/<city>/atlas.json` (with district outlines dissolved from the units), `twins.json`, `rail.json`, `index.html` (from `city.html`), `site/cities.json`, `site/cities/index.html` |
 
 CI reruns `w_build.py` from the committed inputs and fails if the output differs. Adding a city means a config entry

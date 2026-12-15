@@ -79,3 +79,34 @@ def estimate(props):
         print(f"age model {d}: under-18 scale {kappa:.2f}, 65+ scale {k:.2f}, "
               f"median age range {min(o['median'] for o in (out[p['id']] for p in Q)):.0f}–{max(o['median'] for o in (out[p['id']] for p in Q)):.0f}")
     return out
+
+
+def estimate_units(units, totals):
+    """The same model for any Turkish city (used by the world atlas, e.g. Istanbul).
+
+    units: [{"id", "group" (district), "pop", "voters"}] with population and the voter roll of the same year;
+    totals: {group: (share aged 0-14, share aged 65+)} from TÜİK district figures for that year.
+    Returns {id: {"median", "p65", "nonvoter", "conf"}}; nonvoter = % of residents not on the voter roll."""
+    out = {}
+    for d, (C, S) in totals.items():
+        Q = [u for u in units if u["group"] == d and (u.get("pop") or 0) > 0]
+        if not Q: continue
+        pop = np.array([u["pop"] for u in Q], float)
+        share = np.array([(u.get("voters") or 0) for u in Q], float) / pop
+        ok = (share >= 0.5) & (share <= 1.0) & (pop >= 200)
+        u = 1 - share
+        u_d = np.average(u[ok], weights=pop[ok]) if ok.any() else 0.25
+        u = np.where(ok, u, u_d)
+        C, S = C * pop.sum(), S * pop.sum()               # district shares -> counts for the units' own total
+        kappa, k = 1.0, 1.0
+        for _ in range(25):
+            pyr = [_pyramid(_fit_r(min(max(kappa * x, 0.03), 0.55), k), k) for x in u]
+            c = np.array([n[U15].sum() for n in pyr]); s = np.array([n[O65].sum() for n in pyr])
+            ec, es = C / (c * pop).sum(), S / (s * pop).sum()
+            kappa *= ec; k *= es
+            if abs(ec - 1) < 1e-4 and abs(es - 1) < 1e-4: break
+        for q, n, good, sh in zip(Q, pyr, ok, share):
+            conf = "district" if not good else "low" if sh < 0.65 or q["pop"] < 1000 else "model"
+            out[q["id"]] = {"median": round(float(_median(n)), 1), "p65": round(100 * float(n[O65].sum()), 1),
+                            "nonvoter": round(100 * (1 - sh), 1) if good else None, "conf": conf}
+    return out

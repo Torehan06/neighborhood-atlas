@@ -290,10 +290,17 @@
    "Çatalca",
    "Şile"
   ],
-  "local_prefix": "Election records:",
+  "local_prefix": "Residents:",
   "notes": [
-   "Boundaries are OpenStreetMap mahalle polygons (the municipality publishes no open mahalle layer); population is TÜİK's official 2023 count, matched by name. Silivri, Çatalca and Şile (rural) are left out, and mahalles at the edge of the map extract are dropped. Figures are election records, not census data: Türkiye has no open census below the province."
-  ]
+   "Boundaries are OpenStreetMap mahalle polygons (the municipality publishes no open mahalle layer); population is TÜİK's official 2023 count, matched by name. Silivri, Çatalca and Şile (rural) are left out, and mahalles at the edge of the map extract are dropped.",
+   "TÜİK publishes no ages by mahalle. Median age and the 65+ share are estimates from Ankara's age model: each mahalle's share of residents not on the 2023 voter roll (mostly children) tilts a real Istanbul age pyramid (Kadıköy, TÜİK), and every district's figures add up to TÜİK's 2023 district age groups. On Kadıköy's 21 mahalle, where real figures exist, its 65+ estimate is off by 2.8 points on average. Prisons, campuses and workplaces with unusable voter rolls are left blank.",
+   "Social support is İBB's monthly cash support (Sosyal Destek İstanbulkart) in 2024, counted in households, shown per 1,000 residents because household counts by mahalle are not published.",
+   "Elections: all 15 votes since 2009, ballot box by ballot box, aggregated to mahalle (YSK via turkiye-secim-haritasi). Local races are the district-mayor vote, as in Ankara."
+  ],
+  "elections": "turkey",
+  "tr_province": "İstanbul",
+  "tr_plate": "34",
+  "local_tag": "estimates + records"
  },
  "amsterdam": {
   "name": "Amsterdam",
