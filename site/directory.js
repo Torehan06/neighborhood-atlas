@@ -305,10 +305,11 @@ const Directory = (() => {
         districtArchive(box, await load('district_elections.json'), p.district || p.group));
     }
     panel(I18n.t('directory.places_maps'), async box => {
-      const [listings, accounts] = await Promise.all([
-        load('places.json'), load('../place-accounts.json').catch(() => ({}))
+      const [listings, accounts, handles] = await Promise.all([
+        load('places.json'), load('../place-accounts.json').catch(() => ({})),
+        load('../place-wikidata.json').catch(() => ({}))
       ]);
-      places(box, listings[p.id] || [], accounts[slug]?.[p.id]);
+      places(box, listings[p.id] || [], accounts[slug]?.[p.id], handles);
     });
   }
   function history(el, id) {

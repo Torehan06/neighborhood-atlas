@@ -101,3 +101,11 @@ Only 30 of the 64 new sections overlap mapped AGEBs. Each AGEB receives the frac
 Run `python3 pipeline/world/audit_profiles.py > coverage.csv` to check every area against the same city, district, unit and overlapping seat lists as the profile panel. Counts include repeated offices and suspended elected mayors. A named citywide record does not establish full local coverage.
 
 `site/profiles.json` supplements the generated rosters. The December 2026 lookup uses Wikipedia titles, resolved redirects and reviewed disambiguations. Account arrays contain the handle and, where present, a Wikidata item (P2002) or a Bioguide ID from [Congress Legislators](https://unitedstates.github.io/congress-legislators/). Local handles come from the Pennsylvania and New York Open States roster exports. Some Turkish profiles use manually collected public handles. Validate handles again when refreshing the snapshot. A link does not establish current control of an account. Search links are excluded from the counts.
+
+### Place accounts
+
+The places panel links to X only when the snapshot has a direct account match. The atlas does not use brand, operator or namesake searches. OpenStreetMap contact tags take priority over Wikidata. An account listed in either source can change owners or disappear.
+
+1. Run `pipeline/world/place_accounts.py` from an empty scratch directory using the directory pipeline environment and PBF inputs. Each cached city file contains only name, category, coordinates and public handle. Copy the resulting `place-accounts.json` to `site/`.
+2. Run `pipeline/world/place_wikidata.py` in the scratch directory and copy `place-wikidata.json` to `site/`. This uses Wikidata P2002 for unique item IDs. Repeated handles and multiple candidate values are omitted. Clear the query cache when refreshing the same IDs.
+3. Run `python3 pipeline/world/verify_places.py` to check both files against every current place row. Refresh both snapshots when place rows change.

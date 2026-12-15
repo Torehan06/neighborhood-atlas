@@ -6,6 +6,8 @@ from pathlib import Path
 
 site = Path(__file__).resolve().parents[2] / 'site'
 data = json.loads((site / 'place-accounts.json').read_text())
+wd = json.loads((site / 'place-wikidata.json').read_text())
+matched = set()
 handles = set()
 types = Counter()
 cities = set()
@@ -20,6 +22,10 @@ for file in sorted(site.glob('*/places.json')):
         for r in rows:
             total += 1
             handle = matches.pop(tuple(r[:4]), None)
+            if len(r) > 5 and r[5] in wd:
+                assert not handle and r[5] not in matched
+                matched.add(r[5])
+                handle = wd[r[5]]
             if handle:
                 assert re.fullmatch(r'[A-Za-z0-9_]{1,15}', handle)
                 assert handle.lower() not in handles
@@ -27,4 +33,5 @@ for file in sorted(site.glob('*/places.json')):
                 types[r[1]] += 1
         assert not matches, (slug, uid, matches)
 assert cities == set(data)
+assert matched == set(wd)
 print(len(cities), total, sum(types.values()), types.most_common())
