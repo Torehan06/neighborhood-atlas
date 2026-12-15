@@ -64,6 +64,15 @@ def check():
             if slug == 'berlin':
                 assert {'agh16','bvv16','bt17','ve17','bt21','agh23','ve23','eu24','bt25','agh26','bvv26'} <= contests
                 assert (base/'elections.json').read_bytes() == (ROOT/'data/world'/slug/'elections.json').read_bytes()
+            if slug == 'london':
+                assert {'mayor00','mayor04','lw04','eu04','mayor08','lw08','mayor12','lw12','mayor16','lw16','eu_ref16','mayor21','lw21','mayor24','lw24'} <= contests
+                assert (base/'elections.json').read_bytes() == (ROOT/'data/world'/slug/'elections.json').read_bytes()
+            if slug == 'paris':
+                assert {'pres02t1','pres02t2','ref05','pres07t1','pres07t2','pres12t1','pres12t2','euro14','pres17t1','pres17t2','euro19','muni20t1','pres22t1','pres22t2','euro24','leg24t1','muni26t1'} <= contests
+                assert (base/'elections.json').read_bytes() == (ROOT/'data/world'/slug/'elections.json').read_bytes()
+            if slug == 'milan':
+                assert {'eu99','ref01','eu04','pol06','pol08','eu09','com11','ref11','pol13','eu14','com16','ref16','pol18','reg18','eu19','ref20','com21','pol22','reg23','eu24','ref25'} <= contests
+                assert (base/'elections.json').read_bytes() == (ROOT/'data/world'/slug/'elections.json').read_bytes()
             results += len(elections['m'])
         if slug in ('madrid','barcelona'):
             catalog = read(ROOT/'pipeline/world/section_sources.json')[slug]
