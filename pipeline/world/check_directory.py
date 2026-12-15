@@ -1,5 +1,6 @@
 """Offline validation for all committed profile directories and election joins."""
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -14,7 +15,7 @@ def check():
     officials = read(SITE/'officials.json')
     cities = set(read(ROOT/'pipeline/world/cities.json')) | {'ankara'}
     assert set(officials) == cities
-    total = named = places = wiki = seats = results = 0
+    total = named = places = wiki = wikidata = seats = results = 0
     for slug in sorted(cities):
         folder = SITE/slug
         base = SITE if slug == 'ankara' else folder
@@ -119,7 +120,10 @@ def check():
         for items in listings.values():
             for name,category,lat,lon,*article in items:
                 assert name.strip() and category and -90 <= lat <= 90 and -180 <= lon <= 180
-                wiki += bool(article)
+                wiki += bool(article and article[0])
+                if len(article) > 1:
+                    assert len(article) == 2 and re.fullmatch(r'Q[1-9]\d*', article[1])
+                    wikidata += 1
             places += len(items)
         named += len(listings)
         total += len(rows)
@@ -179,7 +183,7 @@ def check():
     assert len(officials['mexicocity']['groups']) == 13
     assert len(officials['newyork']['groups']) == 5
     assert len(officials['paris']['groups']) == 141
-    print(f'{len(cities)} cities, {total} units, {named} with {places} named places ({wiki} Wikipedia tags), '
+    print(f'{len(cities)} cities, {total} units, {named} with {places} named places ({wiki} Wikipedia tags, {wikidata} Wikidata links), '
           f'{seats} with seat overlays, {results} with election returns')
 
 

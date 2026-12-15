@@ -18,24 +18,26 @@ const Directory = (() => {
   }
   const fold = s => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ı','i');
   function places(box, rows) {
-    const types = [...new Set(rows.map(r => r[1]))].sort();
+    const counts = new Map();
+    for (const [,type] of rows) counts.set(type, (counts.get(type) || 0) + 1);
+    const types = [...counts.keys()].sort();
     const label = type => text(type.replaceAll('_',' '));
     box.innerHTML = `<p class="mute">Named places inside this boundary from © ${link('https://www.openstreetmap.org/copyright','OpenStreetMap contributors')} (ODbL). Coverage varies and can differ from amenity counts.</p>`;
     if (!rows.length) {
       box.insertAdjacentHTML('beforeend','<p>No named places matched this area.</p>');
       return;
     }
-    box.insertAdjacentHTML('beforeend', `<input type="search" aria-label="Search places" placeholder="Search by name">
-      <select aria-label="Place category"><option value="">All categories</option>${types.map(t=>`<option value="${text(t)}">${label(t)}</option>`).join('')}</select>
+    box.insertAdjacentHTML('beforeend', `<input type="search" aria-label="Search places" placeholder="Search name or category">
+      <select aria-label="Place category"><option value="">All categories</option>${types.map(t=>`<option value="${text(t)}">${label(t)} (${counts.get(t)})</option>`).join('')}</select>
       <p aria-live="polite"></p><div></div><button>Show more</button>`);
     const input = box.querySelector('input'), select = box.querySelector('select'), more = box.querySelector('button');
     let limit = 20;
     function render() {
       const query = fold(input.value.trim());
-      const matches = rows.filter(([name,type]) => (!select.value || select.value === type) && fold(name).includes(query));
+      const matches = rows.filter(([name,type]) => (!select.value || select.value === type) && fold(name+' '+type.replaceAll('_',' ')).includes(query));
       box.querySelector('[aria-live]').textContent = `Showing ${Math.min(matches.length,limit)} of ${matches.length} places`;
-      box.querySelector('div').innerHTML = matches.slice(0,limit).map(([name,type,lat,lon,article]) =>
-        `<article><b>${text(name)}</b> · ${label(type)}<br>${link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(lat+','+lon),'Google Maps')} ${wiki(article)}</article>`).join('');
+      box.querySelector('div').innerHTML = matches.slice(0,limit).map(([name,type,lat,lon,article,item]) =>
+        `<article><b>${text(name)}</b> · ${label(type)}<br>${link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(lat+','+lon),'Google Maps')} ${wiki(article)} ${/^Q[1-9]\d*$/.test(item) ? link('https://www.wikidata.org/wiki/'+item,'Wikidata') : ''}</article>`).join('');
       more.hidden = limit >= matches.length;
     }
     input.oninput = select.onchange = () => { limit = 20; render(); };

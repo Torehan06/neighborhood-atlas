@@ -1,6 +1,6 @@
 # Neighborhood profile coverage
 
-The December 2026 snapshot includes 29 cities. Of 16,966 mapped areas, 14,722 have 380,764 named places (including 10,199 Wikipedia tags), 13,707 have unit-level election returns (with additional section archives in Madrid/Barcelona, pre-2009 district archives in the 5 Turkish cities back to 1991, and ward archives in Tokyo and Osaka), and 5,138 have legislative district overlays. An area can be a census unit or grid cell. None of these numbers implies complete coverage of the people or places in an area.
+The December 2026 snapshot includes 29 cities. Of 16,966 mapped areas, 14,986 have 482,537 named places (including 15,388 Wikipedia tags and 33,961 Wikidata links), 13,708 have unit-level election returns (with additional section archives in Madrid/Barcelona, pre-2009 district archives in the 5 Turkish cities back to 1991, and ward archives in Tokyo and Osaka), and 5,138 have legislative district overlays. An area can be a census unit or grid cell. None of these numbers implies complete coverage of the people or places in an area.
 
 ## Election results
 
@@ -38,7 +38,7 @@ London covers 15 London Elects and London Datastore contests across 2000–2024 
 
 ## Places
 
-The separate place directory contains 380,764 named points and areas, © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under ODbL. An area uses an interior point. Only records strictly within a single unit are included. Matching name, category and coordinates rounded to four decimals are deduplicated, preferring a Wikipedia tag. Maps links open coordinates. Wikipedia links require a language and title. Empty listings indicate missing matches. The atlas's Overture-enhanced amenity counts use a different method.
+The separate place directory contains 482,537 named points and areas, © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under ODbL. An area uses an interior point. Only records strictly within a single unit are included. Matching name, category and coordinates rounded to four decimals are deduplicated, preferring a Wikipedia tag. Maps links open coordinates. Wikipedia links require a language and title. Wikidata links use the place’s own item ID. Search by name or category, including historic sites, live music, parks, sports facilities, food shops and civic services. The source extracts vary in which categories they include. Empty listings indicate missing matches. The atlas's Overture-enhanced amenity counts use a different method.
 
 ## Updating the snapshots
 
@@ -73,6 +73,6 @@ The [2018](https://computos2018.ine.mx/20180708_2130_CW.zip) and [2024](https://
 
 For 2018 the [INE 2021 layer mirrored by emagar](https://github.com/emagar/mxDistritos/tree/master/mapasComparados/sec/shp/sec2021/df) remains a proxy. Sections 3096 and 3600 lack polygons. Code 0 accounts for 23,842 presidential and 22,403 Senate votes.
 
-For 2024 the adapter reads geometry and IDs from [Eriana-129’s archived election map](https://github.com/Eriana-129/Elecciones_alcaldias_2024_CDMX/tree/5d407d723943472fe0aa428a1e5a2a277bb2a423). The map matches [IECM’s documented change](https://www.iecm.mx/www/taip/cg/inf/2024/INF-041-24.pdf#page=158) from 5,535 to 5,575 sections, with 24 retired and 64 added. All 5,568 INE result IDs match. The [IECM open-data KML](https://datos.cdmx.gob.mx/dataset/marco-geografico-electoral) could not be retrieved to verify its boundary vintage.
+For 2024 the adapter reads geometry and IDs from [Eriana-129’s archived election map](https://github.com/Eriana-129/Elecciones_alcaldias_2024_CDMX/tree/5d407d723943472fe0aa428a1e5a2a277bb2a423). The map matches [IECM’s documented change](https://www.iecm.mx/www/taip/cg/inf/2024/INF-041-24.pdf#page=158) from 5,535 to 5,575 sections, with 24 retired and 64 added. All 5,568 INE result IDs match. The [archived IECM KML](https://web.archive.org/web/20220819165919id_/https://datos.cdmx.gob.mx/dataset/e255db18-1f7a-46b4-b1ba-3f22a385e10f/resource/eb0dbaf5-d26e-4cb4-a903-e6a438e087d7/download/kml-1.rar) identifies its geography as 2021 and lacks all 64 new sections. The current live download remains unverified.
 
 Only 30 of the 64 new sections overlap mapped AGEBs. Each AGEB receives the fraction of votes corresponding to its share of the full section area. Votes outside the atlas footprint remain outside the estimates.

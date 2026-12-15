@@ -1,6 +1,7 @@
 """Build per-unit named places from local OSM PBF extracts. Run with city slugs."""
 import json
 import sys
+import re
 from collections import defaultdict
 
 import osmium
@@ -12,10 +13,11 @@ from wcommon import ROOT, load_units
 RAW = ROOT / "data/raw/directory"
 SITE = ROOT / "site"
 CATEGORIES = {
-    "amenity": "restaurant cafe bar pub fast_food library cinema theatre arts_centre school university pharmacy clinic hospital marketplace community_centre".split(),
-    "tourism": "museum gallery attraction zoo".split(),
-    "leisure": "park sports_centre".split(),
-    "shop": "books supermarket bakery".split(),
+    "amenity": "restaurant cafe bar pub fast_food library cinema theatre arts_centre school university pharmacy clinic hospital marketplace community_centre ice_cream food_court biergarten music_venue nightclub events_venue planetarium college language_school music_school kindergarten social_centre place_of_worship townhall post_office".split(),
+    "historic": "castle fort ruins archaeological_site monument memorial palace city_gate".split(),
+    "tourism": "museum gallery attraction zoo aquarium theme_park artwork viewpoint hotel hostel".split(),
+    "leisure": "park sports_centre garden nature_reserve playground stadium fitness_centre water_park swimming_pool ice_rink bowling_alley".split(),
+    "shop": "books supermarket bakery pastry confectionery coffee tea deli greengrocer seafood cheese chocolate mall department_store convenience".split(),
 }
 
 
@@ -59,10 +61,17 @@ def build(slug):
         if not name:
             continue
         row = [name, kind, round(pt.y, 6), round(pt.x, 6)]
-        if obj.tags.get("wikipedia"):
-            row.append(obj.tags["wikipedia"])
+        article = obj.tags.get("wikipedia")
+        item = obj.tags.get("wikidata", "")
+        if article:
+            row.append(article)
+        if re.fullmatch(r"Q[1-9][0-9]*", item):
+            if not article:
+                row.append(None)
+            row.append(item)
         identity = (name.casefold(), kind, round(pt.y, 4), round(pt.x, 4))
-        if len(row) > len(out[key].get(identity, [])):
+        previous = out[key].get(identity)
+        if not previous or (bool(article), len(row)) > (bool(previous[4:5] and previous[4]), len(previous)):
             out[key][identity] = row
     if not out:
         raise ValueError(f"No matches in {path}")
