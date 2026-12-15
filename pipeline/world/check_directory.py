@@ -100,6 +100,20 @@ def check():
                     for section,(registered,cast,valid,counts) in event['sections'].items():
                         assert section.isdigit() and registered >= 0
                         assert all(v>0 for v in counts.values()) and sum(counts.values()) <= valid <= cast
+        if slug in ('ankara','istanbul','izmir','bursa','adana','tokyo','osaka'):
+            arch = read(folder/'district_elections.json')
+            assert set(arch['districts']) == groups, (slug, set(arch['districts']) ^ groups)
+            assert arch['source_url'].startswith('https://')
+            events = arch['elections']
+            assert len(events) >= ({'tokyo': 13, 'osaka': 20}.get(slug, 9)), (slug, len(events))
+            assert all(e['url'].startswith('https://') for e in events)
+            eids = {e['id'] for e in events}
+            for dist, returns in arch['districts'].items():
+                assert returns.keys() <= eids
+                for eid, (turnout, reg, shares) in returns.items():
+                    assert shares and all(0 <= v <= 100 for v in shares.values()), (slug, dist, eid)
+                    assert 95 <= sum(shares.values()) <= 102, (slug, dist, eid, sum(shares.values()))
+                    assert turnout is None or 0 <= turnout <= 100, (slug, dist, eid, turnout)
         listings = read(folder/'places.json')
         assert listings and listings.keys() <= rows.keys(), slug
         for items in listings.values():
