@@ -22,7 +22,7 @@ Mexico City covers 6 INE casilla-level federal contests aggregated to 5,500+ sec
 
 Sydney and Melbourne combine SA1-based Australian House of Representatives results for 2019–2025 with projected Voronoi polling-place tessellation for the 2007–2016 House elections and the 2023 Indigenous Voice Referendum. Toronto combines 2015–2025 Elections Canada federal poll-by-poll returns with 2010–2026 City of Toronto mayoral poll-by-poll returns mapped onto voting-subdivision boundaries.
 
-Stockholm covers 18 Valmyndigheten valdistrikt contests across 2010–2026 (Riksdag, Region/Landsting, Kommun, and European Parliament), plus a separate **Historical municipal elections (1991–2009)** archive of 19 contests for Stockholm, Solna, and Sundbyberg from Statistics Sweden (Riksdag, County council, Municipal council, and European Parliament). Amsterdam covers 24 Gemeente Amsterdam O&S stembureau contests across 2006–2026 (Tweede Kamer, Gemeenteraad, Provinciale Staten, European Parliament, and the 2016 EU-Ukraine and 2024 Hoofdgroenstructuur referendums). Berlin covers 11 Landeswahlleiterin Wahlbezirk contests across 2016–2026 (Abgeordnetenhaus, BVV, Bundestag, European Parliament, and the 2017 Tegel Airport and 2023 Climate Neutrality 2030 referendums).
+Stockholm covers 18 Valmyndigheten valdistrikt contests across 2010–2026 (Riksdag, Region/Landsting, Kommun, and European Parliament), plus a separate **Historical municipal elections (1991–2009)** archive of 19 contests for Stockholm, Solna, and Sundbyberg from Statistics Sweden (Riksdag, County council, Municipal council, and European Parliament). Amsterdam covers 24 Gemeente Amsterdam O&S stembureau contests across 2006–2026 (Tweede Kamer, Gemeenteraad, Provinciale Staten, European Parliament, and the 2016 EU-Ukraine and 2024 Hoofdgroenstructuur referendums), plus a 16-contest Kiesraad citywide archive covering 1990–2005 (Gemeenteraad, Tweede Kamer, Provinciale Staten, European Parliament, and the 2005 EU Constitution referendum). Berlin covers 11 Landeswahlleiterin Wahlbezirk contests across 2016–2026 (Abgeordnetenhaus, BVV, Bundestag, European Parliament, and the 2017 Tegel Airport and 2023 Climate Neutrality 2030 referendums), plus an 11-contest citywide archive covering 1990–2014 (Abgeordnetenhaus 1990–2011 and the 2008–2014 state referendums).
 
 London covers 16 unit-level contests across 2000–2024 (Mayor of London and London Assembly by ward for 2004–2021 and by Assembly constituency for 2000 and 2024, 2004 European Parliament by ward, the 2016 EU Referendum by borough, and the 2024 UK General Election by 2024 Westminster constituency), plus an 18-contest Greater London citywide archive covering UK General Elections (1992–2024) and London Borough Council elections (1990–2022). Paris covers 17 Ministère de l'Intérieur polling-station contests across 2002–2026 (presidential, European Parliament, municipal, legislative, and the 2005 EU Constitution referendum). Milan covers 21 Comune di Milano sezione contests across 1999–2025 (Camera, European Parliament, Lombardy regional, mayor, and referendums).
 
@@ -60,6 +60,8 @@ python3 pipeline/world/turkish_rosters.py
 python3 pipeline/world/directory.py london
 python3 pipeline/world/enrich_wiki.py
 python3 pipeline/world/w_elections.py losangeles sanfrancisco boston istanbul bursa izmir adana
+python3 pipeline/world/el_amsterdam_archive.py
+python3 pipeline/world/el_berlin_archive.py
 python3 pipeline/world/el_boston_archive.py
 python3 pipeline/world/el_kazakhstan.py
 python3 pipeline/world/el_london_archive.py

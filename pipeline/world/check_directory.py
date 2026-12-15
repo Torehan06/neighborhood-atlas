@@ -76,9 +76,15 @@ def check():
                 assert (base/'elections.json').read_bytes() == (ROOT/'data/world'/slug/'elections.json').read_bytes()
             if slug == 'amsterdam':
                 assert {'gr06','tk06','ps07','ep09','tk10','tk12','gr14','ep14','ref16','tk17','ep19','tk21','tk23','ep24','ref24','tk25','gr26'} <= contests
+                citywide = read(folder/'city_elections.json')
+                assert len(citywide) >= 16 and citywide[0]['year'] == 1990 and citywide[-1]['year'] == 2005
+                assert all(0 < sum(r['votes'].values()) == r['listed'] and r['url'].startswith('https://') for r in citywide)
                 assert (base/'elections.json').read_bytes() == (ROOT/'data/world'/slug/'elections.json').read_bytes()
             if slug == 'berlin':
                 assert {'agh16','bvv16','bt17','ve17','bt21','agh23','ve23','eu24','bt25','agh26','bvv26'} <= contests
+                citywide = read(folder/'city_elections.json')
+                assert len(citywide) >= 11 and citywide[0]['year'] == 1990 and citywide[-1]['year'] == 2014
+                assert all(0 < sum(r['votes'].values()) == r['listed'] and r['url'].startswith('https://') for r in citywide)
                 assert (base/'elections.json').read_bytes() == (ROOT/'data/world'/slug/'elections.json').read_bytes()
             if slug == 'london':
                 assert {'mayor00','mayor04','lw04','eu04','mayor08','lw08','mayor12','lw12','mayor16','lw16','eu_ref16','mayor21','lw21','mayor24','lw24','ge24'} <= contests
