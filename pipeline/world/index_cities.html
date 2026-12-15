@@ -4,52 +4,104 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neighbourhood atlas: every city</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<script>
+/* Dark by default; a stored choice (shared by every page of the atlas) wins. Runs before first paint. */
+(()=>{const d=document.documentElement,K='atlas-theme';let t=null;try{t=localStorage.getItem(K)}catch(e){}
+d.dataset.theme=t==='light'?'light':'dark';
+const sync=()=>{for(const b of document.querySelectorAll('.theme'))b.setAttribute('aria-pressed',String(d.dataset.theme==='dark'))};
+const set=(t,save)=>{d.dataset.theme=t;if(save)try{localStorage.setItem(K,t)}catch(e){}sync();dispatchEvent(new Event('atlas-theme'))};
+document.addEventListener('DOMContentLoaded',sync);
+document.addEventListener('click',e=>{if(e.target.closest('.theme'))set(d.dataset.theme==='dark'?'light':'dark',1)});
+addEventListener('storage',e=>{if(e.key===K)set(e.newValue==='light'?'light':'dark')})})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0f13);--ink:light-dark(#0b0b10,#ecebe6);--mute:light-dark(#5d5f68,#a2a3ab);--line:light-dark(#e4e2dc,#2a2c33)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
-main{max-width:760px;margin:0 auto;padding:28px 18px 60px}
-h1{font:700 clamp(30px,5vw,46px)/1.05 "Space Grotesk",system-ui,sans-serif;margin:0 0 10px}
-p{color:var(--mute)}
-ul{list-style:none;padding:0;margin:24px 0 0}li{padding:12px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
-a{color:inherit;text-underline-offset:3px}li b{font-family:"Space Grotesk",system-ui,sans-serif;font-size:20px}li span{color:var(--mute);font-size:14px}
-.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;align-items:center}
-.ctl input,.ctl select{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 10px}
-.ctl input{flex:1 1 220px}.ctl label{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center}
-#count{font-size:13px;color:var(--mute);margin:10px 0 0}li[hidden]{display:none}
-:focus-visible{outline:2px solid #3b82f6;outline-offset:2px}
+/* One neutral palette, dark first. Blue is the only accent: links, focus, bars. */
+:root{color-scheme:dark;--bg:#141619;--ink:#e6e8ea;--mute:#9da3aa;--line:#2f3338;--soft:#1f2226;--map:#1c1f23;--acc:#8ab4f8;--data:#7fa2c8;--sel:#ffffff;--edge:rgba(0,0,0,.45);--nodata:rgba(255,255,255,.3);--casing:#141619;--f:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root[data-theme=light]{color-scheme:light;--bg:#fcfcfb;--ink:#1b1d20;--mute:#5c6269;--line:#dcdee1;--soft:#f0f1f2;--map:#e8eaec;--acc:#1c5ea8;--data:#4d7299;--sel:#000000;--edge:rgba(0,0,0,.2);--nodata:rgba(0,0,0,.35);--casing:#ffffff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--f);font-variant-numeric:tabular-nums}
+h1,h2,h3{font-weight:600;line-height:1.25;margin:0}
+button,select,input{font:inherit;color:inherit}
+select,input[type=search],input[type=number]{font-size:16px;height:36px;border:1px solid var(--line);background:var(--bg);border-radius:2px;padding:0 8px}
+button{height:32px;border:1px solid var(--line);background:var(--bg);border-radius:2px;padding:0 12px;cursor:pointer}
+select:hover,input:hover,button:hover{border-color:var(--mute)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+a{color:inherit;text-underline-offset:2px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
+a:hover{text-decoration-color:currentColor}
+.mute{color:var(--mute)}.small{font-size:12px}
+.est{font-size:12px;font-weight:400;color:var(--mute);white-space:nowrap}
+.theme{display:inline-flex;gap:6px;align-items:center;height:36px;font-size:13px;white-space:nowrap;flex:none}
+.theme svg{width:14px;height:14px}
+.theme[aria-pressed=true]{background:var(--soft)}
+@media(min-width:901px){select,input[type=search],input[type=number]{font-size:14px}}
+main{max-width:880px;margin:0 auto;padding:24px 16px 48px}
+.top{display:flex;gap:16px;align-items:center;justify-content:space-between}
+h1{font-size:24px}
+p{color:var(--mute);max-width:68ch}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 16px;margin:24px 0 0;align-items:center}
+.ctl input{flex:1 1 240px}
+.ctl label{font-size:12px;color:var(--mute);display:flex;gap:8px;align-items:center}
+#count{font-size:12px;margin:16px 0 4px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:baseline}
+th{padding:0;border-bottom-color:var(--ink);font-size:12px;font-weight:600;white-space:nowrap}
+th button{all:unset;box-sizing:border-box;display:block;width:100%;padding:8px;cursor:pointer;color:var(--mute)}
+th button:hover,th[aria-sort] button{color:var(--ink)}
+th button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+/* sort arrow sits on the inner side of the label, so headers stay flush with their column */
+th button::after,th.n button::before{content:"";display:inline-block;width:1em;text-align:center}
+th.n button::after{content:none}
+th[aria-sort=ascending] button::after{content:"\2191"}th[aria-sort=descending]:not(.n) button::after{content:"\2193"}
+th.n[aria-sort=descending] button::before{content:"\2193"}
+th.n,td.n{text-align:right}th.n button{text-align:right}
+th.u{padding:8px 8px 8px 16px}td.u{padding-left:16px}
+td:first-child,th:first-child button{padding-left:4px}td:last-child,th:last-child button{padding-right:4px}
+td:first-child a{font-weight:600;text-decoration:none}
+td.u{color:var(--mute);font-size:12px}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--soft)}
+tbody tr:hover td:first-child a{text-decoration:underline}
+tr[hidden]{display:none}
+.foot{margin-top:24px;font-size:12px}
+@media(max-width:600px){main{padding:16px 12px 40px}.u{display:none}th,td{padding:8px 4px}.ctl label{flex:1 1 140px}.ctl label select{flex:1}}
 </style>
 <script>if(location.hash.length>1)location.replace('ankara/'+location.hash)</script>
 </head>
 <body>
 <main>
-<h1>Neighbourhood atlas</h1>
+<div class="top"><h1>Neighbourhood atlas</h1><button type="button" class="theme" aria-pressed="true" aria-label="Dark mode" title="Dark mode on or off"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="currentColor"/></svg><span>Dark mode</span></button></div>
 <p><!--N--> cities, neighbourhood by neighbourhood. Each city's population and census figures are official; buildings, streets, amenities, transit access, slope and summer heat are measured the same way everywhere, so every neighbourhood has twins in the other cities.</p>
 <div class="ctl" role="search">
 <input id="q" type="search" placeholder="Search cities or countries" aria-label="Search cities or countries" autocomplete="off">
 <label>Country <select id="country"><option value="">All</option></select></label>
-<label>Sort <select id="sort"><option value="pop">Population (largest first)</option><option value="name">Name (A–Z)</option><option value="country">Country, then name</option><option value="units">Number of areas</option></select></label>
 </div>
 <p id="count" aria-live="polite"></p>
-<ul id="list"><!--ROWS--></ul>
-<p style="margin-top:28px;font-size:14px">Open data: OpenStreetMap, Overture Maps, Copernicus DEM, Landsat, and each country's statistics office. Code: <a href="https://github.com/Torehan06/neighborhood-atlas">github.com/Torehan06/neighborhood-atlas</a>.</p>
+<table>
+<thead><tr><th data-k="name"><button type="button">City</button></th><th data-k="country"><button type="button">Country</button></th><th data-k="units" class="n"><button type="button">Areas</button></th><th class="u">Unit</th><th data-k="pop" class="n"><button type="button">Population</button></th></tr></thead>
+<tbody id="list"><!--ROWS--></tbody>
+</table>
+<p class="foot">Open data: OpenStreetMap, Overture Maps, Copernicus DEM, Landsat, and each country's statistics office. Code: <a href="https://github.com/Torehan06/neighborhood-atlas">github.com/Torehan06/neighborhood-atlas</a>.</p>
 </main>
 <script>
-const L=document.getElementById('list'),R=[...L.children],q=document.getElementById('q'),cs=document.getElementById('country'),so=document.getElementById('sort'),ct=document.getElementById('count');
+const L=document.getElementById('list'),R=[...L.children],q=document.getElementById('q'),cs=document.getElementById('country'),ct=document.getElementById('count'),H=[...document.querySelectorAll('th[data-k]')];
 const fold=t=>t.toLocaleLowerCase('en').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
 [...new Set(R.map(r=>r.dataset.c))].sort((a,b)=>a.localeCompare(b)).forEach(c=>cs.add(new Option(`${c} (${R.filter(r=>r.dataset.c===c).length})`,c)));
-const P=new URLSearchParams(location.search);q.value=P.get('q')||'';cs.value=P.get('country')||'';so.value=P.get('sort')||'pop';if(!so.value)so.value='pop';
+const CMP={pop:(a,b)=>b.dataset.p-a.dataset.p,name:(a,b)=>a.dataset.n.localeCompare(b.dataset.n),
+  country:(a,b)=>a.dataset.c.localeCompare(b.dataset.c)||a.dataset.n.localeCompare(b.dataset.n),units:(a,b)=>b.dataset.u-a.dataset.u};
+const P=new URLSearchParams(location.search);let k=CMP[P.get('sort')]?P.get('sort'):'pop';q.value=P.get('q')||'';cs.value=P.get('country')||'';
 function draw(){
-  const t=fold(q.value.trim()),c=cs.value,k=so.value;
-  const cmp={pop:(a,b)=>b.dataset.p-a.dataset.p,name:(a,b)=>a.dataset.n.localeCompare(b.dataset.n),
-    country:(a,b)=>a.dataset.c.localeCompare(b.dataset.c)||a.dataset.n.localeCompare(b.dataset.n),units:(a,b)=>b.dataset.u-a.dataset.u}[k];
-  let n=0;R.sort(cmp).forEach(r=>{const ok=(!c||r.dataset.c===c)&&(!t||fold(r.dataset.n+' '+r.dataset.c).includes(t));r.hidden=!ok;n+=ok;L.appendChild(r)});
+  const t=fold(q.value.trim()),c=cs.value;
+  let n=0;R.sort(CMP[k]).forEach(r=>{const ok=(!c||r.dataset.c===c)&&(!t||fold(r.dataset.n+' '+r.dataset.c).includes(t));r.hidden=!ok;n+=ok;L.appendChild(r)});
+  H.forEach(h=>h.dataset.k===k?h.setAttribute('aria-sort',k==='pop'||k==='units'?'descending':'ascending'):h.removeAttribute('aria-sort'));
   ct.textContent=n===R.length?`${n} cities`:`${n} of ${R.length} cities`;
   const u=new URLSearchParams();if(q.value)u.set('q',q.value);if(c)u.set('country',c);if(k!=='pop')u.set('sort',k);
   history.replaceState(null,'',(u.toString()?'?'+u:location.pathname));
 }
-q.oninput=cs.onchange=so.onchange=draw;draw();
+q.oninput=cs.onchange=draw;H.forEach(h=>h.querySelector('button').onclick=()=>{k=h.dataset.k;draw()});draw();
 q.onkeydown=e=>{if(e.key==='Enter'){const f=R.find(r=>!r.hidden);if(f)location.href=f.querySelector('a').href}};
+L.onclick=e=>{if(e.target.closest('a'))return;const r=e.target.closest('tr');if(r&&!getSelection().toString())location.href=r.querySelector('a').href};
 </script>
 </body>
 </html>

@@ -4,66 +4,111 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neighbourhood atlas</title>
+<script>
+/* Dark by default; a stored choice (shared by every page of the atlas) wins. Runs before first paint. */
+(()=>{const d=document.documentElement,K='atlas-theme';let t=null;try{t=localStorage.getItem(K)}catch(e){}
+d.dataset.theme=t==='light'?'light':'dark';
+const sync=()=>{for(const b of document.querySelectorAll('.theme'))b.setAttribute('aria-pressed',String(d.dataset.theme==='dark'))};
+const set=(t,save)=>{d.dataset.theme=t;if(save)try{localStorage.setItem(K,t)}catch(e){}sync();dispatchEvent(new Event('atlas-theme'))};
+document.addEventListener('DOMContentLoaded',sync);
+document.addEventListener('click',e=>{if(e.target.closest('.theme'))set(d.dataset.theme==='dark'?'light':'dark',1)});
+addEventListener('storage',e=>{if(e.key===K)set(e.newValue==='light'?'light':'dark')})})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0f13);--ink:light-dark(#0b0b10,#ecebe6);--mute:light-dark(#5d5f68,#a2a3ab);--line:light-dark(#e4e2dc,#2a2c33);--soft:light-dark(#f5f3ee,#17191f);--acc:#e4002b;--map:light-dark(#efece4,#15171c);--hd:"Space Grotesk",system-ui,sans-serif}
+/* One neutral palette, dark first. Blue is the only accent: links, focus, bars. */
+:root{color-scheme:dark;--bg:#141619;--ink:#e6e8ea;--mute:#9da3aa;--line:#2f3338;--soft:#1f2226;--map:#1c1f23;--acc:#8ab4f8;--data:#7fa2c8;--sel:#ffffff;--edge:rgba(0,0,0,.45);--nodata:rgba(255,255,255,.3);--casing:#141619;--f:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root[data-theme=light]{color-scheme:light;--bg:#fcfcfb;--ink:#1b1d20;--mute:#5c6269;--line:#dcdee1;--soft:#f0f1f2;--map:#e8eaec;--acc:#1c5ea8;--data:#4d7299;--sel:#000000;--edge:rgba(0,0,0,.2);--nodata:rgba(0,0,0,.35);--casing:#ffffff}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:var(--hd);font-weight:700;line-height:1.08;margin:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--f);font-variant-numeric:tabular-nums;overflow-x:clip;display:flex;flex-direction:column}
+h1,h2,h3{font-weight:600;line-height:1.25;margin:0}
 button,select,input{font:inherit;color:inherit}
-select,input[type=search]{font-size:16px;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 12px}
-button{min-height:40px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:0 14px;cursor:pointer}
-button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-a{color:inherit}
-.mute{color:var(--mute)}.small{font-size:13px}
-.est{font-size:11px;font-weight:600;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--mute);white-space:nowrap}
-header{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;justify-content:space-between;padding:14px 16px 12px;border-bottom:1px solid var(--line)}
-header h1{font-size:clamp(26px,4vw,40px)}
-header p{margin:4px 0 0;color:var(--mute)}
-.hctl{display:flex;gap:8px;flex-wrap:wrap}#q{width:min(300px,100%)}
-.wrap{display:grid;grid-template-columns:minmax(0,1fr) 430px;height:calc(100dvh - 92px);min-height:560px}
+select,input[type=search],input[type=number]{font-size:16px;height:36px;border:1px solid var(--line);background:var(--bg);border-radius:2px;padding:0 8px}
+button{height:32px;border:1px solid var(--line);background:var(--bg);border-radius:2px;padding:0 12px;cursor:pointer}
+select:hover,input:hover,button:hover{border-color:var(--mute)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+a{color:inherit;text-underline-offset:2px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
+a:hover{text-decoration-color:currentColor}
+.mute{color:var(--mute)}.small{font-size:12px}
+.est{font-size:12px;font-weight:400;color:var(--mute);white-space:nowrap}
+.theme{display:inline-flex;gap:6px;align-items:center;height:36px;font-size:13px;white-space:nowrap;flex:none}
+.theme svg{width:14px;height:14px}
+.theme[aria-pressed=true]{background:var(--soft)}
+@media(min-width:901px){select,input[type=search],input[type=number]{font-size:14px}}
+header{flex:none;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:8px 16px;border-bottom:1px solid var(--line)}
+header h1{font-size:18px}
+header p{margin:0;color:var(--mute);font-size:12px}
+.hctl{flex:none;display:flex;gap:8px;align-items:center}#q{width:280px}
+.wrap{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1fr) 440px;min-height:560px;height:0}
 #mapbox{position:relative;background:var(--map)}
 #map{position:absolute;inset:0;background:var(--map)}
-.ctl{position:absolute;z-index:500;left:12px;top:12px;right:60px;display:flex;gap:8px;pointer-events:none}
-.ctl>*{pointer-events:auto;box-shadow:0 1px 4px #0002;max-width:100%}
-#legend{position:absolute;z-index:500;left:12px;bottom:28px;background:var(--bg);border-radius:12px;padding:10px 12px;max-width:min(330px,calc(100% - 24px));box-shadow:0 1px 6px #0003;font-size:13px}
-#legend b{display:block;font-family:var(--hd);font-size:14px;margin-bottom:6px}
-.ramp{display:flex;height:12px;border-radius:3px;overflow:hidden}.ramp i{flex:1}
-.rlab{display:flex;justify-content:space-between;color:var(--mute);margin-top:3px;gap:6px}
-#load{position:absolute;inset:0;display:grid;place-items:center;z-index:600;font-family:var(--hd);font-size:18px;color:var(--mute)}
-.leaflet-container{background:var(--map);font:inherit}.leaflet-control-attribution{font-size:10px!important}
-aside{border-left:1px solid var(--line);overflow-y:auto;display:flex;flex-direction:column}
-.tabs{flex:none;display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:0;background:var(--bg);z-index:2}
-.pane{padding:16px}.pane h2{font-size:28px}
-.pane h3{font-size:16px;margin:22px 0 8px;display:flex;gap:8px;align-items:center;justify-content:space-between}
-.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
-.kpis div{background:var(--soft);border-radius:10px;padding:8px 10px}
-.kpis b{display:block;font-family:var(--hd);font-size:22px;line-height:1.1}
-.kpis span{font-size:12px;color:var(--mute)}
-.bars{display:grid;gap:5px}
-.bar{display:grid;grid-template-columns:10.5em minmax(0,1fr) 6.6em;gap:8px;align-items:center;font-size:13px}
-.bar .t{height:10px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}.bar .t i{display:block;height:100%;border-radius:5px;background:var(--ink)}
-.bar .t u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--acc)}
-.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
-.desc{font-size:14px;line-height:1.5;margin:8px 0 0}
-.sim{margin:6px 0 0;padding-left:20px}.sim a{text-underline-offset:3px}
+.ctl{position:absolute;z-index:500;left:12px;top:12px;right:60px;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}
+.ctl>*{pointer-events:auto;max-width:100%}
+#legend{position:absolute;z-index:500;left:12px;bottom:28px;background:var(--bg);border:1px solid var(--line);border-radius:2px;padding:8px 10px;max-width:min(300px,calc(100% - 24px));font-size:12px}
+#legend b{display:block;font-weight:600;margin-bottom:6px}
+.ramp{display:flex;height:8px}.ramp i{flex:1}
+.rlab{display:flex;justify-content:space-between;color:var(--mute);margin-top:4px;gap:8px}
+#load{position:absolute;inset:0;display:grid;place-items:center;z-index:600;color:var(--mute)}
+.leaflet-container{background:var(--map);font:inherit}
+.leaflet-control-attribution{font-size:10px!important;background:color-mix(in srgb,var(--bg) 85%,transparent)!important;color:var(--mute)!important}
+.leaflet-control-attribution a{color:inherit!important}
+.leaflet-top.leaflet-right{top:2px;right:2px}
+.leaflet-bar{border:1px solid var(--line)!important;border-radius:2px!important;box-shadow:none!important}
+.leaflet-bar a{background:var(--bg)!important;color:var(--ink)!important;border-color:var(--line)!important;width:32px!important;height:32px!important;line-height:30px!important}
+.leaflet-bar a:hover{background:var(--soft)!important}
+.leaflet-bar a:first-child,.leaflet-bar a:last-child{border-radius:0!important}
+.leaflet-tooltip{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.2);font:12px/1.4 var(--f);padding:4px 8px}
+.leaflet-tooltip b{font-weight:600}
+.leaflet-tooltip-left::before{border-left-color:var(--line)}.leaflet-tooltip-right::before{border-right-color:var(--line)}
+aside{border-left:1px solid var(--line);overflow-y:auto;display:flex;flex-direction:column;scrollbar-gutter:stable}
+.tabs{flex:none;display:flex;gap:16px;padding:0 16px;border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:0;background:var(--bg);z-index:2}
+.tabs button{flex:none;border:0;border-radius:0;background:none;height:40px;padding:0;color:var(--mute);font-size:13px;font-weight:600;box-shadow:inset 0 -2px 0 transparent}
+.tabs button:hover{color:var(--ink)}
+.tabs button.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+.pane{padding:16px 16px 24px}.pane h2{font-size:18px}
+.pane>p:first-child{margin-top:0}
+.pane h3{font-size:14px;margin:24px 0 8px;padding-top:8px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:baseline;justify-content:space-between}
+.pane p.small{margin:8px 0}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;margin-top:8px}
+.kpis.k4{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 12px}
+.kpis div{border-top:1px solid var(--line);padding:4px 0 8px}
+.kpis b{display:block;font-weight:600;font-size:18px;line-height:1.35;overflow-wrap:anywhere}
+.kpis span{display:block;font-size:12px;line-height:1.35;color:var(--mute)}
+/* bar rows share one grid (subgrid), so labels, tracks and values line up */
+.bars{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(56px,1fr) auto;gap:4px 12px}
+.bar{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center;font-size:12px;line-height:1.3;min-height:20px}
+.bar .t{height:8px;background:var(--soft);position:relative}.bar .t i{display:block;height:100%;background:var(--data)}
+.bar .t u{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--ink)}
+.bar em{font-style:normal;text-align:right}
+.desc{line-height:1.5;margin:8px 0 0;max-width:62ch}
+.sim{margin:4px 0 0;padding-left:20px;columns:2;column-gap:16px}.sim li{break-inside:avoid;padding:2px 0}
 .lst{list-style:none;margin:0;padding:0}.lst li{border-bottom:1px solid var(--line)}
-.lst button{all:unset;cursor:pointer;display:grid;grid-template-columns:1.6em minmax(0,1fr) auto;gap:8px;width:100%;padding:9px 2px;box-sizing:border-box}
-.about p,.about li{font-size:14px}
-.twin{margin:4px 0 10px}.twin b{font-family:var(--hd)}
-.tog{position:absolute;z-index:500;right:10px;top:92px;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
-.tog label{background:var(--bg);border-radius:999px;padding:6px 12px;box-shadow:0 1px 4px #0002;font-size:13px;display:flex;gap:6px;align-items:center;min-height:36px;cursor:pointer}
-.dlab{font-family:var(--hd);font-weight:700;font-size:12px;color:var(--ink);text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 3px var(--bg);white-space:nowrap;pointer-events:none}
+.lst button{all:unset;cursor:pointer;display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:8px;width:100%;padding:6px 4px;box-sizing:border-box;align-items:baseline}
+.lst button:hover{background:var(--soft)}.lst button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.lst button>b{color:var(--mute);font-weight:400;font-size:12px;text-align:right}
+.lst button>span:last-child{font-weight:600}
+.about p,.about li{max-width:68ch}.about li{margin:0 0 8px}.about ul{padding-left:20px}
+.twin{margin:4px 0 8px;line-height:1.45}.twin b{font-weight:600}
+.tog{position:absolute;z-index:500;right:12px;top:88px;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:2px}
+.tog:empty{display:none}
+.tog label{padding:0 10px 0 8px;font-size:12px;display:flex;gap:6px;align-items:center;min-height:32px;cursor:pointer}
+.tog label+label{border-top:1px solid var(--line)}
+.tog input{accent-color:var(--acc);margin:0}
+.dlab{font-size:12px;font-weight:600;color:var(--ink);text-shadow:0 0 2px var(--bg),0 0 3px var(--bg),0 0 4px var(--bg);white-space:nowrap;pointer-events:none}
 .chart{width:100%;display:block;overflow:visible}
-.chart text{font:11px Inter,system-ui,sans-serif;fill:var(--mute)}
-.leg{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:12px;margin-top:4px}.leg span{display:inline-flex;gap:5px;align-items:center}.leg i{width:14px;height:3px;border-radius:2px;display:inline-block}
-details.el summary{cursor:pointer;font-size:13px;margin-top:10px;color:var(--mute)}
-table.el{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}table.el td{padding:4px 3px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}table.el td:nth-child(n+3){text-align:right}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:baseline}
-@media(max-width:900px){.wrap{grid-template-columns:1fr;height:auto}#mapbox{height:66vh;min-height:440px}aside{border-left:0}#legend{bottom:22px;font-size:12px;padding:8px 10px}}
+.chart text{font:11px var(--f);fill:var(--mute)}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;margin-top:4px}.leg span{display:inline-flex;gap:6px;align-items:center}.leg i{width:12px;height:2px;display:inline-block}
+details.el summary{cursor:pointer;font-size:12px;margin-top:12px;color:var(--mute)}
+details.el summary:hover{color:var(--ink)}
+table.el{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}table.el td{padding:4px;border-bottom:1px solid var(--line)}table.el td:nth-child(n+3){text-align:right}
+.dot{display:inline-block;width:8px;height:8px;margin-right:6px}
+@media(max-width:900px){html,body{height:auto}body{display:block}.wrap{grid-template-columns:1fr;height:auto;min-height:0}#mapbox{height:62vh;min-height:420px}aside{border-left:0;border-top:1px solid var(--line)}.leaflet-control-attribution{white-space:nowrap;overflow-x:auto;max-width:calc(100vw - 12px)}#legend{bottom:28px;padding:6px 8px}header{padding:8px 12px}.hctl{width:100%;flex:auto}#city{flex:0 0 34%}#q{flex:1;width:auto}.theme span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.theme{width:36px;padding:0;justify-content:center}.pane{padding:12px 12px 28px}}
+@media(max-width:420px){.kpis.k4{grid-template-columns:repeat(2,minmax(0,1fr))}.bars{column-gap:8px}.sim{columns:1}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -76,6 +121,7 @@ table.el{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}tab
     <select id="city" aria-label="City"></select>
     <input id="q" type="search" list="names" placeholder="Find a neighbourhood…" aria-label="Find a neighbourhood">
     <datalist id="names"></datalist>
+    <button type="button" class="theme" aria-pressed="true" aria-label="Dark mode" title="Dark mode on or off"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="currentColor"/></svg><span>Dark mode</span></button>
   </div>
 </header>
 <div class="wrap">
@@ -106,11 +152,15 @@ const nf=n=>n==null?'–':Math.round(n).toLocaleString('en-US');
 const clip=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const SEQ=['#fbf3d5','#f6d98f','#f2b14f','#e4802f','#cc4f25','#a12b1f','#5e1717'];
 const HEAT=['#2166ac','#67a9cf','#d1e5f0','#f7f7f7','#fddbc7','#ef8a62','#b2182b'];
+/* dark theme: lightness runs dark to bright and diverging midpoints are dark, so low values sit back on the dark map */
+const DK=new Map([[SEQ,['#3b2b21','#5f3a22','#874a24','#ae5e27','#d27b31','#eea24c','#fbd48c']],[HEAT,['#5fa2e0','#3b78ad','#2d4a63','#36393d','#6a3a33','#ad503d','#ee7b5c']]]);const R=p=>document.documentElement.dataset.theme==='dark'&&DK.get(p)||p;
 const G=(p,path)=>path.split('.').reduce((o,k)=>o==null?null:o[k],p);
 const KIND={subway:'metro',train:'rail',light_rail:'light rail',tram:'tram',monorail:'monorail'};
 const AMEN=[['food','Restaurants, cafés, bars'],['cafe','Cafés'],['bar','Bars and pubs'],['grocery','Groceries'],['shops','Shops'],['pharmacy','Pharmacies'],['school','Schools'],['health','Clinics and doctors'],['bank','Banks and ATMs'],['worship','Places of worship'],['library','Libraries'],['cinema','Cinemas'],['theatre','Theatres'],['museum','Museums and galleries'],['sport','Sport and gyms']];
 const EVERY=['food','grocery','pharmacy','school','health','bank'];
 let D,C,F=[],byId={},map,lay,sel=null,cur=null,brk=[],NAMES={},railL=null,distL=null,EL=null,ELAB={};
+let TH=null,casings=[],distGeo=null;const T=()=>TH||(TH=(s=>Object.fromEntries(['sel','edge','nodata','ink','casing'].map(k=>[k,s.getPropertyValue('--'+k).trim()])))(getComputedStyle(document.documentElement)));
+addEventListener('atlas-theme',()=>{TH=null;if(lay){lay.setStyle(style);legend()}distGeo?.setStyle({color:T().ink});casings.forEach(l=>l.setStyle({color:T().casing}))});
 const byV=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1));
 const PP=v=>(v>0?'+':'')+v.toFixed(1)+' pp';
 const money=(sym,cap)=>v=>v==null?'–':cap&&v>=cap?sym+Math.round(cap/1000)+'k+':v>=1e6?sym+(v/1e6).toFixed(v>=1e7?0:1)+'M':v>=1000?sym+Math.round(v/1000)+'k':sym+Math.round(v);
@@ -162,20 +212,20 @@ function setLayer(id,s){let b=LAYERS.find(l=>l.id===id)||LAYERS[0];$('#layer').v
   const vals=F.map(f=>cur.v(f.p)).filter(v=>v!=null&&isFinite(v));brk=cur.div?null:quant(vals);
   lay.setStyle(style);legend();if(!$('#explore').hidden)explore()}
 function color(v){if(v==null||!isFinite(v))return null;
-  if(cur.div){const t=v<0?3-3*clip(v/cur.div[0]):3+3*clip(v/cur.div[1]);return cur.pal[Math.round(t)]}
-  let i=brk.findIndex(b=>v<=b);if(i<0)i=SEQ.length-1;return SEQ[i]}
+  if(cur.div){const t=v<0?3-3*clip(v/cur.div[0]):3+3*clip(v/cur.div[1]);return R(cur.pal)[Math.round(t)]}
+  let i=brk.findIndex(b=>v<=b);if(i<0)i=SEQ.length-1;return R(SEQ)[i]}
 function style(ft){const p=ft.properties,c=color(cur.v(p)),on=p.id===sel;
-  return {color:on?'var(--acc)':(c?'#0003':'#8888'),weight:on?3:.5,dashArray:c?null:'3 3',fillColor:c||'#9990',fillOpacity:c?.82:0}}
+  return {color:on?T().sel:(c?T().edge:T().nodata),weight:on?3:.5,dashArray:c?null:'3 3',fillColor:c||'transparent',fillOpacity:c?.82:0}}
 function legend(){let h=`<b>${esc(cur.label)}</b>`;
-  if(cur.div)h+=`<div class="ramp">${cur.pal.map(c=>`<i style="background:${c}"></i>`).join('')}</div><div class="rlab">${cur.lab.map(x=>`<span>${x}</span>`).join('')}</div>`;
-  else h+=`<div class="ramp">${SEQ.map(c=>`<i style="background:${c}"></i>`).join('')}</div><div class="rlab"><span>low</span><span>≤${esc(cur.fmt(brk[2]))}</span><span>≤${esc(cur.fmt(brk[4]))}</span><span>high</span></div>`;
+  if(cur.div)h+=`<div class="ramp">${R(cur.pal).map(c=>`<i style="background:${c}"></i>`).join('')}</div><div class="rlab">${cur.lab.map(x=>`<span>${x}</span>`).join('')}</div>`;
+  else h+=`<div class="ramp">${R(SEQ).map(c=>`<i style="background:${c}"></i>`).join('')}</div><div class="rlab"><span>low</span><span>≤${esc(cur.fmt(brk[2]))}</span><span>≤${esc(cur.fmt(brk[4]))}</span><span>high</span></div>`;
   h+='<div class="mute" style="margin-top:4px">Dashed outline = no data or not residential</div>';$('#legend').innerHTML=h}
 function bars(rows,max=100){return '<div class="bars">'+rows.map(([l,v,txt,mark,mx])=>{const M=mx??max;return `<div class="bar"><span>${esc(l)}</span><span class="t"><i style="width:${clip((v??0)/M)*100}%"></i>${mark!=null?`<u style="left:${clip(mark/M)*100}%"></u>`:''}</span><em>${esc(txt)}</em></div>`}).join('')+'</div>'}
 function cityLink(c,id,label){const href=c==='ankara'?'../ankara/':`../${c}/#${encodeURIComponent(id)}`;return `<a href="${href}">${esc(label)}</a>`}
 
 function profile(p){const m=p.m,L=p.land;let h=`<p class="small mute" style="margin:0 0 4px">${esc(p.group)} · ${esc(C.name)}</p><h2>${esc(p.en||p.name)}</h2>`;
   if(p.en)h+=`<p class="mute" style="margin:4px 0 0">${esc(p.name)}</p>`;
-  h+=`<p class="desc">${esc(p.desc)}</p><div class="kpis">
+  h+=`<p class="desc">${esc(p.desc)}</p><div class="kpis k4">
    <div><b>${nf(p.pop)}</b><span>residents (official count)</span></div>
    <div><b>${nf(p.density)}</b><span>people per km²</span></div>
    <div><b>${p.area_km2.toFixed(2)}</b><span>km²</span></div>
@@ -183,7 +233,7 @@ function profile(p){const m=p.m,L=p.land;let h=`<p class="small mute" style="mar
   if(p.res){
     const lf=C.fields.filter(([k])=>p.local?.[k]!=null);
     if(lf.length)h+=`<h3>Who lives here <span class="est">${esc(C.local_tag)}</span></h3>${bars(lf.map(([k,l,f])=>{const v=p.local[k],a=C.city_avg[k];return f==='age'?[l,v,v.toFixed(1)+' · '+a.toFixed(1),a,70]:f!=='pct'?[l,v,fmtF[f](v)+' · '+fmtF[f](a),a,fieldMax[k]??=Math.max(...D.units.features.map(u=>u.properties.local?.[k]??0))*1.05]:[l,v,v.toFixed(0)+'% · '+(a??0).toFixed(0)+'%',a,100]}))}`;
-    h+=`<p class="small mute">Value · ${esc(C.name)} average (red tick), weighted by residents. ${esc(C.census)}.</p>`;
+    h+=`<p class="small mute">Value · ${esc(C.name)} average (tick), weighted by residents. ${esc(C.census)}.</p>`;
     h+=elBlock(p);
     if(p.walk)h+=`<h3>Walkability <span class="est">${p.walk.score??'–'} / 100 in ${esc(C.name)}${p.walk.global!=null?` · ${p.walk.global} across all cities`:''}</span></h3>${bars(['Street intersections per km²','Everyday places within 500 m','Every essential within 800 m','Bus stop within 300 m','Flat ground'].map((n,i)=>[n,p.walk.parts?.[i],p.walk.parts?.[i]==null?'–':p.walk.parts[i]]),100)}<p class="small mute">Percentile of each measure among ${esc(C.name)}'s neighbourhoods with 1,000+ residents; the score is their average.</p>`;
     h+=`<h3>Transit <span class="est">OSM</span></h3><div class="kpis">
@@ -223,7 +273,7 @@ function explore(){const rows=F.map(f=>[cur.v(f.p),f.p]).filter(([v])=>v!=null&&
   $('#explore').innerHTML=`<h2>${esc(cur.label)}</h2><p class="small mute">Pick another layer on the map to rank by it.</p><h3>Highest</h3><ol class="lst">${li(rows.slice(0,15),i=>i+1)}</ol><h3>Lowest</h3><ol class="lst">${li(rows.slice(-15).reverse(),i=>rows.length-i)}</ol>`;
   $('#explore').querySelectorAll('button').forEach(b=>b.onclick=()=>select(b.dataset.id,true))}
 function about(){const hp=C.heat_passes||[];$('#about').innerHTML=`<h2>Data & honesty</h2>
-  <p>${esc(C.name)} is split into ${F.length} ${esc(C.unit)} units. Population and the <b>Who lives here</b> figures are official: ${esc(C.source)}. The red tick on each bar is the ${esc(C.name)} average, weighted by residents.</p>
+  <p>${esc(C.name)} is split into ${F.length} ${esc(C.unit)} units. Population and the <b>Who lives here</b> figures are official: ${esc(C.source)}. The tick on each bar is the ${esc(C.name)} average, weighted by residents.</p>
   <ul>
    <li><b>Measured the same way in every city</b>, so cities can be compared: buildings, streets, green space, stations and bus stops (OpenStreetMap), amenities (OpenStreetMap + Overture Maps, confidence ≥ 0.5), height and slope (Copernicus GLO-30), summer heat (Landsat 8/9) and main-road exposure. Distances are straight lines from where people live: residential buildings weighted by floor area.</li>
    <li><b>Coverage differs by city.</b> OpenStreetMap is thorough in most of Europe and North America; in Japan and Türkiye shops and restaurants are thinner, so amenity counts there run low compared with other cities. Floors are shown only where OSM records them for at least 30% of homes.</li>
@@ -237,8 +287,8 @@ function about(){const hp=C.heat_passes||[];$('#about').innerHTML=`<h2>Data & ho
   </ul>
   <p class="small mute">Descriptions are generated from the numbers on this page and say nothing the data doesn't show. Source code and method: <a href="https://github.com/Torehan06/neighborhood-atlas">github.com/Torehan06/neighborhood-atlas</a>.</p>`}
 function overlays(HOVER){
-  const dark=matchMedia('(prefers-color-scheme: dark)').matches,tg=[];
-  if(D.districts){distL=L.layerGroup([L.geoJSON(D.districts,{style:{fill:false,color:dark?'#ecebe6':'#0b0b10',weight:1.6,opacity:.7},interactive:false}),
+  const tg=[];
+  if(D.districts){distGeo=L.geoJSON(D.districts,{style:{fill:false,color:T().ink,weight:1.5,opacity:.7},interactive:false});distL=L.layerGroup([distGeo,
     ...D.districts.features.map(d=>L.marker([d.properties.lat,d.properties.lon],{interactive:false,icon:L.divIcon({className:'dlab',html:esc(d.properties.name),iconSize:null})}))]);
     tg.push(`<label><input type="checkbox" id="tdist"> ${esc(C.group||'Districts')}</label>`)}
   if(C.rail)tg.push(`<label><input type="checkbox" id="trail" checked> Rail</label>`);
@@ -246,7 +296,8 @@ function overlays(HOVER){
   if(distL){if(D.districts.features.length<=40){$('#tdist').checked=true;distL.addTo(map)}$('#tdist').onchange=e=>e.target.checked?distL.addTo(map):distL.remove()}
   if(C.rail)fetch('rail.json').then(r=>r.json()).then(R=>{
     const lines=R.lines;
-    railL=L.layerGroup([...lines.flatMap(l=>l.geometry.map(g=>L.polyline(g,{color:dark?'#0e0f13':'#fff',weight:l.mode==='tram'?4:5.5,opacity:.85,interactive:false}))),
+    casings=lines.flatMap(l=>l.geometry.map(g=>L.polyline(g,{color:T().casing,weight:l.mode==='tram'?4:5.5,opacity:.85,interactive:false})));
+    railL=L.layerGroup([...casings,
       ...lines.flatMap(l=>l.geometry.map(g=>L.polyline(g,{color:l.color,weight:l.mode==='tram'?2:3,opacity:.95,interactive:false}))),
       ...lines.flatMap(l=>l.stops.map(s=>{const m=L.circleMarker([s[1],s[2]],{radius:l.mode==='tram'?2:3,color:l.color,weight:1.5,fillColor:'#fff',fillOpacity:1,interactive:HOVER});
         return HOVER?m.bindTooltip(`${esc(s[0]||'Stop')} · ${esc(l.ref&&!l.name.includes(l.ref)?l.ref+' ':'')}${esc(l.name)} (${esc(KIND[l.mode]||l.mode)})`):m}))]);
