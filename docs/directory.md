@@ -95,3 +95,9 @@ For 2018 the [INE 2021 layer mirrored by emagar](https://github.com/emagar/mxDis
 For 2024 the adapter reads geometry and IDs from [Eriana-129’s archived election map](https://github.com/Eriana-129/Elecciones_alcaldias_2024_CDMX/tree/5d407d723943472fe0aa428a1e5a2a277bb2a423). The map matches [IECM’s documented change](https://www.iecm.mx/www/taip/cg/inf/2024/INF-041-24.pdf#page=158) from 5,535 to 5,575 sections, with 24 retired and 64 added. All 5,568 INE result IDs match. The [archived IECM KML](https://web.archive.org/web/20220819165919id_/https://datos.cdmx.gob.mx/dataset/e255db18-1f7a-46b4-b1ba-3f22a385e10f/resource/eb0dbaf5-d26e-4cb4-a903-e6a438e087d7/download/kml-1.rar) identifies its geography as 2021 and lacks all 64 new sections. The current live download remains unverified.
 
 Only 30 of the 64 new sections overlap mapped AGEBs. Each AGEB receives the fraction of votes corresponding to its share of the full section area. Votes outside the atlas footprint remain outside the estimates.
+
+### Representative profiles
+
+Run `python3 pipeline/world/audit_profiles.py > coverage.csv` to check every area against the same city, district, unit and overlapping seat lists as the profile panel. Counts include repeated offices and suspended elected mayors. A named citywide record does not establish full local coverage.
+
+`site/profiles.json` supplements the generated rosters. The December 2026 lookup uses Wikipedia titles, resolved redirects and reviewed disambiguations. Account arrays contain the handle and, where present, a Wikidata item (P2002) or a Bioguide ID from [Congress Legislators](https://unitedstates.github.io/congress-legislators/). Local handles come from the Pennsylvania and New York Open States roster exports. Some Turkish profiles use manually collected public handles. Validate handles again when refreshing the snapshot. A link does not establish current control of an account. Search links are excluded from the counts.

@@ -1,4 +1,5 @@
 {
+ "directory.profile_search": "検索",
  "directory.named_places_inside_this_boundary_from": "この境界内の名前付き場所は、©から",
  "directory.odbl_coverage_varies_and_can_differ_from": "(ODbL)。 適用範囲は異なり、アメンティの数値と異なる場合があります。",
  "directory.no_named_places_matched_this_area": "この地域には名前の付けられた場所がまったく一致しなかった。",
