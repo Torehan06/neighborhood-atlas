@@ -45,9 +45,178 @@ TBMM_ALIASES = {
 PROVINCE_LABELS = {'ankara': 'Ankara', 'istanbul': 'İstanbul', 'izmir': 'İzmir', 'bursa': 'Bursa', 'adana': 'Adana'}
 MUN_OVERRIDES = {'kagithane': 'https://www.kagithane.istanbul/'}
 
+EXTRA_PROVINCIAL_CHAIRS = {
+    'ankara': [
+        ('Hakan Han Özcan', 'AK Parti', 'https://www.akparti.org.tr/'),
+        ('Yener Yıldırım', 'İYİ Parti', 'https://iyipartiankara.org.tr/il-baskani/index.php'),
+        ('Yılmaz Yıldırımcı', 'DEM Parti', 'https://www.demparti.org.tr/'),
+        ('Gülbahar Gündüz', 'DEM Parti', 'https://www.demparti.org.tr/'),
+        ('Alperen Akbaş', 'Zafer Partisi', 'https://zaferpartisi.org.tr/'),
+        ('İbrahim Karaca', 'Yeni Parti', 'https://ankahaber.net/'),
+        ('Fırat Çoban', 'TİP', 'https://tip.org.tr/'),
+        ('Ahmet Yazıcı', 'Saadet Partisi', 'https://saadet.org.tr/'),
+        ('Hamza Kurt', 'BBP', 'https://www.bbp.org.tr/'),
+        ('Fatma Elçin Gülören', 'DEVA Partisi', 'https://devapartisi.org/'),
+        ('Hakan Tokaç', 'Gelecek Partisi', 'https://gelecekpartisi.org.tr/'),
+    ],
+    'istanbul': [
+        ('Arife Çınar', 'DEM Parti', 'https://www.demparti.org.tr/'),
+        ('Vedat Çınar Altan', 'DEM Parti', 'https://www.demparti.org.tr/'),
+        ('Özgür Çelik', 'Yeni Parti', 'https://t24.com.tr/'),
+        ('Tuğrul Yalçınkaya', 'Saadet Partisi', 'https://saadet.org.tr/'),
+        ('Sultan Selim Şimşek', 'BBP', 'https://www.bbpistanbul.org.tr/'),
+        ('Ali Hakan Ağaoğlu', 'DEVA Partisi', 'https://devapartisi.org/'),
+        ('Mehmet Bekhan', 'Gelecek Partisi', 'https://gelecekpartisi.org.tr/'),
+    ],
+    'izmir': [
+        ('Bilal Saygılı', 'AK Parti', 'https://www.akparti.org.tr/'),
+        ('Ülkü Doğan', 'İYİ Parti', 'https://www.iyiparti.org.tr/'),
+        ('Fulya Erdoğan', 'DEM Parti', 'https://www.demparti.org.tr/'),
+        ('M. Sinan Bezircilioğlu', 'Zafer Partisi', 'https://zaferpartisi.org.tr/'),
+        ('Orhan Kiper', 'TİP', 'https://tip.org.tr/'),
+        ('Çağatay Güç', 'Yeni Parti', 'https://www.sesgazete.net/'),
+        ('Zekeriya Hazırbulan', 'Saadet Partisi', 'https://saadet.org.tr/'),
+    ],
+    'bursa': [
+        ('Davut Gürkan', 'AK Parti', 'https://www.akparti.org.tr/'),
+        ('Mehmet Emin Özcanbaz', 'MHP', 'https://www.mhp.org.tr/'),
+        ('Mehmet Deniz Büyük', 'DEM Parti', 'https://www.demparti.org.tr/'),
+        ('Rabia Toktaş', 'DEM Parti', 'https://www.demparti.org.tr/'),
+        ('Hamza Gürsel', 'Saadet Partisi', 'https://saadet.org.tr/'),
+        ('Nihat Yeşiltaş', 'Yeni Parti', 'https://www.bursamuhalif.com/'),
+    ],
+    'adana': [
+        ('Mustafa Özkan', 'AK Parti', 'https://www.akparti.org.tr/'),
+        ('Hasan Batur Eroğlu', 'İYİ Parti', 'https://www.iyiparti.org.tr/'),
+        ('Helin Kaya', 'DEM Parti', 'https://www.demparti.org.tr/'),
+        ('Yakup Ataş', 'DEM Parti', 'https://www.demparti.org.tr/'),
+        ('Gürbüz Çiğdemoğlu', 'Zafer Partisi', 'https://zaferpartisi.org.tr/'),
+        ('Muhammet Çelebi Keyhıdır', 'Saadet Partisi', 'https://saadet.org.tr/'),
+    ],
+}
+EXTRA_DISTRICT_CHAIRS = {
+    ('istanbul', 'Kadıköy'): [
+        ('Asuman Taş', 'Zafer Partisi', 'https://istanbulzaferpartisi.com/ilce-baskanliklarimiz/'),
+        ('Caner Sarıtaş', 'Yeni Parti', 'https://www.kadikoylife.com/'),
+    ],
+    ('ankara', 'Çankaya'): [
+        ('Muhammed Baran Karaduman', 'AK Parti', 'https://www.akparticankaya.org.tr/'),
+        ('Ozan Özdemir', 'MHP', 'https://www.mhpankara.org.tr/'),
+        ('Bekir Kaplan', 'Yeniden Refah', 'https://yenidenrefahpartisi.org.tr/'),
+        ('Ercan Başal', 'Yeni Parti', 'https://ankahaber.net/'),
+    ],
+}
+
+
+def turkish_party_chairs(data, districts_by_city):
+    """Add provincial and district party chairs from cached official party pages and verified directories."""
+    anahtar_txt = (RAW / 'anahtar.html').read_text()
+    mhp_il = soup('mhp-il')
+    yrp_il = soup('yrp-il')
+
+    # MHP provincial chairs (from mhp-il.html)
+    for div in mhp_il.select('div.hidden_div'):
+        title = div.select_one('.icerik_baslik_1')
+        if not title:
+            continue
+        prov_name = title.get_text(strip=True).removesuffix(' İl Başkanlığı').strip()
+        slug = norm(prov_name)
+        if slug not in data:
+            continue
+        for span in div.select('span.block_elem'):
+            t = span.get_text(' ', strip=True)
+            if t.startswith('İl Başkanı :'):
+                name = t.split(':', 1)[1].replace('Detay İçin Tıklayınız.', '').strip()
+                if name:
+                    data[slug]['city'].append(entry('Provincial chair', tr_title(name), 'MHP',
+                                                     'https://www.mhp.org.tr/htmldocs/kadrolar/il/mhp/Il_Baskanliklari.html'))
+                break
+
+    # Yeniden Refah provincial chairs (from yrp-il.html)
+    for tr in yrp_il.select('tr'):
+        tds = [x.get_text(' ', strip=True) for x in tr.select('td,th')]
+        if len(tds) >= 2 and norm(tds[0]) in data and tds[1]:
+            data[norm(tds[0])]['city'].append(entry('Provincial chair', tr_title(tds[1]), 'Yeniden Refah',
+                                                     'https://yenidenrefahpartisi.org.tr/page/il-baskanlari/26'))
+
+    # Anahtar Parti provincial and district chairs (from anahtar.html)
+    for slug, label in PROVINCE_LABELS.items():
+        m = re.search(rf'>{label}<', anahtar_txt)
+        if not m:
+            continue
+        block = BeautifulSoup(anahtar_txt[m.start():m.start() + 8000], 'html.parser')
+        texts = [el.get_text(' ', strip=True) for el in block.select('.elementor-widget-text-editor') if el.get_text(strip=True)]
+        if texts and len(texts[0].split()) <= 4:
+            data[slug]['city'].append(entry('Provincial chair', texts[0], 'Anahtar Parti',
+                                             'https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/'))
+        ul = block.select_one('.elementor-widget-icon-list')
+        if ul:
+            for li in ul.select('li.elementor-icon-list-item'):
+                t = li.get_text(' ', strip=True)
+                if '—' in t:
+                    d_raw, name = [x.strip() for x in t.split('—', 1)]
+                    district = districts_by_city[slug].get(norm(d_raw))
+                    if district and name:
+                        data[slug]['groups'][district].append(entry(
+                            district + ' · District chair', name, 'Anahtar Parti',
+                            'https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/'))
+
+    # Istanbul MHP, IYI Parti, Zafer provincial & district chairs
+    iyi_ist_h4 = next((el for el in soup('iyi-ist-il').select('h4') if 'İl Başkanımız' in el.get_text()), None)
+    if iyi_ist_h4 and iyi_ist_h4.strong:
+        data['istanbul']['city'].append(entry('Provincial chair', iyi_ist_h4.strong.get_text(strip=True), 'İYİ Parti',
+                                              'https://iyipartiistanbul.org.tr/il-baskanimiz/'))
+    for span in soup('mhp-ist').select('span[dew-baskan]'):
+        d = districts_by_city['istanbul'].get(norm(span.get('dew-name', '')))
+        name = span.get('dew-baskan', '').strip()
+        if d and name:
+            data['istanbul']['groups'][d].append(entry(d + ' · District chair', name, 'MHP', 'https://www.mhpistanbul.org.tr/ilce-baskanliklari'))
+    for tr in soup('iyi-ist').select('tr'):
+        cells = [x.get_text(' ', strip=True) for x in tr.select('td,th')]
+        if len(cells) >= 2:
+            m = re.match(r'^\d+\.\s*(.+)$', cells[0])
+            d = districts_by_city['istanbul'].get(norm(m[1])) if m else None
+            if d and cells[1]:
+                data['istanbul']['groups'][d].append(entry(d + ' · District chair', tr_title(cells[1]), 'İYİ Parti',
+                                                           'https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/'))
+    data['istanbul']['city'].append(entry('Provincial chair', 'Mustafa Hakan Akşit', 'Zafer Partisi',
+                                          'https://istanbulzaferpartisi.com/istanbul-il-divani/'))
+
+    # Ankara IYI Parti 9 districts
+    for d_slug in ('altindag', 'cankaya', 'etimesgut', 'golbasi', 'kecioren', 'mamak', 'pursaklar', 'sincan', 'yenimahalle'):
+        p = RAW / f'iyi-ank-{d_slug}.html'
+        if not p.exists():
+            continue
+        s = BeautifulSoup(p.read_text(), 'html.parser')
+        for t in s(['script', 'style']):
+            t.decompose()
+        txt = ' '.join(s.get_text(' ', strip=True).split())
+        m = re.search(r'İlçe Başkanlığı\s+(.+?)\s+(?:\S+\s+İLÇE BAŞKANI|İlçe Başkanı)', txt)
+        district = districts_by_city['ankara'].get(d_slug)
+        if m and district:
+            data['ankara']['groups'][district].append(entry(
+                district + ' · District chair', tr_title(m[1].strip()), 'İYİ Parti',
+                f'https://iyipartiankara.org.tr/ilceler/{d_slug}/index.php'))
+
+    # Supplemental verified provincial & district chairs
+    for slug, items in EXTRA_PROVINCIAL_CHAIRS.items():
+        for name, party, url in items:
+            data[slug]['city'].append(entry('Provincial chair', name, party, url))
+    for (slug, district), items in EXTRA_DISTRICT_CHAIRS.items():
+        for name, party, url in items:
+            data[slug]['groups'][district].append(entry(district + ' · District chair', name, party, url))
+
 
 def norm(s):
     return re.sub('[^a-z0-9]', '', unicodedata.normalize('NFD', s.lower().replace('ı', 'i')))
+
+
+def tr_title(s):
+    words = []
+    for w in s.split():
+        lw = w.replace('I', 'ı').replace('İ', 'i').lower()
+        words.append(('İ' if lw.startswith('i') else 'I' if lw.startswith('ı') else lw[0].upper()) + lw[1:])
+    return ' '.join(words)
 
 
 def soup(name):
@@ -176,11 +345,12 @@ def build():
     data = json.loads((SITE.parent / 'data/leadership.json').read_text())
     tbmm28 = tbmm28_index()
     mayor_wiki = json.loads((RAW / 'tr-mayor-wiki.json').read_text()) if (RAW / 'tr-mayor-wiki.json').exists() else {}
+    districts_by_city = {}
     for slug in ['ankara', 'istanbul', 'izmir', 'adana', 'bursa']:
         info = data[slug]
         groups = info['groups'] = defaultdict(list)
         rows = units(slug)
-        districts = {norm(u.get('district', u.get('group'))): u.get('district', u.get('group')) for u in rows}
+        districts = districts_by_city[slug] = {norm(u.get('district', u.get('group'))): u.get('district', u.get('group')) for u in rows}
         base = f'https://{slug}.chp.org.tr/'
         first = soup(slug + '-il').select_one('.sub-management-card-content-top')
         if first and 'İl Başkanı' in first.parent.get_text(' ', strip=True):
@@ -248,9 +418,8 @@ def build():
             party = card.get_text(strip=True)
 
     for slug in ['istanbul', 'izmir', 'bursa', 'adana']:
-        rows = units(slug)
-        districts = {norm(u.get('district', u.get('group'))): u.get('district', u.get('group')) for u in rows}
-        district_mayors(slug, districts, data[slug]['groups'], mayor_wiki)
+        district_mayors(slug, districts_by_city[slug], data[slug]['groups'], mayor_wiki)
+    turkish_party_chairs(data, districts_by_city)
 
     ids = {(u['district'], norm(u['name'])): u['id'] for u in units('ankara')}
     info['units'] = {}

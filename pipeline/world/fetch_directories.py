@@ -50,6 +50,18 @@ def sources():
     for city in ['ankara','istanbul','izmir','adana','bursa']:
         tr[city+'-chp.html'] = f'https://{city}.chp.org.tr/ilce-baskanlari'
         tr[city+'-il.html'] = f'https://{city}.chp.org.tr/il-yonetimi'
+    tr.update({
+        'mhp-il.html': 'https://www.mhp.org.tr/htmldocs/kadrolar/il/mhp/Il_Baskanliklari.html',
+        'mhp-ist.html': 'https://www.mhpistanbul.org.tr/ilce-baskanliklari',
+        'iyi-ist-il.html': 'https://iyipartiistanbul.org.tr/il-baskanimiz/',
+        'iyi-ist.html': 'https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/',
+        'iyi-ank-il.html': 'https://iyipartiankara.org.tr/il-baskani/index.php',
+        'yrp-il.html': 'https://yenidenrefahpartisi.org.tr/page/il-baskanlari/26',
+        'anahtar.html': 'https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/',
+        'zp-ist-il.html': 'https://istanbulzaferpartisi.com/istanbul-il-divani/',
+    })
+    for d in ('altindag','cankaya','etimesgut','golbasi','kecioren','mamak','pursaklar','sincan','yenimahalle'):
+        tr[f'iyi-ank-{d}.html'] = f'https://iyipartiankara.org.tr/ilceler/{d}/index.php'
     tr_wiki = 'https://tr.wikipedia.org/w/api.php?action=parse&prop=text&format=json&page='
     tr['tr-tbmm28.json'] = tr_wiki + 'TBMM_28._d%C3%B6nem_milletvekilleri_listesi'
     for city, page in [('ankara',"Ankara'n%C4%B1n_il%C3%A7eleri"), ('istanbul',"%C4%B0stanbul'un_il%C3%A7eleri"),
