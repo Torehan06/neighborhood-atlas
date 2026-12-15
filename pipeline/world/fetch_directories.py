@@ -33,6 +33,15 @@ def sources():
           'etimesgut-c.html':'https://www.etimesgut.bel.tr/meclis-uyeleri',
           'altindag-c.html':'https://www.altindag.bel.tr/tr/meclis-uyeleri',
           'altindag-m.html':'https://www.altindag.bel.tr/tr/muhtarliklar'}
+    tr['bur-m.html'] = 'https://www.bursa.bel.tr/muhtarlar'
+    tr['izm-m.json'] = ('https://www.izmir.bel.tr/tr/Muhtarliklar/MuhtarliklariGetirJS'
+                        '?draw=1&start=0&length=2000&ilceId=&mahalleAdi=')
+    for district in ('altindag','cankaya','etimesgut','golbasi','kecioren','mamak','pursaklar','sincan','yenimahalle'):
+        pages = 3 if district=='cankaya' else 1 if district in ('altindag','etimesgut','pursaklar') else 2
+        for page in range(1,pages+1):
+            suffix = f'-{page}' if page>1 else ''
+            query = f'?page={page}' if page>1 else ''
+            tr[f'abb-m-{district}{suffix}.html'] = f'https://www.ankara.bel.tr/muhtarlar/{district}{query}'
     for i in range(2,9):
         tr[f'abb-page{i}.html'] = ABB+f'?page={i}'
     for i in (2,3):
