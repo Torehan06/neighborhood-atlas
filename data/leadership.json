@@ -668,6 +668,7 @@
    {
     "name": "Cemil Tugay",
     "party": "AK Parti",
+    "party_switch": "CHP → AK Parti",
     "url": "https://www.izmir.bel.tr/",
     "wiki": "tr:Cemil Tugay",
     "role": "Mayor"
@@ -689,6 +690,14 @@
     "url": "https://www.bursa.bel.tr/meclis-uyeleri",
     "wiki": null,
     "role": "Acting metropolitan mayor"
+   },
+   {
+    "name": "Mustafa Bozbey",
+    "party": "Bağımsız",
+    "party_switch": "CHP → Bağımsız",
+    "url": "https://www.bursa.bel.tr/",
+    "wiki": "tr:Mustafa Bozbey",
+    "role": "Elected metropolitan mayor (suspended)"
    },
    {
     "name": "Erol Ayyıldız",
@@ -2609,6 +2618,7 @@
    {
     "name": "Mansur Yavaş",
     "party": "Bağımsız",
+    "party_switch": "CHP → Bağımsız",
     "url": "https://www.ankara.bel.tr/baskan",
     "wiki": "tr:Mansur Yavaş",
     "role": "Mayor"

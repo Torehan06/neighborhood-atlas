@@ -143,6 +143,37 @@ def check():
     assert len([p for p in officials['bursa']['groups']['Nilüfer'] if p['role']=='TBMM · Bursa 1. Bölge']) >= 8
     assert all(any('mayor' in p['role'].lower() or 'Belediye Başkanı' in p['role'] for p in ppl)
                for slug in ('ankara','istanbul','izmir','bursa','adana') for ppl in officials[slug]['groups'].values())
+    assert next(p for p in officials['ankara']['city'] if p['name']=='Mansur Yavaş')['party_switch'] == 'CHP → Bağımsız'
+    assert next(p for p in officials['izmir']['city'] if p['name']=='Cemil Tugay')['party_switch'] == 'CHP → AK Parti'
+    assert next(p for p in officials['bursa']['city'] if p['name']=='Mustafa Bozbey')['party_switch'] == 'CHP → Bağımsız'
+    esenyurt_k = next(p for p in officials['istanbul']['groups']['Esenyurt'] if p.get('kayyum'))
+    assert esenyurt_k['name'] == 'Ulaş Akhan' and esenyurt_k['kayyum']['elected_mayor'] == 'Ahmet Özer'
+    assert esenyurt_k['kayyum']['elected_party'] == 'CHP' and esenyurt_k['kayyum']['previous_role']
+    sisli_k = next(p for p in officials['istanbul']['groups']['Şişli'] if p.get('kayyum'))
+    assert sisli_k['name'] == 'Ali İkram Tuna' and sisli_k['kayyum']['elected_mayor'] == 'Resul Emrah Şahan'
+    assert sisli_k['kayyum']['elected_party'] == 'CHP' and sisli_k['kayyum']['previous_role']
+    for dist, name, party, sw in [
+        ('Adalar', 'Ali Ercan Akpolat', 'Yeni Parti', 'CHP → Yeni Parti'),
+        ('Ataşehir', 'Onursal Adıgüzel', 'Yeni Parti', 'CHP → Yeni Parti'),
+        ('Beykoz', 'Alaattin Köseler', 'Yeni Parti', 'CHP → Yeni Parti'),
+        ('Beykoz', 'Özlem Vural Gürzel', 'AK Parti', 'CHP → AK Parti'),
+        ('Üsküdar', 'Sinem Dedetaş', 'CHP', None),
+    ]:
+        rec = next(p for p in officials['istanbul']['groups'][dist] if p['name'] == name)
+        assert rec['party'] == party and rec.get('party_switch') == sw, (dist, rec)
+    for slug in ('ankara', 'istanbul', 'izmir', 'bursa', 'adana'):
+        for ppl in [officials[slug]['city']] + list(officials[slug]['groups'].values()):
+            for p in ppl:
+                if 'party_switch' in p:
+                    assert ' → ' in p['party_switch'] and p['party_switch'].split(' → ')[-1] == p['party'], (slug, p)
+    ist_mps = {p['name']: p for ppl in officials['istanbul']['groups'].values() for p in ppl if p['role'].startswith('TBMM')}
+    ank_mps = {p['name']: p for ppl in officials['ankara']['groups'].values() for p in ppl if p['role'].startswith('TBMM')}
+    assert ist_mps['Nimet ÖZDEMİR']['party_switch'] == 'İYİ Parti → CHP → AK Parti'
+    assert ank_mps['Adnan BEKER']['party_switch'] == 'İYİ Parti → CHP → Bağımsız'
+    assert ank_mps['Kürşad ZORLU']['party_switch'] == 'İYİ Parti → AK Parti'
+    assert ank_mps['Murat EMİR']['party_switch'] == 'CHP → Yeni Parti'
+    assert 'party_switch' not in ist_mps['Zekeriya YAPICIOĞLU']
+    assert 'party_switch' not in ist_mps['Mehmet Önder AKSAKAL']
     assert len([k for k in officials['istanbul']['units'] if k.startswith('kadikoy-')]) == 21
     assert len(officials['berlin']['groups']) == 12
     assert len(officials['mexicocity']['groups']) == 13

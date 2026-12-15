@@ -42,6 +42,84 @@ TBMM_ALIASES = {
     'mehmetsalihuzun': 'salihuzun',
     'sebnembursaliaksoy': 'sebnembursali',
 }
+TBMM_SWITCH_ALIASES = {
+    'mehmetselimensarioglu': ['mehmetsalimensarioglu', 'salimensarioglu'],
+    'ahmettuncayozkan': ['tuncayozkan'],
+    'mehmetsalihuzun': ['salihuzun'],
+    'evrimrizvanogluemir': ['evrimrizvanoglu'],
+    'mehmetonderaksakal': ['onderaksakal'],
+}
+PARTY_MAP = {
+    'akparti': 'AK Parti', 'akp': 'AK Parti', 'adaletvekalkinmapartisi': 'AK Parti',
+    'chp': 'CHP', 'cumhuriyethalkpartisi': 'CHP',
+    'mhp': 'MHP', 'milliyetcihareketpartisi': 'MHP',
+    'iyiparti': 'İYİ Parti', 'iyip': 'İYİ Parti',
+    'yeniparti': 'Yeni Parti', 'yenip': 'Yeni Parti',
+    'yeniyol': 'Yeni Yol',
+    'bagimsiz': 'Bağımsız', 'bagz': 'Bağımsız',
+    'demparti': 'DEM Parti', 'halklarinesitlikvedemokrasipartisi': 'DEM Parti', 'yesillervesolgelecekpartisi': 'DEM Parti',
+    'devapartisi': 'DEVA Partisi', 'demokrasiveatilimpartisi': 'DEVA Partisi',
+    'gelecekpartisi': 'Gelecek Partisi',
+    'saadetpartisi': 'Saadet Partisi', 'saadet': 'Saadet Partisi',
+    'dp': 'DP', 'demokratparti': 'DP',
+    'yenidenrefah': 'Yeniden Refah', 'yenidenrefahpartisi': 'Yeniden Refah', 'yrp': 'Yeniden Refah',
+    'tip': 'TİP', 'turkiyeiscipartisi': 'TİP',
+    'dsp': 'DSP', 'demokratiksolparti': 'DSP',
+    'hudapar': 'HÜDA PAR', 'hurdavapartisi': 'HÜDA PAR',
+    'dbp': 'DBP', 'demokratikbolgelerpartisi': 'DBP',
+    'emep': 'EMEP', 'emekpartisi': 'EMEP',
+}
+KAYYUM_DISTRICTS = {
+    ('istanbul', 'Esenyurt'): {
+        'name': 'Ulaş Akhan',
+        'url': 'https://www.esenyurt.bel.tr/',
+        'kayyum': {
+            'previous_role': 'Secretary-General of Van Metropolitan Municipality (Van Büyükşehir Belediyesi Genel Sekreteri)',
+            'elected_mayor': 'Ahmet Özer',
+            'elected_party': 'CHP',
+            'elected_current_party': 'Yeni Parti',
+            'elected_party_switch': 'CHP → Yeni Parti',
+            'elected_wiki': 'tr:Ahmet Özer',
+        },
+    },
+    ('istanbul', 'Şişli'): {
+        'name': 'Ali İkram Tuna',
+        'url': 'https://www.sisli.bel.tr/',
+        'kayyum': {
+            'previous_role': 'District Governor of Büyükçekmece (Büyükçekmece Kaymakamı)',
+            'elected_mayor': 'Resul Emrah Şahan',
+            'elected_party': 'CHP',
+            'elected_current_party': 'Yeni Parti',
+            'elected_party_switch': 'CHP → Yeni Parti',
+            'elected_wiki': 'tr:Resul Emrah Şahan',
+        },
+    },
+}
+# Council-elected acting mayors replacing suspended elected mayors (non-kayyum)
+COUNCIL_ACTING_DISTRICTS = {
+    ('istanbul', 'Adalar'): {
+        'acting': {'name': 'Kemal Türkyılmaz', 'party': 'AK Parti', 'url': 'https://www.adalar.bel.tr/'},
+        'elected': {'name': 'Ali Ercan Akpolat', 'party': 'Yeni Parti', 'party_switch': 'CHP → Yeni Parti', 'url': 'https://www.adalar.bel.tr/'},
+    },
+    ('istanbul', 'Ataşehir'): {
+        'acting': {'name': 'Serdar Orhan', 'party': 'AK Parti', 'url': 'https://www.atasehir.bel.tr/'},
+        'elected': {'name': 'Onursal Adıgüzel', 'party': 'Yeni Parti', 'party_switch': 'CHP → Yeni Parti', 'url': 'https://www.atasehir.bel.tr/', 'wiki': 'tr:Onursal Adıgüzel'},
+    },
+    ('istanbul', 'Beykoz'): {
+        'acting': {'name': 'Özlem Vural Gürzel', 'party': 'AK Parti', 'party_switch': 'CHP → AK Parti', 'url': 'https://www.beykoz.bel.tr/'},
+        'elected': {'name': 'Alaattin Köseler', 'party': 'Yeni Parti', 'party_switch': 'CHP → Yeni Parti', 'url': 'https://www.beykoz.bel.tr/', 'wiki': 'tr:Alaattin Köseler'},
+    },
+    ('istanbul', 'Üsküdar'): {
+        'acting': {'name': 'Dündar Ziya Gültekin', 'party': 'AK Parti', 'url': 'https://www.uskudar.bel.tr/'},
+        'elected': {'name': 'Sinem Dedetaş', 'party': 'CHP', 'url': 'https://www.uskudar.bel.tr/', 'wiki': 'tr:Sinem Dedetaş'},
+    },
+}
+# Verified Nov 2026 party switches not yet updated in cached tr-ilce-istanbul.json
+DISTRICT_MAYOR_SWITCH_OVERRIDES = {
+    ('istanbul', 'Bayrampaşa'): ('Yeni Parti', 'CHP → Yeni Parti'),
+    ('istanbul', 'Beşiktaş'): ('Yeni Parti', 'CHP → Yeni Parti'),
+    ('istanbul', 'Büyükçekmece'): ('Yeni Parti', 'CHP → Yeni Parti'),
+}
 PROVINCE_LABELS = {'ankara': 'Ankara', 'istanbul': 'İstanbul', 'izmir': 'İzmir', 'bursa': 'Bursa', 'adana': 'Adana'}
 MUN_OVERRIDES = {'kagithane': 'https://www.kagithane.istanbul/'}
 
@@ -227,55 +305,184 @@ def wiki_soup(name):
     return BeautifulSoup(json.loads((RAW / name).read_text())['parse']['text']['*'], 'html.parser')
 
 
-def entry(role, name, party, url, wiki=None):
+def entry(role, name, party, url, wiki=None, party_switch=None, kayyum=None):
     out = dict(role=role, name=name.strip(), party=party, url=url)
     if wiki:
         out['wiki'] = wiki
+    if party_switch:
+        out['party_switch'] = party_switch
+    if kayyum:
+        out['kayyum'] = kayyum
     return out
+
+
+def normalize_tr_party(raw_party):
+    """Normalize a single Turkish party name or abbreviation."""
+    if not raw_party:
+        return None
+    p = re.sub(r'\[.*?\]', '', raw_party).strip(' *-')
+    p = re.sub(r'\s+', ' ', p)
+    return PARTY_MAP.get(norm(p), p or None)
+
+
+def parse_tr_party_chain(raw_party):
+    """Parse Wikipedia '>' party switch notation into (current_party, 'A → B' or None)."""
+    p = re.sub(r'\[.*?\]|\(.*?\)', '', raw_party).strip()
+    parts = [normalize_tr_party(seg) for seg in p.split('>') if seg.strip()]
+    chain = []
+    for part in parts:
+        if part and (not chain or chain[-1] != part):
+            chain.append(part)
+    if not chain:
+        return None, None
+    return chain[-1], (' → '.join(chain) if len(chain) >= 2 else None)
+
+
+def resolve_wikitable(tbl):
+    """Expand rowspan/colspan in a Wikipedia wikitable into a 2D grid of (text, tr_wiki) cells."""
+    grid, spans = [], {}
+    for r, tr in enumerate(tbl.select('tr')):
+        row_vals, c = [], 0
+        for cell in tr.select('th,td'):
+            while (r, c) in spans:
+                row_vals.append(spans.pop((r, c)))
+                c += 1
+            rs, cs = int(cell.get('rowspan', 1)), int(cell.get('colspan', 1))
+            txt = ' '.join(cell.get_text(' ', strip=True).split())
+            a = cell.select_one('a[href^="/wiki/"]')
+            wiki = ('tr:' + unquote(a['href'].removeprefix('/wiki/')).replace('_', ' ')) if a and 'redlink' not in a['href'] else None
+            for dr in range(rs):
+                for dc in range(cs):
+                    val = (txt, wiki) if dr == 0 and dc == 0 else (txt, None)
+                    if dr == 0:
+                        row_vals.append(val)
+                    else:
+                        spans[(r + dr, c + dc)] = val
+            c += cs
+        while (r, c) in spans:
+            row_vals.append(spans.pop((r, c)))
+            c += 1
+        grid.append(row_vals)
+    return grid
 
 
 def tbmm28_index():
-    """Return {province_norm: {mp_norm: (region_num, tr_wiki)}} from cached TBMM 28 list."""
+    """Return (mp_index, switch_data) from cached TBMM 28th term Wikipedia page."""
+    s = wiki_soup('tr-tbmm28.json')
+    tables = s.select('table.wikitable')
     out = defaultdict(dict)
-    t5 = wiki_soup('tr-tbmm28.json').select('table.wikitable')[5]
-    cur_reg = None
     roman = {'I': 1, 'II': 2, 'III': 3}
-    for tr in t5.select('tr')[1:]:
-        cells = tr.select('th,td')
-        if not cells:
+    for row in resolve_wikitable(tables[5])[1:]:
+        if len(row) < 4:
             continue
-        first = cells[0].get_text(' ', strip=True)
-        if cells[0].has_attr('rowspan') or (len(cells) >= 3 and ('(' in first or len(first.split()) == 1)):
-            cur_reg = first
-            cells = cells[1:]
-        if not cur_reg:
-            continue
-        prov_match = re.match(r'^([A-ZÇĞİÖŞÜa-zçğıöşü]+)(?:\s*\(([I]+)\))?$', cur_reg)
+        prov_match = re.match(r'^([A-ZÇĞİÖŞÜa-zçğıöşü]+)(?:\s*\(([I]+)\))?$', row[0][0])
         if not prov_match:
             continue
         prov = norm(prov_match[1])
-        if prov not in PROVINCE_LABELS or not cells:
+        if prov not in PROVINCE_LABELS:
             continue
         reg_num = roman.get(prov_match[2], 1) if prov_match[2] else 1
-        name = re.sub(r'\[.*?\]', '', cells[0].get_text(' ', strip=True)).strip()
+        name, wiki = row[1]
+        name = re.sub(r'\[.*?\]', '', name).strip()
         if not name:
             continue
-        a = cells[0].select_one('a[href^="/wiki/"]')
-        wiki = ('tr:' + unquote(a['href'].removeprefix('/wiki/')).replace('_', ' ')) if a and 'redlink' not in a['href'] else None
-        out[prov][norm(name)] = (reg_num, wiki)
-    return out
+        elected = normalize_tr_party(row[3][0])
+        has_change = len(row) > 5 and bool(row[5][0].strip())
+        out[prov][norm(name)] = (reg_num, wiki, elected, has_change)
+
+    alliance_home = {}
+    for row in resolve_wikitable(tables[2])[1:]:
+        if len(row) >= 5:
+            mp = norm(re.sub(r'\[.*?\]', '', row[0][0]))
+            after = normalize_tr_party(row[4][0])
+            if mp and after:
+                alliance_home[mp] = after
+
+    yeni_yol = {norm(re.sub(r'\[.*?\]', '', row[0][0])) for row in resolve_wikitable(tables[4])[1:] if row}
+
+    parti_deg = {}
+    bagimsiz_hist = {}
+    yeni_parti_set = set()
+    cur_h = ''
+    for el in s.find_all(['h2', 'h3', 'h4', 'ul']):
+        txt = ' '.join(el.get_text(' ', strip=True).split())
+        if el.name in ('h2', 'h3', 'h4'):
+            cur_h = txt
+            continue
+        if cur_h == 'Parti değiştirmeler':
+            for li in el.select('li'):
+                lt = ' '.join(li.get_text(' ', strip=True).split())
+                m = re.match(r'^(.+?)\s*\(([^)]*→[^)]*)\)$', lt)
+                if m:
+                    steps = [normalize_tr_party(x) for x in m[2].split('→')]
+                    parti_deg[norm(m[1])] = [x for x in steps if x]
+        elif cur_h == 'Yeni Partinin kurulması':
+            for li in el.select('li'):
+                yeni_parti_set.add(norm(li.get_text(' ', strip=True)))
+        elif cur_h == 'Partilerinden ayrılarak bağımsız olanlar':
+            for li in el.select('li'):
+                lt = ' '.join(li.get_text(' ', strip=True).split())
+                m = re.match(r'^(.+?)\s*\(([^)]+)\)$', lt)
+                if m:
+                    steps = [normalize_tr_party(x) for x in m[2].split('→')]
+                    bagimsiz_hist[norm(m[1])] = [x for x in steps if x]
+
+    return out, (alliance_home, yeni_yol, parti_deg, yeni_parti_set, bagimsiz_hist)
+
+
+def resolve_mp_switch(n_key, alias_key, cur_party, elected_party, has_t5_change, switch_data):
+    """Build chronological party-switch trail 'A → B [→ C]' for an MP if they switched parties."""
+    alliance_home, yeni_yol, parti_deg, yeni_parti_set, bagimsiz_hist = switch_data
+    keys = [n_key, alias_key] + TBMM_SWITCH_ALIASES.get(n_key, [])
+    origin = next((alliance_home[k] for k in keys if k in alliance_home), elected_party)
+    if not origin:
+        return None
+    if not has_t5_change and origin == cur_party:
+        return None
+    chain = [origin]
+    if any(k in yeni_yol for k in keys) and chain[-1] != 'Yeni Yol':
+        chain.append('Yeni Yol')
+    for k in keys:
+        if k in parti_deg:
+            for st in parti_deg[k]:
+                if st and st != chain[-1]:
+                    chain.append(st)
+            break
+    for k in keys:
+        if k in bagimsiz_hist:
+            steps = bagimsiz_hist[k]
+            if steps and (steps[0] == chain[-1] or steps[0] == origin):
+                for st in steps:
+                    if st and st != chain[-1]:
+                        chain.append(st)
+            break
+    if any(k in yeni_parti_set for k in keys) and chain[-1] != 'Yeni Parti':
+        chain.append('Yeni Parti')
+    if cur_party and chain[-1] != cur_party:
+        chain.append(cur_party)
+    return ' → '.join(chain) if len(chain) >= 2 else None
 
 
 def clean_tr_party(raw_party):
-    p = re.sub(r'\(.*?\)', '', raw_party).strip()
-    if '>' in p:
-        p = p.split('>')[-1].strip()
-    p = re.sub(r'\s+', ' ', p).strip(' *-')
-    return {
-        'AK PARTİ': 'AK Parti', 'AK P.': 'AK Parti', 'AK Parti': 'AK Parti',
-        'Yeni P.': 'Yeni Parti', 'Yeni Parti': 'Yeni Parti',
-        'Bağz.': 'Bağımsız', 'Bağımsız': 'Bağımsız',
-    }.get(p, p or None)
+    return parse_tr_party_chain(raw_party)[0]
+
+
+def ankara_mayor_switches(districts):
+    """Return {district: 'A → B'} for Ankara district mayors that switched parties."""
+    s = wiki_soup('tr-ilce-ankara.json')
+    tbl = next(t for t in s.select('table.wikitable') if 'Belediye Başkanı' in t.select('tr')[0].get_text(' ', strip=True))
+    out = {}
+    for tr in tbl.select('tr')[2:]:
+        tds = tr.select('th,td')
+        if len(tds) < 3:
+            continue
+        district = districts.get(norm(re.sub(r'\[.*?\]', '', tds[0].get_text(' ', strip=True))))
+        if not district:
+            continue
+        _, party_switch = parse_tr_party_chain(tds[2].get_text(' ', strip=True))
+        if party_switch:
+            out[district] = party_switch
+    return out
 
 
 def district_mayors(slug, districts, groups, mayor_wiki):
@@ -293,11 +500,29 @@ def district_mayors(slug, districts, groups, mayor_wiki):
         district = districts.get(norm(d_raw))
         if not district or district in existing:
             continue
+        if (slug, district) in KAYYUM_DISTRICTS:
+            k = KAYYUM_DISTRICTS[(slug, district)]
+            groups[district].append(entry(
+                district + ' · District mayor (Kayyum)', k['name'], 'Kayyum', k['url'], kayyum=k['kayyum']))
+            continue
+        if (slug, district) in COUNCIL_ACTING_DISTRICTS:
+            c = COUNCIL_ACTING_DISTRICTS[(slug, district)]
+            act, el = c['acting'], c['elected']
+            groups[district].append(entry(
+                district + ' · District mayor (acting)', act['name'], act['party'], act['url'],
+                party_switch=act.get('party_switch')))
+            groups[district].append(entry(
+                district + ' · Elected district mayor (suspended)', el['name'], el['party'], el['url'],
+                wiki=el.get('wiki') or mayor_wiki.get(el['name']), party_switch=el.get('party_switch')))
+            continue
         name = ' '.join(re.sub(r'\[.*?\]|\(.*?\)', '', tds[1].get_text(' ', strip=True)).split())
-        party = clean_tr_party(re.sub(r'\[.*?\]', '', tds[2].get_text(' ', strip=True)))
+        party, party_switch = parse_tr_party_chain(tds[2].get_text(' ', strip=True))
+        if (slug, district) in DISTRICT_MAYOR_SWITCH_OVERRIDES:
+            party, party_switch = DISTRICT_MAYOR_SWITCH_OVERRIDES[(slug, district)]
         n_key = norm(district)
         url = MUN_OVERRIDES.get(n_key, f'https://www.{n_key}.bel.tr/')
-        groups[district].append(entry(district + ' · District mayor', name, party, url, wiki=mayor_wiki.get(name)))
+        groups[district].append(entry(
+            district + ' · District mayor', name, party, url, wiki=mayor_wiki.get(name), party_switch=party_switch))
 
 
 def metropolitan_muhtars(data):
@@ -343,7 +568,7 @@ def metropolitan_muhtars(data):
 
 def build():
     data = json.loads((SITE.parent / 'data/leadership.json').read_text())
-    tbmm28 = tbmm28_index()
+    tbmm28, tbmm_switches = tbmm28_index()
     mayor_wiki = json.loads((RAW / 'tr-mayor-wiki.json').read_text()) if (RAW / 'tr-mayor-wiki.json').exists() else {}
     districts_by_city = {}
     for slug in ['ankara', 'istanbul', 'izmir', 'adana', 'bursa']:
@@ -370,26 +595,32 @@ def build():
                             'AK Parti', 'https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari'))
             for i, x in enumerate(soup('kad-council').select('[data-id=tab1] h4')):
                 w = mayor_wiki.get(x.text.strip()) if i == 0 else None
+                raw_p = x.parent.span.get_text(strip=True)
+                p = normalize_tr_party(raw_p) if i == 0 else raw_p
+                ps = 'CHP → Yeni Parti' if i == 0 else None
                 groups['Kadıköy'].append(entry('Kadıköy · ' + ('District council' if i else 'District mayor'),
-                    x.text, x.parent.span.get_text(strip=True), 'https://www.kadikoy.bel.tr/belediye-meclisi', wiki=w))
+                    x.text, p, 'https://www.kadikoy.bel.tr/belediye-meclisi', wiki=w, party_switch=ps))
 
         province = next(x for x in soup('mps').select('ul.tbmm-list-ul') if norm(x.li.text) == slug)
         reg_map = tbmm28[slug]
         for m in province.select('li')[1:]:
             name = m.a.get_text(strip=True)
-            party = m.select_one('.text-right').get_text(strip=True)
+            party = normalize_tr_party(m.select_one('.text-right').get_text(strip=True))
             url = TBMM + m.a['href']
             n_key = norm(name)
-            region, wiki = reg_map[TBMM_ALIASES.get(n_key, n_key)]
+            alias_key = TBMM_ALIASES.get(n_key, n_key)
+            region, wiki, elected, has_t5_change = reg_map[alias_key]
+            party_switch = resolve_mp_switch(n_key, alias_key, party, elected, has_t5_change, tbmm_switches)
             if slug == 'adana':
-                info['city'].append(entry('TBMM · Adana', name, party, url, wiki=wiki))
+                info['city'].append(entry('TBMM · Adana', name, party, url, wiki=wiki, party_switch=party_switch))
             else:
                 role = f'TBMM · {PROVINCE_LABELS[slug]} {region}. Bölge'
                 for district in REGIONS[slug][region]:
-                    groups[district].append(entry(role, name, party, url, wiki=wiki))
+                    groups[district].append(entry(role, name, party, url, wiki=wiki, party_switch=party_switch))
 
     info = data['ankara']
     groups = info['groups']
+    ank_switches = ankara_mayor_switches(districts_by_city['ankara'])
     for page in ['abb2'] + [f'abb-page{i}' for i in range(2, 9)]:
         for card in soup(page).select('.council-member'):
             district = card.select('span')[-1].text.strip()
@@ -400,8 +631,12 @@ def build():
             if role and role.get_text(strip=True):
                 title += ' · ' + role.get_text(strip=True)
             mname = card.strong.text.strip()
+            is_mayor = title.endswith('Belediye Başkanı') or title.endswith('Belediye Başkan V.')
             w = next((v for k, v in mayor_wiki.items() if norm(k) == norm(mname)), None) if title.endswith('Belediye Başkanı') else None
-            groups[district].append(entry(district + ' · ' + title, mname, card.select_one('.party').text.strip(), ABB, wiki=w))
+            raw_party = card.select_one('.party').text.strip()
+            party = normalize_tr_party(raw_party) if is_mayor else raw_party
+            ps = ank_switches.get(district) if is_mayor else None
+            groups[district].append(entry(district + ' · ' + title, mname, party, ABB, wiki=w, party_switch=ps))
     def council(district, name, party, url):
         groups[district].append(entry(district + ' · District council', name, party, url))
     for card in soup('council').select('a.member-card'):
