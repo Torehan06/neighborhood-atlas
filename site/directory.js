@@ -146,6 +146,7 @@ const Directory = (() => {
     adana: 'Historical district elections (1991–2007)',
     tokyo: 'Ward election results (2000–2026)',
     osaka: 'Ward election results (2011–2026)',
+    stockholm: 'Historical municipal elections (1991–2009)',
   };
   function districtArchive(box, data, group) {
     const src = link(data.source_url, text(data.source_name || 'Source'));
@@ -190,9 +191,10 @@ const Directory = (() => {
       choices.map(([name,v])=>`<tr><td>${text(name)}</td>${counts?'<td>'+counts.votes[name].toLocaleString()+'</td>':''}<td>${v.toFixed(counts?2:1)}%</td></tr>`).join('')+
       '</tbody></table>';
   }
-  const cityNames = {boston:'Boston', astana:'Astana', almaty:'Almaty', shymkent:'Shymkent'};
+  const cityNames = {boston:'Boston', london:'London', astana:'Astana', almaty:'Almaty', shymkent:'Shymkent'};
   function cityArchive(box, events, slug) {
     const note = slug==='boston' ? 'Massachusetts Election Statistics. Shares exclude blanks.'
+      : slug==='london' ? 'Greater London regional totals covering UK General Elections and London Borough Council elections.'
       : 'Election commission returns. Shares use the sum of listed choices, including “Against all” where published. Majilis and Maslikhat returns cover party lists only.';
     box.innerHTML = `<p>${cityNames[slug]} citywide totals. These figures cover the whole city. ${note}</p>`+
       '<label>Election<select aria-label="Citywide election">'+events.map((e,i)=>`<option value="${i}">${text(e.label)}</option>`).reverse().join('')+'</select></label><div aria-live="polite"></div>';
