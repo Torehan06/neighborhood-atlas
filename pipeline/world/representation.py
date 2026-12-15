@@ -1,0 +1,133 @@
+"""Join legislative rosters to all intersecting atlas units. See docs/directory.md."""
+import csv
+import json
+import re
+import sys
+import zipfile
+import xml.etree.ElementTree as ET
+from collections import defaultdict
+
+import shapely
+from pyproj import Transformer
+from shapely.geometry import shape
+
+from adapters import read_shp
+from directory import RAW, SITE, units
+
+STATES = {"losangeles": ("06", "CA"), "sanfrancisco": ("06", "CA"), "boston": ("25", "MA"),
+          "chicago": ("17", "IL"), "newyork": ("36", "NY"), "philadelphia": ("42", "PA"),
+          "washington": ("11", "DC")}
+
+
+def key(name):
+    return re.sub(r"[^a-z0-9]", "", name.lower().replace("&", "and"))
+
+
+def person(name, party, url, wiki=None):
+    return dict(name=name, party=party, url=url, wiki=wiki)
+
+
+def american(slug, citywide):
+    state, ab = STATES[slug]
+    people = {}
+    for m in json.loads((RAW / "congress.json").read_text()):
+        t = m["terms"][-1]
+        if t["state"] != ab:
+            continue
+        wiki = m["id"].get("wikipedia")
+        p = person(m["name"]["official_full"], t["party"], t.get("url"), "en:"+wiki if wiki else None)
+        if t["type"] == "sen":
+            citywide.append(dict(role="U.S. Senate", **p))
+        else:
+            people["CD", str(t["district"])] = p
+    if ab != "DC":
+        for m in csv.DictReader((RAW / (ab.lower()+".csv")).open()):
+            tier = "SLDU" if m["current_chamber"] == "upper" else "SLDL"
+            people[tier, key(m["current_district"])] = person(m["name"], m["current_party"], m["links"].split(";")[0])
+    for tier in (["CD"] if ab == "DC" else ["CD", "SLDU", "SLDL"]):
+        for r, g in read_shp(RAW / f"{state}-{tier}.zip", enc="latin1"):
+            if "not defined" in r["NAMELSAD"]:
+                continue
+            number = r["GEOID"][2:].lstrip("0")
+            if tier != "CD" and ab == "MA":
+                name = r["NAMELSAD"].removesuffix(" District")
+                if name in ("Norfolk-Plymouth-Bristol", "Norfolk-Worcester-Middlesex"):
+                    name = " and ".join(name.rsplit("-",1))
+                number = key(name)
+            if ab == "DC":
+                number = "0"
+            label = ("U.S. House" if tier == "CD" else "State legislature") + " · " + r["NAMELSAD"]
+            yield label, people.get((tier, number)), g
+
+
+def european(slug):
+    members = {}
+    if slug == "london":
+        for path in RAW.glob("uk[0-9]*.json"):
+            for item in json.loads(path.read_text())["items"]:
+                m = item["value"]
+                members[key(m["latestHouseMembership"]["membershipFrom"])] = person(
+                    m["nameDisplayAs"], m["latestParty"]["name"], f'https://members.parliament.uk/member/{m["id"]}/contact')
+        path = RAW / "london.geojson"
+    else:
+        for m in csv.DictReader((RAW / "fr.csv").open()):
+            members[m["departementCode"]+m["circo"].zfill(2)] = person(
+                m["prenom"]+" "+m["nom"], "Group · "+m["groupe"], "https://www.assemblee-nationale.fr/dyn/deputes/"+m["id"])
+        path = RAW / "fr.geojson"
+    for f in json.loads(path.read_text())["features"]:
+        r = f["properties"]
+        if slug == "london":
+            label, code = "House of Commons · "+r["PCON24NM"], key(r["PCON24NM"])
+        else:
+            code = r["codeCirconscription"]
+            label = "Assemblée nationale · "+r["nomDepartement"]+" · "+r["nomCirconscription"]
+        yield label, members.get(code), shapely.make_valid(shape(f["geometry"]))
+
+
+def canada():
+    names = {}
+    with zipfile.ZipFile(RAW / "fed.zip") as z:
+        for path in z.namelist():
+            if path.endswith(".csv"):
+                code, name = next(csv.reader(z.read(path).decode("utf-8-sig").splitlines()[1:2]))[:2]
+                names[code] = name
+    members = {}
+    for m in ET.parse(RAW / "canada.xml").getroot():
+        members[key(m.findtext("ConstituencyName"))] = person(
+            m.findtext("PersonOfficialFirstName")+" "+m.findtext("PersonOfficialLastName"), m.findtext("CaucusShortName"),
+            "https://www.ourcommons.ca/members/en/"+m.findtext("PersonId"))
+    districts = defaultdict(list)
+    for r, g in read_shp(RAW / "pd.zip", enc="utf8", keep=lambda r: r["FED_NUM"] in names):
+        districts[r["FED_NUM"]].append(g)
+    tr = Transformer.from_crs(3347, 4326, always_xy=True)
+    for code, parts in districts.items():
+        name = names[code]
+        yield "House of Commons · "+name, members.get(key(name)), shapely.transform(
+            shapely.union_all(parts), tr.transform, interleaved=False)
+
+
+def build(slug):
+    rows = units(slug)
+    shapes = [u["geometry"] for u in rows]
+    tree = shapely.STRtree(shapes)
+    citywide, roster, matches = [], {}, defaultdict(list)
+    seats = american(slug, citywide) if slug in STATES else canada() if slug == "toronto" else european(slug)
+    for label, member, g in seats:
+        for i in tree.query(g, predicate="intersects"):
+            area = g.intersection(shapes[i]).area
+            if area <= 0:
+                continue
+            share = round(100 * area / shapes[i].area, 2)
+            roster[label] = member
+            matches[rows[i]["id"]].append([label, share])
+    assert matches and any(roster.values())
+    print(slug, len(matches), len(rows), len(roster), [k for k,v in roster.items() if not v], flush=True)
+    for seats in matches.values():
+        seats.sort(key=lambda s: (-s[1], s[0]))
+    data = dict(city=citywide, seats=roster, units=matches)
+    (SITE / slug / "seats.json").write_text(json.dumps(data, sort_keys=True, ensure_ascii=False, separators=(",", ":")))
+
+
+if __name__ == "__main__":
+    for slug in sys.argv[1:]:
+        build(slug)

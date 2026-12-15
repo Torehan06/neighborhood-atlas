@@ -110,6 +110,7 @@ table.el{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}table
 @media(max-width:420px){.kpis.k4{grid-template-columns:repeat(2,minmax(0,1fr))}.bars{column-gap:8px}.sim{columns:1}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
+<link rel="stylesheet" href="../directory.css">
 </head>
 <body>
 <header>
@@ -143,6 +144,7 @@ table.el{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}table
     <section class="pane about" id="about" hidden></section>
   </aside>
 </div>
+<script src="../directory.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 {
@@ -230,11 +232,12 @@ function profile(p){const m=p.m,L=p.land;let h=`<p class="small mute" style="mar
    <div><b>${nf(p.density)}</b><span>people per km²</span></div>
    <div><b>${p.area_km2.toFixed(2)}</b><span>km²</span></div>
    <div><b>${p.centre_km.toFixed(1)} km</b><span>from ${esc(C.centre_name)}</span></div></div>`;
+  h+=`<div id="contests">${elBlock(p)}</div>`;
   if(p.res){
     const lf=C.fields.filter(([k])=>p.local?.[k]!=null);
     if(lf.length)h+=`<h3>Who lives here <span class="est">${esc(C.local_tag)}</span></h3>${bars(lf.map(([k,l,f])=>{const v=p.local[k],a=C.city_avg[k];return f==='age'?[l,v,v.toFixed(1)+' · '+a.toFixed(1),a,70]:f!=='pct'?[l,v,fmtF[f](v)+' · '+fmtF[f](a),a,fieldMax[k]??=Math.max(...D.units.features.map(u=>u.properties.local?.[k]??0))*1.05]:[l,v,v.toFixed(0)+'% · '+(a??0).toFixed(0)+'%',a,100]}))}`;
     h+=`<p class="small mute">Value · ${esc(C.name)} average (tick), weighted by residents. ${esc(C.census)}.</p>`;
-    h+=elBlock(p);
+
     if(p.walk)h+=`<h3>Walkability <span class="est">${p.walk.score??'–'} / 100 in ${esc(C.name)}${p.walk.global!=null?` · ${p.walk.global} across all cities`:''}</span></h3>${bars(['Street intersections per km²','Everyday places within 500 m','Every essential within 800 m','Bus stop within 300 m','Flat ground'].map((n,i)=>[n,p.walk.parts?.[i],p.walk.parts?.[i]==null?'–':p.walk.parts[i]]),100)}<p class="small mute">Percentile of each measure among ${esc(C.name)}'s neighbourhoods with 1,000+ residents; the score is their average.</p>`;
     h+=`<h3>Transit <span class="est">OSM</span></h3><div class="kpis">
      <div><b>${m.rail800==null?'–':Math.round(m.rail800)+'%'}</b><span>of residents within 800 m of a rail, metro or tram station</span></div>
@@ -261,6 +264,7 @@ function profile(p){const m=p.m,L=p.land;let h=`<p class="small mute" style="mar
   if(p.res&&p.pop>=1000){h+=`<h3>Its twins elsewhere <span class="est">same measures everywhere</span></h3><div id="twins"><p class="small mute">Loading…</p></div>`;
     h+=`<p class="small mute">Nearest on density, ground coverage, street grid, shops and restaurants nearby, green space per resident, station, bus and essentials access, slope and distance from the centre. Census fields are left out because each country measures them differently.</p>`}
   $('#profile').innerHTML=h;
+  Directory.mount($('#profile'),C.slug,p);
   if($('#twins'))loadTwins().then(T=>{const t=T.twins[p.id];if(sel!==p.id||!$('#twins'))return;
     $('#twins').innerHTML=t?Object.entries(t).sort((a,b)=>(NAMES[a[0]]||a[0]).localeCompare(NAMES[b[0]]||b[0])).map(([c,list])=>`<div class="twin"><b>${esc(NAMES[c]||c)}</b>: ${list.map(id=>{const [n,g]=T.names[c][id];return cityLink(c,id,n)+` <span class="mute small">${esc(g)}</span>`}).join(', ')}</div>`).join(''):'<p class="small mute">No twins.</p>'}).catch(()=>{if($('#twins'))$('#twins').innerHTML='<p class="small mute">Could not load the twins.</p>'})}
 let TWP=null;const loadTwins=()=>TWP||(TWP=fetch('twins.json',{cache:'no-cache'}).then(r=>r.json()));
@@ -283,7 +287,7 @@ function about(){const hp=C.heat_passes||[];$('#about').innerHTML=`<h2>Data & ho
    <li><b>Rail map</b>: metro, light rail, tram and suburban train lines from OpenStreetMap route relations, in the colours mapped there. Intercity trains with fewer than three stops in the city are left out.</li>
    <li><b>Walkability</b> is relative: the average percentile of five measures among this city's neighbourhoods; the cross-city score ranks against every neighbourhood in every city in the atlas.</li>
    <li><b>Twins</b> compare only measures made the same way everywhere. Census fields differ in definition between countries (for example, “degree” is Level 4+ in England and bachelor's or higher in the US), so they are never compared across cities.</li>
-   <li><b>Not yet here</b>: commute times (need city transit timetables), and in most cities elections, rents and building age. Ankara's atlas has these; they will come city by city.</li>
+   <li><b>Not yet here</b>: commute times (need city transit timetables), and in some cities election returns, rents and building age. Ankara's atlas has these; they will come city by city.</li>
   </ul>
   <p class="small mute">Descriptions are generated from the numbers on this page and say nothing the data doesn't show. Source code and method: <a href="https://github.com/Torehan06/neighborhood-atlas">github.com/Torehan06/neighborhood-atlas</a>.</p>`}
 function overlays(HOVER){
@@ -313,11 +317,14 @@ function lineChart(series,{h=170,ymax=100,ylab=v=>v+'%'}={}){
   for(const s of series){const pts=s.pts.filter(p=>p[1]!=null);if(!pts.length)continue;
     g+=`<polyline fill="none" stroke="${s.c}" stroke-width="2" ${s.dash?'stroke-dasharray="4 3"':''} points="${pts.map(p=>x(p[0])+','+y(p[1])).join(' ')}"/>`+pts.map(p=>`<circle cx="${x(p[0])}" cy="${y(p[1])}" r="2.6" fill="${s.c}"><title>${esc(s.n)} · ${esc(p[2]||'')}: ${esc(ylab(Math.round(p[1]*10)/10))}</title></circle>`).join('')}
   return `<svg class="chart" viewBox="0 0 ${W} ${h}" role="img" aria-label="${esc(series.map(s=>s.n).join(', '))}">${g}</svg><div class="leg">${series.map(s=>`<span><i style="background:${s.c}"></i>${esc(s.n)}</span>`).join('')}</div>`}
-function elBlock(p){if(!C.elections)return '';
+let electionError=false;
+function elBlock(p){if(electionError)return '<h3>Elections</h3><p class="small mute">Could not load results. Reload to retry.</p>';
+  if(!C.elections)return '<h3>Elections</h3>'+Directory.history(null,p.id);
   if(!EL)return `<h3>Elections</h3><p class="small mute">Loading results…</p>`;
   const m=EL.m[p.id];if(!m)return `<h3>Elections</h3><p class="small mute">No results matched this neighbourhood.</p>`;
   const col=k=>EL.colors?.[k]||'#999',ids=EL.elections.map(e=>e.id).filter(id=>m[id]),last=ids[ids.length-1],[t,,s]=m[last];
-  let h=`<h3>Elections <span class="est">official results</span></h3><p class="small">${esc(ELAB[last].label)}${t!=null?` · turnout ${t.toFixed(0)}%`:''}</p><div class="bars">${byV(s).slice(0,5).map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><span class="t"><i style="width:${v}%;background:${col(k)}"></i></span><em>${v.toFixed(1)}%</em></div>`).join('')}</div>`;
+  let h=`<h3>Elections <span class="est">partial archive</span></h3><p class="small">${esc(ELAB[last].label)}${t!=null?` · turnout ${t.toFixed(0)}%`:''}</p><div class="bars">${byV(s).slice(0,5).map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><span class="t"><i style="width:${v}%;background:${col(k)}"></i></span><em>${v.toFixed(1)}%</em></div>`).join('')}</div>`;
+  h+=Directory.history(EL,p.id);
   const dv=(EL.derived||[]).filter(d=>EL.d[p.id]?.[d.id]!=null);
   if(dv.length)h+=`<div class="kpis">${dv.map(d=>{const v=EL.d[p.id][d.id];return `<div><b>${d.fmt==='pp'?PP(v):d.fmt==='pct'?v.toFixed(1)+'%':v.toFixed(2)}</b><span>${esc(d.label)}</span></div>`}).join('')}</div>`;
   const pt=(id,v)=>[ELAB[id].date,v,ELAB[id].label];
@@ -326,7 +333,7 @@ function elBlock(p){if(!C.elections)return '';
   const vmax=Math.max(...ids.map(id=>m[id][1]||0));
   if(ids.length>=3&&vmax>0)h+=`<p class="small" style="margin:14px 0 2px"><b>Registered voters</b></p>${lineChart([{n:'Registered voters',c:'var(--acc)',pts:ids.map(id=>pt(id,m[id][1]))}],{h:120,ymax:4*([100,250,500,750,1000,1250,2500,3750,5000,7500,10000,12500,25000,50000,100000].find(st=>4*st>=vmax)||250000),ylab:v=>v>=1000?(v/1000).toFixed(v>=10000?0:1)+'k':String(v)})}`;
   h+=`<details class="el"><summary>All ${ids.length} votes, winner and runner-up</summary><table class="el">${ids.slice().reverse().map(id=>{const [t,,s]=m[id],e=byV(s);return `<tr><td>${esc(ELAB[id].label)}</td><td><span class="dot" style="background:${col(e[0][0])}"></span>${esc(e[0][0])} ${e[0][1].toFixed(1)}%</td><td>${e[1]?esc(e[1][0])+' '+e[1][1].toFixed(1)+'%':''}</td><td>${t==null?'–':t.toFixed(0)+'%'}</td></tr>`}).join('')}</table></details>
-   <p class="small mute">${esc(EL.source)}</p>`;
+   <details class="el"><summary>Result sources and estimation methods</summary><p class="small mute">${esc(EL.source)}</p></details>`;
   return h}
 function fillLayers(){const cid=cur?.id,cs=cur?.s;
   $('#layer').innerHTML=[...new Set(LAYERS.map(l=>l.grp))].map(g=>`<optgroup label="${esc(g)}">${LAYERS.filter(l=>l.grp===g).map(l=>`<option value="${l.id}">${esc(l.label)}</option>`).join('')}</optgroup>`).join('');
@@ -351,7 +358,7 @@ Promise.all([fetch('atlas.json',{cache:'no-cache'}).then(r=>r.json()),fetch('../
   fillLayers();
   $('#layer').onchange=e=>setLayer(e.target.value);
   $('#sublayer').onchange=e=>setLayer(cur.id,e.target.value);
-  if(C.elections)fetch('elections.json').then(r=>r.json()).then(e=>{EL=e;for(const x of e.elections)ELAB[x.id]=x;LAYERS=layers();fillLayers();if(sel)profile(byId[sel].p)}).catch(e=>console.error(e));
+  if(C.elections)fetch('elections.json').then(r=>r.json()).then(e=>{EL=e;for(const x of e.elections)ELAB[x.id]=x;LAYERS=layers();fillLayers();if(sel)$('#contests').innerHTML=elBlock(byId[sel].p)}).catch(()=>{electionError=true;if(sel)$('#contests').innerHTML=elBlock(byId[sel].p)});
   $('#names').innerHTML=F.map(f=>`<option value="${esc(nameOf(f.p))} · ${esc(f.p.group)}">`).join('');
   $('#q').onchange=e=>{const v=e.target.value.toLowerCase();const f=F.find(f=>(nameOf(f.p)+' · '+f.p.group).toLowerCase()===v)||F.find(f=>nameOf(f.p).toLowerCase().includes(v.split(' · ')[0]));if(f)select(f.p.id,true)};
   const tp=F.reduce((a,f)=>a+(f.p.pop||0),0);$('#sub').textContent=`${F.length} neighbourhoods · ${(tp/1e6).toFixed(2)} million people · ${C.country}`;
