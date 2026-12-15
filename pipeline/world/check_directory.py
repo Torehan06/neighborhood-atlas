@@ -49,6 +49,17 @@ def check():
                 assert '2002gov' in contests and '2024pr_32' in contests
                 assert (base/'elections.json').read_bytes() == (ROOT/'data/world'/slug/'elections.json').read_bytes()
             results += len(elections['m'])
+        if slug in ('madrid','barcelona'):
+            catalog = read(ROOT/'pipeline/world/section_sources.json')[slug]
+            for district in {uid[5:7] for uid in rows}:
+                archive = read(folder/'archive'/f'{district}.json')
+                assert list(archive) == [event['label'] for event in catalog]
+                assert any(k.startswith('1991') for k in archive)
+                for event in archive.values():
+                    assert event['sections'] and event['url'].startswith('https://')
+                    for section,(registered,cast,valid,counts) in event['sections'].items():
+                        assert section.isdigit() and registered >= 0
+                        assert all(v>0 for v in counts.values()) and sum(counts.values()) <= valid <= cast
         listings = read(folder/'places.json')
         assert listings and listings.keys() <= rows.keys(), slug
         for items in listings.values():
