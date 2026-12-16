@@ -44,5 +44,20 @@
  "home.card.open": "Atlasz megnyitása",
  "home.data.title": "Nyílt adatok, nyílt módszertan",
  "home.data.text": "Minden oldalon minden szám letölthető CSV vagy GeoJSON formátumban, az adatokat újraépítő adatfolyam pedig elérhető a GitHubon. Minden réteg jelzi, hogy mért, modellezett vagy becsült adat-e.",
- "home.data.link": "Forráskód és módszertan"
+ "home.data.link": "Forráskód és módszertan",
+ "home.discover.hero.title": "Minden városrész, érthetően.",
+ "home.discover.hero.lede": "Kezdje mindennapi kérdésekkel: milyen ott a hétköznapi élet, mennyire könnyű autó nélkül közlekedni, kik élnek ott, és hogyan viszonyul a közeli helyekhez.",
+ "home.discover.how.1.title": "Válasszon várost",
+ "home.discover.how.1.text": "Válasszon témát lent, keressen névre, vagy kattintson a csillagtérkép egy pontjára.",
+ "home.discover.how.2.title": "Tegyen fel hétköznapi kérdéseket",
+ "home.discover.how.2.text": "Váltson nézetet a gyaloglás és tömegközlekedés, a zöldterület, a hőség vagy a helyi élet között.",
+ "home.discover.how.3.title": "Hasonlítson össze egymás mellett",
+ "home.discover.how.3.text": "Nyissa meg egy terület történetét, nézze meg fő jellemzőit, és vesse össze egy másikkal.",
+ "home.discover.themes.label": "Felfedezés téma szerint",
+ "home.discover.theme.all": "Minden város",
+ "home.discover.theme.mega": "Megavárosok (5M+)",
+ "home.discover.theme.mid": "2M lakos alatt",
+ "home.discover.theme.europe": "Európa",
+ "home.discover.theme.americas": "Amerika",
+ "home.discover.theme.asia_pacific": "Ázsia és Csendes-óceán"
 }

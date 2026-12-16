@@ -44,5 +44,20 @@
  "home.card.open": "باز کردن اطلس",
  "home.data.title": "داده‌های باز، روش باز",
  "home.data.text": "هر عدد در هر صفحه با قالب CSV یا GeoJSON قابل دانلود است و خط لوله بازسازی آن در GitHub قرار دارد. در هر لایه مشخص شده است که داده‌ها اندازه‌گیری‌شده، مدل‌سازی‌شده یا برآوردشده هستند.",
- "home.data.link": "کد منبع و روش‌شناسی"
+ "home.data.link": "کد منبع و روش‌شناسی",
+ "home.discover.hero.title": "هر محله، به زبان ساده.",
+ "home.discover.hero.lede": "با پرسش‌های روزمره آغاز کنید: زندگی روزانه چگونه است، رفت‌وآمد بدون خودرو چقدر آسان است، چه کسانی آنجا زندگی می‌کنند و با محله‌های دیگر چه تفاوتی دارد.",
+ "home.discover.how.1.title": "شهری را انتخاب کنید",
+ "home.discover.how.1.text": "از یک موضوع در پایین استفاده کنید، نام را جست‌وجو کنید یا روی نقطه‌ای از نقشه بزنید.",
+ "home.discover.how.2.title": "پرسش‌های روزمره بپرسید",
+ "home.discover.how.2.text": "نما را از پیاده‌روی و حمل‌ونقل عمومی به فضای سبز، گرما یا زندگی محلی تغییر دهید.",
+ "home.discover.how.3.title": "کنار هم مقایسه کنید",
+ "home.discover.how.3.text": "داستان هر محله را باز کنید، ویژگی‌های شاخصش را ببینید و با محله دیگری بسنجید.",
+ "home.discover.themes.label": "کاوش بر اساس موضوع",
+ "home.discover.theme.all": "همه شهرها",
+ "home.discover.theme.mega": "کلان‌شهرها (+۵ میلیون)",
+ "home.discover.theme.mid": "زیر ۲ میلیون نفر",
+ "home.discover.theme.europe": "اروپا",
+ "home.discover.theme.americas": "قاره آمریکا",
+ "home.discover.theme.asia_pacific": "آسیا و اقیانوسیه"
 }

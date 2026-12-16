@@ -44,5 +44,20 @@
  "home.card.open": "Atlas öffnen",
  "home.data.title": "Offene Daten, offene Methode",
  "home.data.text": "Jede Zahl auf jeder Seite kann als CSV oder GeoJSON heruntergeladen werden, und die Pipeline, die sie neu erstellt, liegt auf GitHub. Jede Ebene gibt an, ob sie gemessen, modelliert oder geschätzt ist.",
- "home.data.link": "Quellcode und Methode"
+ "home.data.link": "Quellcode und Methode",
+ "home.discover.hero.title": "Jedes Viertel, klar erzählt.",
+ "home.discover.hero.lede": "Beginnen Sie mit Alltagsfragen: Wie fühlt sich das Leben dort an, wie gut kommt man ohne Auto voran, wer wohnt dort und wie schlägt es sich im Vergleich?",
+ "home.discover.how.1.title": "Stadt auswählen",
+ "home.discover.how.1.text": "Wählen Sie unten ein Thema, suchen Sie nach Namen oder klicken Sie auf einen Punkt auf der Karte.",
+ "home.discover.how.2.title": "Alltagsfragen stellen",
+ "home.discover.how.2.text": "Wechseln Sie zwischen Wegen zu Fuß, ÖPNV, Grünflächen, Sommerhitze oder Nachbarschaft.",
+ "home.discover.how.3.title": "Direkt vergleichen",
+ "home.discover.how.3.text": "Öffnen Sie die Geschichte eines Viertels, entdecken Sie Besonderheiten und vergleichen Sie zwei Orte.",
+ "home.discover.themes.label": "Nach Thema entdecken",
+ "home.discover.theme.all": "Alle Städte",
+ "home.discover.theme.mega": "Megastädte (5 Mio.+)",
+ "home.discover.theme.mid": "Unter 2 Mio. Einwohner",
+ "home.discover.theme.europe": "Europa",
+ "home.discover.theme.americas": "Amerika",
+ "home.discover.theme.asia_pacific": "Asien & Pazifik"
 }

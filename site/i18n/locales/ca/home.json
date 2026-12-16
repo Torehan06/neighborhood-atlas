@@ -44,5 +44,20 @@
  "home.card.open": "Obre l’atles",
  "home.data.title": "Dades obertes, mètode obert",
  "home.data.text": "Totes les xifres de totes les pàgines es poden descarregar en CSV o GeoJSON, i el procés que les regenera és a GitHub. Cada capa indica si és mesurada, modelitzada o estimada.",
- "home.data.link": "Codi font i mètode"
+ "home.data.link": "Codi font i mètode",
+ "home.discover.hero.title": "Cada barri, explicat amb claredat.",
+ "home.discover.hero.lede": "Comença per preguntes quotidianes: com és el dia a dia, com de fàcil és moure's sense cotxe, qui hi viu i com es compara amb altres barris propers.",
+ "home.discover.how.1.title": "Tria una ciutat",
+ "home.discover.how.1.text": "Fes servir un tema a sota, cerca per nom o fes clic a qualsevol punt del mapa.",
+ "home.discover.how.2.title": "Fes preguntes quotidianes",
+ "home.discover.how.2.text": "Canvia de lent entre caminar, transport, zones verdes, calor o vida local.",
+ "home.discover.how.3.title": "Compara cara a cara",
+ "home.discover.how.3.text": "Obre la història de qualsevol barri, descobreix-ne els trets propis i compara'l amb un altre.",
+ "home.discover.themes.label": "Explora per tema",
+ "home.discover.theme.all": "Totes les ciutats",
+ "home.discover.theme.mega": "Megaciutats (5M+)",
+ "home.discover.theme.mid": "Menys de 2M d'habitants",
+ "home.discover.theme.europe": "Europa",
+ "home.discover.theme.americas": "Amèrica",
+ "home.discover.theme.asia_pacific": "Àsia i Pacífic"
 }

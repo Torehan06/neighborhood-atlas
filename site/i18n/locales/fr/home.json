@@ -44,5 +44,20 @@
  "home.card.open": "Ouvrir l'atlas",
  "home.data.title": "Données ouvertes, méthode ouverte",
  "home.data.text": "Chaque chiffre de chaque page peut être téléchargé au format CSV ou GeoJSON, et le pipeline qui le reconstruit est disponible sur GitHub. Chaque couche indique si elle est mesurée, modélisée ou estimée.",
- "home.data.link": "Code source et méthode"
+ "home.data.link": "Code source et méthode",
+ "home.discover.hero.title": "Chaque quartier, expliqué simplement.",
+ "home.discover.hero.lede": "Commencez par des questions du quotidien : comment vit-on sur place, est-il facile de se déplacer sans voiture, qui y habite et comment le comparer aux quartiers voisins.",
+ "home.discover.how.1.title": "Choisir une ville",
+ "home.discover.how.1.text": "Choisissez un thème ci-dessous, cherchez par nom ou cliquez sur un point de la carte.",
+ "home.discover.how.2.title": "Poser des questions du quotidien",
+ "home.discover.how.2.text": "Passez de la marche et des transports aux espaces verts, à la chaleur ou à la vie locale.",
+ "home.discover.how.3.title": "Comparer côte à côte",
+ "home.discover.how.3.text": "Ouvrez le récit d'un quartier, repérez ses atouts et comparez-le à un autre.",
+ "home.discover.themes.label": "Explorer par thème",
+ "home.discover.theme.all": "Toutes les villes",
+ "home.discover.theme.mega": "Mégapoles (5M+)",
+ "home.discover.theme.mid": "Moins de 2M d'habitants",
+ "home.discover.theme.europe": "Europe",
+ "home.discover.theme.americas": "Amériques",
+ "home.discover.theme.asia_pacific": "Asie & Pacifique"
 }

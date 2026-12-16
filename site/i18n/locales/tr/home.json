@@ -44,5 +44,20 @@
  "home.card.open": "Atlası aç",
  "home.data.title": "Açık veri, açık yöntem",
  "home.data.text": "Her sayfadaki her sayı CSV veya GeoJSON olarak indirilebilir; verileri yeniden oluşturan işlem hattı GitHub'da yer alır. Her katman, verinin ölçülmüş, modellenmiş ya da tahmin edilmiş olduğunu belirtir.",
- "home.data.link": "Kaynak kod ve yöntem"
+ "home.data.link": "Kaynak kod ve yöntem",
+ "home.discover.hero.title": "Her mahalle, sade bir dille.",
+ "home.discover.hero.lede": "Gündelik sorularla başlayın: günlük yaşam nasıldır, araçsız ulaşım ne kadar kolaydır, kimler yaşar ve yakındaki mahallelerle nasıl karşılaştırılır.",
+ "home.discover.how.1.title": "Bir şehir seçin",
+ "home.discover.how.1.text": "Aşağıdan bir tema seçin, ada göre arayın veya yıldız haritasındaki bir noktaya tıklayın.",
+ "home.discover.how.2.title": "Gündelik sorular sorun",
+ "home.discover.how.2.text": "Yürüyüş ve toplu taşımadan yeşil alana, yaz sıcağına veya mahalle yaşamına geçin.",
+ "home.discover.how.3.title": "Yan yana karşılaştırın",
+ "home.discover.how.3.text": "Her mahallenin öyküsünü açın, öne çıkan yönlerini görün ve başka biriyle kıyaslayın.",
+ "home.discover.themes.label": "Temaya göre keşfet",
+ "home.discover.theme.all": "Tüm şehirler",
+ "home.discover.theme.mega": "Mega şehirler (5M+)",
+ "home.discover.theme.mid": "2M altı nüfus",
+ "home.discover.theme.europe": "Avrupa",
+ "home.discover.theme.americas": "Amerika kıtası",
+ "home.discover.theme.asia_pacific": "Asya ve Pasifik"
 }

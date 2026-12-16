@@ -44,5 +44,20 @@
  "home.card.open": "Buka atlas",
  "home.data.title": "Data terbuka, metode terbuka",
  "home.data.text": "Setiap angka di setiap halaman dapat diunduh sebagai CSV atau GeoJSON, dan alur pemrosesan yang membangunnya tersedia di GitHub. Setiap lapisan mencantumkan apakah datanya diukur, dimodelkan, atau diperkirakan.",
- "home.data.link": "Kode sumber dan metode"
+ "home.data.link": "Kode sumber dan metode",
+ "home.discover.hero.title": "Setiap kawasan, diceritakan dengan jelas.",
+ "home.discover.hero.lede": "Mulailah dari pertanyaan sehari-hari: seperti apa kesehariannya, seberapa mudah bepergian tanpa mobil, siapa yang tinggal di sana, dan bagaimana perbandingannya.",
+ "home.discover.how.1.title": "Pilih kota",
+ "home.discover.how.1.text": "Gunakan tema di bawah, cari nama kota, atau klik titik mana pun di peta.",
+ "home.discover.how.2.title": "Ajukan pertanyaan sehari-hari",
+ "home.discover.how.2.text": "Ganti lensa dari jalan kaki dan transit ke ruang hijau, panas musim panas, atau kehidupan lokal.",
+ "home.discover.how.3.title": "Bandingkan berdampingan",
+ "home.discover.how.3.text": "Buka kisah tiap kawasan, lihat ciri khasnya, dan bandingkan dengan kawasan lain.",
+ "home.discover.themes.label": "Jelajahi menurut tema",
+ "home.discover.theme.all": "Semua kota",
+ "home.discover.theme.mega": "Megakota (5M+)",
+ "home.discover.theme.mid": "Di bawah 2M jiwa",
+ "home.discover.theme.europe": "Eropa",
+ "home.discover.theme.americas": "Amerika",
+ "home.discover.theme.asia_pacific": "Asia & Pasifik"
 }

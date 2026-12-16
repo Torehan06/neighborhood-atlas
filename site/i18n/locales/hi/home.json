@@ -44,5 +44,20 @@
  "home.card.open": "एटलस खोलें",
  "home.data.title": "खुला डेटा, खुली पद्धति",
  "home.data.text": "हर पृष्ठ पर हर संख्या CSV या GeoJSON के रूप में डाउनलोड की जा सकती है, और इसे फिर से बनाने वाली पाइपलाइन GitHub पर है। हर परत पर लिखा होता है कि वह मापित है, मॉडल-आधारित है या अनुमानित।",
- "home.data.link": "सोर्स कोड और पद्धति"
+ "home.data.link": "सोर्स कोड और पद्धति",
+ "home.discover.hero.title": "हर मोहल्ला, सरल भाषा में।",
+ "home.discover.hero.lede": "रोज़मर्रा के सवालों से शुरू करें: यहाँ का जीवन कैसा है, बिना कार के आना-जाना कितना आसान है, कौन रहता है और यह आस-पास के इलाकों से कैसे अलग है।",
+ "home.discover.how.1.title": "शहर चुनें",
+ "home.discover.how.1.text": "नीचे कोई विषय चुनें, नाम से खोजें या नक्शे पर किसी बिंदु पर क्लिक करें।",
+ "home.discover.how.2.title": "रोज़मर्रा के सवाल पूछें",
+ "home.discover.how.2.text": "पैदल चाल और ट्रांज़िट से लेकर हरियाली, गर्मी या स्थानीय जीवन के नज़ारे देखें।",
+ "home.discover.how.3.title": "आमने-सामने तुलना करें",
+ "home.discover.how.3.text": "किसी भी इलाके की कहानी खोलें, उसकी खासियतें देखें और दूसरे इलाके से तुलना करें।",
+ "home.discover.themes.label": "विषय के अनुसार खोजें",
+ "home.discover.theme.all": "सभी शहर",
+ "home.discover.theme.mega": "मेगा शहर (5M+)",
+ "home.discover.theme.mid": "2M से कम आबादी",
+ "home.discover.theme.europe": "यूरोप",
+ "home.discover.theme.americas": "अमेरिका",
+ "home.discover.theme.asia_pacific": "एशिया व प्रशांत"
 }
