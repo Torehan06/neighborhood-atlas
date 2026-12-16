@@ -141,12 +141,16 @@
     return null;
   }
 
-  function median(vals) {
+  function quantile(vals, p) {
     const xs = vals.filter(v => v != null && Number.isFinite(v)).sort((a, b) => a - b);
     if (!xs.length) return null;
-    const mid = (xs.length - 1) / 2;
-    const lo = Math.floor(mid), hi = Math.ceil(mid);
-    return xs[lo] + (mid - lo) * (xs[hi] - xs[lo]);
+    const i = (xs.length - 1) * p;
+    const lo = Math.floor(i), hi = Math.ceil(i);
+    return xs[lo] + (i - lo) * (xs[hi] - xs[lo]);
+  }
+
+  function median(vals) {
+    return quantile(vals, 0.5);
   }
 
   function coreBenchmarks(unitPropsList, slug) {
@@ -275,11 +279,221 @@
     return traits.slice(0, 4);
   }
 
+  function pickExtreme(rows, getVal, pickMax = true) {
+    let best = null, bestV = null;
+    for (const r of rows) {
+      const v = getVal(r);
+      if (v == null || !Number.isFinite(v)) continue;
+      if (best === null || (pickMax ? v > bestV : v < bestV) || (v === bestV && r.pop > best.pop)) {
+        best = r;
+        bestV = v;
+      }
+    }
+    return best ? { unit: best, val: bestV } : null;
+  }
+
+  function citySpotlights(slug, units, cityMeta = {}) {
+    const rows = units.map(u => read(slug, u)).filter(r => r && r.res);
+    const pool = rows.filter(r => (r.pop || 0) >= 500);
+    const active = pool.length >= 3 ? pool : rows;
+    if (!active.length) return [];
+
+    const bench = coreBenchmarks(units, slug);
+    const hasRail = cityMeta.rail !== false && slug !== 'shymkent';
+    const out = [];
+
+    const walkBest = pickExtreme(active, r => r.walk, true);
+    if (walkBest) {
+      out.push({ id: 'walkable', unit: walkBest.unit, val: walkBest.val, lens: 'walkability', fmt: 'score100' });
+    }
+    const greenBest = pickExtreme(active.filter(r => (r.area || 0) >= 0.05 || active.length < 5), r => r.green, true)
+      || pickExtreme(active, r => r.green, true);
+    if (greenBest) {
+      out.push({ id: 'greenest', unit: greenBest.unit, val: greenBest.val, lens: 'green', fmt: 'pct1' });
+    }
+    const railBest = hasRail ? pickExtreme(active.filter(r => (r.rail || 0) > 0), r => r.rail, true) : null;
+    const busBest = !railBest ? pickExtreme(active, r => r.bus, true) : null;
+    if (railBest) {
+      out.push({ id: 'transit', unit: railBest.unit, val: railBest.val, lens: 'transit', fmt: 'pct0', isBus: false });
+    } else if (busBest) {
+      out.push({ id: 'transit', unit: busBest.unit, val: busBest.val, lens: 'transit', fmt: 'pct0', isBus: true });
+    }
+    const coolBest = pickExtreme(active, r => r.heat, false);
+    if (coolBest) {
+      out.push({ id: 'coolest', unit: coolBest.unit, val: coolBest.val, lens: 'heat', fmt: 'tempDelta' });
+    }
+    const livelyBest = pickExtreme(active, r => r.density, true);
+    if (livelyBest) {
+      out.push({ id: 'lively', unit: livelyBest.unit, val: livelyBest.val, lens: 'liveliness', fmt: 'perKm2' });
+    }
+    const quietPool = active.filter(r => (r.pop || 0) >= Math.min(2000, bench.medPop || 500));
+    const quietBest = pickExtreme(quietPool.length >= 2 ? quietPool : active, r => r.density, false);
+    if (quietBest && (!livelyBest || quietBest.unit.id !== livelyBest.unit.id)) {
+      out.push({ id: 'quiet', unit: quietBest.unit, val: quietBest.val, lens: 'liveliness', fmt: 'perKm2' });
+    }
+    return out;
+  }
+
+  function vibeSpec(slug, units, cityMeta = {}) {
+    const rows = units.map(u => read(slug, u)).filter(r => r && r.res);
+    const hasRail = cityMeta.rail !== false && slug !== 'shymkent';
+    const greenP70 = quantile(rows.map(r => r.green), 0.7);
+    const centreP30 = quantile(rows.map(r => r.centre), 0.3);
+    const densityP35 = quantile(rows.map(r => r.density), 0.35);
+
+    const defs = [
+      { id: 'walkable', labelKey: 'discover.vibe.walkable', test: r => r.walk != null && r.walk >= 70 },
+      { id: 'rail', labelKey: 'discover.vibe.rail', test: r => r.rail != null && r.rail >= 70, enabled: hasRail && rows.some(r => r.rail != null && r.rail >= 70) },
+      { id: 'green', labelKey: 'discover.vibe.green', test: r => r.green != null && greenP70 != null && r.green >= greenP70 },
+      { id: 'cool', labelKey: 'discover.vibe.cool', test: r => r.heat != null && r.heat <= -0.5, enabled: rows.some(r => r.heat != null && r.heat <= -0.5) },
+      { id: 'central', labelKey: 'discover.vibe.central', test: r => r.centre != null && centreP30 != null && r.centre <= centreP30 },
+      { id: 'quiet', labelKey: 'discover.vibe.quiet', test: r => r.density != null && densityP35 != null && r.density <= densityP35 },
+    ];
+    return defs.filter(d => d.enabled !== false);
+  }
+
+  function filterVibes(slug, units, activeIds, cityMeta = {}) {
+    const defs = vibeSpec(slug, units, cityMeta);
+    const active = defs.filter(d => activeIds.includes(d.id));
+    const rows = units.map(u => read(slug, u)).filter(r => r && r.res);
+    const matched = active.length ? rows.filter(r => active.every(d => d.test(r))) : rows;
+    return matched.slice().sort((a, b) => ((b.walk ?? 0) - (a.walk ?? 0)) || ((b.pop ?? 0) - (a.pop ?? 0)));
+  }
+
+  function districtSummaries(slug, units) {
+    const map = new Map();
+    for (const u of units) {
+      const r = read(slug, u);
+      if (!r || !r.group) continue;
+      if (!map.has(r.group)) map.set(r.group, []);
+      map.get(r.group).push(r);
+    }
+    const wmean = (list, getVal) => {
+      let sum = 0, wsum = 0;
+      for (const r of list) {
+        const v = getVal(r), w = r.pop || 0;
+        if (v != null && Number.isFinite(v) && w > 0) { sum += v * w; wsum += w; }
+      }
+      return wsum > 0 ? sum / wsum : null;
+    };
+    const out = [];
+    for (const [group, list] of map.entries()) {
+      const resList = list.filter(r => r.res);
+      const use = resList.length ? resList : list;
+      const pop = list.reduce((a, r) => a + (r.pop || 0), 0);
+      const top = use.slice().sort((a, b) => ((b.walk ?? 0) - (a.walk ?? 0)) || ((b.pop ?? 0) - (a.pop ?? 0)))[0];
+      out.push({
+        group,
+        count: list.length,
+        pop,
+        avgWalk: wmean(use, r => r.walk),
+        avgGreen: wmean(use, r => r.green),
+        topUnitId: top?.id || list[0]?.id,
+      });
+    }
+    return out.sort((a, b) => b.pop - a.pop);
+  }
+
+  function compareSummary(slug, pA, pB, cityMeta = {}, helpers = {}) {
+    const a = read(slug, pA), b = read(slug, pB);
+    if (!a || !b) return null;
+    const hasRail = cityMeta.rail !== false && slug !== 'shymkent';
+
+    const diffs = [];
+    const addDiff = (salience, key, higherIsBetter, va, vb, fmt, extra = {}) => {
+      if (va == null || vb == null || !Number.isFinite(va) || !Number.isFinite(vb)) return;
+      const aWins = higherIsBetter ? va > vb : va < vb;
+      const w = aWins ? a : b, l = aWins ? b : a;
+      const vw = aWins ? va : vb, vl = aWins ? vb : va;
+      diffs.push({ salience, key, winner: w.name, loser: l.name, vw, vl, fmt, ...extra });
+    };
+
+    if (a.walk != null && b.walk != null && Math.abs(a.walk - b.walk) >= 10) {
+      addDiff(88 + Math.abs(a.walk - b.walk) * 0.4, 'discover.cmp.diff_walk', true, a.walk, b.walk, 'score100');
+    }
+    if (a.centre != null && b.centre != null && Math.abs(a.centre - b.centre) >= 1.5) {
+      addDiff(82 + Math.min(20, Math.abs(a.centre - b.centre) * 2), 'discover.cmp.diff_centre', false, a.centre, b.centre, 'km');
+    }
+    if (hasRail && a.rail != null && b.rail != null && Math.abs(a.rail - b.rail) >= 15) {
+      addDiff(80 + Math.abs(a.rail - b.rail) * 0.3, 'discover.cmp.diff_rail', true, a.rail, b.rail, 'pct0');
+    }
+    if (a.green != null && b.green != null && Math.abs(a.green - b.green) >= 5) {
+      addDiff(78 + Math.min(20, Math.abs(a.green - b.green)), 'discover.cmp.diff_green', true, a.green, b.green, 'pct1');
+    }
+    if (a.heat != null && b.heat != null && Math.abs(a.heat - b.heat) >= 0.6) {
+      addDiff(76 + Math.abs(a.heat - b.heat) * 5, 'discover.cmp.diff_heat', false, a.heat, b.heat, 'tempDelta');
+    }
+    if (a.density != null && b.density != null && a.density > 0 && b.density > 0) {
+      const ratio = Math.max(a.density, b.density) / Math.min(a.density, b.density);
+      if (ratio >= 1.5) {
+        addDiff(72 + Math.min(20, ratio * 4), 'discover.cmp.diff_density', true, a.density, b.density, 'perKm2');
+      }
+    }
+    diffs.sort((x, y) => y.salience - x.salience);
+
+    const row = (labelKey, va, vb, fmt, opts = {}) => ({
+      label: opts.rawLabel || labelKey,
+      isKey: !opts.rawLabel,
+      va, vb, fmt,
+      max: opts.max ?? null,
+      div: Boolean(opts.div),
+    });
+
+    const groups = [
+      {
+        titleKey: 'discover.cmp.grp_feel',
+        rows: [
+          row('discover.axis.walk', a.walk, b.walk, 'score100', { max: 100 }),
+          row('discover.card.pace', a.density, b.density, 'perKm2'),
+          row('discover.card.built', a.floors, b.floors, 'floors'),
+        ],
+      },
+      {
+        titleKey: 'discover.cmp.grp_connected',
+        rows: [
+          row('discover.cmp.dist_centre', a.centre, b.centre, 'km'),
+          ...(hasRail ? [row('discover.conn.rail', a.rail, b.rail, 'pct0', { max: 100 })] : []),
+          row('discover.conn.bus', a.bus, b.bus, 'pct0', { max: 100 }),
+          row('discover.conn.essentials', a.ess, b.ess, 'pct0', { max: 100 }),
+        ],
+      },
+      {
+        titleKey: 'discover.cmp.grp_env',
+        rows: [
+          row('discover.axis.green', a.green, b.green, 'pct1', { max: Math.max(25, a.green || 0, b.green || 0) }),
+          row('discover.cmp.green_pp', a.greenpc, b.greenpc, 'm2'),
+          row('discover.lens.heat', a.heat, b.heat, 'tempDelta', { div: true }),
+          row('discover.cmp.built_cover', a.cover, b.cover, 'pct1', { max: 100 }),
+        ],
+      },
+      {
+        titleKey: 'discover.cmp.grp_who',
+        rows: [
+          row('discover.cmp.population', a.pop, b.pop, 'int'),
+          row('discover.cmp.area', a.area, b.area, 'km2'),
+          ...((cityMeta.fields || []).filter(([k, , fmt]) => fmt === 'pct' || fmt === 'age').slice(0, 4).map(([k, rawL, fmt]) => (
+            row('', a.local?.[k] ?? null, b.local?.[k] ?? null, fmt, {
+              rawLabel: helpers.localLabel ? helpers.localLabel(k, rawL) : rawL,
+              max: fmt === 'pct' ? 100 : null,
+            })
+          ))),
+        ],
+      },
+    ];
+
+    for (const g of groups) {
+      g.rows = g.rows.filter(r => r.va != null || r.vb != null);
+    }
+
+    return { a, b, takeaways: diffs.slice(0, 3), groups: groups.filter(g => g.rows.length) };
+  }
+
   window.AtlasMetrics = {
     EVERY,
     read,
     lenses,
     lensForLayer,
+    quantile,
     median,
     coreBenchmarks,
     walkBand,
@@ -287,5 +501,10 @@
     heatBand,
     everydayProfile,
     distinctiveTraits,
+    citySpotlights,
+    vibeSpec,
+    filterVibes,
+    districtSummaries,
+    compareSummary,
   };
 })();
