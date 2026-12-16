@@ -25,5 +25,9 @@
  "common.analytics.ok": "了解",
  "common.analytics.optout": "無効にする",
  "common.analytics.on": "アクセス解析：オン",
- "common.analytics.off": "アクセス解析：オフ"
+ "common.analytics.off": "アクセス解析：オフ",
+ "common.mode.label": "表示モード",
+ "common.mode.discover": "ディスカバー",
+ "common.mode.advanced": "詳細分析",
+ "common.mode.open_lab": "分析ワークスペース"
 }

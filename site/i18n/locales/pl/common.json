@@ -25,5 +25,9 @@
  "common.analytics.ok": "Rozumiem",
  "common.analytics.optout": "Wyłącz",
  "common.analytics.on": "Statystyki: wł.",
- "common.analytics.off": "Statystyki: wył."
+ "common.analytics.off": "Statystyki: wył.",
+ "common.mode.label": "Tryb przeglądania",
+ "common.mode.discover": "Odkrywaj",
+ "common.mode.advanced": "Zaawansowany",
+ "common.mode.open_lab": "Przestrzeń analizy"
 }

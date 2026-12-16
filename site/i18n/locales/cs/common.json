@@ -25,5 +25,9 @@
  "common.analytics.ok": "Rozumím",
  "common.analytics.optout": "Vypnout",
  "common.analytics.on": "Analytika: zap.",
- "common.analytics.off": "Analytika: vyp."
+ "common.analytics.off": "Analytika: vyp.",
+ "common.mode.label": "Režim zobrazení",
+ "common.mode.discover": "Objevovat",
+ "common.mode.advanced": "Pokročilý",
+ "common.mode.open_lab": "Analytické prostředí"
 }

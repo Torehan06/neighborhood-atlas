@@ -1,6 +1,7 @@
-/* Runs first, in <head>, before anything paints. One place for the three choices every visitor can make:
+/* Runs first, in <head>, before anything paints. One place for the choices every visitor can make:
    - theme    dark (default) or light, remembered across the whole atlas
    - ui       "2" is the current look; ?ui=classic (or the footer link) switches back to the previous one, ?ui=new returns
+   - mode     discover (default) or advanced, remembered across the whole atlas
    - language English by default; ?lang=xx or the language menu changes it, and the choice is remembered
    Also configures privacy-hardened GA4 (G-XVE72G820R) on top of the <head> Google Tag (GTM-TPTG35GP) on live HTTP(S) hosts (skipped on localhost, file://, or opt-out).
    Nothing here depends on the page, so every page includes the same file. */
@@ -36,6 +37,33 @@
   if (uq === 'classic') put('atlas-ui', 'classic'); else if (uq === 'new' || uq === '2') put('atlas-ui', null);
   d.dataset.ui = get('atlas-ui') === 'classic' ? 'classic' : '2';
 
+  /* experience mode: discover (default for first-time visitors) or advanced */
+  const MK = 'atlas-mode';
+  const normMode = m => (m === 'advanced' ? 'advanced' : 'discover');
+  const mq = q.get('mode');
+  if (mq === 'discover' || mq === 'advanced') put(MK, mq);
+  d.dataset.mode = normMode(get(MK));
+  const syncMode = () => {
+    const cur = d.dataset.mode;
+    for (const host of document.querySelectorAll('[data-mode-switch]')) {
+      const active = host.dataset.modeActive || cur;
+      for (const b of host.querySelectorAll('[data-mode-btn]')) {
+        b.setAttribute('aria-pressed', String(b.dataset.modeBtn === active));
+      }
+    }
+  };
+  const setMode = (m, save = true) => {
+    const next = normMode(m), prev = d.dataset.mode;
+    d.dataset.mode = next;
+    if (save) put(MK, next);
+    if (window.AtlasBoot) window.AtlasBoot.mode = next;
+    syncMode();
+    if (next !== prev) dispatchEvent(new CustomEvent('atlas-mode', { detail: { mode: next, prev } }));
+    return next;
+  };
+  document.addEventListener('DOMContentLoaded', syncMode);
+  addEventListener('storage', e => { if (e.key === MK) setMode(e.newValue, false); });
+
   /* language */
   const CODES = ['en', 'tr', 'fr', 'kk', 'de', 'es', 'it', 'ja', 'nl', 'sv', 'ru', 'ca', 'pt', 'ko', 'zh-Hans', 'zh-Hant', 'ar', 'pl', 'uk', 'el', 'ro', 'id', 'hi', 'fa', 'cs', 'hu'];
   const ALIAS = { zh: 'zh-Hans', 'zh-cn': 'zh-Hans', 'zh-sg': 'zh-Hans', 'zh-tw': 'zh-Hant', 'zh-hk': 'zh-Hant', 'zh-mo': 'zh-Hant', 'pt-br': 'pt', 'pt-pt': 'pt', jp: 'ja', kz: 'kk', gr: 'el', se: 'sv', ua: 'uk', cz: 'cs' };
@@ -64,6 +92,7 @@
       site_lang: d.lang || lang,
       site_theme: d.dataset.theme || 'dark',
       site_ui: d.dataset.ui || '2',
+      site_mode: d.dataset.mode || 'discover',
     };
     if (page_type === 'city') ctx.city_slug = seg;
     else if (page_type === 'places') {
@@ -160,5 +189,5 @@
     pageContext,
   };
 
-  window.AtlasBoot = { lang, ui: d.dataset.ui, get, put, norm, CODES, analytics, track };
+  window.AtlasBoot = { lang, ui: d.dataset.ui, mode: d.dataset.mode, setMode, get, put, norm, CODES, analytics, track };
 })();

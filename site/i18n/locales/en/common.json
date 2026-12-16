@@ -25,5 +25,9 @@
  "common.analytics.ok": "Got it",
  "common.analytics.optout": "Opt out",
  "common.analytics.on": "Analytics: on",
- "common.analytics.off": "Analytics: off"
+ "common.analytics.off": "Analytics: off",
+ "common.mode.label": "Experience mode",
+ "common.mode.discover": "Discover",
+ "common.mode.advanced": "Advanced",
+ "common.mode.open_lab": "Analysis workspace"
 }

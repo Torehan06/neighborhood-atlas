@@ -25,5 +25,9 @@
  "common.analytics.ok": "Mengerti",
  "common.analytics.optout": "Nonaktifkan",
  "common.analytics.on": "Analitik: aktif",
- "common.analytics.off": "Analitik: nonaktif"
+ "common.analytics.off": "Analitik: nonaktif",
+ "common.mode.label": "Mode pengalaman",
+ "common.mode.discover": "Jelajah",
+ "common.mode.advanced": "Lanjutan",
+ "common.mode.open_lab": "Ruang kerja analisis"
 }

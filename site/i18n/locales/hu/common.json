@@ -25,5 +25,9 @@
  "common.analytics.ok": "Rendben",
  "common.analytics.optout": "Kikapcsolás",
  "common.analytics.on": "Elemzés: be",
- "common.analytics.off": "Elemzés: ki"
+ "common.analytics.off": "Elemzés: ki",
+ "common.mode.label": "Megjelenítési mód",
+ "common.mode.discover": "Felfedezés",
+ "common.mode.advanced": "Haladó",
+ "common.mode.open_lab": "Elemző munkaterület"
 }

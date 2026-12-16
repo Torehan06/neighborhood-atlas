@@ -25,5 +25,9 @@
  "common.analytics.ok": "Зрозуміло",
  "common.analytics.optout": "Вимкнути",
  "common.analytics.on": "Аналітика: увімк.",
- "common.analytics.off": "Аналітика: вимк."
+ "common.analytics.off": "Аналітика: вимк.",
+ "common.mode.label": "Режим перегляду",
+ "common.mode.discover": "Огляд",
+ "common.mode.advanced": "Розширений",
+ "common.mode.open_lab": "Робочий простір аналізу"
 }

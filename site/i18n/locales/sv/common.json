@@ -25,5 +25,9 @@
  "common.analytics.ok": "Uppfattat",
  "common.analytics.optout": "Stäng av",
  "common.analytics.on": "Analys: på",
- "common.analytics.off": "Analys: av"
+ "common.analytics.off": "Analys: av",
+ "common.mode.label": "Upplevelseläge",
+ "common.mode.discover": "Upptäck",
+ "common.mode.advanced": "Avancerat",
+ "common.mode.open_lab": "Analysarbetsyta"
 }

@@ -25,5 +25,9 @@
  "common.analytics.ok": "متوجه شدم",
  "common.analytics.optout": "غیرفعال کردن",
  "common.analytics.on": "آمار: روشن",
- "common.analytics.off": "آمار: خاموش"
+ "common.analytics.off": "آمار: خاموش",
+ "common.mode.label": "حالت نمایش",
+ "common.mode.discover": "کاوش",
+ "common.mode.advanced": "پیشرفته",
+ "common.mode.open_lab": "محیط تحلیل"
 }

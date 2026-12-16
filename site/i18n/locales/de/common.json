@@ -25,5 +25,9 @@
  "common.analytics.ok": "Verstanden",
  "common.analytics.optout": "Deaktivieren",
  "common.analytics.on": "Analyse: ein",
- "common.analytics.off": "Analyse: aus"
+ "common.analytics.off": "Analyse: aus",
+ "common.mode.label": "Ansichtsmodus",
+ "common.mode.discover": "Entdecken",
+ "common.mode.advanced": "Erweitert",
+ "common.mode.open_lab": "Analysebereich"
 }
