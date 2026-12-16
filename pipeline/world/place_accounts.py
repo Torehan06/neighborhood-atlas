@@ -15,7 +15,7 @@ def handle(value):
         return match[1]
 
 
-def extract(slug):
+def extract(slug, fields=('contact:twitter', 'twitter', 'contact:x', 'social_media:twitter'), parse=handle):
     source = {'astana': 'almaty', 'shymkent': 'almaty'}.get(slug, slug)
     path = RAW / f'{source}-filtered.osm.pbf'
     if not path.exists():
@@ -23,7 +23,6 @@ def extract(slug):
         if slug == 'istanbul':
             path = RAW.parent / 'world/pbf/Istanbul-metro.osm.pbf'
     factory = osmium.geom.WKBFactory()
-    fields = ('contact:twitter', 'twitter', 'contact:x', 'social_media:twitter')
     stream = osmium.FileProcessor(path).with_locations().with_areas().with_filter(osmium.filter.KeyFilter(*fields))
     accounts = defaultdict(set)
     for obj in stream:
@@ -39,7 +38,7 @@ def extract(slug):
             continue
         key = (name, kind, round(pt.y, 6), round(pt.x, 6))
         for field in fields:
-            account = handle(obj.tags.get(field, ''))
+            account = parse(obj.tags.get(field, ''))
             if account:
                 accounts[key].add(account)
     return accounts

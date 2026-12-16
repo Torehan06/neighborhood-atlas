@@ -5,6 +5,7 @@ const Directory = (() => {
     ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
   const link = (url, label) => /^https?:\/\//i.test(url)
     ? `<a href="${text(url)}" target="_blank" rel="noopener noreferrer">${label}</a>` : '';
+  const website = url => url ? link(url, text(I18n.t('directory.website'))) : '';
   function wiki(tag) {
     const match = /^([a-z-]+):(.+)$/.exec(tag || '');
     return match ? link(`https://${match[1]}.wikipedia.org/wiki/${encodeURIComponent(match[2].replaceAll(' ','_'))}`, 'Wikipedia') : '';
@@ -17,7 +18,9 @@ const Directory = (() => {
     return cache.get(url);
   }
   const fold = s => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ı','i');
-  function places(box, rows, accounts = [], wikidata = {}) {
+  function places(box, rows, accounts = [], wikidata = {}, websites = []) {
+    const sites = new Map(websites.map(([name,type,lat,lon,url]) =>
+      [JSON.stringify([name,type,lat,lon]), url]));
     const tagged = new Map(accounts.map(([name,type,lat,lon,id]) =>
       [JSON.stringify([name,type,lat,lon]), id]));
     function social(name, type, lat, lon, item) {
@@ -44,7 +47,7 @@ const Directory = (() => {
       const matches = rows.filter(([name,type]) => (!select.value || select.value === type) && fold(name+' '+type.replaceAll('_',' ')).includes(query));
       box.querySelector('[aria-live]').textContent = I18n.t('directory.count',{shown:I18n.n(Math.min(matches.length,limit)),total:I18n.n(matches.length)});
       box.querySelector('div').innerHTML = matches.slice(0,limit).map(([name,type,lat,lon,article,item]) =>
-        `<article><b>${text(name)}</b> · ${label(type)}<br>${link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(lat+','+lon),'Google Maps')} ${wiki(article)} ${/^Q[1-9]\d*$/.test(item) ? link('https://www.wikidata.org/wiki/'+item,'Wikidata') : ''} ${social(name,type,lat,lon,item)}</article>`).join('');
+        `<article><b>${text(name)}</b> · ${label(type)}<br>${link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(lat+','+lon),'Google Maps')} ${website(sites.get(JSON.stringify([name,type,lat,lon])))} ${wiki(article)} ${/^Q[1-9]\d*$/.test(item) ? link('https://www.wikidata.org/wiki/'+item,'Wikidata') : ''} ${social(name,type,lat,lon,item)}</article>`).join('');
       more.hidden = limit >= matches.length;
     }
     input.oninput = select.onchange = () => { limit = 20; render(); };
@@ -309,11 +312,11 @@ const Directory = (() => {
         districtArchive(box, await load('district_elections.json'), p.district || p.group));
     }
     panel(I18n.t('directory.places_maps'), async box => {
-      const [listings, accounts, handles] = await Promise.all([
+      const [listings, accounts, handles, websites] = await Promise.all([
         load('places.json'), load('../place-accounts.json').catch(() => ({})),
-        load('../place-wikidata.json').catch(() => ({}))
+        load('../place-wikidata.json').catch(() => ({})), load('websites.json').catch(() => ({}))
       ]);
-      places(box, listings[p.id] || [], accounts[slug]?.[p.id], handles);
+      places(box, listings[p.id] || [], accounts[slug]?.[p.id], handles, websites[p.id]);
     });
   }
   function history(el, id) {
