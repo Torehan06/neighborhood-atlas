@@ -60,9 +60,31 @@ jobs:
         with:
           path: site
 
+  payload-size:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Measure per-city compressed payload sizes
+        run: |
+          node pipeline/measure_payloads.mjs --site site --md-out payload-report.md --json-out payload-report.json
+          cat payload-report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: payload-report
+          path: |
+            payload-report.md
+            payload-report.json
+          retention-days: 14
+
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: build
+    needs: [build, payload-size]
     runs-on: ubuntu-latest
     permissions:
       pages: write
