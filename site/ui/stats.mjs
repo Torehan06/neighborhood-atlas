@@ -9,7 +9,7 @@ export function quantile(xs,p) {
 export function reference(values) {
   const xs = sorted(values), n = xs.length;
   const mean = n ? xs.reduce((a,b)=>a+b,0)/n : null;
-  const sd = Math.sqrt(xs.reduce((s,x)=>s+(x-mean)**2,0)/n);
+  const sd = xs[0]===xs.at(-1)?0:Math.sqrt(xs.reduce((s,x)=>s+(x-mean)**2,0)/n);
   function bound(x,right) {
     let l=0,h=n;
     while(l<h) {
@@ -42,7 +42,7 @@ export function pearson(rows,a,b) {
     const dx=r[a]-x,dy=r[b]-y;
     xx+=dx*dx; yy+=dy*dy; xy+=dx*dy;
   }
-  return {n,r:n>=3&&xx&&yy?xy/Math.sqrt(xx*yy):null};
+  return {n,r:n>=3&&xx&&yy&&pairs.some(r=>r[a]!==pairs[0][a])&&pairs.some(r=>r[b]!==pairs[0][b])?xy/Math.sqrt(xx*yy):null};
 }
 export function distance(a,b,weights,refs) {
   let total=0,sum=0;
@@ -54,11 +54,22 @@ export function distance(a,b,weights,refs) {
   }
   return total?Math.sqrt(sum/total):null;
 }
+export function spearman(rows,a,b) {
+  // Rank within each complete pair sample, with midranks for ties.
+  const pairs=rows.filter(r=>finite(r[a])&&finite(r[b]));
+  const x=reference(pairs.map(r=>r[a])),y=reference(pairs.map(r=>r[b]));
+  return pearson(pairs.map(r=>({x:x.percentile(r[a]),y:y.percentile(r[b])})),'x','y');
+}
 export function matches(row,rules,refs,any) {
-  return !rules.length || rules[any?'some':'every'](({key,p,lo,hi})=>{
+  let count=0,matched=false;
+  for(const {key,p,lo,hi,brush} of rules) {
+    if(lo===''&&hi==='') continue;
     const x=p?refs[key].percentile(row[key]):row[key];
-    return finite(x)&&(lo===''||x>=+lo)&&(hi===''||x<=+hi);
-  });
+    const pass=finite(x)&&(lo===''||x>=+lo)&&(hi===''||x<=+hi);
+    if(!pass&&(brush||!any)) return false;
+    if(!brush) {count++;matched ||= pass}
+  }
+  return !count||matched;
 }
 export function units(slug,map,metrics,denom) {
   const {u,groups}=map;

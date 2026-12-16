@@ -22,5 +22,6 @@
  "lab.quantiles": "Kuantil",
  "lab.clip": "Batasi nilai ekstrem grafik",
  "lab.units": "Rata-rata unit dengan data",
- "lab.hint": "Pilih batang untuk memfilter atau titik atau wilayah untuk membandingkan."
+ "lab.hint": "Pilih batang untuk memfilter atau titik atau wilayah untuk membandingkan.",
+ "lab.balanced": "Wilayah yang sama di setiap pemungutan suara"
 }

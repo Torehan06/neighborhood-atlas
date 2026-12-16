@@ -22,5 +22,6 @@
  "lab.quantiles": "Kantiller",
  "lab.clip": "Grafik uçlarını kırp",
  "lab.units": "Verisi olan birimlerin ortalaması",
- "lab.hint": "Filtrelemek için çubuk, karşılaştırmak için nokta veya alan seçin."
+ "lab.hint": "Filtrelemek için çubuk, karşılaştırmak için nokta veya alan seçin.",
+ "lab.balanced": "Her oylamada aynı bölgeler"
 }

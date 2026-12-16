@@ -22,5 +22,6 @@
  "lab.quantiles": "Kvantiler",
  "lab.clip": "Begränsa diagrammets yttervärden",
  "lab.units": "Medelvärde för enheter med data",
- "lab.hint": "Välj en stapel för att filtrera eller en punkt eller ett område för att jämföra."
+ "lab.hint": "Välj en stapel för att filtrera eller en punkt eller ett område för att jämföra.",
+ "lab.balanced": "Samma områden vid varje omröstning"
 }

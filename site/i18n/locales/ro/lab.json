@@ -22,5 +22,6 @@
  "lab.quantiles": "Cuantile",
  "lab.clip": "Limitează extremele graficului",
  "lab.units": "Media unităților cu date",
- "lab.hint": "Alege o bară pentru filtrare sau un punct ori o zonă pentru comparație."
+ "lab.hint": "Alege o bară pentru filtrare sau un punct ori o zonă pentru comparație.",
+ "lab.balanced": "Aceleași zone la fiecare vot"
 }

@@ -22,5 +22,6 @@
  "lab.quantiles": "Quantiles",
  "lab.clip": "Limiter les extrêmes du graphique",
  "lab.units": "Moyenne des unités renseignées",
- "lab.hint": "Sélectionnez une barre pour filtrer, un point ou une zone pour comparer."
+ "lab.hint": "Sélectionnez une barre pour filtrer, un point ou une zone pour comparer.",
+ "lab.balanced": "Mêmes zones à chaque scrutin"
 }

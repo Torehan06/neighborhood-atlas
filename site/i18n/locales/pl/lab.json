@@ -22,5 +22,6 @@
  "lab.quantiles": "Kwantyle",
  "lab.clip": "Ogranicz skrajne wartości wykresu",
  "lab.units": "Średnia dla jednostek z danymi",
- "lab.hint": "Wybierz słupek, aby filtrować, lub punkt albo obszar, aby porównać."
+ "lab.hint": "Wybierz słupek, aby filtrować, lub punkt albo obszar, aby porównać.",
+ "lab.balanced": "Te same obszary w każdym głosowaniu"
 }

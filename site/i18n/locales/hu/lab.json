@@ -22,5 +22,6 @@
  "lab.quantiles": "Kvantilisek",
  "lab.clip": "Szélsőértékek levágása az ábrán",
  "lab.units": "Adattal rendelkező egységek átlaga",
- "lab.hint": "Szűréshez válasszon oszlopot, összehasonlításhoz pontot vagy területet."
+ "lab.hint": "Szűréshez válasszon oszlopot, összehasonlításhoz pontot vagy területet.",
+ "lab.balanced": "Azonos területek minden szavazáson"
 }

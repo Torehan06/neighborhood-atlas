@@ -22,5 +22,6 @@
  "lab.quantiles": "Quantis",
  "lab.clip": "Limitar extremos do gráfico",
  "lab.units": "Média de unidades com dados",
- "lab.hint": "Selecione uma barra para filtrar ou um ponto ou área para comparar."
+ "lab.hint": "Selecione uma barra para filtrar ou um ponto ou área para comparar.",
+ "lab.balanced": "Mesmas áreas em cada votação"
 }
