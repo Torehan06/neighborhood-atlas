@@ -1,0 +1,4192 @@
+{
+  "generatedAt": "2026-12-16T09:30:48.868Z",
+  "siteDir": "site",
+  "citiesCount": 29,
+  "heaviestStartup": {
+    "slug": "paris",
+    "startupGzipBytes": 2580837
+  },
+  "heaviestMapReady": "paris",
+  "cities": [
+    {
+      "slug": "paris",
+      "name": "Paris",
+      "country": "France",
+      "units": 2752,
+      "mapReadyMs": 2966,
+      "mapReadyGzipBytes": 2580837,
+      "mapReadyRawBytes": 15301099,
+      "startupGzipBytes": 2580837,
+      "startupRawBytes": 15301099,
+      "requestCount": 21,
+      "cdnBytes": 40346,
+      "largestFile": {
+        "path": "/paris/atlas.json",
+        "gzipBytes": 1094719,
+        "rawBytes": 6666659
+      },
+      "files": [
+        {
+          "path": "/paris/atlas.json",
+          "rawBytes": 6666659,
+          "gzipBytes": 1094719,
+          "count": 1
+        },
+        {
+          "path": "/paris/elections.json",
+          "rawBytes": 4863205,
+          "gzipBytes": 932239,
+          "count": 1
+        },
+        {
+          "path": "/paris/twins.json",
+          "rawBytes": 3351135,
+          "gzipBytes": 419067,
+          "count": 1
+        },
+        {
+          "path": "/paris/rail.json",
+          "rawBytes": 191417,
+          "gzipBytes": 62199,
+          "count": 1
+        },
+        {
+          "path": "/paris/index.html",
+          "rawBytes": 58661,
+          "gzipBytes": 18579,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/atlas.json",
+          "rawBytes": 38723,
+          "gzipBytes": 11655,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.js",
+          "rawBytes": 28245,
+          "gzipBytes": 8803,
+          "count": 1
+        },
+        {
+          "path": "/directory.js",
+          "rawBytes": 24774,
+          "gzipBytes": 7467,
+          "count": 1
+        },
+        {
+          "path": "/i18n/i18n.js",
+          "rawBytes": 13592,
+          "gzipBytes": 5391,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.js",
+          "rawBytes": 11885,
+          "gzipBytes": 3833,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.css",
+          "rawBytes": 13288,
+          "gzipBytes": 3331,
+          "count": 1
+        },
+        {
+          "path": "/ui/boot.js",
+          "rawBytes": 7220,
+          "gzipBytes": 2722,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/directory.json",
+          "rawBytes": 7352,
+          "gzipBytes": 2380,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.css",
+          "rawBytes": 6717,
+          "gzipBytes": 2250,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/story.json",
+          "rawBytes": 4661,
+          "gzipBytes": 1639,
+          "count": 1
+        },
+        {
+          "path": "/cities.json",
+          "rawBytes": 6489,
+          "gzipBytes": 1637,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/controls.json",
+          "rawBytes": 1583,
+          "gzipBytes": 702,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/cities.json",
+          "rawBytes": 2104,
+          "gzipBytes": 670,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/terms.json",
+          "rawBytes": 1257,
+          "gzipBytes": 605,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/common.json",
+          "rawBytes": 1361,
+          "gzipBytes": 568,
+          "count": 1
+        },
+        {
+          "path": "/directory.css",
+          "rawBytes": 771,
+          "gzipBytes": 381,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "slug": "london",
+      "name": "London",
+      "country": "United Kingdom",
+      "units": 1002,
+      "mapReadyMs": 1517,
+      "mapReadyGzipBytes": 1545337,
+      "mapReadyRawBytes": 8448651,
+      "startupGzipBytes": 1545337,
+      "startupRawBytes": 8448651,
+      "requestCount": 21,
+      "cdnBytes": 40354,
+      "largestFile": {
+        "path": "/london/atlas.json",
+        "gzipBytes": 924479,
+        "rawBytes": 4517651
+      },
+      "files": [
+        {
+          "path": "/london/atlas.json",
+          "rawBytes": 4517651,
+          "gzipBytes": 924479,
+          "count": 1
+        },
+        {
+          "path": "/london/twins.json",
+          "rawBytes": 1356844,
+          "gzipBytes": 206480,
+          "count": 1
+        },
+        {
+          "path": "/london/elections.json",
+          "rawBytes": 1725721,
+          "gzipBytes": 201875,
+          "count": 1
+        },
+        {
+          "path": "/london/rail.json",
+          "rawBytes": 619751,
+          "gzipBytes": 139888,
+          "count": 1
+        },
+        {
+          "path": "/london/index.html",
+          "rawBytes": 58662,
+          "gzipBytes": 18581,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/atlas.json",
+          "rawBytes": 38723,
+          "gzipBytes": 11655,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.js",
+          "rawBytes": 28245,
+          "gzipBytes": 8803,
+          "count": 1
+        },
+        {
+          "path": "/directory.js",
+          "rawBytes": 24774,
+          "gzipBytes": 7467,
+          "count": 1
+        },
+        {
+          "path": "/i18n/i18n.js",
+          "rawBytes": 13592,
+          "gzipBytes": 5391,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.js",
+          "rawBytes": 11885,
+          "gzipBytes": 3833,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.css",
+          "rawBytes": 13288,
+          "gzipBytes": 3331,
+          "count": 1
+        },
+        {
+          "path": "/ui/boot.js",
+          "rawBytes": 7220,
+          "gzipBytes": 2722,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/directory.json",
+          "rawBytes": 7352,
+          "gzipBytes": 2380,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.css",
+          "rawBytes": 6717,
+          "gzipBytes": 2250,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/story.json",
+          "rawBytes": 4661,
+          "gzipBytes": 1639,
+          "count": 1
+        },
+        {
+          "path": "/cities.json",
+          "rawBytes": 6489,
+          "gzipBytes": 1637,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/controls.json",
+          "rawBytes": 1583,
+          "gzipBytes": 702,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/cities.json",
+          "rawBytes": 2104,
+          "gzipBytes": 670,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/terms.json",
+          "rawBytes": 1257,
+          "gzipBytes": 605,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/common.json",
+          "rawBytes": 1361,
+          "gzipBytes": 568,
+          "count": 1
+        },
+        {
+          "path": "/directory.css",
+          "rawBytes": 771,
+          "gzipBytes": 381,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "slug": "istanbul",
+      "name": "Istanbul",
+      "country": "Türkiye",
+      "units": 814,
+      "mapReadyMs": 1156,
+      "mapReadyGzipBytes": 1470687,
+      "mapReadyRawBytes": 7123261,
+      "startupGzipBytes": 1470687,
+      "startupRawBytes": 7123261,
+      "requestCount": 21,
+      "cdnBytes": 40342,
+      "largestFile": {
+        "path": "/istanbul/atlas.json",
+        "gzipBytes": 605739,
+        "rawBytes": 2804088
+      },
+      "files": [
+        {
+          "path": "/istanbul/atlas.json",
+          "rawBytes": 2804088,
+          "gzipBytes": 605739,
+          "count": 1
+        },
+        {
+          "path": "/istanbul/elections.json",
+          "rawBytes": 2930407,
+          "gzipBytes": 589969,
+          "count": 1
+        },
+        {
+          "path": "/istanbul/twins.json",
+          "rawBytes": 1071456,
+          "gzipBytes": 174086,
+          "count": 1
+        },
+        {
+          "path": "/istanbul/rail.json",
+          "rawBytes": 88624,
+          "gzipBytes": 28275,
+          "count": 1
+        },
+        {
+          "path": "/istanbul/index.html",
+          "rawBytes": 58664,
+          "gzipBytes": 18584,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/atlas.json",
+          "rawBytes": 38723,
+          "gzipBytes": 11655,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.js",
+          "rawBytes": 28245,
+          "gzipBytes": 8803,
+          "count": 1
+        },
+        {
+          "path": "/directory.js",
+          "rawBytes": 24774,
+          "gzipBytes": 7467,
+          "count": 1
+        },
+        {
+          "path": "/i18n/i18n.js",
+          "rawBytes": 13592,
+          "gzipBytes": 5391,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.js",
+          "rawBytes": 11885,
+          "gzipBytes": 3833,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.css",
+          "rawBytes": 13288,
+          "gzipBytes": 3331,
+          "count": 1
+        },
+        {
+          "path": "/ui/boot.js",
+          "rawBytes": 7220,
+          "gzipBytes": 2722,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/directory.json",
+          "rawBytes": 7352,
+          "gzipBytes": 2380,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.css",
+          "rawBytes": 6717,
+          "gzipBytes": 2250,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/story.json",
+          "rawBytes": 4661,
+          "gzipBytes": 1639,
+          "count": 1
+        },
+        {
+          "path": "/cities.json",
+          "rawBytes": 6489,
+          "gzipBytes": 1637,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/controls.json",
+          "rawBytes": 1583,
+          "gzipBytes": 702,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/cities.json",
+          "rawBytes": 2104,
+          "gzipBytes": 670,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/terms.json",
+          "rawBytes": 1257,
+          "gzipBytes": 605,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/common.json",
+          "rawBytes": 1361,
+          "gzipBytes": 568,
+          "count": 1
+        },
+        {
+          "path": "/directory.css",
+          "rawBytes": 771,
+          "gzipBytes": 381,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "slug": "madrid",
+      "name": "Madrid",
+      "country": "Spain",
+      "units": 2450,
+      "mapReadyMs": 1485,
+      "mapReadyGzipBytes": 1400457,
+      "mapReadyRawBytes": 9387853,
+      "startupGzipBytes": 1400457,
+      "startupRawBytes": 9387853,
+      "requestCount": 21,
+      "cdnBytes": 40348,
+      "largestFile": {
+        "path": "/madrid/atlas.json",
+        "gzipBytes": 760077,
+        "rawBytes": 5395465
+      },
+      "files": [
+        {
+          "path": "/madrid/atlas.json",
+          "rawBytes": 5395465,
+          "gzipBytes": 760077,
+          "count": 1
+        },
+        {
+          "path": "/madrid/twins.json",
+          "rawBytes": 2554985,
+          "gzipBytes": 320957,
+          "count": 1
+        },
+        {
+          "path": "/madrid/elections.json",
+          "rawBytes": 1081582,
+          "gzipBytes": 211697,
+          "count": 1
+        },
+        {
+          "path": "/madrid/rail.json",
+          "rawBytes": 127137,
+          "gzipBytes": 35111,
+          "count": 1
+        },
+        {
+          "path": "/madrid/index.html",
+          "rawBytes": 58662,
+          "gzipBytes": 18581,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/atlas.json",
+          "rawBytes": 38723,
+          "gzipBytes": 11655,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.js",
+          "rawBytes": 28245,
+          "gzipBytes": 8803,
+          "count": 1
+        },
+        {
+          "path": "/directory.js",
+          "rawBytes": 24774,
+          "gzipBytes": 7467,
+          "count": 1
+        },
+        {
+          "path": "/i18n/i18n.js",
+          "rawBytes": 13592,
+          "gzipBytes": 5391,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.js",
+          "rawBytes": 11885,
+          "gzipBytes": 3833,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.css",
+          "rawBytes": 13288,
+          "gzipBytes": 3331,
+          "count": 1
+        },
+        {
+          "path": "/ui/boot.js",
+          "rawBytes": 7220,
+          "gzipBytes": 2722,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/directory.json",
+          "rawBytes": 7352,
+          "gzipBytes": 2380,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.css",
+          "rawBytes": 6717,
+          "gzipBytes": 2250,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/story.json",
+          "rawBytes": 4661,
+          "gzipBytes": 1639,
+          "count": 1
+        },
+        {
+          "path": "/cities.json",
+          "rawBytes": 6489,
+          "gzipBytes": 1637,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/controls.json",
+          "rawBytes": 1583,
+          "gzipBytes": 702,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/cities.json",
+          "rawBytes": 2104,
+          "gzipBytes": 670,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/terms.json",
+          "rawBytes": 1257,
+          "gzipBytes": 605,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/common.json",
+          "rawBytes": 1361,
+          "gzipBytes": 568,
+          "count": 1
+        },
+        {
+          "path": "/directory.css",
+          "rawBytes": 771,
+          "gzipBytes": 381,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "slug": "mexicocity",
+      "name": "Mexico City",
+      "country": "Mexico",
+      "units": 1730,
+      "mapReadyMs": 1083,
+      "mapReadyGzipBytes": 1136218,
+      "mapReadyRawBytes": 7398805,
+      "startupGzipBytes": 1136218,
+      "startupRawBytes": 7398805,
+      "requestCount": 21,
+      "cdnBytes": 40343,
+      "largestFile": {
+        "path": "/mexicocity/atlas.json",
+        "gzipBytes": 612055,
+        "rawBytes": 4003362
+      },
+      "files": [
+        {
+          "path": "/mexicocity/atlas.json",
+          "rawBytes": 4003362,
+          "gzipBytes": 612055,
+          "count": 1
+        },
+        {
+          "path": "/mexicocity/twins.json",
+          "rawBytes": 2051486,
+          "gzipBytes": 271738,
+          "count": 1
+        },
+        {
+          "path": "/mexicocity/elections.json",
+          "rawBytes": 1087904,
+          "gzipBytes": 170960,
+          "count": 1
+        },
+        {
+          "path": "/mexicocity/index.html",
+          "rawBytes": 58666,
+          "gzipBytes": 18582,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/atlas.json",
+          "rawBytes": 38723,
+          "gzipBytes": 11655,
+          "count": 1
+        },
+        {
+          "path": "/mexicocity/rail.json",
+          "rawBytes": 27365,
+          "gzipBytes": 8849,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.js",
+          "rawBytes": 28245,
+          "gzipBytes": 8803,
+          "count": 1
+        },
+        {
+          "path": "/directory.js",
+          "rawBytes": 24774,
+          "gzipBytes": 7467,
+          "count": 1
+        },
+        {
+          "path": "/i18n/i18n.js",
+          "rawBytes": 13592,
+          "gzipBytes": 5391,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.js",
+          "rawBytes": 11885,
+          "gzipBytes": 3833,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.css",
+          "rawBytes": 13288,
+          "gzipBytes": 3331,
+          "count": 1
+        },
+        {
+          "path": "/ui/boot.js",
+          "rawBytes": 7220,
+          "gzipBytes": 2722,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/directory.json",
+          "rawBytes": 7352,
+          "gzipBytes": 2380,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.css",
+          "rawBytes": 6717,
+          "gzipBytes": 2250,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/story.json",
+          "rawBytes": 4661,
+          "gzipBytes": 1639,
+          "count": 1
+        },
+        {
+          "path": "/cities.json",
+          "rawBytes": 6489,
+          "gzipBytes": 1637,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/controls.json",
+          "rawBytes": 1583,
+          "gzipBytes": 702,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/cities.json",
+          "rawBytes": 2104,
+          "gzipBytes": 670,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/terms.json",
+          "rawBytes": 1257,
+          "gzipBytes": 605,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/common.json",
+          "rawBytes": 1361,
+          "gzipBytes": 568,
+          "count": 1
+        },
+        {
+          "path": "/directory.css",
+          "rawBytes": 771,
+          "gzipBytes": 381,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "slug": "ankara",
+      "name": "Ankara",
+      "country": "Türkiye",
+      "units": 497,
+      "mapReadyMs": 923,
+      "mapReadyGzipBytes": 965279,
+      "mapReadyRawBytes": 4615973,
+      "startupGzipBytes": 965279,
+      "startupRawBytes": 4615973,
+      "requestCount": 18,
+      "cdnBytes": 40340,
+      "largestFile": {
+        "path": "/atlas.json",
+        "gzipBytes": 544592,
+        "rawBytes": 2647648
+      },
+      "files": [
+        {
+          "path": "/atlas.json",
+          "rawBytes": 2647648,
+          "gzipBytes": 544592,
+          "count": 1
+        },
+        {
+          "path": "/elections.json",
+          "rawBytes": 1681572,
+          "gzipBytes": 327276,
+          "count": 1
+        },
+        {
+          "path": "/ankara/index.html",
+          "rawBytes": 98362,
+          "gzipBytes": 31788,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/atlas.json",
+          "rawBytes": 38723,
+          "gzipBytes": 11655,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/ankara.json",
+          "rawBytes": 26962,
+          "gzipBytes": 9896,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.js",
+          "rawBytes": 28245,
+          "gzipBytes": 8803,
+          "count": 1
+        },
+        {
+          "path": "/directory.js",
+          "rawBytes": 24774,
+          "gzipBytes": 7467,
+          "count": 1
+        },
+        {
+          "path": "/i18n/i18n.js",
+          "rawBytes": 13592,
+          "gzipBytes": 5391,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.js",
+          "rawBytes": 11885,
+          "gzipBytes": 3833,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.css",
+          "rawBytes": 13288,
+          "gzipBytes": 3331,
+          "count": 1
+        },
+        {
+          "path": "/ui/boot.js",
+          "rawBytes": 7220,
+          "gzipBytes": 2722,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/directory.json",
+          "rawBytes": 7352,
+          "gzipBytes": 2380,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.css",
+          "rawBytes": 6717,
+          "gzipBytes": 2250,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/story.json",
+          "rawBytes": 4661,
+          "gzipBytes": 1639,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/controls.json",
+          "rawBytes": 1583,
+          "gzipBytes": 702,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/terms.json",
+          "rawBytes": 1257,
+          "gzipBytes": 605,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/common.json",
+          "rawBytes": 1361,
+          "gzipBytes": 568,
+          "count": 1
+        },
+        {
+          "path": "/directory.css",
+          "rawBytes": 771,
+          "gzipBytes": 381,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "slug": "tokyo",
+      "name": "Tokyo",
+      "country": "Japan",
+      "units": 939,
+      "mapReadyMs": 776,
+      "mapReadyGzipBytes": 793730,
+      "mapReadyRawBytes": 4390058,
+      "startupGzipBytes": 793730,
+      "startupRawBytes": 4390058,
+      "requestCount": 20,
+      "cdnBytes": 40343,
+      "largestFile": {
+        "path": "/tokyo/atlas.json",
+        "gzipBytes": 484336,
+        "rawBytes": 2642722
+      },
+      "files": [
+        {
+          "path": "/tokyo/atlas.json",
+          "rawBytes": 2642722,
+          "gzipBytes": 484336,
+          "count": 1
+        },
+        {
+          "path": "/tokyo/twins.json",
+          "rawBytes": 1134225,
+          "gzipBytes": 145630,
+          "count": 1
+        },
+        {
+          "path": "/tokyo/rail.json",
+          "rawBytes": 384428,
+          "gzipBytes": 91149,
+          "count": 1
+        },
+        {
+          "path": "/tokyo/index.html",
+          "rawBytes": 58661,
+          "gzipBytes": 18581,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/atlas.json",
+          "rawBytes": 38723,
+          "gzipBytes": 11655,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.js",
+          "rawBytes": 28245,
+          "gzipBytes": 8803,
+          "count": 1
+        },
+        {
+          "path": "/directory.js",
+          "rawBytes": 24774,
+          "gzipBytes": 7467,
+          "count": 1
+        },
+        {
+          "path": "/i18n/i18n.js",
+          "rawBytes": 13592,
+          "gzipBytes": 5391,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.js",
+          "rawBytes": 11885,
+          "gzipBytes": 3833,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.css",
+          "rawBytes": 13288,
+          "gzipBytes": 3331,
+          "count": 1
+        },
+        {
+          "path": "/ui/boot.js",
+          "rawBytes": 7220,
+          "gzipBytes": 2722,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/directory.json",
+          "rawBytes": 7352,
+          "gzipBytes": 2380,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.css",
+          "rawBytes": 6717,
+          "gzipBytes": 2250,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/story.json",
+          "rawBytes": 4661,
+          "gzipBytes": 1639,
+          "count": 1
+        },
+        {
+          "path": "/cities.json",
+          "rawBytes": 6489,
+          "gzipBytes": 1637,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/controls.json",
+          "rawBytes": 1583,
+          "gzipBytes": 702,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/cities.json",
+          "rawBytes": 2104,
+          "gzipBytes": 670,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/terms.json",
+          "rawBytes": 1257,
+          "gzipBytes": 605,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/common.json",
+          "rawBytes": 1361,
+          "gzipBytes": 568,
+          "count": 1
+        },
+        {
+          "path": "/directory.css",
+          "rawBytes": 771,
+          "gzipBytes": 381,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "slug": "barcelona",
+      "name": "Barcelona",
+      "country": "Spain",
+      "units": 1068,
+      "mapReadyMs": 1426,
+      "mapReadyGzipBytes": 733408,
+      "mapReadyRawBytes": 4835991,
+      "startupGzipBytes": 733408,
+      "startupRawBytes": 4835991,
+      "requestCount": 21,
+      "cdnBytes": 40334,
+      "largestFile": {
+        "path": "/barcelona/atlas.json",
+        "gzipBytes": 340522,
+        "rawBytes": 2412201
+      },
+      "files": [
+        {
+          "path": "/barcelona/atlas.json",
+          "rawBytes": 2412201,
+          "gzipBytes": 340522,
+          "count": 1
+        },
+        {
+          "path": "/barcelona/twins.json",
+          "rawBytes": 1394325,
+          "gzipBytes": 157329,
+          "count": 1
+        },
+        {
+          "path": "/barcelona/elections.json",
+          "rawBytes": 686873,
+          "gzipBytes": 140635,
+          "count": 1
+        },
+        {
+          "path": "/barcelona/rail.json",
+          "rawBytes": 113905,
+          "gzipBytes": 22305,
+          "count": 1
+        },
+        {
+          "path": "/barcelona/index.html",
+          "rawBytes": 58665,
+          "gzipBytes": 18583,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/atlas.json",
+          "rawBytes": 38723,
+          "gzipBytes": 11655,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.js",
+          "rawBytes": 28245,
+          "gzipBytes": 8803,
+          "count": 1
+        },
+        {
+          "path": "/directory.js",
+          "rawBytes": 24774,
+          "gzipBytes": 7467,
+          "count": 1
+        },
+        {
+          "path": "/i18n/i18n.js",
+          "rawBytes": 13592,
+          "gzipBytes": 5391,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.js",
+          "rawBytes": 11885,
+          "gzipBytes": 3833,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.css",
+          "rawBytes": 13288,
+          "gzipBytes": 3331,
+          "count": 1
+        },
+        {
+          "path": "/ui/boot.js",
+          "rawBytes": 7220,
+          "gzipBytes": 2722,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/directory.json",
+          "rawBytes": 7352,
+          "gzipBytes": 2380,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.css",
+          "rawBytes": 6717,
+          "gzipBytes": 2250,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/story.json",
+          "rawBytes": 4661,
+          "gzipBytes": 1639,
+          "count": 1
+        },
+        {
+          "path": "/cities.json",
+          "rawBytes": 6489,
+          "gzipBytes": 1637,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/controls.json",
+          "rawBytes": 1583,
+          "gzipBytes": 702,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/cities.json",
+          "rawBytes": 2104,
+          "gzipBytes": 670,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/terms.json",
+          "rawBytes": 1257,
+          "gzipBytes": 605,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/common.json",
+          "rawBytes": 1361,
+          "gzipBytes": 568,
+          "count": 1
+        },
+        {
+          "path": "/directory.css",
+          "rawBytes": 771,
+          "gzipBytes": 381,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "slug": "berlin",
+      "name": "Berlin",
+      "country": "Germany",
+      "units": 542,
+      "mapReadyMs": 1297,
+      "mapReadyGzipBytes": 722393,
+      "mapReadyRawBytes": 3546722,
+      "startupGzipBytes": 722393,
+      "startupRawBytes": 3546722,
+      "requestCount": 21,
+      "cdnBytes": 40341,
+      "largestFile": {
+        "path": "/berlin/atlas.json",
+        "gzipBytes": 312413,
+        "rawBytes": 1624445
+      },
+      "files": [
+        {
+          "path": "/berlin/atlas.json",
+          "rawBytes": 1624445,
+          "gzipBytes": 312413,
+          "count": 1
+        },
+        {
+          "path": "/berlin/twins.json",
+          "rawBytes": 786823,
+          "gzipBytes": 130629,
+          "count": 1
+        },
+        {
+          "path": "/berlin/elections.json",
+          "rawBytes": 577103,
+          "gzipBytes": 127818,
+          "count": 1
+        },
+        {
+          "path": "/berlin/rail.json",
+          "rawBytes": 329667,
+          "gzipBytes": 78919,
+          "count": 1
+        },
+        {
+          "path": "/berlin/index.html",
+          "rawBytes": 58662,
+          "gzipBytes": 18580,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/atlas.json",
+          "rawBytes": 38723,
+          "gzipBytes": 11655,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.js",
+          "rawBytes": 28245,
+          "gzipBytes": 8803,
+          "count": 1
+        },
+        {
+          "path": "/directory.js",
+          "rawBytes": 24774,
+          "gzipBytes": 7467,
+          "count": 1
+        },
+        {
+          "path": "/i18n/i18n.js",
+          "rawBytes": 13592,
+          "gzipBytes": 5391,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.js",
+          "rawBytes": 11885,
+          "gzipBytes": 3833,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.css",
+          "rawBytes": 13288,
+          "gzipBytes": 3331,
+          "count": 1
+        },
+        {
+          "path": "/ui/boot.js",
+          "rawBytes": 7220,
+          "gzipBytes": 2722,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/directory.json",
+          "rawBytes": 7352,
+          "gzipBytes": 2380,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.css",
+          "rawBytes": 6717,
+          "gzipBytes": 2250,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/story.json",
+          "rawBytes": 4661,
+          "gzipBytes": 1639,
+          "count": 1
+        },
+        {
+          "path": "/cities.json",
+          "rawBytes": 6489,
+          "gzipBytes": 1637,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/controls.json",
+          "rawBytes": 1583,
+          "gzipBytes": 702,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/cities.json",
+          "rawBytes": 2104,
+          "gzipBytes": 670,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/terms.json",
+          "rawBytes": 1257,
+          "gzipBytes": 605,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/common.json",
+          "rawBytes": 1361,
+          "gzipBytes": 568,
+          "count": 1
+        },
+        {
+          "path": "/directory.css",
+          "rawBytes": 771,
+          "gzipBytes": 381,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "slug": "izmir",
+      "name": "Izmir",
+      "country": "Türkiye",
+      "units": 388,
+      "mapReadyMs": 870,
+      "mapReadyGzipBytes": 685432,
+      "mapReadyRawBytes": 3299350,
+      "startupGzipBytes": 685432,
+      "startupRawBytes": 3299350,
+      "requestCount": 21,
+      "cdnBytes": 40347,
+      "largestFile": {
+        "path": "/izmir/elections.json",
+        "gzipBytes": 267678,
+        "rawBytes": 1373274
+      },
+      "files": [
+        {
+          "path": "/izmir/elections.json",
+          "rawBytes": 1373274,
+          "gzipBytes": 267678,
+          "count": 1
+        },
+        {
+          "path": "/izmir/atlas.json",
+          "rawBytes": 1130736,
+          "gzipBytes": 234324,
+          "count": 1
+        },
+        {
+          "path": "/izmir/twins.json",
+          "rawBytes": 543141,
+          "gzipBytes": 104004,
+          "count": 1
+        },
+        {
+          "path": "/izmir/index.html",
+          "rawBytes": 58661,
+          "gzipBytes": 18581,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/atlas.json",
+          "rawBytes": 38723,
+          "gzipBytes": 11655,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.js",
+          "rawBytes": 28245,
+          "gzipBytes": 8803,
+          "count": 1
+        },
+        {
+          "path": "/directory.js",
+          "rawBytes": 24774,
+          "gzipBytes": 7467,
+          "count": 1
+        },
+        {
+          "path": "/izmir/rail.json",
+          "rawBytes": 23516,
+          "gzipBytes": 6811,
+          "count": 1
+        },
+        {
+          "path": "/i18n/i18n.js",
+          "rawBytes": 13592,
+          "gzipBytes": 5391,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.js",
+          "rawBytes": 11885,
+          "gzipBytes": 3833,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.css",
+          "rawBytes": 13288,
+          "gzipBytes": 3331,
+          "count": 1
+        },
+        {
+          "path": "/ui/boot.js",
+          "rawBytes": 7220,
+          "gzipBytes": 2722,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/directory.json",
+          "rawBytes": 7352,
+          "gzipBytes": 2380,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.css",
+          "rawBytes": 6717,
+          "gzipBytes": 2250,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/story.json",
+          "rawBytes": 4661,
+          "gzipBytes": 1639,
+          "count": 1
+        },
+        {
+          "path": "/cities.json",
+          "rawBytes": 6489,
+          "gzipBytes": 1637,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/controls.json",
+          "rawBytes": 1583,
+          "gzipBytes": 702,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/cities.json",
+          "rawBytes": 2104,
+          "gzipBytes": 670,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/terms.json",
+          "rawBytes": 1257,
+          "gzipBytes": 605,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/common.json",
+          "rawBytes": 1361,
+          "gzipBytes": 568,
+          "count": 1
+        },
+        {
+          "path": "/directory.css",
+          "rawBytes": 771,
+          "gzipBytes": 381,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "slug": "amsterdam",
+      "name": "Amsterdam",
+      "country": "Netherlands",
+      "units": 517,
+      "mapReadyMs": 1129,
+      "mapReadyGzipBytes": 607704,
+      "mapReadyRawBytes": 3316043,
+      "startupGzipBytes": 607704,
+      "startupRawBytes": 3316043,
+      "requestCount": 21,
+      "cdnBytes": 40364,
+      "largestFile": {
+        "path": "/amsterdam/elections.json",
+        "gzipBytes": 247499,
+        "rawBytes": 1347241
+      },
+      "files": [
+        {
+          "path": "/amsterdam/elections.json",
+          "rawBytes": 1347241,
+          "gzipBytes": 247499,
+          "count": 1
+        },
+        {
+          "path": "/amsterdam/atlas.json",
+          "rawBytes": 1139575,
+          "gzipBytes": 183830,
+          "count": 1
+        },
+        {
+          "path": "/amsterdam/twins.json",
+          "rawBytes": 507727,
+          "gzipBytes": 81113,
+          "count": 1
+        },
+        {
+          "path": "/amsterdam/rail.json",
+          "rawBytes": 92813,
+          "gzipBytes": 22645,
+          "count": 1
+        },
+        {
+          "path": "/amsterdam/index.html",
+          "rawBytes": 58665,
+          "gzipBytes": 18583,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/atlas.json",
+          "rawBytes": 38723,
+          "gzipBytes": 11655,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.js",
+          "rawBytes": 28245,
+          "gzipBytes": 8803,
+          "count": 1
+        },
+        {
+          "path": "/directory.js",
+          "rawBytes": 24774,
+          "gzipBytes": 7467,
+          "count": 1
+        },
+        {
+          "path": "/i18n/i18n.js",
+          "rawBytes": 13592,
+          "gzipBytes": 5391,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.js",
+          "rawBytes": 11885,
+          "gzipBytes": 3833,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.css",
+          "rawBytes": 13288,
+          "gzipBytes": 3331,
+          "count": 1
+        },
+        {
+          "path": "/ui/boot.js",
+          "rawBytes": 7220,
+          "gzipBytes": 2722,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/directory.json",
+          "rawBytes": 7352,
+          "gzipBytes": 2380,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.css",
+          "rawBytes": 6717,
+          "gzipBytes": 2250,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/story.json",
+          "rawBytes": 4661,
+          "gzipBytes": 1639,
+          "count": 1
+        },
+        {
+          "path": "/cities.json",
+          "rawBytes": 6489,
+          "gzipBytes": 1637,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/controls.json",
+          "rawBytes": 1583,
+          "gzipBytes": 702,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/cities.json",
+          "rawBytes": 2104,
+          "gzipBytes": 670,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/terms.json",
+          "rawBytes": 1257,
+          "gzipBytes": 605,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/common.json",
+          "rawBytes": 1361,
+          "gzipBytes": 568,
+          "count": 1
+        },
+        {
+          "path": "/directory.css",
+          "rawBytes": 771,
+          "gzipBytes": 381,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "slug": "sydney",
+      "name": "Sydney",
+      "country": "Australia",
+      "units": 253,
+      "mapReadyMs": 713,
+      "mapReadyGzipBytes": 486426,
+      "mapReadyRawBytes": 2243153,
+      "startupGzipBytes": 486426,
+      "startupRawBytes": 2243153,
+      "requestCount": 21,
+      "cdnBytes": 40343,
+      "largestFile": {
+        "path": "/sydney/atlas.json",
+        "gzipBytes": 274985,
+        "rawBytes": 1254225
+      },
+      "files": [
+        {
+          "path": "/sydney/atlas.json",
+          "rawBytes": 1254225,
+          "gzipBytes": 274985,
+          "count": 1
+        },
+        {
+          "path": "/sydney/twins.json",
+          "rawBytes": 398682,
+          "gzipBytes": 73739,
+          "count": 1
+        },
+        {
+          "path": "/sydney/rail.json",
+          "rawBytes": 160336,
+          "gzipBytes": 36095,
+          "count": 1
+        },
+        {
+          "path": "/sydney/elections.json",
+          "rawBytes": 201226,
+          "gzipBytes": 28992,
+          "count": 1
+        },
+        {
+          "path": "/sydney/index.html",
+          "rawBytes": 58662,
+          "gzipBytes": 18581,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/atlas.json",
+          "rawBytes": 38723,
+          "gzipBytes": 11655,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.js",
+          "rawBytes": 28245,
+          "gzipBytes": 8803,
+          "count": 1
+        },
+        {
+          "path": "/directory.js",
+          "rawBytes": 24774,
+          "gzipBytes": 7467,
+          "count": 1
+        },
+        {
+          "path": "/i18n/i18n.js",
+          "rawBytes": 13592,
+          "gzipBytes": 5391,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.js",
+          "rawBytes": 11885,
+          "gzipBytes": 3833,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.css",
+          "rawBytes": 13288,
+          "gzipBytes": 3331,
+          "count": 1
+        },
+        {
+          "path": "/ui/boot.js",
+          "rawBytes": 7220,
+          "gzipBytes": 2722,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/directory.json",
+          "rawBytes": 7352,
+          "gzipBytes": 2380,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.css",
+          "rawBytes": 6717,
+          "gzipBytes": 2250,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/story.json",
+          "rawBytes": 4661,
+          "gzipBytes": 1639,
+          "count": 1
+        },
+        {
+          "path": "/cities.json",
+          "rawBytes": 6489,
+          "gzipBytes": 1637,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/controls.json",
+          "rawBytes": 1583,
+          "gzipBytes": 702,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/cities.json",
+          "rawBytes": 2104,
+          "gzipBytes": 670,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/terms.json",
+          "rawBytes": 1257,
+          "gzipBytes": 605,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/common.json",
+          "rawBytes": 1361,
+          "gzipBytes": 568,
+          "count": 1
+        },
+        {
+          "path": "/directory.css",
+          "rawBytes": 771,
+          "gzipBytes": 381,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "slug": "melbourne",
+      "name": "Melbourne",
+      "country": "Australia",
+      "units": 250,
+      "mapReadyMs": 513,
+      "mapReadyGzipBytes": 456692,
+      "mapReadyRawBytes": 2129698,
+      "startupGzipBytes": 456692,
+      "startupRawBytes": 2129698,
+      "requestCount": 21,
+      "cdnBytes": 40347,
+      "largestFile": {
+        "path": "/melbourne/atlas.json",
+        "gzipBytes": 235887,
+        "rawBytes": 1099768
+      },
+      "files": [
+        {
+          "path": "/melbourne/atlas.json",
+          "rawBytes": 1099768,
+          "gzipBytes": 235887,
+          "count": 1
+        },
+        {
+          "path": "/melbourne/twins.json",
+          "rawBytes": 378091,
+          "gzipBytes": 63662,
+          "count": 1
+        },
+        {
+          "path": "/melbourne/rail.json",
+          "rawBytes": 229691,
+          "gzipBytes": 56439,
+          "count": 1
+        },
+        {
+          "path": "/melbourne/elections.json",
+          "rawBytes": 193461,
+          "gzipBytes": 28087,
+          "count": 1
+        },
+        {
+          "path": "/melbourne/index.html",
+          "rawBytes": 58665,
+          "gzipBytes": 18583,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/atlas.json",
+          "rawBytes": 38723,
+          "gzipBytes": 11655,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.js",
+          "rawBytes": 28245,
+          "gzipBytes": 8803,
+          "count": 1
+        },
+        {
+          "path": "/directory.js",
+          "rawBytes": 24774,
+          "gzipBytes": 7467,
+          "count": 1
+        },
+        {
+          "path": "/i18n/i18n.js",
+          "rawBytes": 13592,
+          "gzipBytes": 5391,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.js",
+          "rawBytes": 11885,
+          "gzipBytes": 3833,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.css",
+          "rawBytes": 13288,
+          "gzipBytes": 3331,
+          "count": 1
+        },
+        {
+          "path": "/ui/boot.js",
+          "rawBytes": 7220,
+          "gzipBytes": 2722,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/directory.json",
+          "rawBytes": 7352,
+          "gzipBytes": 2380,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.css",
+          "rawBytes": 6717,
+          "gzipBytes": 2250,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/story.json",
+          "rawBytes": 4661,
+          "gzipBytes": 1639,
+          "count": 1
+        },
+        {
+          "path": "/cities.json",
+          "rawBytes": 6489,
+          "gzipBytes": 1637,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/controls.json",
+          "rawBytes": 1583,
+          "gzipBytes": 702,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/cities.json",
+          "rawBytes": 2104,
+          "gzipBytes": 670,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/terms.json",
+          "rawBytes": 1257,
+          "gzipBytes": 605,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/common.json",
+          "rawBytes": 1361,
+          "gzipBytes": 568,
+          "count": 1
+        },
+        {
+          "path": "/directory.css",
+          "rawBytes": 771,
+          "gzipBytes": 381,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "slug": "newyork",
+      "name": "New York",
+      "country": "United States",
+      "units": 262,
+      "mapReadyMs": 657,
+      "mapReadyGzipBytes": 455800,
+      "mapReadyRawBytes": 2202794,
+      "startupGzipBytes": 455800,
+      "startupRawBytes": 2202794,
+      "requestCount": 21,
+      "cdnBytes": 40343,
+      "largestFile": {
+        "path": "/newyork/atlas.json",
+        "gzipBytes": 229745,
+        "rawBytes": 1052251
+      },
+      "files": [
+        {
+          "path": "/newyork/atlas.json",
+          "rawBytes": 1052251,
+          "gzipBytes": 229745,
+          "count": 1
+        },
+        {
+          "path": "/newyork/rail.json",
+          "rawBytes": 276608,
+          "gzipBytes": 61444,
+          "count": 1
+        },
+        {
+          "path": "/newyork/twins.json",
+          "rawBytes": 322019,
+          "gzipBytes": 54245,
+          "count": 1
+        },
+        {
+          "path": "/newyork/elections.json",
+          "rawBytes": 323231,
+          "gzipBytes": 37750,
+          "count": 1
+        },
+        {
+          "path": "/newyork/index.html",
+          "rawBytes": 58663,
+          "gzipBytes": 18582,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/atlas.json",
+          "rawBytes": 38723,
+          "gzipBytes": 11655,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.js",
+          "rawBytes": 28245,
+          "gzipBytes": 8803,
+          "count": 1
+        },
+        {
+          "path": "/directory.js",
+          "rawBytes": 24774,
+          "gzipBytes": 7467,
+          "count": 1
+        },
+        {
+          "path": "/i18n/i18n.js",
+          "rawBytes": 13592,
+          "gzipBytes": 5391,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.js",
+          "rawBytes": 11885,
+          "gzipBytes": 3833,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.css",
+          "rawBytes": 13288,
+          "gzipBytes": 3331,
+          "count": 1
+        },
+        {
+          "path": "/ui/boot.js",
+          "rawBytes": 7220,
+          "gzipBytes": 2722,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/directory.json",
+          "rawBytes": 7352,
+          "gzipBytes": 2380,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.css",
+          "rawBytes": 6717,
+          "gzipBytes": 2250,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/story.json",
+          "rawBytes": 4661,
+          "gzipBytes": 1639,
+          "count": 1
+        },
+        {
+          "path": "/cities.json",
+          "rawBytes": 6489,
+          "gzipBytes": 1637,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/controls.json",
+          "rawBytes": 1583,
+          "gzipBytes": 702,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/cities.json",
+          "rawBytes": 2104,
+          "gzipBytes": 670,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/terms.json",
+          "rawBytes": 1257,
+          "gzipBytes": 605,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/common.json",
+          "rawBytes": 1361,
+          "gzipBytes": 568,
+          "count": 1
+        },
+        {
+          "path": "/directory.css",
+          "rawBytes": 771,
+          "gzipBytes": 381,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "slug": "osaka",
+      "name": "Osaka",
+      "country": "Japan",
+      "units": 582,
+      "mapReadyMs": 626,
+      "mapReadyGzipBytes": 446110,
+      "mapReadyRawBytes": 2469930,
+      "startupGzipBytes": 446110,
+      "startupRawBytes": 2469930,
+      "requestCount": 20,
+      "cdnBytes": 40348,
+      "largestFile": {
+        "path": "/osaka/atlas.json",
+        "gzipBytes": 242874,
+        "rawBytes": 1438219
+      },
+      "files": [
+        {
+          "path": "/osaka/atlas.json",
+          "rawBytes": 1438219,
+          "gzipBytes": 242874,
+          "count": 1
+        },
+        {
+          "path": "/osaka/twins.json",
+          "rawBytes": 696496,
+          "gzipBytes": 103496,
+          "count": 1
+        },
+        {
+          "path": "/osaka/rail.json",
+          "rawBytes": 106532,
+          "gzipBytes": 27125,
+          "count": 1
+        },
+        {
+          "path": "/osaka/index.html",
+          "rawBytes": 58661,
+          "gzipBytes": 18581,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/atlas.json",
+          "rawBytes": 38723,
+          "gzipBytes": 11655,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.js",
+          "rawBytes": 28245,
+          "gzipBytes": 8803,
+          "count": 1
+        },
+        {
+          "path": "/directory.js",
+          "rawBytes": 24774,
+          "gzipBytes": 7467,
+          "count": 1
+        },
+        {
+          "path": "/i18n/i18n.js",
+          "rawBytes": 13592,
+          "gzipBytes": 5391,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.js",
+          "rawBytes": 11885,
+          "gzipBytes": 3833,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.css",
+          "rawBytes": 13288,
+          "gzipBytes": 3331,
+          "count": 1
+        },
+        {
+          "path": "/ui/boot.js",
+          "rawBytes": 7220,
+          "gzipBytes": 2722,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/directory.json",
+          "rawBytes": 7352,
+          "gzipBytes": 2380,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.css",
+          "rawBytes": 6717,
+          "gzipBytes": 2250,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/story.json",
+          "rawBytes": 4661,
+          "gzipBytes": 1639,
+          "count": 1
+        },
+        {
+          "path": "/cities.json",
+          "rawBytes": 6489,
+          "gzipBytes": 1637,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/controls.json",
+          "rawBytes": 1583,
+          "gzipBytes": 702,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/cities.json",
+          "rawBytes": 2104,
+          "gzipBytes": 670,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/terms.json",
+          "rawBytes": 1257,
+          "gzipBytes": 605,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/common.json",
+          "rawBytes": 1361,
+          "gzipBytes": 568,
+          "count": 1
+        },
+        {
+          "path": "/directory.css",
+          "rawBytes": 771,
+          "gzipBytes": 381,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "slug": "bursa",
+      "name": "Bursa",
+      "country": "Türkiye",
+      "units": 230,
+      "mapReadyMs": 864,
+      "mapReadyGzipBytes": 445612,
+      "mapReadyRawBytes": 2066005,
+      "startupGzipBytes": 445612,
+      "startupRawBytes": 2066005,
+      "requestCount": 21,
+      "cdnBytes": 40350,
+      "largestFile": {
+        "path": "/bursa/elections.json",
+        "gzipBytes": 159346,
+        "rawBytes": 807550
+      },
+      "files": [
+        {
+          "path": "/bursa/elections.json",
+          "rawBytes": 807550,
+          "gzipBytes": 159346,
+          "count": 1
+        },
+        {
+          "path": "/bursa/atlas.json",
+          "rawBytes": 684883,
+          "gzipBytes": 144601,
+          "count": 1
+        },
+        {
+          "path": "/bursa/twins.json",
+          "rawBytes": 333250,
+          "gzipBytes": 65501,
+          "count": 1
+        },
+        {
+          "path": "/bursa/index.html",
+          "rawBytes": 58661,
+          "gzipBytes": 18581,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/atlas.json",
+          "rawBytes": 38723,
+          "gzipBytes": 11655,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.js",
+          "rawBytes": 28245,
+          "gzipBytes": 8803,
+          "count": 1
+        },
+        {
+          "path": "/directory.js",
+          "rawBytes": 24774,
+          "gzipBytes": 7467,
+          "count": 1
+        },
+        {
+          "path": "/i18n/i18n.js",
+          "rawBytes": 13592,
+          "gzipBytes": 5391,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.js",
+          "rawBytes": 11885,
+          "gzipBytes": 3833,
+          "count": 1
+        },
+        {
+          "path": "/bursa/rail.json",
+          "rawBytes": 11639,
+          "gzipBytes": 3549,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.css",
+          "rawBytes": 13288,
+          "gzipBytes": 3331,
+          "count": 1
+        },
+        {
+          "path": "/ui/boot.js",
+          "rawBytes": 7220,
+          "gzipBytes": 2722,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/directory.json",
+          "rawBytes": 7352,
+          "gzipBytes": 2380,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.css",
+          "rawBytes": 6717,
+          "gzipBytes": 2250,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/story.json",
+          "rawBytes": 4661,
+          "gzipBytes": 1639,
+          "count": 1
+        },
+        {
+          "path": "/cities.json",
+          "rawBytes": 6489,
+          "gzipBytes": 1637,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/controls.json",
+          "rawBytes": 1583,
+          "gzipBytes": 702,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/cities.json",
+          "rawBytes": 2104,
+          "gzipBytes": 670,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/terms.json",
+          "rawBytes": 1257,
+          "gzipBytes": 605,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/common.json",
+          "rawBytes": 1361,
+          "gzipBytes": 568,
+          "count": 1
+        },
+        {
+          "path": "/directory.css",
+          "rawBytes": 771,
+          "gzipBytes": 381,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "slug": "losangeles",
+      "name": "Los Angeles",
+      "country": "United States",
+      "units": 114,
+      "mapReadyMs": 543,
+      "mapReadyGzipBytes": 418084,
+      "mapReadyRawBytes": 2357351,
+      "startupGzipBytes": 418084,
+      "startupRawBytes": 2357351,
+      "requestCount": 21,
+      "cdnBytes": 40346,
+      "largestFile": {
+        "path": "/losangeles/elections.json",
+        "gzipBytes": 210796,
+        "rawBytes": 1511545
+      },
+      "files": [
+        {
+          "path": "/losangeles/elections.json",
+          "rawBytes": 1511545,
+          "gzipBytes": 210796,
+          "count": 1
+        },
+        {
+          "path": "/losangeles/atlas.json",
+          "rawBytes": 386821,
+          "gzipBytes": 86396,
+          "count": 1
+        },
+        {
+          "path": "/losangeles/twins.json",
+          "rawBytes": 192665,
+          "gzipBytes": 39150,
+          "count": 1
+        },
+        {
+          "path": "/losangeles/index.html",
+          "rawBytes": 58666,
+          "gzipBytes": 18581,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/atlas.json",
+          "rawBytes": 38723,
+          "gzipBytes": 11655,
+          "count": 1
+        },
+        {
+          "path": "/losangeles/rail.json",
+          "rawBytes": 37632,
+          "gzipBytes": 9127,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.js",
+          "rawBytes": 28245,
+          "gzipBytes": 8803,
+          "count": 1
+        },
+        {
+          "path": "/directory.js",
+          "rawBytes": 24774,
+          "gzipBytes": 7467,
+          "count": 1
+        },
+        {
+          "path": "/i18n/i18n.js",
+          "rawBytes": 13592,
+          "gzipBytes": 5391,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.js",
+          "rawBytes": 11885,
+          "gzipBytes": 3833,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.css",
+          "rawBytes": 13288,
+          "gzipBytes": 3331,
+          "count": 1
+        },
+        {
+          "path": "/ui/boot.js",
+          "rawBytes": 7220,
+          "gzipBytes": 2722,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/directory.json",
+          "rawBytes": 7352,
+          "gzipBytes": 2380,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.css",
+          "rawBytes": 6717,
+          "gzipBytes": 2250,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/story.json",
+          "rawBytes": 4661,
+          "gzipBytes": 1639,
+          "count": 1
+        },
+        {
+          "path": "/cities.json",
+          "rawBytes": 6489,
+          "gzipBytes": 1637,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/controls.json",
+          "rawBytes": 1583,
+          "gzipBytes": 702,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/cities.json",
+          "rawBytes": 2104,
+          "gzipBytes": 670,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/terms.json",
+          "rawBytes": 1257,
+          "gzipBytes": 605,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/common.json",
+          "rawBytes": 1361,
+          "gzipBytes": 568,
+          "count": 1
+        },
+        {
+          "path": "/directory.css",
+          "rawBytes": 771,
+          "gzipBytes": 381,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "slug": "adana",
+      "name": "Adana",
+      "country": "Türkiye",
+      "units": 164,
+      "mapReadyMs": 1446,
+      "mapReadyGzipBytes": 328161,
+      "mapReadyRawBytes": 1510590,
+      "startupGzipBytes": 328161,
+      "startupRawBytes": 1510590,
+      "requestCount": 21,
+      "cdnBytes": 40384,
+      "largestFile": {
+        "path": "/adana/elections.json",
+        "gzipBytes": 118146,
+        "rawBytes": 590423
+      },
+      "files": [
+        {
+          "path": "/adana/elections.json",
+          "rawBytes": 590423,
+          "gzipBytes": 118146,
+          "count": 1
+        },
+        {
+          "path": "/adana/atlas.json",
+          "rawBytes": 456466,
+          "gzipBytes": 93185,
+          "count": 1
+        },
+        {
+          "path": "/adana/twins.json",
+          "rawBytes": 232376,
+          "gzipBytes": 43240,
+          "count": 1
+        },
+        {
+          "path": "/adana/index.html",
+          "rawBytes": 58661,
+          "gzipBytes": 18581,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/atlas.json",
+          "rawBytes": 38723,
+          "gzipBytes": 11655,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.js",
+          "rawBytes": 28245,
+          "gzipBytes": 8803,
+          "count": 1
+        },
+        {
+          "path": "/directory.js",
+          "rawBytes": 24774,
+          "gzipBytes": 7467,
+          "count": 1
+        },
+        {
+          "path": "/i18n/i18n.js",
+          "rawBytes": 13592,
+          "gzipBytes": 5391,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.js",
+          "rawBytes": 11885,
+          "gzipBytes": 3833,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.css",
+          "rawBytes": 13288,
+          "gzipBytes": 3331,
+          "count": 1
+        },
+        {
+          "path": "/ui/boot.js",
+          "rawBytes": 7220,
+          "gzipBytes": 2722,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/directory.json",
+          "rawBytes": 7352,
+          "gzipBytes": 2380,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.css",
+          "rawBytes": 6717,
+          "gzipBytes": 2250,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/story.json",
+          "rawBytes": 4661,
+          "gzipBytes": 1639,
+          "count": 1
+        },
+        {
+          "path": "/cities.json",
+          "rawBytes": 6489,
+          "gzipBytes": 1637,
+          "count": 1
+        },
+        {
+          "path": "/adana/rail.json",
+          "rawBytes": 2642,
+          "gzipBytes": 975,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/controls.json",
+          "rawBytes": 1583,
+          "gzipBytes": 702,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/cities.json",
+          "rawBytes": 2104,
+          "gzipBytes": 670,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/terms.json",
+          "rawBytes": 1257,
+          "gzipBytes": 605,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/common.json",
+          "rawBytes": 1361,
+          "gzipBytes": 568,
+          "count": 1
+        },
+        {
+          "path": "/directory.css",
+          "rawBytes": 771,
+          "gzipBytes": 381,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "slug": "stockholm",
+      "name": "Stockholm",
+      "country": "Sweden",
+      "units": 160,
+      "mapReadyMs": 521,
+      "mapReadyGzipBytes": 323402,
+      "mapReadyRawBytes": 1380601,
+      "startupGzipBytes": 323402,
+      "startupRawBytes": 1380601,
+      "requestCount": 21,
+      "cdnBytes": 40344,
+      "largestFile": {
+        "path": "/stockholm/atlas.json",
+        "gzipBytes": 89292,
+        "rawBytes": 437985
+      },
+      "files": [
+        {
+          "path": "/stockholm/atlas.json",
+          "rawBytes": 437985,
+          "gzipBytes": 89292,
+          "count": 1
+        },
+        {
+          "path": "/stockholm/elections.json",
+          "rawBytes": 328562,
+          "gzipBytes": 79616,
+          "count": 1
+        },
+        {
+          "path": "/stockholm/twins.json",
+          "rawBytes": 289384,
+          "gzipBytes": 60390,
+          "count": 1
+        },
+        {
+          "path": "/stockholm/rail.json",
+          "rawBytes": 95983,
+          "gzipBytes": 21487,
+          "count": 1
+        },
+        {
+          "path": "/stockholm/index.html",
+          "rawBytes": 58665,
+          "gzipBytes": 18583,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/atlas.json",
+          "rawBytes": 38723,
+          "gzipBytes": 11655,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.js",
+          "rawBytes": 28245,
+          "gzipBytes": 8803,
+          "count": 1
+        },
+        {
+          "path": "/directory.js",
+          "rawBytes": 24774,
+          "gzipBytes": 7467,
+          "count": 1
+        },
+        {
+          "path": "/i18n/i18n.js",
+          "rawBytes": 13592,
+          "gzipBytes": 5391,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.js",
+          "rawBytes": 11885,
+          "gzipBytes": 3833,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.css",
+          "rawBytes": 13288,
+          "gzipBytes": 3331,
+          "count": 1
+        },
+        {
+          "path": "/ui/boot.js",
+          "rawBytes": 7220,
+          "gzipBytes": 2722,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/directory.json",
+          "rawBytes": 7352,
+          "gzipBytes": 2380,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.css",
+          "rawBytes": 6717,
+          "gzipBytes": 2250,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/story.json",
+          "rawBytes": 4661,
+          "gzipBytes": 1639,
+          "count": 1
+        },
+        {
+          "path": "/cities.json",
+          "rawBytes": 6489,
+          "gzipBytes": 1637,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/controls.json",
+          "rawBytes": 1583,
+          "gzipBytes": 702,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/cities.json",
+          "rawBytes": 2104,
+          "gzipBytes": 670,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/terms.json",
+          "rawBytes": 1257,
+          "gzipBytes": 605,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/common.json",
+          "rawBytes": 1361,
+          "gzipBytes": 568,
+          "count": 1
+        },
+        {
+          "path": "/directory.css",
+          "rawBytes": 771,
+          "gzipBytes": 381,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "slug": "almaty",
+      "name": "Almaty",
+      "country": "Kazakhstan",
+      "units": 552,
+      "mapReadyMs": 910,
+      "mapReadyGzipBytes": 286332,
+      "mapReadyRawBytes": 1755900,
+      "startupGzipBytes": 286332,
+      "startupRawBytes": 1755900,
+      "requestCount": 20,
+      "cdnBytes": 40346,
+      "largestFile": {
+        "path": "/almaty/atlas.json",
+        "gzipBytes": 136187,
+        "rawBytes": 1016581
+      },
+      "files": [
+        {
+          "path": "/almaty/atlas.json",
+          "rawBytes": 1016581,
+          "gzipBytes": 136187,
+          "count": 1
+        },
+        {
+          "path": "/almaty/twins.json",
+          "rawBytes": 508697,
+          "gzipBytes": 76783,
+          "count": 1
+        },
+        {
+          "path": "/almaty/index.html",
+          "rawBytes": 58662,
+          "gzipBytes": 18583,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/atlas.json",
+          "rawBytes": 38723,
+          "gzipBytes": 11655,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.js",
+          "rawBytes": 28245,
+          "gzipBytes": 8803,
+          "count": 1
+        },
+        {
+          "path": "/directory.js",
+          "rawBytes": 24774,
+          "gzipBytes": 7467,
+          "count": 1
+        },
+        {
+          "path": "/i18n/i18n.js",
+          "rawBytes": 13592,
+          "gzipBytes": 5391,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.js",
+          "rawBytes": 11885,
+          "gzipBytes": 3833,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.css",
+          "rawBytes": 13288,
+          "gzipBytes": 3331,
+          "count": 1
+        },
+        {
+          "path": "/ui/boot.js",
+          "rawBytes": 7220,
+          "gzipBytes": 2722,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/directory.json",
+          "rawBytes": 7352,
+          "gzipBytes": 2380,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.css",
+          "rawBytes": 6717,
+          "gzipBytes": 2250,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/story.json",
+          "rawBytes": 4661,
+          "gzipBytes": 1639,
+          "count": 1
+        },
+        {
+          "path": "/cities.json",
+          "rawBytes": 6489,
+          "gzipBytes": 1637,
+          "count": 1
+        },
+        {
+          "path": "/almaty/rail.json",
+          "rawBytes": 1938,
+          "gzipBytes": 745,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/controls.json",
+          "rawBytes": 1583,
+          "gzipBytes": 702,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/cities.json",
+          "rawBytes": 2104,
+          "gzipBytes": 670,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/terms.json",
+          "rawBytes": 1257,
+          "gzipBytes": 605,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/common.json",
+          "rawBytes": 1361,
+          "gzipBytes": 568,
+          "count": 1
+        },
+        {
+          "path": "/directory.css",
+          "rawBytes": 771,
+          "gzipBytes": 381,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "slug": "toronto",
+      "name": "Toronto",
+      "country": "Canada",
+      "units": 158,
+      "mapReadyMs": 431,
+      "mapReadyGzipBytes": 278413,
+      "mapReadyRawBytes": 1261888,
+      "startupGzipBytes": 278413,
+      "startupRawBytes": 1261888,
+      "requestCount": 21,
+      "cdnBytes": 40345,
+      "largestFile": {
+        "path": "/toronto/atlas.json",
+        "gzipBytes": 106657,
+        "rawBytes": 518401
+      },
+      "files": [
+        {
+          "path": "/toronto/atlas.json",
+          "rawBytes": 518401,
+          "gzipBytes": 106657,
+          "count": 1
+        },
+        {
+          "path": "/toronto/twins.json",
+          "rawBytes": 272536,
+          "gzipBytes": 51731,
+          "count": 1
+        },
+        {
+          "path": "/toronto/elections.json",
+          "rawBytes": 170313,
+          "gzipBytes": 28827,
+          "count": 1
+        },
+        {
+          "path": "/toronto/index.html",
+          "rawBytes": 58663,
+          "gzipBytes": 18582,
+          "count": 1
+        },
+        {
+          "path": "/toronto/rail.json",
+          "rawBytes": 71953,
+          "gzipBytes": 18582,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/atlas.json",
+          "rawBytes": 38723,
+          "gzipBytes": 11655,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.js",
+          "rawBytes": 28245,
+          "gzipBytes": 8803,
+          "count": 1
+        },
+        {
+          "path": "/directory.js",
+          "rawBytes": 24774,
+          "gzipBytes": 7467,
+          "count": 1
+        },
+        {
+          "path": "/i18n/i18n.js",
+          "rawBytes": 13592,
+          "gzipBytes": 5391,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.js",
+          "rawBytes": 11885,
+          "gzipBytes": 3833,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.css",
+          "rawBytes": 13288,
+          "gzipBytes": 3331,
+          "count": 1
+        },
+        {
+          "path": "/ui/boot.js",
+          "rawBytes": 7220,
+          "gzipBytes": 2722,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/directory.json",
+          "rawBytes": 7352,
+          "gzipBytes": 2380,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.css",
+          "rawBytes": 6717,
+          "gzipBytes": 2250,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/story.json",
+          "rawBytes": 4661,
+          "gzipBytes": 1639,
+          "count": 1
+        },
+        {
+          "path": "/cities.json",
+          "rawBytes": 6489,
+          "gzipBytes": 1637,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/controls.json",
+          "rawBytes": 1583,
+          "gzipBytes": 702,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/cities.json",
+          "rawBytes": 2104,
+          "gzipBytes": 670,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/terms.json",
+          "rawBytes": 1257,
+          "gzipBytes": 605,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/common.json",
+          "rawBytes": 1361,
+          "gzipBytes": 568,
+          "count": 1
+        },
+        {
+          "path": "/directory.css",
+          "rawBytes": 771,
+          "gzipBytes": 381,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "slug": "philadelphia",
+      "name": "Philadelphia",
+      "country": "United States",
+      "units": 159,
+      "mapReadyMs": 479,
+      "mapReadyGzipBytes": 252931,
+      "mapReadyRawBytes": 1169836,
+      "startupGzipBytes": 252931,
+      "startupRawBytes": 1169836,
+      "requestCount": 21,
+      "cdnBytes": 40351,
+      "largestFile": {
+        "path": "/philadelphia/atlas.json",
+        "gzipBytes": 85544,
+        "rawBytes": 415690
+      },
+      "files": [
+        {
+          "path": "/philadelphia/atlas.json",
+          "rawBytes": 415690,
+          "gzipBytes": 85544,
+          "count": 1
+        },
+        {
+          "path": "/philadelphia/twins.json",
+          "rawBytes": 256476,
+          "gzipBytes": 52739,
+          "count": 1
+        },
+        {
+          "path": "/philadelphia/elections.json",
+          "rawBytes": 182701,
+          "gzipBytes": 22369,
+          "count": 1
+        },
+        {
+          "path": "/philadelphia/rail.json",
+          "rawBytes": 86279,
+          "gzipBytes": 19660,
+          "count": 1
+        },
+        {
+          "path": "/philadelphia/index.html",
+          "rawBytes": 58668,
+          "gzipBytes": 18585,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/atlas.json",
+          "rawBytes": 38723,
+          "gzipBytes": 11655,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.js",
+          "rawBytes": 28245,
+          "gzipBytes": 8803,
+          "count": 1
+        },
+        {
+          "path": "/directory.js",
+          "rawBytes": 24774,
+          "gzipBytes": 7467,
+          "count": 1
+        },
+        {
+          "path": "/i18n/i18n.js",
+          "rawBytes": 13592,
+          "gzipBytes": 5391,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.js",
+          "rawBytes": 11885,
+          "gzipBytes": 3833,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.css",
+          "rawBytes": 13288,
+          "gzipBytes": 3331,
+          "count": 1
+        },
+        {
+          "path": "/ui/boot.js",
+          "rawBytes": 7220,
+          "gzipBytes": 2722,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/directory.json",
+          "rawBytes": 7352,
+          "gzipBytes": 2380,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.css",
+          "rawBytes": 6717,
+          "gzipBytes": 2250,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/story.json",
+          "rawBytes": 4661,
+          "gzipBytes": 1639,
+          "count": 1
+        },
+        {
+          "path": "/cities.json",
+          "rawBytes": 6489,
+          "gzipBytes": 1637,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/controls.json",
+          "rawBytes": 1583,
+          "gzipBytes": 702,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/cities.json",
+          "rawBytes": 2104,
+          "gzipBytes": 670,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/terms.json",
+          "rawBytes": 1257,
+          "gzipBytes": 605,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/common.json",
+          "rawBytes": 1361,
+          "gzipBytes": 568,
+          "count": 1
+        },
+        {
+          "path": "/directory.css",
+          "rawBytes": 771,
+          "gzipBytes": 381,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "slug": "shymkent",
+      "name": "Shymkent",
+      "country": "Kazakhstan",
+      "units": 694,
+      "mapReadyMs": 512,
+      "mapReadyGzipBytes": 247144,
+      "mapReadyRawBytes": 1831234,
+      "startupGzipBytes": 247144,
+      "startupRawBytes": 1831234,
+      "requestCount": 19,
+      "cdnBytes": 40347,
+      "largestFile": {
+        "path": "/shymkent/atlas.json",
+        "gzipBytes": 129225,
+        "rawBytes": 1190758
+      },
+      "files": [
+        {
+          "path": "/shymkent/atlas.json",
+          "rawBytes": 1190758,
+          "gzipBytes": 129225,
+          "count": 1
+        },
+        {
+          "path": "/shymkent/twins.json",
+          "rawBytes": 411790,
+          "gzipBytes": 45302,
+          "count": 1
+        },
+        {
+          "path": "/shymkent/index.html",
+          "rawBytes": 58664,
+          "gzipBytes": 18583,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/atlas.json",
+          "rawBytes": 38723,
+          "gzipBytes": 11655,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.js",
+          "rawBytes": 28245,
+          "gzipBytes": 8803,
+          "count": 1
+        },
+        {
+          "path": "/directory.js",
+          "rawBytes": 24774,
+          "gzipBytes": 7467,
+          "count": 1
+        },
+        {
+          "path": "/i18n/i18n.js",
+          "rawBytes": 13592,
+          "gzipBytes": 5391,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.js",
+          "rawBytes": 11885,
+          "gzipBytes": 3833,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.css",
+          "rawBytes": 13288,
+          "gzipBytes": 3331,
+          "count": 1
+        },
+        {
+          "path": "/ui/boot.js",
+          "rawBytes": 7220,
+          "gzipBytes": 2722,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/directory.json",
+          "rawBytes": 7352,
+          "gzipBytes": 2380,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.css",
+          "rawBytes": 6717,
+          "gzipBytes": 2250,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/story.json",
+          "rawBytes": 4661,
+          "gzipBytes": 1639,
+          "count": 1
+        },
+        {
+          "path": "/cities.json",
+          "rawBytes": 6489,
+          "gzipBytes": 1637,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/controls.json",
+          "rawBytes": 1583,
+          "gzipBytes": 702,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/cities.json",
+          "rawBytes": 2104,
+          "gzipBytes": 670,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/terms.json",
+          "rawBytes": 1257,
+          "gzipBytes": 605,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/common.json",
+          "rawBytes": 1361,
+          "gzipBytes": 568,
+          "count": 1
+        },
+        {
+          "path": "/directory.css",
+          "rawBytes": 771,
+          "gzipBytes": 381,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "slug": "sanfrancisco",
+      "name": "San Francisco",
+      "country": "United States",
+      "units": 41,
+      "mapReadyMs": 464,
+      "mapReadyGzipBytes": 237194,
+      "mapReadyRawBytes": 1160599,
+      "startupGzipBytes": 237194,
+      "startupRawBytes": 1160599,
+      "requestCount": 21,
+      "cdnBytes": 40352,
+      "largestFile": {
+        "path": "/sanfrancisco/elections.json",
+        "gzipBytes": 79656,
+        "rawBytes": 556684
+      },
+      "files": [
+        {
+          "path": "/sanfrancisco/elections.json",
+          "rawBytes": 556684,
+          "gzipBytes": 79656,
+          "count": 1
+        },
+        {
+          "path": "/sanfrancisco/atlas.json",
+          "rawBytes": 240382,
+          "gzipBytes": 52866,
+          "count": 1
+        },
+        {
+          "path": "/sanfrancisco/twins.json",
+          "rawBytes": 96316,
+          "gzipBytes": 25108,
+          "count": 1
+        },
+        {
+          "path": "/sanfrancisco/index.html",
+          "rawBytes": 58668,
+          "gzipBytes": 18585,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/atlas.json",
+          "rawBytes": 38723,
+          "gzipBytes": 11655,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.js",
+          "rawBytes": 28245,
+          "gzipBytes": 8803,
+          "count": 1
+        },
+        {
+          "path": "/directory.js",
+          "rawBytes": 24774,
+          "gzipBytes": 7467,
+          "count": 1
+        },
+        {
+          "path": "/sanfrancisco/rail.json",
+          "rawBytes": 38527,
+          "gzipBytes": 6945,
+          "count": 1
+        },
+        {
+          "path": "/i18n/i18n.js",
+          "rawBytes": 13592,
+          "gzipBytes": 5391,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.js",
+          "rawBytes": 11885,
+          "gzipBytes": 3833,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.css",
+          "rawBytes": 13288,
+          "gzipBytes": 3331,
+          "count": 1
+        },
+        {
+          "path": "/ui/boot.js",
+          "rawBytes": 7220,
+          "gzipBytes": 2722,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/directory.json",
+          "rawBytes": 7352,
+          "gzipBytes": 2380,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.css",
+          "rawBytes": 6717,
+          "gzipBytes": 2250,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/story.json",
+          "rawBytes": 4661,
+          "gzipBytes": 1639,
+          "count": 1
+        },
+        {
+          "path": "/cities.json",
+          "rawBytes": 6489,
+          "gzipBytes": 1637,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/controls.json",
+          "rawBytes": 1583,
+          "gzipBytes": 702,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/cities.json",
+          "rawBytes": 2104,
+          "gzipBytes": 670,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/terms.json",
+          "rawBytes": 1257,
+          "gzipBytes": 605,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/common.json",
+          "rawBytes": 1361,
+          "gzipBytes": 568,
+          "count": 1
+        },
+        {
+          "path": "/directory.css",
+          "rawBytes": 771,
+          "gzipBytes": 381,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "slug": "milan",
+      "name": "Milan",
+      "country": "Italy",
+      "units": 88,
+      "mapReadyMs": 445,
+      "mapReadyGzipBytes": 224903,
+      "mapReadyRawBytes": 896038,
+      "startupGzipBytes": 224903,
+      "startupRawBytes": 896038,
+      "requestCount": 21,
+      "cdnBytes": 40354,
+      "largestFile": {
+        "path": "/milan/atlas.json",
+        "gzipBytes": 50177,
+        "rawBytes": 235952
+      },
+      "files": [
+        {
+          "path": "/milan/atlas.json",
+          "rawBytes": 235952,
+          "gzipBytes": 50177,
+          "count": 1
+        },
+        {
+          "path": "/milan/elections.json",
+          "rawBytes": 144324,
+          "gzipBytes": 35710,
+          "count": 1
+        },
+        {
+          "path": "/milan/rail.json",
+          "rawBytes": 141243,
+          "gzipBytes": 35071,
+          "count": 1
+        },
+        {
+          "path": "/milan/twins.json",
+          "rawBytes": 145836,
+          "gzipBytes": 31331,
+          "count": 1
+        },
+        {
+          "path": "/milan/index.html",
+          "rawBytes": 58661,
+          "gzipBytes": 18580,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/atlas.json",
+          "rawBytes": 38723,
+          "gzipBytes": 11655,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.js",
+          "rawBytes": 28245,
+          "gzipBytes": 8803,
+          "count": 1
+        },
+        {
+          "path": "/directory.js",
+          "rawBytes": 24774,
+          "gzipBytes": 7467,
+          "count": 1
+        },
+        {
+          "path": "/i18n/i18n.js",
+          "rawBytes": 13592,
+          "gzipBytes": 5391,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.js",
+          "rawBytes": 11885,
+          "gzipBytes": 3833,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.css",
+          "rawBytes": 13288,
+          "gzipBytes": 3331,
+          "count": 1
+        },
+        {
+          "path": "/ui/boot.js",
+          "rawBytes": 7220,
+          "gzipBytes": 2722,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/directory.json",
+          "rawBytes": 7352,
+          "gzipBytes": 2380,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.css",
+          "rawBytes": 6717,
+          "gzipBytes": 2250,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/story.json",
+          "rawBytes": 4661,
+          "gzipBytes": 1639,
+          "count": 1
+        },
+        {
+          "path": "/cities.json",
+          "rawBytes": 6489,
+          "gzipBytes": 1637,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/controls.json",
+          "rawBytes": 1583,
+          "gzipBytes": 702,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/cities.json",
+          "rawBytes": 2104,
+          "gzipBytes": 670,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/terms.json",
+          "rawBytes": 1257,
+          "gzipBytes": 605,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/common.json",
+          "rawBytes": 1361,
+          "gzipBytes": 568,
+          "count": 1
+        },
+        {
+          "path": "/directory.css",
+          "rawBytes": 771,
+          "gzipBytes": 381,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "slug": "astana",
+      "name": "Astana",
+      "country": "Kazakhstan",
+      "units": 413,
+      "mapReadyMs": 575,
+      "mapReadyGzipBytes": 214419,
+      "mapReadyRawBytes": 1256771,
+      "startupGzipBytes": 214419,
+      "startupRawBytes": 1256771,
+      "requestCount": 20,
+      "cdnBytes": 40347,
+      "largestFile": {
+        "path": "/astana/atlas.json",
+        "gzipBytes": 88447,
+        "rawBytes": 706138
+      },
+      "files": [
+        {
+          "path": "/astana/atlas.json",
+          "rawBytes": 706138,
+          "gzipBytes": 88447,
+          "count": 1
+        },
+        {
+          "path": "/astana/twins.json",
+          "rawBytes": 319670,
+          "gzipBytes": 52449,
+          "count": 1
+        },
+        {
+          "path": "/astana/index.html",
+          "rawBytes": 58662,
+          "gzipBytes": 18582,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/atlas.json",
+          "rawBytes": 38723,
+          "gzipBytes": 11655,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.js",
+          "rawBytes": 28245,
+          "gzipBytes": 8803,
+          "count": 1
+        },
+        {
+          "path": "/directory.js",
+          "rawBytes": 24774,
+          "gzipBytes": 7467,
+          "count": 1
+        },
+        {
+          "path": "/i18n/i18n.js",
+          "rawBytes": 13592,
+          "gzipBytes": 5391,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.js",
+          "rawBytes": 11885,
+          "gzipBytes": 3833,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.css",
+          "rawBytes": 13288,
+          "gzipBytes": 3331,
+          "count": 1
+        },
+        {
+          "path": "/ui/boot.js",
+          "rawBytes": 7220,
+          "gzipBytes": 2722,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/directory.json",
+          "rawBytes": 7352,
+          "gzipBytes": 2380,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.css",
+          "rawBytes": 6717,
+          "gzipBytes": 2250,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/story.json",
+          "rawBytes": 4661,
+          "gzipBytes": 1639,
+          "count": 1
+        },
+        {
+          "path": "/cities.json",
+          "rawBytes": 6489,
+          "gzipBytes": 1637,
+          "count": 1
+        },
+        {
+          "path": "/astana/rail.json",
+          "rawBytes": 2279,
+          "gzipBytes": 907,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/controls.json",
+          "rawBytes": 1583,
+          "gzipBytes": 702,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/cities.json",
+          "rawBytes": 2104,
+          "gzipBytes": 670,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/terms.json",
+          "rawBytes": 1257,
+          "gzipBytes": 605,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/common.json",
+          "rawBytes": 1361,
+          "gzipBytes": 568,
+          "count": 1
+        },
+        {
+          "path": "/directory.css",
+          "rawBytes": 771,
+          "gzipBytes": 381,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "slug": "chicago",
+      "name": "Chicago",
+      "country": "United States",
+      "units": 77,
+      "mapReadyMs": 491,
+      "mapReadyGzipBytes": 186163,
+      "mapReadyRawBytes": 745391,
+      "startupGzipBytes": 186163,
+      "startupRawBytes": 745391,
+      "requestCount": 21,
+      "cdnBytes": 40357,
+      "largestFile": {
+        "path": "/chicago/atlas.json",
+        "gzipBytes": 53903,
+        "rawBytes": 242195
+      },
+      "files": [
+        {
+          "path": "/chicago/atlas.json",
+          "rawBytes": 242195,
+          "gzipBytes": 53903,
+          "count": 1
+        },
+        {
+          "path": "/chicago/twins.json",
+          "rawBytes": 148227,
+          "gzipBytes": 33798,
+          "count": 1
+        },
+        {
+          "path": "/chicago/index.html",
+          "rawBytes": 58663,
+          "gzipBytes": 18582,
+          "count": 1
+        },
+        {
+          "path": "/chicago/rail.json",
+          "rawBytes": 64979,
+          "gzipBytes": 17240,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/atlas.json",
+          "rawBytes": 38723,
+          "gzipBytes": 11655,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.js",
+          "rawBytes": 28245,
+          "gzipBytes": 8803,
+          "count": 1
+        },
+        {
+          "path": "/chicago/elections.json",
+          "rawBytes": 61305,
+          "gzipBytes": 8606,
+          "count": 1
+        },
+        {
+          "path": "/directory.js",
+          "rawBytes": 24774,
+          "gzipBytes": 7467,
+          "count": 1
+        },
+        {
+          "path": "/i18n/i18n.js",
+          "rawBytes": 13592,
+          "gzipBytes": 5391,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.js",
+          "rawBytes": 11885,
+          "gzipBytes": 3833,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.css",
+          "rawBytes": 13288,
+          "gzipBytes": 3331,
+          "count": 1
+        },
+        {
+          "path": "/ui/boot.js",
+          "rawBytes": 7220,
+          "gzipBytes": 2722,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/directory.json",
+          "rawBytes": 7352,
+          "gzipBytes": 2380,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.css",
+          "rawBytes": 6717,
+          "gzipBytes": 2250,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/story.json",
+          "rawBytes": 4661,
+          "gzipBytes": 1639,
+          "count": 1
+        },
+        {
+          "path": "/cities.json",
+          "rawBytes": 6489,
+          "gzipBytes": 1637,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/controls.json",
+          "rawBytes": 1583,
+          "gzipBytes": 702,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/cities.json",
+          "rawBytes": 2104,
+          "gzipBytes": 670,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/terms.json",
+          "rawBytes": 1257,
+          "gzipBytes": 605,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/common.json",
+          "rawBytes": 1361,
+          "gzipBytes": 568,
+          "count": 1
+        },
+        {
+          "path": "/directory.css",
+          "rawBytes": 771,
+          "gzipBytes": 381,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "slug": "washington",
+      "name": "Washington, DC",
+      "country": "United States",
+      "units": 46,
+      "mapReadyMs": 431,
+      "mapReadyGzipBytes": 158862,
+      "mapReadyRawBytes": 599624,
+      "startupGzipBytes": 158862,
+      "startupRawBytes": 599624,
+      "requestCount": 21,
+      "cdnBytes": 40349,
+      "largestFile": {
+        "path": "/washington/atlas.json",
+        "gzipBytes": 43045,
+        "rawBytes": 180028
+      },
+      "files": [
+        {
+          "path": "/washington/atlas.json",
+          "rawBytes": 180028,
+          "gzipBytes": 43045,
+          "count": 1
+        },
+        {
+          "path": "/washington/twins.json",
+          "rawBytes": 101235,
+          "gzipBytes": 26058,
+          "count": 1
+        },
+        {
+          "path": "/washington/index.html",
+          "rawBytes": 58666,
+          "gzipBytes": 18584,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/atlas.json",
+          "rawBytes": 38723,
+          "gzipBytes": 11655,
+          "count": 1
+        },
+        {
+          "path": "/washington/rail.json",
+          "rawBytes": 52195,
+          "gzipBytes": 11419,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.js",
+          "rawBytes": 28245,
+          "gzipBytes": 8803,
+          "count": 1
+        },
+        {
+          "path": "/directory.js",
+          "rawBytes": 24774,
+          "gzipBytes": 7467,
+          "count": 1
+        },
+        {
+          "path": "/washington/elections.json",
+          "rawBytes": 37478,
+          "gzipBytes": 5722,
+          "count": 1
+        },
+        {
+          "path": "/i18n/i18n.js",
+          "rawBytes": 13592,
+          "gzipBytes": 5391,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.js",
+          "rawBytes": 11885,
+          "gzipBytes": 3833,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.css",
+          "rawBytes": 13288,
+          "gzipBytes": 3331,
+          "count": 1
+        },
+        {
+          "path": "/ui/boot.js",
+          "rawBytes": 7220,
+          "gzipBytes": 2722,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/directory.json",
+          "rawBytes": 7352,
+          "gzipBytes": 2380,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.css",
+          "rawBytes": 6717,
+          "gzipBytes": 2250,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/story.json",
+          "rawBytes": 4661,
+          "gzipBytes": 1639,
+          "count": 1
+        },
+        {
+          "path": "/cities.json",
+          "rawBytes": 6489,
+          "gzipBytes": 1637,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/controls.json",
+          "rawBytes": 1583,
+          "gzipBytes": 702,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/cities.json",
+          "rawBytes": 2104,
+          "gzipBytes": 670,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/terms.json",
+          "rawBytes": 1257,
+          "gzipBytes": 605,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/common.json",
+          "rawBytes": 1361,
+          "gzipBytes": 568,
+          "count": 1
+        },
+        {
+          "path": "/directory.css",
+          "rawBytes": 771,
+          "gzipBytes": 381,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "slug": "boston",
+      "name": "Boston",
+      "country": "United States",
+      "units": 24,
+      "mapReadyMs": 521,
+      "mapReadyGzipBytes": 133903,
+      "mapReadyRawBytes": 497126,
+      "startupGzipBytes": 133903,
+      "startupRawBytes": 497126,
+      "requestCount": 21,
+      "cdnBytes": 40351,
+      "largestFile": {
+        "path": "/boston/atlas.json",
+        "gzipBytes": 24802,
+        "rawBytes": 100188
+      },
+      "files": [
+        {
+          "path": "/boston/atlas.json",
+          "rawBytes": 100188,
+          "gzipBytes": 24802,
+          "count": 1
+        },
+        {
+          "path": "/boston/index.html",
+          "rawBytes": 58662,
+          "gzipBytes": 18581,
+          "count": 1
+        },
+        {
+          "path": "/boston/twins.json",
+          "rawBytes": 59088,
+          "gzipBytes": 16111,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/atlas.json",
+          "rawBytes": 38723,
+          "gzipBytes": 11655,
+          "count": 1
+        },
+        {
+          "path": "/boston/rail.json",
+          "rawBytes": 41903,
+          "gzipBytes": 11013,
+          "count": 1
+        },
+        {
+          "path": "/boston/elections.json",
+          "rawBytes": 67263,
+          "gzipBytes": 9362,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.js",
+          "rawBytes": 28245,
+          "gzipBytes": 8803,
+          "count": 1
+        },
+        {
+          "path": "/directory.js",
+          "rawBytes": 24774,
+          "gzipBytes": 7467,
+          "count": 1
+        },
+        {
+          "path": "/i18n/i18n.js",
+          "rawBytes": 13592,
+          "gzipBytes": 5391,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.js",
+          "rawBytes": 11885,
+          "gzipBytes": 3833,
+          "count": 1
+        },
+        {
+          "path": "/ui/atlas.css",
+          "rawBytes": 13288,
+          "gzipBytes": 3331,
+          "count": 1
+        },
+        {
+          "path": "/ui/boot.js",
+          "rawBytes": 7220,
+          "gzipBytes": 2722,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/directory.json",
+          "rawBytes": 7352,
+          "gzipBytes": 2380,
+          "count": 1
+        },
+        {
+          "path": "/ui/ui.css",
+          "rawBytes": 6717,
+          "gzipBytes": 2250,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/story.json",
+          "rawBytes": 4661,
+          "gzipBytes": 1639,
+          "count": 1
+        },
+        {
+          "path": "/cities.json",
+          "rawBytes": 6489,
+          "gzipBytes": 1637,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/controls.json",
+          "rawBytes": 1583,
+          "gzipBytes": 702,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/cities.json",
+          "rawBytes": 2104,
+          "gzipBytes": 670,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/terms.json",
+          "rawBytes": 1257,
+          "gzipBytes": 605,
+          "count": 1
+        },
+        {
+          "path": "/i18n/locales/en/common.json",
+          "rawBytes": 1361,
+          "gzipBytes": 568,
+          "count": 1
+        },
+        {
+          "path": "/directory.css",
+          "rawBytes": 771,
+          "gzipBytes": 381,
+          "count": 1
+        }
+      ]
+    }
+  ]
+}
