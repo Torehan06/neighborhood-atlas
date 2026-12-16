@@ -14,6 +14,7 @@ from collections import defaultdict
 import numpy as np, shapely
 from shapely.geometry import shape, mapping
 from shapely.ops import unary_union
+import place_areas
 from wcommon import CITIES, ROOT, HERE, data_dir
 
 SITE = ROOT / "site"
@@ -325,7 +326,7 @@ def main():
                  "units": {"type": "FeatureCollection", "features": feats}}
         (out / "atlas.json").write_text(json.dumps(atlas, ensure_ascii=False, separators=(",", ":"), sort_keys=True), encoding="utf-8")
         (out / "twins.json").write_text(json.dumps({"names": TN, "twins": TW}, ensure_ascii=False, separators=(",", ":"), sort_keys=True), encoding="utf-8")
-        shutil.copyfile(HERE / "city.html", out / "index.html")
+        (out / "index.html").write_text((HERE / "city.html").read_text().replace("CITY_SLUG", s))
         for extra in ("rail.json", "elections.json"):
             if (data_dir(s) / extra).exists(): shutil.copyfile(data_dir(s) / extra, out / extra)
         tp = sum(p["pop"] for p in props)
@@ -336,6 +337,7 @@ def main():
     summary.append({"slug": "ankara", "name": "Ankara", "country": "Türkiye", "cc": "TR", "units": 497, "pop": 5157000, "unit": "mahalle", "lon": 32.86, "lat": 39.93, "href": "../ankara/"})
     names = {"ankara": "Ankara", **{s: CITIES[s]["name"] for s in cities}}
     (SITE / "cities.json").write_text(json.dumps({"cities": summary, "names": names}, ensure_ascii=False, indent=1), encoding="utf-8")
+    place_areas.build()
     (SITE / "cities").mkdir(exist_ok=True)
     esc = lambda t: t.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
     rows = "".join(f'<tr data-slug="{x["slug"]}" data-n="{esc(x["name"])}" data-c="{esc(x["country"])}" data-cc="{x["cc"]}" data-p="{x["pop"]}" data-u="{x["units"]}" data-unit="{esc(x["unit"])}" data-lat="{x["lat"]}" data-lon="{x["lon"]}"><td><a href="{x["slug"]}/">{esc(x["name"])}</a></td><td>{esc(x["country"])}</td><td class="n">{x["units"]:,}</td><td class="u">{esc(x["unit"])}</td><td class="n">{x["pop"]:,}</td></tr>' for x in sorted(summary, key=lambda x: (x["country"], x["name"])))

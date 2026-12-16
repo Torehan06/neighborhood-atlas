@@ -162,6 +162,7 @@ html[data-ui="2"] .foot{margin-top:40px;padding-top:20px;border-top:1px solid va
 </div></header>
 <main>
 <div class="top classic-only"><div class="h1-classic" role="heading" aria-level="1" data-i18n="common.brand">Neighbourhood atlas</div><div class="hb"><div data-lang-menu></div><button type="button" class="theme" aria-pressed="true" aria-label="Dark mode" title="Dark mode on or off" data-i18n-attr="aria-label:common.theme.dark;title:common.theme.title"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="currentColor"/></svg><span data-i18n="common.theme.dark">Dark mode</span></button></div></div>
+<a class="classic-only" href="places/" data-i18n="directory.search_places">Search places</a>
 <p class="classic-only" id="lede-classic">29 cities, neighbourhood by neighbourhood. Each city's population and census figures are official; buildings, streets, amenities, transit access, slope and summer heat are measured the same way everywhere, so every neighbourhood has twins in the other cities.</p>
 
 <section class="hero v2only">
@@ -169,7 +170,7 @@ html[data-ui="2"] .foot{margin-top:40px;padding-top:20px;border-top:1px solid va
     <p class="eyebrow" id="eyebrow">29 cities, neighbourhood by neighbourhood</p>
     <h1 id="hero-title">Every neighbourhood, <em>side by side.</em></h1>
     <p class="lede" data-i18n="home.hero.lede">Population, transit, streets, green space, summer heat and more, neighbourhood by neighbourhood. Each city's population and census figures are official; buildings, streets, amenities, transit access, slope and heat are measured the same way everywhere, so every neighbourhood has twins in the other cities.</p>
-    <div class="cta"><a class="btn pri" href="#cities" data-i18n="home.hero.browse">Browse the cities</a><button type="button" class="btn" id="surprise" data-i18n="home.hero.surprise">Surprise me</button></div>
+    <div class="cta"><a class="btn pri" href="#cities" data-i18n="home.hero.browse">Browse the cities</a><a class="btn" href="places/" data-i18n="directory.search_places">Search places</a><button type="button" class="btn" id="surprise" data-i18n="home.hero.surprise">Surprise me</button></div>
   </div>
   <figure class="globe" id="globe" role="img" aria-label="Map of the cities in the atlas" data-i18n-attr="aria-label:home.map.label"></figure>
 </section>
@@ -215,7 +216,7 @@ html[data-ui="2"] .foot{margin-top:40px;padding-top:20px;border-top:1px solid va
 <script>
 (async()=>{
 const I=window.I18n,$=s=>document.querySelector(s);
-await I.load(['common','home','cities']);
+await I.load(['common','home','cities','directory']);
 const L=$('#list'),R=[...L.children],q=$('#q'),cs=$('#country'),srt=$('#sort'),ct=$('#count'),H=[...document.querySelectorAll('th[data-k]')],cards=$('#cards'),root=document.documentElement;
 /* what the server rendered is the source of truth: slug, official names, codes, numbers, coordinates */
 const rows=R.map(r=>({el:r,slug:r.dataset.slug,en:r.dataset.n,country:r.dataset.c,cc:r.dataset.cc,pop:+r.dataset.p,units:+r.dataset.u,unit:r.dataset.unit,lat:+r.dataset.lat,lon:+r.dataset.lon,a:r.querySelector('a')}));

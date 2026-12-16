@@ -121,3 +121,9 @@ The places panel links to X only when the snapshot has a direct account match. T
 Run `python pipeline/world/websites.py` in the directory environment with the same PBFs as the place build. Each city's optional websites.json joins website and contact:website tags by area, name, category and coordinates. Conflicting URLs are omitted. An operator may list a shared homepage for several branches.
 
 Run `python pipeline/world/official_sites.py` to rebuild official-sites.json from Wikipedia-linked human Wikidata items (P856). Clear the wd_*.json profile cache first for a fresh lookup. The snapshot excludes deprecated and ended claims, shared URLs and common government domains. It can include campaign sites. The Source link is still the roster citation. These public listings do not establish current domain ownership or availability.
+
+### Place finder
+
+Open `places/` to compare category counts across cities. A URL such as `places/?city=london&type=place_of_worship&district=Westminster` opens a filtered list and map. The optional `area` parameter uses the atlas unit ID and `q` searches names, categories and area labels. Counts cover the named directory only. Each result belongs to its existing atlas unit and uses that unit's district or local grouping. A city with one group offers the unit filter directly.
+
+Run `python pipeline/world/place_areas.py` after changing listings or boundaries. The world build also refreshes the category counts and per-city area indexes. The finder loads only the selected city's listings and websites. Map markers group nearby results at the current zoom. The list remains usable without Leaflet.

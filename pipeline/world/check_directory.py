@@ -1,4 +1,5 @@
 """Offline validation for all committed profile directories and election joins."""
+from collections import Counter
 import json
 import re
 from pathlib import Path
@@ -15,12 +16,16 @@ def check():
     officials = read(SITE/'officials.json')
     cities = set(read(ROOT/'pipeline/world/cities.json')) | {'ankara'}
     assert set(officials) == cities
+    place_counts = read(SITE/'places/counts.json')
+    assert set(place_counts) == cities
     total = named = places = wiki = wikidata = seats = results = 0
     for slug in sorted(cities):
         folder = SITE/slug
         base = SITE if slug == 'ankara' else folder
+        html = (folder/'index.html').read_text()
+        assert f'../places/?city={slug}"' in html, slug
         if slug != 'ankara':
-            assert (folder/'index.html').read_bytes() == (ROOT/'pipeline/world/city.html').read_bytes(), slug
+            assert html == (ROOT/'pipeline/world/city.html').read_text().replace('CITY_SLUG', slug), slug
         features = read(base/'atlas.json')['mahalle' if slug == 'ankara' else 'units']['features']
         rows = {f['properties']['id']: f['properties'] for f in features}
         groups = {p.get('district') or p.get('group') for p in rows.values()}
@@ -234,6 +239,12 @@ def check():
             assert citywide[0]['year'] == 1991
             assert all(0 < sum(r['votes'].values()) == r['listed'] and r['url'].startswith('https://') for r in citywide)
         listings = read(folder/'places.json')
+        areas = read(folder/'place-areas.json')['areas']
+        assert areas.keys() == rows.keys(), slug
+        for uid, (group, name) in areas.items():
+            p = rows[uid]
+            assert group == (p.get('district') or p.get('group')) and p['name'] in name, (slug, uid)
+        assert place_counts[slug] == Counter(r[1] for items in listings.values() for r in items), slug
         assert listings and listings.keys() <= rows.keys(), slug
         for items in listings.values():
             for name,category,lat,lon,*article in items:
