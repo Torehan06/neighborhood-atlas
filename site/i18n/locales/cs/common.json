@@ -19,5 +19,11 @@
  "common.unit.m2": "{v} m²",
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
- "common.unit.fl": "{v} podl."
+ "common.unit.fl": "{v} podl.",
+ "common.analytics.label": "Upozornění o analytice",
+ "common.analytics.notice": "Tento nekomerční projekt sbírá anonymní statistiky používání pro vylepšení atlasu. Žádné reklamy, žádné osobní údaje a nic, co by šlo vysledovat zpět k vám.",
+ "common.analytics.ok": "Rozumím",
+ "common.analytics.optout": "Vypnout",
+ "common.analytics.on": "Analytika: zap.",
+ "common.analytics.off": "Analytika: vyp."
 }

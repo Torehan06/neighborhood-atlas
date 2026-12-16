@@ -19,5 +19,11 @@
  "common.unit.m2": "{v} m²",
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
- "common.unit.fl": "{v} pl."
+ "common.unit.fl": "{v} pl.",
+ "common.analytics.label": "Avís d'analítica",
+ "common.analytics.notice": "Aquest projecte no comercial utilitza analítiques anònimes per millorar l'atles. Sense anuncis, sense dades personals i sense res que es pugui rastrejar fins a tu.",
+ "common.analytics.ok": "Entesos",
+ "common.analytics.optout": "Desactiva",
+ "common.analytics.on": "Analítica: activada",
+ "common.analytics.off": "Analítica: desactivada"
 }

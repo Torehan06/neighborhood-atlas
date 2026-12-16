@@ -19,5 +19,11 @@
  "common.unit.m2": "{v} m²",
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
- "common.unit.fl": "{v} ορ."
+ "common.unit.fl": "{v} ορ.",
+ "common.analytics.label": "Ενημέρωση στατιστικών",
+ "common.analytics.notice": "Αυτό το μη εμπορικό έργο συλλέγει ανώνυμα στατιστικά χρήσης για τη βελτίωση του άτλαντα. Χωρίς διαφημίσεις, χωρίς προσωπικά δεδομένα και χωρίς δυνατότητα ταυτοποίησής σας.",
+ "common.analytics.ok": "Κατάλαβα",
+ "common.analytics.optout": "Απενεργοποίηση",
+ "common.analytics.on": "Στατιστικά: ενεργά",
+ "common.analytics.off": "Στατιστικά: ανενεργά"
 }
