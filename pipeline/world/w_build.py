@@ -180,13 +180,24 @@ KIND = {"subway": "metro", "train": "rail", "light_rail": "light rail", "tram": 
 def describe(p, C, pc, cityname, centre_name, fields=(), prefix="Census:"):
     """pc(path) -> percentile of this unit among the city's populated units for that measure."""
     s = []
+    # Record the same selections as the prose, before formatting units or names.
+    story = p["story"] = []
+    def add(key, **values):
+        story.append([key, values] if values else [key])
     pop, dens = p["pop"], p.get("density")
     if not p["res"]:
+        add("sparse", pop=pop)
         return f"Few residents ({pop:,}): the land is mostly offices, parks, industry, transport or institutions, so figures about residents are left out."
+    add("people", pop=pop, density=dens)
     t = f"{pop:,} residents at {dens:,} per km²"
     q = pc("density")
-    if q is not None and q >= 90: t += f", one of the densest neighbourhoods in {cityname}"
-    elif q is not None and q <= 10: t += f", one of the most thinly settled in {cityname}"
+    if q is not None and q >= 90:
+        add("dense")
+        t += f", one of the densest neighbourhoods in {cityname}"
+    elif q is not None and q <= 10:
+        add("thin")
+        t += f", one of the most thinly settled in {cityname}"
+    add("centre", centre=centre_name, km=round(p["centre_km"]))
     s.append(t + f", {p['centre_km']:.0f} km from {centre_name}.")
     loc = []
     for k, v in (p.get("local") or {}).items():
@@ -196,36 +207,58 @@ def describe(p, C, pc, cityname, centre_name, fields=(), prefix="Census:"):
     loc.sort(key=lambda x: (-x[0], x[1]))
     if loc:
         FK = {k: (l, f) for k, l, f in fields}
+        for _, key, value in loc[:3]:
+            if key in FK:
+                add("local", field=key, value=value, average=round(C[key], 2))
         txt = [LOCAL_TXT[k](v, C[k]) if k in LOCAL_TXT and not (k == "income" and FK.get(k, ("", "usd"))[1] != "usd") else generic_txt(*FK[k], v, C[k])
                for _, k, v in loc[:3] if k in LOCAL_TXT or k in FK]
         s.append(prefix + " " + "; ".join(txt) + ".")
     m = p["m"]
     ht = p.get("ht")
     if ht and ht.get("osm") is not None:
+        add("floors", floors=round(ht["osm"]), count=m["bldg"], cover=round(m["cover"]))
         s.append(f"Homes are typically {ht['osm']:.0f} floors high ({m['bldg']:,} buildings, {m['cover']:.0f}% of the ground built on).")
     elif ht and ht.get("m") is not None:
         fl = max(1, round(ht["m"] / STOREY))
+        add("height", height=round(ht["m"]), floors=fl, cover=round(m["cover"]))
         s.append(f"Buildings stand about {ht['m']:.0f} m high on average (roughly {fl} floor{'s' if fl != 1 else ''}, satellite estimate); {m['cover']:.0f}% of the ground is built on.")
     near = m.get("poi_near") or {}
     sl = near.get("food", 0) + near.get("shops", 0); q = pc("streetlife")
-    if q is not None and q >= 90: s.append(f"A busy street: {near.get('food', 0):,} places to eat or drink and {near.get('shops', 0):,} shops within 500 m.")
-    elif q is not None and q <= 10: s.append(f"Quiet streets: {near.get('food', 0):,} places to eat or drink and {near.get('shops', 0):,} shops within 500 m.")
+    if q is not None and q >= 90:
+        add("busy", food=near.get("food", 0), shops=near.get("shops", 0))
+        s.append(f"A busy street: {near.get('food', 0):,} places to eat or drink and {near.get('shops', 0):,} shops within 500 m.")
+    elif q is not None and q <= 10:
+        add("quiet", food=near.get("food", 0), shops=near.get("shops", 0))
+        s.append(f"Quiet streets: {near.get('food', 0):,} places to eat or drink and {near.get('shops', 0):,} shops within 500 m.")
     q = pc("m.green_pc")
-    if q is not None and q >= 90 and m.get("green_pc"): s.append(f"Plenty of public green: {m['green_pc']:,.0f} m² per resident.")
-    elif q is not None and q <= 10 and m.get("green_pc") is not None: s.append(f"Little public green space ({m['green_pc']:.1f} m² per resident).")
+    if q is not None and q >= 90 and m.get("green_pc"):
+        add("green", area=round(m["green_pc"]))
+        s.append(f"Plenty of public green: {m['green_pc']:,.0f} m² per resident.")
+    elif q is not None and q <= 10 and m.get("green_pc") is not None:
+        add("bare", area=round(m["green_pc"], 1))
+        s.append(f"Little public green space ({m['green_pc']:.1f} m² per resident).")
     st = m.get("station")
     if m.get("rail800") is not None:
         if m["rail800"] >= 50 and st:
+            add("rail", share=round(m["rail800"]), station=st["name"], kind=st["kind"])
             s.append(f"{m['rail800']:.0f}% of residents live within 800 m of a station; most are closest to {st['name'] or 'an unnamed stop'} ({KIND.get(st['kind'], st['kind'])}).")
         elif m["rail800"] < 20 and st:
+            add("far", share=round(m["rail800"]), station=st["name"], km=round(st["m"] / 1000, 1))
             s.append(f"Few residents ({m['rail800']:.0f}%) live within 800 m of a station; the typical walk to the nearest, {st['name'] or 'unnamed'}, is {st['m'] / 1000:.1f} km.")
     L = p["land"]
     if L.get("slope") is not None and pc("land.slope") is not None and pc("land.slope") >= 92 and L["slope"] >= 4:
+        add("steep", share=round(L["slope"]))
         s.append(f"Hilly: homes sit on an average {L['slope']:.0f}% slope.")
     if L.get("heat") is not None and (L.get("passes") or 0) >= 3:
-        if L["heat"] >= 2: s.append(f"Runs hot in summer: on clear mornings its ground is {L['heat']:.1f} °C hotter than the city average (Landsat).")
-        elif L["heat"] <= -2: s.append(f"Stays cool in summer: on clear mornings its ground is {-L['heat']:.1f} °C cooler than the city average (Landsat).")
-    if (m.get("road100") or 0) >= 40: s.append(f"{m['road100']:.0f}% of residents live within 100 m of a motorway or main road.")
+        if L["heat"] >= 2:
+            add("hot", temp=round(L["heat"], 1))
+            s.append(f"Runs hot in summer: on clear mornings its ground is {L['heat']:.1f} °C hotter than the city average (Landsat).")
+        elif L["heat"] <= -2:
+            add("cool", temp=round(-L["heat"], 1))
+            s.append(f"Stays cool in summer: on clear mornings its ground is {-L['heat']:.1f} °C cooler than the city average (Landsat).")
+    if (m.get("road100") or 0) >= 40:
+        add("road", share=round(m["road100"]))
+        s.append(f"{m['road100']:.0f}% of residents live within 100 m of a motorway or main road.")
     return " ".join(s)
 
 

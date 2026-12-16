@@ -21,7 +21,7 @@ Edit the world map template in `pipeline/world/city.html` and the separate
 Ankara map in `site/ankara/index.html`. Locale files live under
 `site/i18n/locales/<language>/`. Keep original names, code literals and
 placeholders intact. The English profiles retain their detailed source narratives.
-Other languages generate a shorter summary from available measurements.
+Other languages render the same selected facts from the structured story stored alongside each English description.
 Many translations are machine-assisted and need native-speaker review,
 particularly statistical terminology and local election notes.
 
