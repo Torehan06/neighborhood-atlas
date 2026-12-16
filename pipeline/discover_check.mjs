@@ -61,6 +61,23 @@ for (const { slug } of cities) {
     }
     checked++;
   }
+
+  const fullUnits = expected.map((sRow, i) => ({ ...mapProps[i], ...metrics[sRow.id], _full: true }));
+  const spots = M.citySpotlights(slug, fullUnits, map.city || {});
+  assert(spots.length >= 3, `${slug} spotlights=${spots.length}`);
+  for (const sp of spots) {
+    assert(sp.unit && sp.unit.id && Number.isFinite(sp.val), `${slug} spotlight ${sp.id}`);
+  }
+  const vibes = M.vibeSpec(slug, fullUnits, map.city || {});
+  assert(vibes.length >= 3, `${slug} vibes=${vibes.length}`);
+  for (const v of vibes) {
+    const matched = M.filterVibes(slug, fullUnits, [v.id], map.city || {});
+    assert(matched.length >= 1, `${slug} vibe ${v.id} empty`);
+  }
+  const dists = M.districtSummaries(slug, fullUnits);
+  assert(dists.length === map.groups.length, `${slug} districts`);
+  const cmpSum = M.compareSummary(slug, fullUnits[0], fullUnits[Math.min(1, fullUnits.length - 1)], map.city || {}, { localLabel: (k, l) => l });
+  assert(cmpSum && cmpSum.groups.length >= 3, `${slug} compareSummary`);
 }
 
 console.log(`Verified AtlasMetrics parity and Discover helpers across ${checked} units in ${cities.length} cities.`);

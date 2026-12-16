@@ -847,7 +847,11 @@ load().then(data=>{
     },
     selectUnit:(id,zoom)=>select(id,zoom),
     setLayer:(id,sub)=>setLayer(id,sub),
-    openCompare:(a,b)=>{cmp[0]=a||null;cmp[1]=b||null;window.AtlasBoot?.setMode?.('advanced',true);tab('compare')},
+    isMetricsLoaded:()=>metricsLoaded,
+    loadMetrics,
+    getCompare:()=>cmp,
+    setCompare:(a,b)=>{cmp[0]=a||null;cmp[1]=b||null},
+    isCompareActive:()=>!$('#compare').hidden,
     formatDesc:p=>p.desc?A.description(p):'',
     kindOf:k=>I.has('atlas.kind.'+k)?I.t('atlas.kind.'+k):k,
     mountDirectory:(el,p)=>Directory.mount(el,'ankara',p),
@@ -856,7 +860,7 @@ load().then(data=>{
       loadEl().then(()=>{if(sel===p.id)el.innerHTML=polHistory(p)}).catch(()=>{el.innerHTML=`<p class="mute small">${esc(I.t('ankara.could_not_load_the_vote_history'))}</p>`});
     },
     aboutHtml:()=>{const tmp=document.createElement('div');tmp.innerHTML=$('#about').innerHTML;tmp.querySelector('.about-foot')?.remove();return tmp.innerHTML},
-    onEnterAdvanced:()=>{legend();if(sel&&byId[sel])profile(byId[sel].p);if(!$('#explore').hidden)buildExplore();if(!$('#compare').hidden)buildCompare()},
+    onEnterAdvanced:opts=>{legend();if(opts?.openCompare){tab('compare');return}if(sel&&byId[sel])profile(byId[sel].p);if(!$('#explore').hidden)buildExplore();if(!$('#compare').hidden)buildCompare()},
   });
   A.mountOnboarding($('#onboard'));
   chips=A.mountCategoryChips({host:$('#cats'),getGroups:()=>[...new Set(LAYERS.map(l=>l.grp))].map(label=>({id:label,label})),getActiveGroup:()=>category,

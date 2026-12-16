@@ -1,6 +1,6 @@
 /* Discover experience for Neighborhood Atlas:
    Presents everyday questions, intuitive map lenses, plain-language narratives,
-   curated insights, and approachable visual summaries while sharing AtlasMetrics
+   curated highlights, vibe finder, and visual comparisons while sharing AtlasMetrics
    with Advanced mode and never eagerly loading metrics.json on startup. */
 (() => {
   const I = window.I18n;
@@ -18,6 +18,7 @@
     heat: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.8v1.5M8 12.7v1.5M1.8 8h1.5M12.7 8h1.5M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M12.4 3.6l-1.1 1.1M4.7 11.3l-1.1 1.1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>',
     everyday: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6.5h10v6.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6.5zm-.5 0L4 3h8l1.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',
     spark: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.6 4.4L14 7.5l-4.4 1.6L8 13.5l-1.6-4.4L2 7.5l4.4-1.6z" fill="currentColor"/></svg>',
+    swap: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5.5h10M10 3l3 2.5L10 8M13 10.5H3M6 8l-3 2.5L6 13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   };
 
   let B = null;
@@ -27,9 +28,27 @@
   let panelEl = null;
   let legCollapsed = false;
   let lastUnitId = null;
+  let dTab = 'story';
+  let activeVibes = [];
+  let metricsPending = false;
 
   function isDiscover() {
     return (document.documentElement.dataset.mode || 'discover') === 'discover';
+  }
+
+  function fmtMetric(fmt, v) {
+    if (v == null || !Number.isFinite(v)) return '–';
+    if (fmt === 'score100') return I.n(Math.round(v)) + ' / 100';
+    if (fmt === 'pct0') return I.pct(Math.round(v));
+    if (fmt === 'pct1') return I.pct(v, 1);
+    if (fmt === 'tempDelta') return I.tempDelta(v, 1);
+    if (fmt === 'perKm2') return I.perKm2(v);
+    if (fmt === 'km') return I.unit(v, 'kilometer', 1);
+    if (fmt === 'km2') return I.km2(v);
+    if (fmt === 'm2') return I.m2(Math.round(v));
+    if (fmt === 'floors') return I.t('common.unit.fl', { v: I.n(Math.round(v)) });
+    if (fmt === 'int') return I.n(Math.round(v));
+    return B?.fmtVal ? B.fmtVal(fmt, v, true) : I.n(v, 1);
   }
 
   function formatTraitParam(p) {
@@ -57,7 +76,32 @@
     const candidates = pool.filter(u => !cur || u.id !== cur.id);
     const list = candidates.length ? candidates : pool;
     const pick = list[Math.floor(Math.random() * list.length)];
-    if (pick) B.selectUnit(pick.id, true);
+    if (pick) {
+      dTab = 'story';
+      B.selectUnit(pick.id, true);
+    }
+  }
+
+  function ensureMetricsThenRender() {
+    if (B.isMetricsLoaded()) return true;
+    if (!metricsPending) {
+      metricsPending = true;
+      B.loadMetrics().then(() => {
+        metricsPending = false;
+        if (isDiscover()) renderBody();
+      }).catch(() => { metricsPending = false; });
+    }
+    return false;
+  }
+
+  function setDiscoverTab(next) {
+    dTab = ['story', 'highlights', 'compare'].includes(next) ? next : 'story';
+    if (dTab === 'compare') {
+      const [a, b] = B.getCompare();
+      const sel = B.getSelected();
+      if (!a && sel) B.setCompare(sel.id, b || sel.similar?.[0] || null);
+    }
+    renderPanel();
   }
 
   function renderLenses() {
@@ -257,12 +301,11 @@
       </section>`;
   }
 
-  function renderPanel() {
-    if (!panelEl) return;
+  function renderStory(bodyEl) {
     const p = B.getSelected();
     if (!p) {
-      panelEl.innerHTML = `<div class="disc-empty"><h2>${esc(I.t('discover.empty_title'))}</h2><p class="mute">${esc(I.t('discover.empty_body'))}</p><button type="button" class="disc-btn-pri" id="disc-empty-surprise">${ICONS.spark}<span>${esc(I.t('discover.action.surprise'))}</span></button></div>`;
-      panelEl.querySelector('#disc-empty-surprise')?.addEventListener('click', surpriseUnit);
+      bodyEl.innerHTML = `<div class="disc-empty"><h2>${esc(I.t('discover.empty_title'))}</h2><p class="mute">${esc(I.t('discover.empty_body'))}</p><button type="button" class="disc-btn-pri" id="disc-empty-surprise">${ICONS.spark}<span>${esc(I.t('discover.action.surprise'))}</span></button></div>`;
+      bodyEl.querySelector('#disc-empty-surprise')?.addEventListener('click', surpriseUnit);
       return;
     }
 
@@ -294,7 +337,10 @@
       const simCards = simIds.map(id => {
         const u = B.getUnit(id);
         const ur = M.read(B.slug, u);
-        return `<button type="button" class="disc-sim-card" data-unit="${esc(id)}"><b>${esc(ur.name)}</b><span>${esc(ur.group)}${ur.pop != null ? ' · ' + esc(I.compact(ur.pop, 1)) : ''}</span></button>`;
+        return `<div class="disc-sim-card">
+          <button type="button" class="disc-sim-go" data-unit="${esc(id)}"><b>${esc(ur.name)}</b><span>${esc(ur.group)}${ur.pop != null ? ' · ' + esc(I.compact(ur.pop, 1)) : ''}</span></button>
+          <button type="button" class="disc-sim-cmp" data-cmp="${esc(id)}" aria-label="${esc(I.t('discover.action.compare'))}">${esc(I.t('discover.action.compare'))}</button>
+        </div>`;
       }).join('');
 
       bodyHtml = `
@@ -317,15 +363,11 @@
           ${simCards ? `<h4 class="disc-subh">${esc(I.t('discover.sim.title', { city: cn }))}</h4><div class="disc-sim-grid">${simCards}</div>` : ''}
           ${B.slug !== 'ankara' && r.res && (r.pop || 0) >= 1000 ? `<details class="disc-det" id="disc-twins-det"><summary>${esc(I.t('discover.twins.title'))}</summary><div id="disc-twins-body"><p class="small mute">${esc(I.t('common.loading'))}</p></div></details>` : ''}
           <details class="disc-det" id="disc-about-det"><summary>${esc(I.t('discover.about.title'))}</summary><div id="disc-about-body"></div></details>
-          <div class="disc-foot">
-            <button type="button" class="disc-adv-cta" id="disc-to-adv">${esc(I.t('discover.cta.advanced'))} →</button>
-            <div class="disc-foot-meta small mute"><span data-ui-switch></span></div>
-          </div>
         </section>
       `;
     }
 
-    panelEl.innerHTML = `
+    bodyEl.innerHTML = `
       <div class="disc-hero">
         <p class="disc-eyebrow">${esc(r.group)} · ${esc(cn)}</p>
         <h2>${esc(r.name)}</h2>
@@ -340,55 +382,325 @@
         </div>
       </div>
       ${bodyHtml}
+      <div class="disc-foot">
+        <button type="button" class="disc-adv-cta" id="disc-to-adv">${esc(I.t('discover.cta.advanced'))} →</button>
+        <div class="disc-foot-meta small mute"><span data-ui-switch></span></div>
+      </div>
     `;
 
-    panelEl.querySelector('#disc-act-surprise')?.addEventListener('click', surpriseUnit);
-    panelEl.querySelector('#disc-act-zoom')?.addEventListener('click', () => B.selectUnit(p.id, true));
-    panelEl.querySelector('#disc-act-compare')?.addEventListener('click', () => B.openCompare(p.id, p.similar?.[0] || null));
-    const shareBtn = panelEl.querySelector('#disc-act-share');
+    bodyEl.querySelector('#disc-act-surprise')?.addEventListener('click', surpriseUnit);
+    bodyEl.querySelector('#disc-act-zoom')?.addEventListener('click', () => B.selectUnit(p.id, true));
+    bodyEl.querySelector('#disc-act-compare')?.addEventListener('click', () => {
+      const [, prevB] = B.getCompare();
+      const targetB = (prevB && prevB !== p.id) ? prevB : (p.similar?.[0] || null);
+      B.setCompare(p.id, targetB);
+      setDiscoverTab('compare');
+    });
+    const shareBtn = bodyEl.querySelector('#disc-act-share');
     if (shareBtn && window.AtlasApp?.shareButton) window.AtlasApp.shareButton(shareBtn, () => location.href);
 
-    panelEl.querySelectorAll('.disc-sim-card').forEach(btn => {
+    bodyEl.querySelectorAll('.disc-sim-go').forEach(btn => {
       btn.addEventListener('click', () => B.selectUnit(btn.dataset.unit, true));
     });
+    bodyEl.querySelectorAll('.disc-sim-cmp').forEach(btn => {
+      btn.addEventListener('click', () => {
+        B.setCompare(p.id, btn.dataset.cmp);
+        setDiscoverTab('compare');
+      });
+    });
 
-    const civicDet = panelEl.querySelector('#disc-civic-det');
+    const civicDet = bodyEl.querySelector('#disc-civic-det');
     if (civicDet) {
       civicDet.addEventListener('toggle', () => {
         if (!civicDet.open || civicDet.dataset.loaded) return;
         civicDet.dataset.loaded = '1';
-        const cBody = panelEl.querySelector('#disc-civic-body');
-        const eBody = panelEl.querySelector('#disc-el-body');
+        const cBody = bodyEl.querySelector('#disc-civic-body');
+        const eBody = bodyEl.querySelector('#disc-el-body');
         if (cBody && B.mountDirectory) B.mountDirectory(cBody, p);
         if (eBody && B.mountElections) B.mountElections(eBody, p);
       });
     }
 
-    const twDet = panelEl.querySelector('#disc-twins-det');
+    const twDet = bodyEl.querySelector('#disc-twins-det');
     if (twDet) {
       twDet.addEventListener('toggle', () => {
         if (!twDet.open || twDet.dataset.loaded) return;
         twDet.dataset.loaded = '1';
-        const tBody = panelEl.querySelector('#disc-twins-body');
+        const tBody = bodyEl.querySelector('#disc-twins-body');
         if (tBody && B.mountTwins) B.mountTwins(tBody, p);
       });
     }
 
-    const abDet = panelEl.querySelector('#disc-about-det');
+    const abDet = bodyEl.querySelector('#disc-about-det');
     if (abDet) {
       abDet.addEventListener('toggle', () => {
         if (!abDet.open || abDet.dataset.loaded) return;
         abDet.dataset.loaded = '1';
-        const aBody = panelEl.querySelector('#disc-about-body');
+        const aBody = bodyEl.querySelector('#disc-about-body');
         if (aBody && B.aboutHtml) aBody.innerHTML = B.aboutHtml();
       });
     }
 
-    panelEl.querySelector('#disc-to-adv')?.addEventListener('click', () => {
+    bodyEl.querySelector('#disc-to-adv')?.addEventListener('click', () => {
       window.AtlasBoot?.setMode?.('advanced', true);
     });
-    const uiSw = panelEl.querySelector('[data-ui-switch]');
+    const uiSw = bodyEl.querySelector('[data-ui-switch]');
     if (uiSw) window.AtlasUI?.mountUiSwitch?.(uiSw);
+  }
+
+  function renderHighlights(bodyEl) {
+    if (!ensureMetricsThenRender()) {
+      bodyEl.innerHTML = `<div class="disc-loading"><p class="mute">${esc(I.t('common.loading'))}</p></div>`;
+      return;
+    }
+
+    const cn = B.cityName();
+    const units = B.getUnits();
+    const spots = M.citySpotlights(B.slug, units, B.cityMeta);
+    const vibes = M.vibeSpec(B.slug, units, B.cityMeta);
+    activeVibes = activeVibes.filter(id => vibes.some(v => v.id === id));
+    const matches = M.filterVibes(B.slug, units, activeVibes, B.cityMeta);
+    const districts = M.districtSummaries(B.slug, units);
+    const lenses = M.lenses({ isAnkara: B.slug === 'ankara', hasRail: B.cityMeta.rail !== false });
+
+    const spotCards = spots.map(sp => {
+      const key = sp.id === 'transit' && sp.isBus ? 'discover.spot.bus' : 'discover.spot.' + sp.id;
+      return `<button type="button" class="disc-spot-card" data-unit="${esc(sp.unit.id)}" data-lens="${esc(sp.lens)}">
+        <span class="disc-spot-kicker">${esc(I.t(key))}</span>
+        <b>${esc(sp.unit.name)}</b>
+        <small>${esc(sp.unit.group)} · <strong>${esc(fmtMetric(sp.fmt, sp.val))}</strong></small>
+      </button>`;
+    }).join('');
+
+    const vibePills = vibes.map(v => {
+      const on = activeVibes.includes(v.id);
+      return `<button type="button" class="disc-vibe-pill" data-vibe="${esc(v.id)}" aria-pressed="${on}">${esc(I.t(v.labelKey))}</button>`;
+    }).join('');
+
+    const shownMatches = matches.slice(0, 30);
+    const matchRows = shownMatches.map(r => {
+      const chips = [];
+      if (r.walk != null) chips.push(I.t('discover.vibe.chip_walk', { v: I.n(Math.round(r.walk)) }));
+      if (r.green != null) chips.push(I.t('discover.vibe.chip_green', { v: I.pct(r.green, 0) }));
+      return `<button type="button" class="disc-match-row" data-unit="${esc(r.id)}">
+        <span><b>${esc(r.name)}</b><small>${esc(r.group)}</small></span>
+        <span class="disc-match-meta">${esc(chips.join(' · ') || I.perKm2(r.density))}</span>
+      </button>`;
+    }).join('');
+
+    let distHtml = '';
+    if (districts.length > 1) {
+      distHtml = `<section class="disc-sec">
+        <h3>${esc(I.t('discover.hi.districts', { city: cn }))}</h3>
+        <div class="disc-dist-grid">${districts.slice(0, 24).map(d => `
+          <button type="button" class="disc-dist-card" data-unit="${esc(d.topUnitId)}">
+            <b>${esc(d.group)}</b>
+            <span>${esc(I.t('discover.who.residents', { pop: I.compact(d.pop, 1) }))}</span>
+            <small>${d.avgWalk != null ? esc(I.t('discover.vibe.chip_walk', { v: I.n(Math.round(d.avgWalk)) })) : ''}${d.avgWalk != null && d.avgGreen != null ? ' · ' : ''}${d.avgGreen != null ? esc(I.t('discover.vibe.chip_green', { v: I.pct(d.avgGreen, 0) })) : ''}</small>
+          </button>`).join('')}
+        </div>
+      </section>`;
+    }
+
+    bodyEl.innerHTML = `
+      <section class="disc-sec" style="margin-top:0">
+        <h3>${esc(I.t('discover.hi.spotlights', { city: cn }))}</h3>
+        <p class="small mute" style="margin:0 0 10px">${esc(I.t('discover.hi.spotlights_sub'))}</p>
+        <div class="disc-spot-grid">${spotCards}</div>
+      </section>
+      <section class="disc-sec">
+        <h3>${esc(I.t('discover.hi.finder'))} <span class="disc-h-meta">${esc(I.t('discover.hi.matches', { n: I.n(matches.length) }))}</span></h3>
+        <div class="disc-vibe-pills">${vibePills}${activeVibes.length ? `<button type="button" class="disc-vibe-clear" id="disc-vibe-clear">${esc(I.t('discover.hi.clear'))}</button>` : ''}</div>
+        <div class="disc-match-list">${matchRows || `<p class="small mute">${esc(I.t('discover.hi.none'))}</p>`}</div>
+      </section>
+      ${distHtml}
+      <div class="disc-foot">
+        <button type="button" class="disc-adv-cta" id="disc-to-adv">${esc(I.t('discover.cta.advanced'))} →</button>
+        <div class="disc-foot-meta small mute"><span data-ui-switch></span></div>
+      </div>
+    `;
+
+    bodyEl.querySelectorAll('.disc-spot-card').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const lens = lenses.find(l => l.id === btn.dataset.lens);
+        if (lens) B.setLayer(lens.layer, lens.sub || null);
+        dTab = 'story';
+        B.selectUnit(btn.dataset.unit, true);
+      });
+    });
+    bodyEl.querySelectorAll('.disc-vibe-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.vibe;
+        activeVibes = activeVibes.includes(id) ? activeVibes.filter(x => x !== id) : [...activeVibes, id];
+        renderHighlights(bodyEl);
+      });
+    });
+    bodyEl.querySelector('#disc-vibe-clear')?.addEventListener('click', () => {
+      activeVibes = [];
+      renderHighlights(bodyEl);
+    });
+    bodyEl.querySelectorAll('.disc-match-row, .disc-dist-card').forEach(btn => {
+      btn.addEventListener('click', () => {
+        dTab = 'story';
+        B.selectUnit(btn.dataset.unit, true);
+      });
+    });
+    bodyEl.querySelector('#disc-to-adv')?.addEventListener('click', () => {
+      window.AtlasBoot?.setMode?.('advanced', true);
+    });
+    const uiSw = bodyEl.querySelector('[data-ui-switch]');
+    if (uiSw) window.AtlasUI?.mountUiSwitch?.(uiSw);
+  }
+
+  function renderCompare(bodyEl) {
+    if (!ensureMetricsThenRender()) {
+      bodyEl.innerHTML = `<div class="disc-loading"><p class="mute">${esc(I.t('common.loading'))}</p></div>`;
+      return;
+    }
+
+    const units = B.getUnits();
+    const sorted = units.slice().sort((a, b) => I.collator().compare(a.en || a.name, b.en || b.name));
+    let [idA, idB] = B.getCompare();
+    const sel = B.getSelected();
+    if (!idA && sel) idA = sel.id;
+    const pA = idA && B.hasUnit(idA) ? B.getUnit(idA) : null;
+    if (!idB && pA?.similar?.length) idB = pA.similar.find(id => B.hasUnit(id)) || null;
+    const pB = idB && B.hasUnit(idB) ? B.getUnit(idB) : null;
+    B.setCompare(pA?.id || null, pB?.id || null);
+
+    const optHtml = sorted.map(u => {
+      const r = M.read(B.slug, u);
+      return `<option value="${esc(r.id)}">${esc(r.name)} · ${esc(r.group)}</option>`;
+    }).join('');
+
+    const quickPicks = (pA?.similar || []).filter(id => B.hasUnit(id) && id !== pB?.id).slice(0, 4).map(id => {
+      const ur = M.read(B.slug, B.getUnit(id));
+      return `<button type="button" class="disc-quick-b" data-id="${esc(id)}">${esc(ur.name)}</button>`;
+    }).join('');
+
+    let cmpHtml = '';
+    if (pA && pB) {
+      const summary = M.compareSummary(B.slug, pA, pB, B.cityMeta, { localLabel: B.localLabel });
+      const centre = B.centreName();
+      const takeawaysHtml = summary.takeaways.length
+        ? `<div class="disc-takeaways"><h4>${esc(I.t('discover.cmp.takeaway'))}</h4><ul>${summary.takeaways.map(tk => `<li>${esc(I.t(tk.key, {
+            winner: tk.winner,
+            loser: tk.loser,
+            va: fmtMetric(tk.fmt, tk.vw),
+            vb: fmtMetric(tk.fmt, tk.vl),
+            centre,
+          }))}</li>`).join('')}</ul></div>`
+        : `<p class="small mute">${esc(I.t('discover.cmp.similar_overall'))}</p>`;
+
+      const groupsHtml = summary.groups.map(grp => {
+        const rowsHtml = grp.rows.map(row => {
+          const lbl = row.isKey ? I.t(row.label) : row.label;
+          let pctA = 0, pctB = 0;
+          if (row.div) {
+            pctA = row.va != null ? clamp((row.va + 4) / 8, 0.04, 1) * 100 : 0;
+            pctB = row.vb != null ? clamp((row.vb + 4) / 8, 0.04, 1) * 100 : 0;
+          } else {
+            const mx = row.max || Math.max(1e-9, row.va || 0, row.vb || 0);
+            pctA = row.va != null ? clamp(row.va / mx, 0.03, 1) * 100 : 0;
+            pctB = row.vb != null ? clamp(row.vb / mx, 0.03, 1) * 100 : 0;
+          }
+          return `<div class="disc-cmp-row">
+            <div class="disc-cmp-lbl">${esc(lbl)}</div>
+            <div class="disc-cmp-pair">
+              <div class="disc-cmp-bar"><span class="disc-cmp-track"><i class="a" style="width:${pctA.toFixed(1)}%"></i></span><em>${esc(fmtMetric(row.fmt, row.va))}</em></div>
+              <div class="disc-cmp-bar"><span class="disc-cmp-track"><i class="b" style="width:${pctB.toFixed(1)}%"></i></span><em>${esc(fmtMetric(row.fmt, row.vb))}</em></div>
+            </div>
+          </div>`;
+        }).join('');
+        return `<div class="disc-cmp-grp"><h4>${esc(I.t(grp.titleKey))}</h4>${rowsHtml}</div>`;
+      }).join('');
+
+      cmpHtml = `
+        <div class="disc-cmp-legend">
+          <span class="disc-cmp-tag a"><i></i>${esc(summary.a.name)}</span>
+          <span class="disc-cmp-tag b"><i></i>${esc(summary.b.name)}</span>
+        </div>
+        ${takeawaysHtml}
+        ${groupsHtml}
+        <p class="disc-places-link"><a href="../ui/lab.html?city=${encodeURIComponent(B.slug)}&unit=${encodeURIComponent(pA.id)}&cmp=${encodeURIComponent(pB.id)}">↗ ${esc(I.t('discover.cmp.open_lab'))}</a></p>
+      `;
+    } else {
+      cmpHtml = `<p class="mute">${esc(I.t('atlas.compare.prompt'))}</p>`;
+    }
+
+    bodyEl.innerHTML = `
+      <section class="disc-sec" style="margin-top:0">
+        <h3>${esc(I.t('discover.cmp.title'))}</h3>
+        <div class="disc-cmp-pick">
+          <label><span>A</span><select id="disc-ca" aria-label="${esc(I.t('atlas.compare.aria_a'))}"><option value="">${esc(I.t('atlas.compare.pick_a'))}</option>${optHtml}</select></label>
+          <button type="button" class="disc-swap" id="disc-swap" aria-label="${esc(I.t('discover.cmp.swap'))}" title="${esc(I.t('discover.cmp.swap'))}">${ICONS.swap}</button>
+          <label><span>B</span><select id="disc-cb" aria-label="${esc(I.t('atlas.compare.aria_b'))}"><option value="">${esc(I.t('atlas.compare.pick_b'))}</option>${optHtml}</select></label>
+        </div>
+        ${quickPicks ? `<div class="disc-quick-row"><span class="small mute">${esc(I.t('discover.cmp.quick'))}</span>${quickPicks}</div>` : ''}
+        ${cmpHtml}
+      </section>
+      <div class="disc-foot">
+        <button type="button" class="disc-adv-cta" id="disc-to-adv">${esc(I.t('discover.cta.advanced'))} →</button>
+        <div class="disc-foot-meta small mute"><span data-ui-switch></span></div>
+      </div>
+    `;
+
+    const sa = bodyEl.querySelector('#disc-ca'), sb = bodyEl.querySelector('#disc-cb');
+    if (sa) sa.value = pA?.id || '';
+    if (sb) sb.value = pB?.id || '';
+    sa?.addEventListener('change', e => { B.setCompare(e.target.value || null, pB?.id || null); renderCompare(bodyEl); });
+    sb?.addEventListener('change', e => { B.setCompare(pA?.id || null, e.target.value || null); renderCompare(bodyEl); });
+    bodyEl.querySelector('#disc-swap')?.addEventListener('click', () => {
+      B.setCompare(pB?.id || null, pA?.id || null);
+      renderCompare(bodyEl);
+    });
+    bodyEl.querySelectorAll('.disc-quick-b').forEach(btn => {
+      btn.addEventListener('click', () => {
+        B.setCompare(pA?.id || null, btn.dataset.id);
+        renderCompare(bodyEl);
+      });
+    });
+    bodyEl.querySelector('#disc-to-adv')?.addEventListener('click', () => {
+      window.AtlasBoot?.setMode?.('advanced', true);
+    });
+    const uiSw = bodyEl.querySelector('[data-ui-switch]');
+    if (uiSw) window.AtlasUI?.mountUiSwitch?.(uiSw);
+  }
+
+  function renderBody() {
+    if (!panelEl) return;
+    const bodyEl = panelEl.querySelector('#disc-body');
+    if (!bodyEl) return;
+    panelEl.querySelectorAll('.disc-tabs button[data-dtab]').forEach(b => {
+      const on = b.dataset.dtab === dTab;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    if (dTab === 'highlights') renderHighlights(bodyEl);
+    else if (dTab === 'compare') renderCompare(bodyEl);
+    else renderStory(bodyEl);
+  }
+
+  function renderPanel() {
+    if (!panelEl) return;
+    if (!panelEl.querySelector('.disc-tabs')) {
+      panelEl.innerHTML = `
+        <nav class="disc-tabs" role="tablist" aria-label="${esc(I.t('common.mode.discover'))}">
+          <button type="button" role="tab" data-dtab="story"></button>
+          <button type="button" role="tab" data-dtab="highlights"></button>
+          <button type="button" role="tab" data-dtab="compare"></button>
+        </nav>
+        <div id="disc-body" role="tabpanel"></div>`;
+      panelEl.querySelector('.disc-tabs').addEventListener('click', e => {
+        const b = e.target.closest('button[data-dtab]');
+        if (b) setDiscoverTab(b.dataset.dtab);
+      });
+    }
+    const labels = { story: I.t('discover.tab.story'), highlights: I.t('discover.tab.highlights'), compare: I.t('discover.tab.compare') };
+    panelEl.querySelectorAll('.disc-tabs button[data-dtab]').forEach(b => {
+      b.textContent = labels[b.dataset.dtab];
+    });
+    renderBody();
   }
 
   function update() {
@@ -436,8 +748,12 @@
     }
 
     addEventListener('atlas-mode', () => {
-      if (isDiscover()) update();
-      else B.onEnterAdvanced?.();
+      if (isDiscover()) {
+        if (B.isCompareActive?.()) dTab = 'compare';
+        update();
+      } else {
+        B.onEnterAdvanced?.({ openCompare: dTab === 'compare' });
+      }
     });
     addEventListener('atlas-theme', renderLegend);
     addEventListener('atlas-lang', update);

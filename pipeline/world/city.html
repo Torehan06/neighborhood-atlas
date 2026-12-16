@@ -680,7 +680,11 @@ Promise.all([fetch('map.json',{cache:'no-cache'}).then(r=>r.json()),fetch('../ci
     }),
     selectUnit:(id,zoom)=>select(id,zoom),
     setLayer:(id,sub)=>setLayer(id,sub),
-    openCompare:(a,b)=>{cmp[0]=a||null;cmp[1]=b||null;window.AtlasBoot?.setMode?.('advanced',true);tab('compare')},
+    isMetricsLoaded:()=>metricsLoaded,
+    loadMetrics,
+    getCompare:()=>cmp,
+    setCompare:(a,b)=>{cmp[0]=a||null;cmp[1]=b||null},
+    isCompareActive:()=>!$('#compare').hidden,
     formatDesc:p=>A.description(p,{fields:C.fields,localLabel,fmtVal,kindOf}),
     localLabel,
     fmtVal,
@@ -696,7 +700,7 @@ Promise.all([fetch('map.json',{cache:'no-cache'}).then(r=>r.json()),fetch('../ci
         el.innerHTML=t?Object.entries(t).sort((a,b)=>I.collator().compare(cityName(a[0]),cityName(b[0]))).map(([c,list])=>`<div class="twin"><b>${esc(cityName(c))}</b>: ${list.map(id=>{const [n,g]=TW.names[c][id];return cityLink(c,id,n)+` <span class="mute small">${esc(g)}</span>`}).join(', ')}</div>`).join(''):`<p class="small mute">${esc(I.t('atlas.prof.twins_none'))}</p>`}).catch(()=>{el.innerHTML=`<p class="small mute">${esc(I.t('atlas.prof.twins_err'))}</p>`});
     },
     aboutHtml:()=>{const tmp=document.createElement('div');tmp.innerHTML=$('#about').innerHTML;tmp.querySelector('.about-foot')?.remove();return tmp.innerHTML},
-    onEnterAdvanced:()=>{legend();if(sel&&byId[sel])profile(byId[sel].p);if(!$('#explore').hidden)explore();if(!$('#compare').hidden)compare()},
+    onEnterAdvanced:opts=>{legend();if(opts?.openCompare){tab('compare');return}if(sel&&byId[sel])profile(byId[sel].p);if(!$('#explore').hidden)explore();if(!$('#compare').hidden)compare()},
   });
 
   A.mountOnboarding($('#onboard'));
