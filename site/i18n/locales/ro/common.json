@@ -25,5 +25,9 @@
  "common.analytics.ok": "Am înțeles",
  "common.analytics.optout": "Dezactivează",
  "common.analytics.on": "Analiză: activată",
- "common.analytics.off": "Analiză: dezactivată"
+ "common.analytics.off": "Analiză: dezactivată",
+ "common.mode.label": "Mod de explorare",
+ "common.mode.discover": "Descoperă",
+ "common.mode.advanced": "Avansat",
+ "common.mode.open_lab": "Spațiu de analiză"
 }

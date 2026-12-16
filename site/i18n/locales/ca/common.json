@@ -25,5 +25,9 @@
  "common.analytics.ok": "Entesos",
  "common.analytics.optout": "Desactiva",
  "common.analytics.on": "Analítica: activada",
- "common.analytics.off": "Analítica: desactivada"
+ "common.analytics.off": "Analítica: desactivada",
+ "common.mode.label": "Mode d’experiència",
+ "common.mode.discover": "Descobrir",
+ "common.mode.advanced": "Avançat",
+ "common.mode.open_lab": "Espai d’anàlisi"
 }

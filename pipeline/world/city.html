@@ -149,6 +149,7 @@ table.cmp td.win{color:var(--acc);font-weight:600}
     <datalist id="names"></datalist>
     <button type="button" class="cmdk-trigger v2only" id="cmdk-btn"><span>Search…</span><kbd>/</kbd></button>
     <button type="button" class="kbd-btn v2only" id="kbd-btn" aria-label="Keyboard shortcuts">?</button>
+    <div data-mode-switch></div>
     <div data-lang-menu></div>
     <button type="button" class="theme" aria-pressed="true" aria-label="Dark mode" title="Dark mode on or off" data-i18n-attr="aria-label:common.theme.dark;title:common.theme.title"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="currentColor"/></svg><span data-i18n="common.theme.dark">Dark mode</span></button>
   </div>
@@ -347,7 +348,7 @@ function profile(p){
   const cn=cityName(C.slug);
   let h=`<p class="small mute" style="margin:0 0 4px">${esc(p.group)} · ${esc(cn)}</p><div class="prof-head"><h2>${esc(p.en||p.name)}</h2></div>`;
   if(p.en)h+=`<p class="mute" style="margin:4px 0 0">${esc(p.name)}</p>`;
-  h+=`<div class="prof-actions v2only"><button type="button" id="toA">${esc(I.t('atlas.action.compare_a'))}</button><button type="button" id="toB">${esc(I.t('atlas.action.compare_b'))}</button><button type="button" id="pzoom">${esc(I.t('atlas.action.zoom'))}</button><button type="button" id="pshare">${esc(I.t('atlas.action.share'))}</button></div>`;
+  h+=`<div class="prof-actions v2only"><button type="button" id="toA">${esc(I.t('atlas.action.compare_a'))}</button><button type="button" id="toB">${esc(I.t('atlas.action.compare_b'))}</button><button type="button" id="pzoom">${esc(I.t('atlas.action.zoom'))}</button><button type="button" id="pshare">${esc(I.t('atlas.action.share'))}</button><a class="lab-link adv-only" href="../ui/lab.html?city=${encodeURIComponent(C.slug)}&unit=${encodeURIComponent(p.id)}">↗ ${esc(I.t('common.mode.open_lab'))}</a></div>`;
   if(!p._full){
     h+=`<div class="kpis k4">
      <div><b>${I.n(p.pop)}</b><span>${esc(I.t('atlas.prof.residents_sub',{label:popLabel(C.pop_label)}))}</span></div>
@@ -421,6 +422,7 @@ function profile(p){
 }
 function select(id,zoom,stay=false){const f=byId[id];if(!f)return;sel=id;lay.setStyle(style);legend();profile(f.p);if(!stay)tab('profile');
   A.syncUrl({id});
+  const el=$('#explore .lab-link');if(el)el.href=`../ui/lab.html?city=${encodeURIComponent(C.slug)}&unit=${encodeURIComponent(id)}${cmp[1]&&cmp[1]!==id?'&cmp='+encodeURIComponent(cmp[1]):(cmp[0]&&cmp[0]!==id?'&cmp='+encodeURIComponent(cmp[0]):'')}`;
   if(zoom)map.fitBounds(f.layer.getBounds(),{maxZoom:14,padding:[30,30]});
   if(innerWidth<=900&&!zoom&&!stay)$('aside').scrollIntoView({behavior:'smooth'})}
 
@@ -471,7 +473,8 @@ function explore(){
   if(!metricsLoaded){$('#explore').innerHTML=`<p class="mute">${esc(I.t('common.loading'))}</p>`;loadMetrics().then(()=>{if(!$('#explore').hidden)explore()});return}
   MET=null;
   const views=[['scatter',I.t('atlas.explore.scatter')],['rank',I.t('atlas.explore.rank')],['groups',groupLabel(C.group||'District')],['dl',I.t('atlas.explore.dl')]];
-  let h=`<h2>${esc(I.t('atlas.explore.title'))}</h2><p><a class="lab-link" href="../ui/lab.html?city=CITY_SLUG">↗ ${I18n.esc(I18n.t('atlas.explore.title'))} · ${I18n.esc(I18n.t('atlas.header.all_cities'))}</a></p><div class="sub">${views.map(([k,n])=>`<button type="button" data-xv="${k}" class="${xv===k?'on':''}">${esc(n)}</button>`).join('')}</div>`;
+  const labHref=`../ui/lab.html?city=${encodeURIComponent(C.slug)}${sel?'&unit='+encodeURIComponent(sel):''}${cmp[1]&&cmp[1]!==sel?'&cmp='+encodeURIComponent(cmp[1]):(cmp[0]&&cmp[0]!==sel?'&cmp='+encodeURIComponent(cmp[0]):'')}`;
+  let h=`<h2>${esc(I.t('atlas.explore.title'))}</h2><p><a class="lab-link" href="${labHref}">↗ ${I18n.esc(I18n.t('atlas.explore.title'))} · ${I18n.esc(I18n.t('atlas.header.all_cities'))}</a></p><div class="sub">${views.map(([k,n])=>`<button type="button" data-xv="${k}" class="${xv===k?'on':''}">${esc(n)}</button>`).join('')}</div>`;
   if(xv==='scatter'){
     h+=`<div class="ctl2"><label for="sx">${esc(I.t('atlas.explore.x'))}</label>${metSelect('sx',X.x)}<label for="sy">${esc(I.t('atlas.explore.y'))}</label>${metSelect('sy',X.y)}</div>
     <div class="row small" style="margin-top:8px"><label><input type="checkbox" id="lx"${X.logx?' checked':''}> ${esc(I.t('atlas.explore.log_x'))}</label><label><input type="checkbox" id="ly"${X.logy?' checked':''}> ${esc(I.t('atlas.explore.log_y'))}</label><label><input type="checkbox" id="sz"${X.size?' checked':''}> ${esc(I.t('atlas.explore.size_pop'))}</label><label>${esc(I.t('atlas.explore.min_pop'))} <input type="number" id="mp" value="${X.minpop}" min="0" step="500" style="width:90px;min-height:34px"></label></div><div id="scat"></div>`;

@@ -25,5 +25,9 @@
  "common.analytics.ok": "Ho capito",
  "common.analytics.optout": "Disattiva",
  "common.analytics.on": "Statistiche: attive",
- "common.analytics.off": "Statistiche: disattive"
+ "common.analytics.off": "Statistiche: disattive",
+ "common.mode.label": "Modalità di esperienza",
+ "common.mode.discover": "Esplora",
+ "common.mode.advanced": "Avanzata",
+ "common.mode.open_lab": "Area di analisi"
 }

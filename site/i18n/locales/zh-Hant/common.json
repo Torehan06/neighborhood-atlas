@@ -25,5 +25,9 @@
  "common.analytics.ok": "知道了",
  "common.analytics.optout": "停用",
  "common.analytics.on": "統計：開",
- "common.analytics.off": "統計：關"
+ "common.analytics.off": "統計：關",
+ "common.mode.label": "體驗模式",
+ "common.mode.discover": "探索",
+ "common.mode.advanced": "進階",
+ "common.mode.open_lab": "分析工作區"
 }

@@ -428,8 +428,21 @@ try {
   I.apply();
   cities=Object.fromEntries((await json('cities')).cities.map(c=>[c.slug,c.name]));
   try {saved=JSON.parse(localStorage.getItem(storage))||[]} catch {}
-  let initial={city:new URL(location.href).searchParams.get('city')};
+  const params=new URL(location.href).searchParams;
+  let initial={city:params.get('city')};
   if(location.hash) try {initial=JSON.parse(decodeURIComponent(location.hash.slice(1)))||initial} catch {}
+  else {
+    const pins=[];
+    for(const u of [params.get('unit'),params.get('cmp')]) if(u&&initial.city) pins.push(JSON.stringify([initial.city,'unit',u]));
+    if(pins.length) initial.pins=pins;
+  }
+  window.AtlasModeNavigate=next=>{
+    if(next==='discover'){
+      const first=s?.pins?.map(k=>{try{return JSON.parse(k)}catch{return null}}).find(x=>x&&x[0]===s.city&&x[1]==='unit');
+      const hash=first?'#'+encodeURIComponent(first[2]):'';
+      location.href='../'+encodeURIComponent(s?.city||defaults.city)+'/'+hash;
+    }
+  };
   restore(initial);
   addEventListener('atlas-lang',refresh);
   addEventListener('atlas-theme',refresh);

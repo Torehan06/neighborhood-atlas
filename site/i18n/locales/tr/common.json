@@ -25,5 +25,9 @@
  "common.analytics.ok": "Anladım",
  "common.analytics.optout": "Devre dışı bırak",
  "common.analytics.on": "Analitik: açık",
- "common.analytics.off": "Analitik: kapalı"
+ "common.analytics.off": "Analitik: kapalı",
+ "common.mode.label": "Deneyim modu",
+ "common.mode.discover": "Keşfet",
+ "common.mode.advanced": "Gelişmiş",
+ "common.mode.open_lab": "Analiz çalışma alanı"
 }

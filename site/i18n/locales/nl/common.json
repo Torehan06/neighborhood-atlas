@@ -25,5 +25,9 @@
  "common.analytics.ok": "Begrepen",
  "common.analytics.optout": "Uitschakelen",
  "common.analytics.on": "Statistieken: aan",
- "common.analytics.off": "Statistieken: uit"
+ "common.analytics.off": "Statistieken: uit",
+ "common.mode.label": "Ervaringsmodus",
+ "common.mode.discover": "Ontdekken",
+ "common.mode.advanced": "Geavanceerd",
+ "common.mode.open_lab": "Analysewerkruimte"
 }

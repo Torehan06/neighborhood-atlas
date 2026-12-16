@@ -25,5 +25,9 @@
  "common.analytics.ok": "حسناً",
  "common.analytics.optout": "إيقاف",
  "common.analytics.on": "الإحصاءات: مفعّلة",
- "common.analytics.off": "الإحصاءات: متوقفة"
+ "common.analytics.off": "الإحصاءات: متوقفة",
+ "common.mode.label": "وضع التجربة",
+ "common.mode.discover": "استكشاف",
+ "common.mode.advanced": "متقدم",
+ "common.mode.open_lab": "مساحة التحليل"
 }

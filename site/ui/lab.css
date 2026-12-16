@@ -13,7 +13,8 @@ section,aside,article{background:var(--panel);border:1px solid var(--line);paddi
 button,input,select{font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;max-width:100%;min-height:40px;padding:6px 10px}
 button,select,input[type=checkbox]{cursor:pointer}
 button:hover,select:hover{border-color:var(--acc)}
-button[aria-pressed=true],button.primary{background:var(--acc);color:var(--bg)}
+button[aria-pressed=true]:not(.mode-sw button),button.primary{background:var(--acc);color:var(--bg)}
+.mode-sw button{min-height:28px;border:0;padding:0 10px}
 input[type=checkbox]{accent-color:var(--acc);min-height:0;width:18px;height:18px;vertical-align:middle}
 label,small,.note{color:var(--mut);font-size:14px;overflow-wrap:anywhere}
 label{display:block;max-width:100%}

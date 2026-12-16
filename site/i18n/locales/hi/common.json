@@ -25,5 +25,9 @@
  "common.analytics.ok": "ठीक है",
  "common.analytics.optout": "बंद करें",
  "common.analytics.on": "विश्लेषण: चालू",
- "common.analytics.off": "विश्लेषण: बंद"
+ "common.analytics.off": "विश्लेषण: बंद",
+ "common.mode.label": "अनुभव मोड",
+ "common.mode.discover": "खोजें",
+ "common.mode.advanced": "उन्नत",
+ "common.mode.open_lab": "विश्लेषण कार्यक्षेत्र"
 }

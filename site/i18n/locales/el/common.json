@@ -25,5 +25,9 @@
  "common.analytics.ok": "Κατάλαβα",
  "common.analytics.optout": "Απενεργοποίηση",
  "common.analytics.on": "Στατιστικά: ενεργά",
- "common.analytics.off": "Στατιστικά: ανενεργά"
+ "common.analytics.off": "Στατιστικά: ανενεργά",
+ "common.mode.label": "Λειτουργία προβολής",
+ "common.mode.discover": "Ανακάλυψη",
+ "common.mode.advanced": "Για προχωρημένους",
+ "common.mode.open_lab": "Χώρος ανάλυσης"
 }

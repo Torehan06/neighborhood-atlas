@@ -25,5 +25,9 @@
  "common.analytics.ok": "Entendido",
  "common.analytics.optout": "Desactivar",
  "common.analytics.on": "Analítica: activada",
- "common.analytics.off": "Analítica: desactivada"
+ "common.analytics.off": "Analítica: desactivada",
+ "common.mode.label": "Modo de experiencia",
+ "common.mode.discover": "Descubrir",
+ "common.mode.advanced": "Avanzado",
+ "common.mode.open_lab": "Espacio de análisis"
 }

@@ -25,5 +25,9 @@
  "common.analytics.ok": "Түсінікті",
  "common.analytics.optout": "Бас тарту",
  "common.analytics.on": "Аналитика: қосулы",
- "common.analytics.off": "Аналитика: өшірулі"
+ "common.analytics.off": "Аналитика: өшірулі",
+ "common.mode.label": "Тәжірибе режимі",
+ "common.mode.discover": "Шолу",
+ "common.mode.advanced": "Кеңейтілген",
+ "common.mode.open_lab": "Талдау ортасы"
 }

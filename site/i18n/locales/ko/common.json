@@ -25,5 +25,9 @@
  "common.analytics.ok": "확인",
  "common.analytics.optout": "비활성화",
  "common.analytics.on": "분석: 켜짐",
- "common.analytics.off": "분석: 꺼짐"
+ "common.analytics.off": "분석: 꺼짐",
+ "common.mode.label": "탐색 모드",
+ "common.mode.discover": "둘러보기",
+ "common.mode.advanced": "고급",
+ "common.mode.open_lab": "분석 작업공간"
 }
