@@ -15,15 +15,10 @@
  "common.footer.classic": "Beralih ke tampilan klasik",
  "common.footer.new": "Beralih ke tampilan baru",
  "common.footer.classic.note": "Tampilan baru dapat dinonaktifkan kapan saja; tidak ada hal lain yang berubah.",
+ "common.footer.analytics": "Menggunakan analitik agregat tanpa cookie (GoatCounter). Tanpa cookie, tanpa ID pelacakan.",
  "common.unit.pp": "{v} pp",
  "common.unit.m2": "{v} m²",
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
- "common.unit.fl": "{v} lantai",
- "common.analytics.label": "Pemberitahuan analitik",
- "common.analytics.notice": "Proyek nonkomersial ini mengumpulkan statistik penggunaan anonim untuk meningkatkan atlas. Tanpa iklan, tanpa data pribadi, dan tidak dapat dilacak kembali ke Anda.",
- "common.analytics.ok": "Mengerti",
- "common.analytics.optout": "Nonaktifkan",
- "common.analytics.on": "Analitik: aktif",
- "common.analytics.off": "Analitik: nonaktif"
+ "common.unit.fl": "{v} lantai"
 }

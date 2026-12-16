@@ -15,15 +15,10 @@
  "common.footer.classic": "Μετάβαση στην κλασική εμφάνιση",
  "common.footer.new": "Μετάβαση στη νέα εμφάνιση",
  "common.footer.classic.note": "Η νέα εμφάνιση μπορεί να απενεργοποιηθεί ανά πάσα στιγμή· τίποτα άλλο δεν αλλάζει.",
+ "common.footer.analytics": "Χρησιμοποιεί συγκεντρωτικά στατιστικά χωρίς cookies (GoatCounter). Χωρίς cookies, χωρίς αναγνωριστικά παρακολούθησης.",
  "common.unit.pp": "{v} π.μ.",
  "common.unit.m2": "{v} m²",
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
- "common.unit.fl": "{v} ορ.",
- "common.analytics.label": "Ενημέρωση στατιστικών",
- "common.analytics.notice": "Αυτό το μη εμπορικό έργο συλλέγει ανώνυμα στατιστικά χρήσης για τη βελτίωση του άτλαντα. Χωρίς διαφημίσεις, χωρίς προσωπικά δεδομένα και χωρίς δυνατότητα ταυτοποίησής σας.",
- "common.analytics.ok": "Κατάλαβα",
- "common.analytics.optout": "Απενεργοποίηση",
- "common.analytics.on": "Στατιστικά: ενεργά",
- "common.analytics.off": "Στατιστικά: ανενεργά"
+ "common.unit.fl": "{v} ορ."
 }

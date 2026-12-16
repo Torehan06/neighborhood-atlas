@@ -15,15 +15,10 @@
  "common.footer.classic": "Przełącz na klasyczny wygląd",
  "common.footer.new": "Przełącz na nowy wygląd",
  "common.footer.classic.note": "Nowy wygląd można wyłączyć w dowolnej chwili; nic poza tym się nie zmienia.",
+ "common.footer.analytics": "Korzysta ze zbiorczej analityki bez plików cookie (GoatCounter). Bez plików cookie i identyfikatorów śledzących.",
  "common.unit.pp": "{v} p.p.",
  "common.unit.m2": "{v} m²",
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
- "common.unit.fl": "{v} kond.",
- "common.analytics.label": "Informacja o statystykach",
- "common.analytics.notice": "Ten niekomercyjny projekt zbiera anonimowe statystyki użycia, aby ulepszać atlas. Bez reklam, bez danych osobowych i bez możliwości powiązania ich z Tobą.",
- "common.analytics.ok": "Rozumiem",
- "common.analytics.optout": "Wyłącz",
- "common.analytics.on": "Statystyki: wł.",
- "common.analytics.off": "Statystyki: wył."
+ "common.unit.fl": "{v} kond."
 }

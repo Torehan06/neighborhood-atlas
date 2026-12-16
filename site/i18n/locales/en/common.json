@@ -15,15 +15,10 @@
  "common.footer.classic": "Switch to the classic look",
  "common.footer.new": "Switch to the new look",
  "common.footer.classic.note": "The new look can be switched off at any time; nothing else changes.",
+ "common.footer.analytics": "Uses cookieless, aggregate analytics (GoatCounter). No cookies, no tracking IDs.",
  "common.unit.pp": "{v} pp",
  "common.unit.m2": "{v} m²",
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
- "common.unit.fl": "{v} fl",
- "common.analytics.label": "Analytics notice",
- "common.analytics.notice": "This non-commercial project uses anonymous analytics to improve the atlas. No ads, no personal data, and nothing that can be traced back to you.",
- "common.analytics.ok": "Got it",
- "common.analytics.optout": "Opt out",
- "common.analytics.on": "Analytics: on",
- "common.analytics.off": "Analytics: off"
+ "common.unit.fl": "{v} fl"
 }

@@ -15,15 +15,10 @@
  "common.footer.classic": "Comută la aspectul clasic",
  "common.footer.new": "Comută la noul aspect",
  "common.footer.classic.note": "Noul aspect poate fi dezactivat oricând; nimic altceva nu se schimbă.",
+ "common.footer.analytics": "Folosește statistici agregate fără cookie-uri (GoatCounter). Fără cookie-uri, fără identificatori de urmărire.",
  "common.unit.pp": "{v} pp",
  "common.unit.m2": "{v} m²",
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
- "common.unit.fl": "{v} et.",
- "common.analytics.label": "Notificare privind analiza",
- "common.analytics.notice": "Acest proiect necomercial colectează statistici anonime de utilizare pentru a îmbunătăți atlasul. Fără reclame, fără date personale și fără nimic care să poată fi asociat cu tine.",
- "common.analytics.ok": "Am înțeles",
- "common.analytics.optout": "Dezactivează",
- "common.analytics.on": "Analiză: activată",
- "common.analytics.off": "Analiză: dezactivată"
+ "common.unit.fl": "{v} et."
 }

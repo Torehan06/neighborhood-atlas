@@ -15,15 +15,10 @@
  "common.footer.classic": "क्लासिक रूप पर जाएँ",
  "common.footer.new": "नए रूप पर जाएँ",
  "common.footer.classic.note": "नया रूप किसी भी समय बंद किया जा सकता है; बाकी कुछ भी नहीं बदलता।",
+ "common.footer.analytics": "कुकी-रहित, समेकित एनालिटिक्स (GoatCounter) का उपयोग करता है। कोई कुकी नहीं, कोई ट्रैकिंग आईडी नहीं।",
  "common.unit.pp": "{v} प्रतिशत अंक",
  "common.unit.m2": "{v} m²",
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
- "common.unit.fl": "{v} मंज़िल",
- "common.analytics.label": "विश्लेषण सूचना",
- "common.analytics.notice": "यह गैर-व्यावसायिक परियोजना एटलस को बेहतर बनाने के लिए अनाम उपयोग आंकड़े एकत्र करती है। कोई विज्ञापन नहीं, कोई व्यक्तिगत डेटा नहीं, और इसमें ऐसा कुछ नहीं है जिससे आपकी पहचान हो सके।",
- "common.analytics.ok": "ठीक है",
- "common.analytics.optout": "बंद करें",
- "common.analytics.on": "विश्लेषण: चालू",
- "common.analytics.off": "विश्लेषण: बंद"
+ "common.unit.fl": "{v} मंज़िल"
 }

@@ -15,15 +15,10 @@
  "common.footer.classic": "Byt till det klassiska utseendet",
  "common.footer.new": "Byt till det nya utseendet",
  "common.footer.classic.note": "Det nya utseendet kan stängas av när som helst. Inget annat ändras.",
+ "common.footer.analytics": "Använder aggregerad analys utan cookies (GoatCounter). Inga cookies, inga spårnings-ID:n.",
  "common.unit.pp": "{v} pe",
  "common.unit.m2": "{v} m²",
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
- "common.unit.fl": "{v} vån.",
- "common.analytics.label": "Information om analys",
- "common.analytics.notice": "Det här icke-kommersiella projektet använder anonym användningsstatistik för att förbättra atlasen. Inga annonser, inga personuppgifter och inget som kan spåras tillbaka till dig.",
- "common.analytics.ok": "Uppfattat",
- "common.analytics.optout": "Stäng av",
- "common.analytics.on": "Analys: på",
- "common.analytics.off": "Analys: av"
+ "common.unit.fl": "{v} vån."
 }

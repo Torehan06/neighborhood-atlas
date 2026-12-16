@@ -15,15 +15,10 @@
  "common.footer.classic": "Klasik görünüme geç",
  "common.footer.new": "Yeni görünüme geç",
  "common.footer.classic.note": "Yeni görünüm istediğiniz zaman kapatılabilir; başka hiçbir şey değişmez.",
+ "common.footer.analytics": "Çerezsiz, toplu analitik (GoatCounter) kullanır. Çerez yok, takip kimliği yok.",
  "common.unit.pp": "{v} yüzde puan",
  "common.unit.m2": "{v} m²",
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
- "common.unit.fl": "{v} kat",
- "common.analytics.label": "Analitik bildirimi",
- "common.analytics.notice": "Bu ticari olmayan proje, atlası geliştirmek için anonim kullanım istatistikleri toplar. Reklam yok, kişisel veri yok ve size geri izlenebilecek hiçbir bilgi kaydedilmez.",
- "common.analytics.ok": "Anladım",
- "common.analytics.optout": "Devre dışı bırak",
- "common.analytics.on": "Analitik: açık",
- "common.analytics.off": "Analitik: kapalı"
+ "common.unit.fl": "{v} kat"
 }

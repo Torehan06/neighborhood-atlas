@@ -1,12 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TPTG35GP"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+<script data-goatcounter="https://torehan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neighbourhood atlas</title>
@@ -420,7 +415,7 @@ function profile(p){
     $('#twins').innerHTML=t?Object.entries(t).sort((a,b)=>I.collator().compare(cityName(a[0]),cityName(b[0]))).map(([c,list])=>`<div class="twin"><b>${esc(cityName(c))}</b>: ${list.map(id=>{const [n,g]=TW.names[c][id];return cityLink(c,id,n)+` <span class="mute small">${esc(g)}</span>`}).join(', ')}</div>`).join(''):`<p class="small mute">${esc(I.t('atlas.prof.twins_none'))}</p>`}).catch(()=>{if($('#twins'))$('#twins').innerHTML=`<p class="small mute">${esc(I.t('atlas.prof.twins_err'))}</p>`})};
 }
 function select(id,zoom,stay=false){const f=byId[id];if(!f)return;sel=id;lay.setStyle(style);legend();profile(f.p);if(!stay)tab('profile');
-  A.syncUrl({id});
+  A.syncUrl({id,name:f.p.en||f.p.name,city:C.slug,cityName:C.name});
   if(zoom)map.fitBounds(f.layer.getBounds(),{maxZoom:14,padding:[30,30]});
   if(innerWidth<=900&&!zoom&&!stay)$('aside').scrollIntoView({behavior:'smooth'})}
 
@@ -544,6 +539,7 @@ function about(){
    <li>${I.th('atlas.about.li.missing')}</li>
   </ul>
   <p class="small mute">${I.th('atlas.about.foot',{link:'github.com/Torehan06/neighborhood-atlas'}).replace('github.com/Torehan06/neighborhood-atlas','<a href="https://github.com/Torehan06/neighborhood-atlas">github.com/Torehan06/neighborhood-atlas</a>')}</p>
+  <p class="small mute">${esc(I.t('common.footer.analytics'))}</p>
   <div class="about-foot small mute"><span data-ui-switch></span></div>`;
   window.AtlasUI?.mountUiSwitch($('#about [data-ui-switch]'));
 }
@@ -623,7 +619,7 @@ Promise.all([fetch('map.json',{cache:'no-cache'}).then(r=>r.json()),fetch('../ci
     properties:{id,name:raw.u.name[i],en:raw.u.en?raw.u.en[i]:null,group:raw.groups[raw.u.g[i]],pop:raw.u.pop[i],res:!!raw.u.res[i],density:raw.u.density[i],area_km2:raw.u.area_km2[i],centre_km:raw.u.centre_km[i]}
   }))};
   const districts=raw.districts?{type:'FeatureCollection',features:raw.districts.meta.map((props,i)=>({type:'Feature',properties:props,geometry:unpackGeom(raw.districts.pack,i)}))}:null;
-  D={city:raw.city,districts,units};C=D.city;NAMES=cl.names||{};CITIES=cl.cities||[];LAYERS=layers();cur=LAYERS[0];$('#load').remove();
+  D={city:raw.city,districts,units};C=D.city;window.AtlasBoot?.analytics?.trackCity?.(C.slug,C.name);NAMES=cl.names||{};CITIES=cl.cities||[];LAYERS=layers();cur=LAYERS[0];$('#load').remove();
   fillCities();$('#city').onchange=e=>{location.href=`../${e.target.value}/`};
   map=L.map('map',{zoomControl:false,zoomSnap:.25,preferCanvas:true}).setView([C.centre[1],C.centre[0]],11);
   L.control.zoom({position:'topright'}).addTo(map);
