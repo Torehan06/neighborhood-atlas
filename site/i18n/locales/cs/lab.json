@@ -22,5 +22,6 @@
  "lab.quantiles": "Kvantily",
  "lab.clip": "Omezit krajní hodnoty grafu",
  "lab.units": "Průměr jednotek s údaji",
- "lab.hint": "Vyberte sloupec pro filtraci nebo bod či oblast pro porovnání."
+ "lab.hint": "Vyberte sloupec pro filtraci nebo bod či oblast pro porovnání.",
+ "lab.balanced": "Stejné oblasti při každém hlasování"
 }

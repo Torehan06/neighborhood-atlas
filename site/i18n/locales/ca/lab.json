@@ -22,5 +22,6 @@
  "lab.quantiles": "Quantils",
  "lab.clip": "Retalla els extrems del gràfic",
  "lab.units": "Mitjana d’unitats amb dades",
- "lab.hint": "Tria una barra per filtrar o un punt o una zona per comparar."
+ "lab.hint": "Tria una barra per filtrar o un punt o una zona per comparar.",
+ "lab.balanced": "Mateixes zones a cada votació"
 }

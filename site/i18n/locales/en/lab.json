@@ -22,5 +22,6 @@
  "lab.quantiles": "Quantiles",
  "lab.clip": "Clip chart tails",
  "lab.units": "Average of units with data",
- "lab.hint": "Select a bar to filter. Select a point or area to compare."
+ "lab.hint": "Select a bar to filter. Select a point or area to compare.",
+ "lab.balanced": "Same units at every event"
 }

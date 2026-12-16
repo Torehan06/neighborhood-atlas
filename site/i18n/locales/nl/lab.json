@@ -22,5 +22,6 @@
  "lab.quantiles": "Kwantielen",
  "lab.clip": "Uitersten afkappen in grafiek",
  "lab.units": "Gemiddelde van eenheden met gegevens",
- "lab.hint": "Kies een staaf om te filteren of een punt of gebied om te vergelijken."
+ "lab.hint": "Kies een staaf om te filteren of een punt of gebied om te vergelijken.",
+ "lab.balanced": "Dezelfde gebieden bij elke stemming"
 }

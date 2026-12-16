@@ -19,3 +19,11 @@ Open **Analysis** from the home page, or use the all-cities link in a city's Exp
 After the normal build, run `node pipeline/lab_stats.mjs` and `node pipeline/lab_browser.cjs`. The latter needs Chrome and playwright-core on Node's module path. It serves the build on loopback and blocks external requests. Run the existing strict locale, data sanity, payload and build verification checks as well.
 
 The entry links are separate from the standalone workspace and statistical module. Revert the entry commit to remove discovery while preserving saved links. Revert the workspace and then statistics commits to remove the feature completely. No production data files are rewritten by the workspace.
+
+## Refining a sample
+
+Empty range rules are inactive. Chart selections intersect the current rules even in Any mode. Remove a range with its chip, or reset filters to retain the pins and chart settings. Top-N metric rankings exclude missing scores. Full tables still include missing rows.
+
+Choose Spearman for rank association in scatter and matrix views. Each pair uses its own complete sample with tied ranks averaged. Constant metrics have no defined correlation or z-score. Displayed normalization also applies to the inputs of the correlation.
+
+The history view can restrict the sample to units observed at every displayed event. This keeps membership fixed but may exclude much of the city. The history CSV includes event labels, sample sizes, exclusions from the current selection and source. A stable sample does not harmonize election boundaries or contests.

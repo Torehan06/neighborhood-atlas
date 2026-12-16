@@ -1,4 +1,4 @@
-import {units,finite,aggregate,reference,quantile,pearson,distance,matches} from './stats.mjs';
+import {units,finite,aggregate,reference,quantile,pearson,spearman,distance,matches} from './stats.mjs';
 import {plot} from './plot.mjs';
 const I=window.I18n, e=I.esc, $=id=>document.getElementById(id);
 const t=k=>I.t(k.includes('.')?'atlas.'+k:'lab.'+k);
@@ -15,7 +15,7 @@ const json=async path=>{
   return res.json();
 };
 const defaults={city:'berlin',view:'hist',level:'unit',x:'density',y:'green',cols:['pop','density','green','rail'],
-  mode:'mean',denom:'count',norm:'raw',palette:'sea',classes:'quantile',bins:'5',clip:false,
+  balanced:false,rankCorr:false,mode:'mean',denom:'count',norm:'raw',palette:'sea',classes:'quantile',bins:'5',clip:false,
   q:'',groups:[],rules:[],join:'all',pins:[],only:false,sort:'density',desc:true,page:0,limit:'0',similar:false,weights:{},series:'',pinPage:0};
 let s,cities,labels,rows,refs,shown,cols,peers,selected,baseline,views,format,cache=new Map(),saved=[];
 const storage='atlas.analysis.1';
@@ -99,7 +99,10 @@ function compute() {
       return finite(x)&&finite(y)?(x-y)*(s.desc?-1:1):Number(finite(y))-Number(finite(x));
     });
   }
-  if(+s.limit) shown=shown.slice(0,+s.limit);
+  if(+s.limit) {
+    if(!s.similar&&s.sort!=='name') shown=shown.filter(r=>finite(normalize(r,s.sort)));
+    shown=shown.slice(0,+s.limit);
+  }
   s.page=Math.min(s.page,Math.max(0,Math.ceil(shown.length/40)-1));
   return s.pins.map(k=>lookup.get(k));
 }
@@ -107,7 +110,9 @@ const modes=()=>({mean:t('mean'),median:'P50',pop:t('mean')+' × '+t('layer.pop'
 function sidebar() {
   const data=cache.get(s.city).map;
   const list=(key,options)=>'<div class="list">'+Object.entries(options).map(([k,l])=>check(key,k,l,s[key].includes(k)||key==='cols'&&k===s.x)).join('')+'</div>';
-  const rules=s.rules.map(({key,p,lo,hi},i)=>`<div class="rule">
+  const rules=s.rules.map(({key,p,lo,hi,brush},i)=>`<div class="rule">
+    ${brush?'∩ '+e(t('filters')):''}
+    ${(lo!==''&&hi!==''&&+lo>+hi)||p&&(+lo<0||+hi>100||+lo>100||+hi<0)?'<strong>⚠ '+(p?'0 ≤ ':'')+'min ≤ max'+(p?' ≤ 100':'')+'</strong>':''}
     ${select('key-'+i,labels,key)}${select('p-'+i,{raw:t('value'),p:t('percentile')},p?'p':'raw')}
     ${[lo,hi].map((v,j)=>`<input type="number" step="any" aria-label="${j?'≤':'≥'}" placeholder="${j?'≤':'≥'}" data-key="${j?'hi':'lo'}-${i}" value="${e(v)}">`).join('')}
     ${button('remove','×',i)}</div>`).join('');
@@ -129,7 +134,7 @@ function sidebar() {
 }
 function table() {
   const head=k=>button('sort',labels[k]||t('explore.groups'),k)+(s.sort===k&&!s.similar?(s.desc?' ↓':' ↑'):'');
-  return `<section><div class="bar"><h2>${e(t('explore.rank'))}</h2>
+  return `<section><div class="bar"><h2>${e(t('explore.rank'))} · ${e(s.norm==='raw'?t('value'):s.norm==='z'?'z':t('percentile'))}</h2>
     ${select('sort',{name:t('explore.groups'),...labels},s.sort,t('explore.rank_by'))}
     ${button('order',s.desc?t('explore.highest'):t('explore.lowest'))}
     ${select('limit',{0:t('all'),10:10,25:25,50:50,100:100},s.limit)}
@@ -169,25 +174,28 @@ function chart(data) {
   const history=s.view==='history';
   const x=shown.map(r=>normalize(r,s.x)).filter(finite);
   const summary=reference(x);
-  const stat=pearson(shown.map(r=>({a:normalize(r,s.x),b:normalize(r,s.y)})),'a','b');
+  const correlate=s.rankCorr?spearman:pearson;
+  const method=s.rankCorr?'Spearman ρ':'Pearson r';
+  const stat=correlate(shown.map(r=>({a:normalize(r,s.x),b:normalize(r,s.y)})),'a','b');
   const transformed=s.view==='matrix'?shown.map(r=>Object.fromEntries(cols.map(k=>[k,normalize(r,k)]))):[];
-  const matrix=()=>'<div class="scroll"><table><thead><tr><th>Pearson r</th>'+cols.map(k=>'<th>'+e(labels[k])+'</th>').join('')+'</tr></thead><tbody>'+
+  const matrix=()=>'<div class="scroll"><table><thead><tr><th>'+method+'</th>'+cols.map(k=>'<th>'+e(labels[k])+'</th>').join('')+'</tr></thead><tbody>'+
     cols.map(a=>'<tr><td>'+e(labels[a])+'</td>'+cols.map(b=>{
-      const {r,n}=pearson(transformed,a,b);
+      const {r,n}=correlate(transformed,a,b);
       return `<td style="background:rgba(${r<0?'222,100,61':'20,172,160'},${Math.abs(r)*.55})">${button('pair',fmt(r)+' · n='+n,JSON.stringify([a,b]))}</td>`;
     }).join('')+'</tr>').join('')+'</tbody></table></div>';
   return `<article>
     <div class="bar">${select('x',labels,s.x,pair?'X':t('explore.metric'))}${pair?select('y',labels,s.y,'Y'):''}</div>
     <nav>${Object.entries(views).map(([k,v])=>button('view',v,k,k===s.view)).join('')}</nav>
+    ${pair||s.view==='matrix'?check('rankCorr','','Spearman ρ',s.rankCorr):''}
     ${s.view==='matrix'?matrix():history?historyTable(data):`
     <div class="note">${e(s.norm==='raw'?'':s.norm==='z'?'z':'P')} n = ${fmt(x.length)} · ${t('missing')} ${shown.length-x.length} · ${t('mean')} ${fmt(summary.mean)} · P50 ${fmt(quantile(summary.xs,.5))} · ${t('legend.city_avg')} (${e(modes()[s.mode])}, 123) ${fmt(peers.get(s.city).city.list[0][s.x])}
-    ${pair?' · Pearson r = '+fmt(stat.r)+' (n='+stat.n+')':''}</div>
+    ${pair?' · '+method+' = '+fmt(stat.r)+' (n='+stat.n+')':''}</div>
     ${s.view==='map'?'<div class="bar">'+select('palette',{sea:'◼ 🟦 🟩',fire:'◼ 🟥 🟨',div:'🟦 ⚪ 🟥'},s.palette)+select('classes',{quantile:t('quantiles'),equal:t('equal')},s.classes)+select('bins',{3:3,5:5,7:7},s.bins)+'</div>':''}
     ${s.view!=='box'?check('clip','',t('clip')+' · P₂–P₉₈',s.clip):''}
     <small>${e(t('hint'))}</small><canvas id="plot"  aria-label="${e(views[s.view]+' · '+labels[s.x])}"></canvas><div id="tip" role="status"></div><div id="legend" class="bar"></div>`}
     </article>`;
 }
-function historyTable(data) {
+function historyTable(data,download=false) {
   const ank=s.city==='ankara';
   const series=data.elections?.series||[];
   const choices=Object.fromEntries(series.map((sr,i)=>['s'+i,sr.n]));
@@ -203,13 +211,19 @@ function historyTable(data) {
   }
   const dates=ank?'2009yerel 2010referandum 2011 2014yerel 2014cb 2015Haziran 2015Kasim 2017referandum 2018 2018cb 2019yerel 2023 2023cb1tur 2023cb2tur 2024yerel'.split(' ').map((label,i)=>({label,id:i})):
     data.elections.elections.filter(d=>!sr||sr.ids.includes(d.id)).sort((a,b)=>a.date-b.date);
+  const eligible=s.balanced?shown.filter(r=>dates.every(d=>finite(observed(r,d.id)))):shown;
   const records=dates.map(({id,label})=>{
-    const values=shown.map(r=>observed(r,id));
+    const values=eligible.map(r=>observed(r,id));
     const ref=reference(values);
     return {label,mean:ref.mean,n:ref.xs.length};
   });
-  const max=Math.max(...records.map(r=>r.mean),1);
-  return `<h2>${t('mean')} · ${ank?views.history:select('series',choices,s.series)}</h2><p>${e(sr?data.elections.series_note:'')} ${e(ank?'YSK':data.elections.source)} · ${e(t('warning'))}</p>
+  if(download) return downloadRows([
+    ['city','event','measure','balanced','mean','n','excluded_from_selection','source'],
+    ...records.map(r=>[s.city,r.label,ank?'registered voters':choices[s.series]+' %',s.balanced,r.mean,r.n,shown.length-r.n,ank?'YSK':data.elections.source])
+  ],s.city+'-history.csv');
+  const max=ank?Math.max(...records.map(r=>r.mean),1):100;
+  return `${button('historyCsv',t('explore.dl_csv'))}${check('balanced','',t('balanced')+' ('+dates.length+') · n='+eligible.length,s.balanced)}
+    <h2>${t('mean')} · ${ank?views.history:select('series',choices,s.series)}</h2><p>${e(sr?data.elections.series_note:'')} ${e(ank?'YSK':data.elections.source)} · ${e(t('warning'))}</p>
     <div class="scroll"><table>${records.map(r=>`<tr><td>${e(r.label)}</td><td style="width:40%">${r.n?`<meter min="0" max="${max}" value="${r.mean}" style="width:100%"></meter>`:''}</td><td>${fmt(r.mean)}${ank?'':'%'}</td><td>n=${r.n}</td></tr>`).join('')}</table></div>`;
 }
 function sourceNotes(slug,map) {
@@ -233,7 +247,7 @@ function render() {
   const caret=document.activeElement.selectionStart;
   const pins=compute(),data=cache.get(s.city);
   const cityRow=peers.get(s.city).city.list[0];
-  views={hist:t('distribution'),map:t('map.aria'),scatter:t('explore.scatter'),matrix:'Pearson r',box:t('box')};
+  views={hist:t('distribution'),map:t('map.aria'),scatter:t('explore.scatter'),matrix:s.rankCorr?'Spearman ρ':'Pearson r',box:t('box')};
   if(available(s.city)&&s.level==='unit') views.history=s.city==='ankara'?t('el.voters'):t('el.share_time');
   if(!Object.hasOwn(views,s.view)) s.view='hist';
   const sources=[...cache].sort(([a],[b])=>Number(b===s.city)-Number(a===s.city)).map(([slug,{map}])=>sourceNotes(slug,map)).join('');
@@ -248,6 +262,11 @@ function render() {
     ${button('pin',t('tabs.compare')+' · '+cities[s.city],id(cityRow),picked(cityRow))}
     ${button('batch','+ '+t('all'))}${button('clear','× '+t('cohort')+' ('+pins.length+')')}
     ${check('only','',t('only'),s.only)}</div>
+    <div class="bar">
+    ${s.rules.map(({key,lo,hi,p,brush},i)=>button('remove',
+      (brush?'∩ ':'')+labels[key]+' '+(p?'P ':'')+(lo===''?'−∞':fmt(+lo))+' … '+(hi===''?'∞':fmt(+hi))+' ×',i)).join('')}
+    ${s.rules.length||s.groups.length||s.q||s.only||s.similar||+s.limit?button('unfilter','↺ '+t('filters')):''}
+    </div>
     ${shown.length?chart(data):'<p>'+e(t('cmdk.none'))+'</p>'}
     ${comparison(pins)}${table()}</div></div>
     ${details('about',t('tabs.about'),'<p>'+e(I.t('common.footer.data'))+'</p>'+['rail','bus','ess','green','cover','heat','slope','inter'].map(k=>'<p>'+e(t('def.'+k))+'</p>').join('')+
@@ -267,11 +286,10 @@ function render() {
   }
   if($('plot')) plot({s,shown,rows,data,normalize,fmt,picked,title,t,
     pick:r=>action('pin',id(r)),range:(lo,hi)=>{
-      s.rules.push({key:s.x,p:false,lo,hi});s.page=0;render();$('filters').open=true;
+      s.rules.push({key:s.x,p:false,lo,hi,brush:true});s.page=0;render();$('filters').open=true;
     }});
 }
 function csv(compare=false) {
-  const quote=x=>'"'+String(typeof x==='string'&&/^\s*[=+@-]/.test(x)?"'"+x:x??'').replaceAll('"','""')+'"';
   const sim=s.similar&&!compare;
   const fields=cols.flatMap(k=>(compare?['value','city','percentile','delta','delta_pct']:['value']).map(stat=>k+' · '+labels[k]+' · '+stat));
   const lines=[['city','level','unit','source','population_basis','id','name','group','aggregate','poi_denominator','scale','selected',...(sim?['distance']:[]),...fields]];
@@ -285,11 +303,19 @@ function csv(compare=false) {
       r.id,name(r),r.group,r.level!=='unit'?s.mode:'',s.denom,compare?'raw':s.norm,picked(r),
       ...(sim?[r.distance]:[]),...cols.flatMap(k=>compare?comparisonValues(r,k):[normalize(r,k)])]);
   }
+  downloadRows(lines,compare?'atlas-comparison.csv':s.city+'-atlas.csv');
+}
+function downloadRows(lines,filename) {
+  const quote=x=>'"'+String(typeof x==='string'&&/^\s*[=+@-]/.test(x)?"'"+x:x??'').replaceAll('"','""')+'"';
   const link=document.createElement('a');
   link.href=URL.createObjectURL(new Blob(['\ufeff'+lines.map(l=>l.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
-  link.download=compare?'atlas-comparison.csv':s.city+'-atlas.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+  link.download=filename;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000);
 }
 function action(a,v) {
+  if(a==='historyCsv') return historyTable(cache.get(s.city),true);
+  if(a==='unfilter') {
+    s.rules=[];s.groups=[];s.q='';s.only=false;s.similar=false;s.limit='0';
+  }
   if(a==='csv'||a==='compareCsv') return csv(a==='compareCsv');
   if(a==='share') {
     const url=new URL(location.href);
@@ -355,6 +381,7 @@ $('work').onchange=ev=>{
   if(k.startsWith('w-')) s.weights[k.slice(2)]=Math.max(0,+v);
   else if(k.includes('-')) {
     const [field,i]=k.split('-');
+    if(field==='key'||field==='p') Object.assign(s.rules[i],{lo:'',hi:''});
     s.rules[i][field]=field==='p'?v==='p':v;
   } else if(['groups','cols'].includes(k)) s[k]=el.checked?[...s[k],v]:s[k].filter(x=>x!==v);
   else s[k]=el.type==='checkbox'?el.checked:v;

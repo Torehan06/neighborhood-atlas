@@ -51,6 +51,15 @@ async function test(){
       for(const view of ['box','matrix','scatter','map','history']){
         await click('view',view);
         await page.waitForSelector(view==='history'?'meter':view==='matrix'?'article table':'#plot');
+        if(view==='matrix') {
+          await by('rankCorr').check();
+          assert((await page.innerText('article table')).includes('Spearman'));
+        }
+        if(view==='history') {
+          await by('balanced').check();
+          const file=page.waitForEvent('download');await click('historyCsv');
+          assert(fs.readFileSync(await (await file).path(),'utf8').includes('excluded_from_selection'));
+        }
         await fit();
       }
       await click('view','map');

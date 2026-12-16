@@ -22,5 +22,6 @@
  "lab.quantiles": "Quantile",
  "lab.clip": "Randwerte im Diagramm begrenzen",
  "lab.units": "Mittel der Einheiten mit Daten",
- "lab.hint": "Balken zum Filtern, Punkte oder Gebiete zum Vergleichen auswählen."
+ "lab.hint": "Balken zum Filtern, Punkte oder Gebiete zum Vergleichen auswählen.",
+ "lab.balanced": "Gleiche Gebiete bei jeder Abstimmung"
 }

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {aggregate,reference,quantile,distance,matches,pearson,units} from '../site/ui/stats.mjs';
+import {aggregate,reference,quantile,spearman,distance,matches,pearson,units} from '../site/ui/stats.mjs';
 const data=name=>JSON.parse(readFileSync(new URL('../dist/'+name+'.json',import.meta.url)));
 const sample=[{x:0,pop:2,y:3},{x:1,pop:1,y:2},{x:3,pop:0,y:0},{x:null,pop:10,y:1}];
 assert.equal(aggregate(sample,'x','mean'),4/3);
@@ -43,3 +43,10 @@ for(const {slug,units:count} of cities) {
   n+=count;
 }
 console.log('Verified statistics and',n,'units in',cities.length,'cities');
+assert.equal(reference([.1,.1,.1]).z(.1),null);
+assert.equal(pearson(sample.map(r=>({...r,x:.1})),'x','y').r,null);
+assert.equal(spearman([{x:1,y:3},{x:1,y:3},{x:5,y:1},{x:2,y:null}],'x','y').r,-1);
+const brush={key:'x',lo:1,hi:2,brush:true};
+assert(!matches(sample[0],[...rules,brush],refs,true));
+assert(matches(sample[1],[...rules,brush],refs,true));
+assert(matches(sample[3],[{key:'x',lo:'',hi:''}],refs,false));
