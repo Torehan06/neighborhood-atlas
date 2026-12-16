@@ -109,3 +109,9 @@ The places panel links to X only when the snapshot has a direct account match. T
 1. Run `pipeline/world/place_accounts.py` from an empty scratch directory using the directory pipeline environment and PBF inputs. Each cached city file contains only name, category, coordinates and public handle. Copy the resulting `place-accounts.json` to `site/`.
 2. Run `pipeline/world/place_wikidata.py` in the scratch directory and copy `place-wikidata.json` to `site/`. This uses Wikidata P2002 for unique item IDs. Repeated handles and multiple candidate values are omitted. Clear the query cache when refreshing the same IDs.
 3. Run `python3 pipeline/world/verify_places.py` to check both files against every current place row. Refresh both snapshots when place rows change.
+
+### Websites
+
+Run `python pipeline/world/websites.py` in the directory environment with the same PBFs as the place build. Each city's optional websites.json joins website and contact:website tags by area, name, category and coordinates. Conflicting URLs are omitted. An operator may list a shared homepage for several branches.
+
+Run `python pipeline/world/official_sites.py` to rebuild official-sites.json from Wikipedia-linked human Wikidata items (P856). Clear the wd_*.json profile cache first for a fresh lookup. The snapshot excludes deprecated and ended claims, shared URLs and common government domains. It can include campaign sites. The Source link is still the roster citation. These public listings do not establish current domain ownership or availability.

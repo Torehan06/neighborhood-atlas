@@ -54,8 +54,8 @@ const Directory = (() => {
     more.onclick = () => { limit += 20; render(); };
     render();
   }
-  function officials(box, data, seats, p, slug, profiles = {}) {
-    function profilesFor(name, article, role) {
+  function officials(box, data, seats, p, slug, profiles = {}, sites = {}) {
+    function profilesFor(name, article, role, source) {
       if (!name) return '';
       article ||= profiles.articles?.[slug]?.[name];
       article = profiles.redirects?.[article] || article;
@@ -74,7 +74,10 @@ const Directory = (() => {
       const social = hasHandle
         ? accountLink(handle, paired ? 'directory.profile_individual' : '')
         : '';
-      return [biography, social, paired ? accountLink(office, 'directory.profile_office') : '']
+      const urls = (sites[article] || []).filter(url => url !== source);
+      const homepages = urls.map(url => urls.length > 1
+        ? link(url, text(new URL(url).hostname)) : website(url));
+      return [biography, ...homepages, social, paired ? accountLink(office, 'directory.profile_office') : '']
         .filter(Boolean).join(' · ');
     }
     const sep = s => s ? ' · ' + s : '';
@@ -86,7 +89,7 @@ const Directory = (() => {
       ${position?`<div class="mute">${text(position)}</div>`:''}
       ${party_switch?`<div class="mute">${I18n.esc(I18n.t('directory.party_switch'))} ${text(party_switch)}</div>`:''}
       ${kayyum?`<div class="mute">${I18n.esc(I18n.t('directory.previous_role'))} ${text(kayyum.previous_role)}</div><div class="mute">${I18n.esc(I18n.t('directory.elected_mayor_suspended'))} <b>${text(kayyum.elected_mayor)}</b> · ${text(kayyum.elected_party)}${kayyum.elected_party_switch?' ('+text(kayyum.elected_party_switch)+')':''}${sep(profilesFor(kayyum.elected_mayor,kayyum.elected_wiki))}</div>`:''}
-      <div>${link(url,I18n.t('directory.source'))} ${profilesFor(name,article,role)}</div></article>`;
+      <div>${link(url,I18n.t('directory.source'))} ${profilesFor(name,article,role,url)}</div></article>`;
     box.innerHTML = `<p class="mute">${I18n.esc(I18n.t('directory.december_2026_snapshot_partial_coverage_'))}</p>`;
     if (!people.length && !matches.length) box.insertAdjacentHTML('beforeend',`<p>${I18n.esc(I18n.t('directory.no_representatives_matched_this_area'))}</p>`);
     if (people.length + matches.length > 3) {
@@ -294,11 +297,12 @@ const Directory = (() => {
       };
     }
     panel(I18n.t('directory.representatives_party_chairs'), async box => {
-      const [rosters, profiles] = await Promise.all([
-        load('../officials.json'), load('../profiles.json').catch(() => ({}))
+      const [rosters, profiles, sites] = await Promise.all([
+        load('../officials.json'), load('../profiles.json').catch(() => ({})),
+        load('../official-sites.json').catch(() => ({}))
       ]);
       const data = rosters[slug] || {};
-      officials(box, data, data.seats ? await load('seats.json') : {}, p, slug, profiles);
+      officials(box, data, data.seats ? await load('seats.json') : {}, p, slug, profiles, sites);
     });
     if (slug==='barcelona' || slug==='madrid') {
       panel(I18n.t('directory.historical_election_returns_by_section'), async box =>

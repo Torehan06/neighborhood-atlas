@@ -291,7 +291,7 @@ def harvest_tweedekamer(records, profiles):
     return updates, fixes
 
 
-def query_wikidata_claims(tags):
+def query_wikidata_claims(tags, websites=None):
     """Batch-query Wikidata P2002 statements for wiki tags."""
     by_site = defaultdict(list)
     for tag in sorted(set(tags)):
@@ -323,6 +323,16 @@ def query_wikidata_claims(tags):
                 tag = title_to_tag.get(stitle)
                 if not tag:
                     continue
+                if websites is not None:
+                    claims_by_property = ent.get("claims", {})
+                    if any(c["mainsnak"].get("datavalue", {}).get("value", {}).get("id") == "Q5"
+                           for c in claims_by_property.get("P31", [])):
+                        for claim in claims_by_property.get("P856", []):
+                            if claim.get("rank") == "deprecated" or "P582" in claim.get("qualifiers", {}):
+                                continue
+                            url = claim["mainsnak"].get("datavalue", {}).get("value")
+                            if url:
+                                websites[tag].add(url)
                 claims = []
                 for cl in ent.get("claims", {}).get("P2002", []):
                     rank = cl.get("rank", "normal")

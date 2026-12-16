@@ -107,6 +107,7 @@ async function run() {
   const ankaraAtlas = JSON.parse(fs.readFileSync(path.join(root, 'atlas.json'), 'utf8'));
   const ankProps = ankaraAtlas.mahalle.features[0].properties;
   const ankHtml = await renderOfficials('ankara', ankProps);
+  assert.ok(ankHtml.includes('href="http://www.mansuryavas.com.tr/"'));
   assert.match(ankHtml, /https:\/\/x\.com\/mansuryavas06/);
   assert.match(ankHtml, /https:\/\/x\.com\/ankarabbld/);
   assert.match(ankHtml, /Individual · @mansuryavas06/);
@@ -151,6 +152,16 @@ async function run() {
   placesPanel.open = true;
   await placesPanel.ontoggle();
   const placeHtml = placesPanel.querySelector('div').querySelector('div').innerHTML;
+  assert.ok(placeHtml.includes('https://www.google.com/maps/search/'));
+  const allston = makeNode('div');
+  Directory.mount(allston, 'boston', {id: 'allston'});
+  const venues = allston.querySelector('.kpis').children[0].children.at(-1);
+  venues.open = true;
+  await venues.ontoggle();
+  const body = venues.querySelector('div');
+  body.querySelector('input').value = '@Union';
+  body.querySelector('input').oninput();
+  assert.ok(body.querySelector('div').innerHTML.includes('href="https://www.unioncafeboston.com"'));
   assert.doesNotMatch(placeHtml, /x\.com\/search/);
   assert.ok(Object.keys(placeWikidata).length > 0);
   assert.ok(Object.keys(profiles.accounts).length > 0);
