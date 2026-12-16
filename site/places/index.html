@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Search places · Neighbourhood atlas</title>
+<script src="../ui/boot.js"></script>
+<link rel="stylesheet" href="../ui/ui.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="finder.css">
+</head>
+<body>
+<header><a href="../" data-i18n="common.brand">Neighbourhood atlas</a>
+<a id="atlas" hidden></a><div data-lang-menu></div>
+<button type="button" class="theme" data-i18n-attr="aria-label:common.theme.title">◐</button></header>
+<main>
+<h1 data-i18n="directory.search_places">Search places</h1>
+<div class="filters">
+<label><span data-i18n="atlas.header.city_aria">City</span><select id="city"></select></label>
+<label><span data-i18n="directory.place_category">Place category</span><select id="type"></select></label>
+<label id="query"><span id="prompt"></span><input id="q" type="search" autocomplete="off"></label>
+</div>
+<div id="quick"></div>
+<div id="areas" hidden>
+<label><span id="groupLabel"></span><select id="district"></select></label>
+<label><span id="unitLabel"></span><select id="area"></select></label>
+<button id="clear" data-i18n="directory.clear_filters">Clear filters</button>
+</div>
+<p id="status" role="status" aria-live="polite">Loading…</p>
+<div id="cities"></div>
+<div id="results" hidden>
+<section><div id="list"></div><button id="more" data-i18n="directory.show_more">Show more</button></section>
+<div id="map" hidden></div>
+</div>
+<footer>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> <span data-i18n="directory.odbl_coverage_varies_and_can_differ_from"></span></footer>
+</main>
+<script src="../i18n/i18n.js"></script>
+<script src="../ui/ui.js"></script>
+<script src="../directory.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" async></script>
+<script src="finder.js"></script>
+</body></html>

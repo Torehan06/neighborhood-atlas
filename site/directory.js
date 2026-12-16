@@ -32,7 +32,8 @@ const Directory = (() => {
     const aliases = type === 'books' ? 'book stores bookshops' : 'hobby';
     return [category, shops[type], aliases, type === 'games' ? 'board games tabletop' : ''].join(' ');
   }
-  function places(box, rows, accounts = [], wikidata = {}, websites = []) {
+  const placeLabel = type => Object.hasOwn(shops, type) ? shops[type] : type.replaceAll('_',' ');
+  function placeCard(accounts = [], wikidata = {}, websites = [], label = type => text(placeLabel(type))) {
     const sites = new Map(websites.map(([name,type,lat,lon,url]) =>
       [JSON.stringify([name,type,lat,lon]), url]));
     const tagged = new Map(accounts.map(([name,type,lat,lon,id]) =>
@@ -42,10 +43,15 @@ const Directory = (() => {
       return typeof handle === 'string' && /^[A-Za-z0-9_]{1,15}$/.test(handle)
         ? link('https://x.com/'+handle, 'X / Twitter · @'+handle) : '';
     }
+    return ([name,type,lat,lon,article,item]) =>
+      `<article><b>${text(name)}</b> · ${label(type)}<br>${link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(lat+','+lon),'Google Maps')} ${website(sites.get(JSON.stringify([name,type,lat,lon])))} ${wiki(article)} ${/^Q[1-9]\d*$/.test(item) ? link('https://www.wikidata.org/wiki/'+item,'Wikidata') : ''} ${social(name,type,lat,lon,item)}</article>`;
+  }
+  function places(box, rows, accounts = [], wikidata = {}, websites = []) {
+    const card = placeCard(accounts, wikidata, websites);
     const counts = new Map();
     for (const [,type] of rows) counts.set(type, (counts.get(type) || 0) + 1);
     const types = [...counts.keys()].sort();
-    const label = type => text(Object.hasOwn(shops, type) ? shops[type] : type.replaceAll('_',' '));
+    const label = type => text(placeLabel(type));
     box.innerHTML = `<p class="mute">${I18n.esc(I18n.t('directory.named_places_inside_this_boundary_from'))} ${link('https://www.openstreetmap.org/copyright','OpenStreetMap contributors')} ${I18n.esc(I18n.t('directory.odbl_coverage_varies_and_can_differ_from'))}</p>`;
     if (!rows.length) {
       box.insertAdjacentHTML('beforeend',`<p>${I18n.esc(I18n.t('directory.no_named_places_matched_this_area'))}</p>`);
@@ -60,8 +66,7 @@ const Directory = (() => {
       const query = fold(input.value.trim());
       const matches = rows.filter(([name,type]) => (!select.value || select.value === type) && fold(name+' '+placeTerms(type)).includes(query));
       box.querySelector('[aria-live]').textContent = I18n.t('directory.count',{shown:I18n.n(Math.min(matches.length,limit)),total:I18n.n(matches.length)});
-      box.querySelector('div').innerHTML = matches.slice(0,limit).map(([name,type,lat,lon,article,item]) =>
-        `<article><b>${text(name)}</b> · ${label(type)}<br>${link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(lat+','+lon),'Google Maps')} ${website(sites.get(JSON.stringify([name,type,lat,lon])))} ${wiki(article)} ${/^Q[1-9]\d*$/.test(item) ? link('https://www.wikidata.org/wiki/'+item,'Wikidata') : ''} ${social(name,type,lat,lon,item)}</article>`).join('');
+      box.querySelector('div').innerHTML = matches.slice(0,limit).map(card).join('');
       more.hidden = limit >= matches.length;
     }
     input.oninput = select.onchange = () => { limit = 20; render(); };
@@ -357,5 +362,5 @@ const Directory = (() => {
           ${resultTable(shares,counts)}</details>`;
       }).join('')}</div>`).join('')}</details></div>`;
   }
-  return {mount, history};
+  return {mount, history, placeCard, placeLabel, placeTerms, fold};
 })();
