@@ -51,3 +51,52 @@ def ballot_counts(record):
     votes = {name: item["oy"] for name, item in record["oy"].items()}
     return {"votes": votes, "valid": record["gecerliOy"], "cast": record.get("oyKullanan"),
             "boxes": record.get("sandik")}
+
+
+def ensure_valid_polygonal(geom, decimals=5):
+    """Return a valid Polygon/MultiPolygon GeoJSON geometry dict with rounded coordinates."""
+    import shapely
+    from shapely.geometry import MultiPolygon, Polygon, mapping, shape
+
+    def rnd(c):
+        if not c:
+            return []
+        if isinstance(c[0], (float, int)):
+            return [round(float(c[0]), decimals), round(float(c[1]), decimals)]
+        return [rnd(x) for x in c]
+
+    def only_polys(g):
+        polys = []
+        def collect(x):
+            if x.is_empty:
+                return
+            if x.geom_type == "Polygon":
+                if x.area > 0:
+                    polys.append(x)
+            elif hasattr(x, "geoms"):
+                for sub in x.geoms:
+                    collect(sub)
+        collect(g)
+        if not polys:
+            return Polygon()
+        return polys[0] if len(polys) == 1 else MultiPolygon(polys)
+
+    gm = mapping(geom)
+    out = {"type": gm["type"], "coordinates": rnd(gm["coordinates"])}
+    test = shape(out)
+    if test.is_valid and not test.is_empty and test.geom_type in ("Polygon", "MultiPolygon"):
+        return out
+    grid = 10 ** (-decimals)
+    fixed = only_polys(shapely.make_valid(geom))
+    snapped = only_polys(shapely.make_valid(shapely.set_precision(fixed, grid)))
+    if not snapped.is_empty:
+        fixed = snapped
+    raw = mapping(fixed)
+    out = {"type": raw["type"], "coordinates": rnd(raw["coordinates"])}
+    test = shape(out)
+    if not test.is_valid or test.is_empty or test.geom_type not in ("Polygon", "MultiPolygon"):
+        buf = only_polys(shapely.make_valid(fixed.buffer(0)))
+        if not buf.is_empty:
+            raw = mapping(buf)
+            out = {"type": raw["type"], "coordinates": rnd(raw["coordinates"])}
+    return out

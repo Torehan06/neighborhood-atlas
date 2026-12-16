@@ -82,9 +82,33 @@ jobs:
             payload-report.json
           retention-days: 14
 
+  data-tests:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        run: pip install -r pipeline/requirements.txt
+      - name: Run data sanity, directory, and place checks
+        run: |
+          python3 -m unittest -v pipeline/test_data_sanity.py
+          python3 pipeline/world/check_directory.py
+          python3 pipeline/world/verify_places.py
+          node pipeline/world/test_directory_profiles.cjs
+
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: [build, payload-size]
+    needs: [build, data-tests, payload-size]
     runs-on: ubuntu-latest
     permissions:
       pages: write

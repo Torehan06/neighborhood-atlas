@@ -25,12 +25,12 @@ for f in F["features"]:
     g = shape(base[f["id"]]["geometry"])
     by_d.setdefault(f["district"], []).append(g)
     s = g.simplify(0.00012, preserve_topology=True)
-    gm = mapping(s)
+    gm = ensure_valid_polygonal(s)
     det = DET[f["id"]]
     vh = det["pol"].get("voters", {})
     det["vhist"] = [vh.get(e["id"]) for e in EL_IDS]                     # registered voters at every vote, compact
     det["pol"] = {k: v for k, v in det["pol"].items() if k != "voters"}   # full results live in elections.json
-    feats.append({"type": "Feature", "geometry": {"type": gm["type"], "coordinates": rnd(gm["coordinates"])},
+    feats.append({"type": "Feature", "geometry": gm,
                   "properties": {**f, **det}})
 from age import estimate as estimate_age
 from derived import walkability, similar
@@ -45,11 +45,11 @@ DESC = describe_all([f["properties"] for f in feats])
 for f in feats: f["properties"]["desc"] = DESC[f["properties"]["id"]]
 dists = []
 for d, gs in by_d.items():
-    u = unary_union(gs).buffer(0.0002).buffer(-0.0002).simplify(0.0004)
+    u = unary_union(gs).buffer(0.0002).buffer(-0.0002).simplify(0.0004, preserve_topology=True)
     c = u.representative_point()
-    gm = mapping(u)
-    dists.append({"type": "Feature", "geometry": {"type": gm["type"], "coordinates": rnd(gm["coordinates"])},
-                  "properties": {"name": d, "lat": c.y, "lon": c.x}})
+    gm = ensure_valid_polygonal(u)
+    dists.append({"type": "Feature", "geometry": gm,
+                  "properties": {"name": d, "lat": round(c.y, 5), "lon": round(c.x, 5)}})
 
 out = {"mahalle": {"type": "FeatureCollection", "features": feats},
        "districts": {"type": "FeatureCollection", "features": dists},
