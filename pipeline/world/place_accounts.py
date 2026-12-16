@@ -6,29 +6,26 @@ from pathlib import Path
 
 import osmium
 import shapely
-from directory import CATEGORIES, RAW, SITE
+from directory import SITE, objects
+
+
+# Shared retail accounts also occur only once in some city extracts.
+CHAIN_HANDLES = {
+    'cittdelsole', 'forbiddenplanet', 'guitarcenter', 'midtowncomics', 'nintendostoreus',
+    'playin_by_mb', 'super7store', 'thechara_shop', 'toysrusmexico', 'videogamesplus_',
+}
 
 
 def handle(value):
     match = re.fullmatch(r'(?:(?:https?://)?(?:(?:www|mobile)\.)?(?:twitter|x)\.com/)?@?([A-Za-z0-9_]{1,15})/?(?:\?[^#]*)?', value.strip(), re.I)
-    if match and match[1].lower() not in {'intent','share','home','search','none','no','yes','i','hashtag','explore','twitter','x'}:
+    if match and match[1].lower() not in CHAIN_HANDLES and match[1].lower() not in {'intent','share','home','search','none','no','yes','i','hashtag','explore','twitter','x'}:
         return match[1]
 
 
-def extract(slug, fields=('contact:twitter', 'twitter', 'contact:x', 'social_media:twitter'), parse=handle):
-    source = {'astana': 'almaty', 'shymkent': 'almaty'}.get(slug, slug)
-    path = RAW / f'{source}-filtered.osm.pbf'
-    if not path.exists():
-        path = RAW.parent / 'world' / slug / 'city.osm.pbf'
-        if slug == 'istanbul':
-            path = RAW.parent / 'world/pbf/Istanbul-metro.osm.pbf'
+def extract(slug, fields=('contact:twitter', 'twitter', 'contact:x', 'social_media:twitter'), parse=handle, hobbies_only=False):
     factory = osmium.geom.WKBFactory()
-    stream = osmium.FileProcessor(path).with_locations().with_areas().with_filter(osmium.filter.KeyFilter(*fields))
     accounts = defaultdict(set)
-    for obj in stream:
-        if not (obj.is_node() or obj.is_area()):
-            continue
-        kind = next((obj.tags[k] for k, values in CATEGORIES.items() if obj.tags.get(k) in values), None)
+    for obj, kind in objects(slug, fields, hobbies_only):
         name = obj.tags.get('name', '').strip()
         if not kind or not name:
             continue

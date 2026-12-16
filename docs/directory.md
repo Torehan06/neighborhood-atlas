@@ -77,6 +77,12 @@ Review the links and dates in `data/leadership.json`, parliamentary term, bounda
 
 The place importer reads `data/raw/world/<slug>/city.osm.pbf` or a prepared `data/raw/directory/<slug>-filtered.osm.pbf`. The latter can be a full city extract or an extract filtered with osmium tags-filter for amenity, tourism, leisure and shop, retaining dependencies. Kazakhstan shares the Almaty-named country extract. Istanbul can use `data/raw/world/pbf/Istanbul-metro.osm.pbf`. Source URLs are in `pipeline/world/cities.json`. The snapshot also used BBBike Philadelphia and Paris and Geofabrik Turkey for Ankara.
 
+### Bookstores and hobby shops
+
+The directory displays OSM `shop=books` as bookstores. The additional retail categories in `HOBBY_SHOPS` include video games, games, collectibles, model making, toys, crafts and music. Search accepts the original category and the displayed label. “Hobby” searches across the new categories. Availability depends on local mapping and the extract boundary.
+
+For an older extract filtered to selected shop values, prepare a supplement with `osmium tags-filter source.osm.pbf nwr/shop -o data/raw/directory/shops/<slug>.osm.pbf` before building places, accounts and websites. Use the Almaty filename for all three Kazakhstan cities. Keep referenced geometry. The supplement supplies only the new categories, preserving the existing bookstore and other place snapshots. Without a supplement the importer uses the main extract for all categories. Wikipedia links use direct tags and a small set of reviewed Wikidata sitelinks in `SHOP_ARTICLES`. Google Maps uses the mapped coordinates.
+
 ### Mexico City election boundaries
 
 The [2018](https://computos2018.ine.mx/20180708_2130_CW.zip) and [2024](https://computos2024.ine.mx/20240608_2030_COMPUTOS.zip) INE files supply the federal votes. Totals below include null votes and exclude special casillas. The 2024 Chamber and Senate use acta types 4 and 3 respectively. The presidential tally retains INE's overseas records, coded 0 in 2018 and 4074 in 2024. The latter can distort neighborhood results near the counting site.
