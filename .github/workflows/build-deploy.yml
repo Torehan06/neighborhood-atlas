@@ -53,7 +53,9 @@ jobs:
           python3 pipeline/i18n_check.py --strict
           node pipeline/i18n_smoke.cjs
       - name: Check analysis statistics and city joins
-        run: node pipeline/lab_stats.mjs
+        run: |
+          node pipeline/lab_stats.mjs
+          node pipeline/discover_check.mjs
       - name: Fail if committed source files were dirtied
         run: git diff --exit-code -- README.md site
       - name: Verify built output checksums against manifest
