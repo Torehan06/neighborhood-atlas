@@ -4,7 +4,11 @@ const path = require('node:path');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 
-const root = path.resolve(__dirname, '../../site');
+const envSite = process.env.ATLAS_SITE_DIR;
+const distRoot = path.resolve(__dirname, '../../dist');
+const root = envSite
+  ? path.resolve(__dirname, '../..', envSite)
+  : (fs.existsSync(path.join(distRoot, 'cities.json')) ? distRoot : path.resolve(__dirname, '../../site'));
 
 function makeNode(tag = 'div') {
   const children = [];
