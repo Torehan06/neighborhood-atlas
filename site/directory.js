@@ -67,17 +67,16 @@ const Directory = (() => {
       const office = profiles.offices?.[article] || profiles.localOffices?.[slug]?.[name]
         || (data.city?.some(p => p.name === name && p.role === role) && profiles.institutions?.[slug]?.[role]);
       const hasHandle = /^[a-zA-Z0-9_]{1,15}$/.test(handle || '');
-      const paired = /^[a-zA-Z0-9_]{1,15}$/.test(office || '')
-        && (!hasHandle || office.toLowerCase() !== handle.toLowerCase());
+      const hasOffice = /^[a-zA-Z0-9_]{1,15}$/.test(office || '');
       const accountLink = (id, label) => link('https://x.com/'+id,
         'X / Twitter · '+(label ? text(I18n.t(label))+' · ' : '')+'@'+text(id));
-      const social = hasHandle
-        ? accountLink(handle, paired ? 'directory.profile_individual' : '')
+      const social = hasHandle && (!hasOffice || office.toLowerCase() !== handle.toLowerCase())
+        ? accountLink(handle, hasOffice ? 'directory.profile_individual' : '')
         : '';
       const urls = (sites[article] || []).filter(url => url !== source);
       const homepages = urls.map(url => urls.length > 1
         ? link(url, text(new URL(url).hostname)) : website(url));
-      return [biography, ...homepages, social, paired ? accountLink(office, 'directory.profile_office') : '']
+      return [biography, ...homepages, social, hasOffice ? accountLink(office, 'directory.profile_office') : '']
         .filter(Boolean).join(' · ');
     }
     const sep = s => s ? ' · ' + s : '';
@@ -302,7 +301,7 @@ const Directory = (() => {
         load('../official-sites.json').catch(() => ({}))
       ]);
       const data = rosters[slug] || {};
-      officials(box, data, data.seats ? await load('seats.json') : {}, p, slug, profiles, sites);
+      officials(box, data, data.seats ? await load('../'+slug+'/seats.json') : {}, p, slug, profiles, sites);
     });
     if (slug==='barcelona' || slug==='madrid') {
       panel(I18n.t('directory.historical_election_returns_by_section'), async box =>
@@ -317,8 +316,8 @@ const Directory = (() => {
     }
     panel(I18n.t('directory.places_maps'), async box => {
       const [listings, accounts, handles, websites] = await Promise.all([
-        load('places.json'), load('../place-accounts.json').catch(() => ({})),
-        load('../place-wikidata.json').catch(() => ({})), load('websites.json').catch(() => ({}))
+        load('../'+slug+'/places.json'), load('../place-accounts.json').catch(() => ({})),
+        load('../place-wikidata.json').catch(() => ({})), load('../'+slug+'/websites.json').catch(() => ({}))
       ]);
       places(box, listings[p.id] || [], accounts[slug]?.[p.id], handles, websites[p.id]);
     });

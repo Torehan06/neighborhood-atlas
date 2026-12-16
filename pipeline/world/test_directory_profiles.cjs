@@ -137,6 +137,14 @@ async function run() {
     const features = (slug === 'ankara' ? atlas.mahalle : atlas.units).features;
     const html = await renderOfficials(slug, features[0].properties);
     assert.ok(html.length > 0, slug);
+    if (slug === 'losangeles') {
+      assert.match(html, /Individual · @AdamSchiff/);
+      assert.match(html, /Office · @SenAdamSchiff/);
+    }
+    for (const card of html.matchAll(/<article[^>]*>(.*?)<\/article>/gs)) {
+      const accounts = card[1].toLowerCase().match(/https:\/\/x\.com\/\w+/g) || [];
+      assert.equal(new Set(accounts).size, accounts.length, slug);
+    }
     assert.doesNotMatch(html, /x\.com\/search/, slug);
     assert.doesNotMatch(html, /undefined|NaN/, slug);
   }
