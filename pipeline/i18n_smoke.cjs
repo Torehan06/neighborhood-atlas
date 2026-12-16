@@ -29,12 +29,16 @@ const { I18n: I, AtlasApp: A } = context.window;
 async function test() {
   assert.equal(I.lang, 'en');
   assert.equal(I.LANGS.length, 26);
-  await I.load(['common', 'cities', 'home', 'atlas', 'directory', 'ankara', 'controls']);
+  await I.load(['common', 'cities', 'home', 'atlas', 'directory', 'ankara', 'controls', 'story']);
   const unit = { name: 'İstasyon', area_km2: 1.25, pop: 12345, density: 9876, m: { rail800: 0 } };
   for (const { code } of I.LANGS) {
     await I.setLang(code, { persist: false, url: false });
     assert.equal(I.lang, code);
     assert.equal(context.document.documentElement.dir, ['ar', 'fa'].includes(code) ? 'rtl' : 'ltr');
+    const example = A.description({ story: [['people', { pop: 12345, density: 9876 }],
+      ['rail', { share: 75, station: 'İstasyon', kind: 'metro' }]] }, { kindOf: k => k });
+    for (const part of [I.n(12345), I.perKm2(9876), I.pct(75), 'İstasyon']) assert.ok(example.includes(part), code);
+    assert.doesNotMatch(example, /undefined|NaN|story\.|[{}]/);
     const summary = A.description(unit);
     assert.ok(summary.includes(unit.name), code);
     assert.ok(summary.includes(I.n(unit.pop)), code);

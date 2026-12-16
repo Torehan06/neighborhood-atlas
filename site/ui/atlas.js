@@ -368,10 +368,37 @@
     history.replaceState(history.state, '', u);
   }
 
-  // Keep the detailed original when available. Other locales compose the profile
-  // from measured fields, leaving names intact and missing observations out.
-  function description(p) {
+  // Both builders record the facts they selected for the English narrative.
+  // Keep raw names and values until the visitor's locale is known.
+  function storyText(p, context) {
+    const unit = (v, name) => I.unit(v, name, Number.isInteger(v) ? 0 : 1);
+    const sentences = p.story.map(([key, values = {}]) => {
+      const args = { ...values };
+      if (key === 'local') {
+        const [field, label, format] = context.fields.find(([k]) => k === args.field);
+        args.label = context.localLabel(field, label);
+        for (const k of ['value', 'average']) args[k] = context.fmtVal(format, args[k], false);
+      }
+      if (args.station !== undefined && !args.station) args.station = I.t('atlas.prof.unnamed');
+      if (args.kind) args.kind = context.kindOf(args.kind);
+      if (args.density != null) args.density = I.perKm2(args.density);
+      if (args.area != null) args.area = key === 'small' ? I.km2(args.area, 1) : I.m2(args.area, key === 'bare' ? 1 : 0);
+      if (args.height != null) args.height = unit(args.height, 'meter');
+      if (args.km != null) args.km = unit(args.km, 'kilometer');
+      if (args.time != null) args.time = I.mins(args.time);
+      if (args.temp != null) args.temp = I.temp(args.temp, 1);
+      for (const k of ['share', 'median', 'cover', 'average']) {
+        if (typeof args[k] === 'number') args[k] = I.pct(args[k], Number.isInteger(args[k]) ? 0 : 1);
+      }
+      return I.t('story.' + key, args);
+    });
+    return sentences.join(['ja', 'zh-Hans', 'zh-Hant'].includes(I.lang) ? '' : ' ');
+  }
+
+  function description(p, context) {
     if (I.lang === 'en' && p.desc) return p.desc;
+    if (p.story?.length && I.has('story.people')) return storyText(p, context);
+    // Older cached data may lack the structured facts.
     const pop = p.pop2023 ?? p.pop, rail = p.access?.rail800 ?? p.m?.rail800;
     const sentences = [];
     if (Number.isFinite(p.area_km2)) {

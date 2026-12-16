@@ -167,7 +167,7 @@ table.cmp td:first-child,table.cmp th:first-child{text-align:start;color:var(--m
 <script>
 (async()=>{
 const I=window.I18n,A=window.AtlasApp,$=s=>document.querySelector(s),esc=I.esc;
-await I.load(['common','cities','atlas','directory','controls']);
+await I.load(['common','cities','atlas','directory','controls','story']);
 const clip=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const SEQ=['#fbf3d5','#f6d98f','#f2b14f','#e4802f','#cc4f25','#a12b1f','#5e1717'];
 const HEAT=['#2166ac','#67a9cf','#d1e5f0','#f7f7f7','#fddbc7','#ef8a62','#b2182b'];
@@ -274,7 +274,7 @@ function profile(p){
   let h=`<p class="small mute" style="margin:0 0 4px">${esc(p.group)} · ${esc(cn)}</p><div class="prof-head"><h2>${esc(p.en||p.name)}</h2></div>`;
   if(p.en)h+=`<p class="mute" style="margin:4px 0 0">${esc(p.name)}</p>`;
   h+=`<div class="prof-actions v2only"><button type="button" id="toA">${esc(I.t('atlas.action.compare_a'))}</button><button type="button" id="toB">${esc(I.t('atlas.action.compare_b'))}</button><button type="button" id="pzoom">${esc(I.t('atlas.action.zoom'))}</button><button type="button" id="pshare">${esc(I.t('atlas.action.share'))}</button></div>`;
-  h+=`<p class="desc">${esc(A.description(p))}</p><div class="kpis k4">
+  h+=`<p class="desc">${esc(A.description(p,{fields:C.fields,localLabel,fmtVal,kindOf}))}</p><div class="kpis k4">
    <div><b>${I.n(p.pop)}</b><span>${esc(I.t('atlas.prof.residents_sub',{label:popLabel(C.pop_label)}))}</span></div>
    <div><b>${I.n(p.density)}</b><span>${esc(I.t('atlas.prof.per_km2'))}</span></div>
    <div><b>${I.n(p.area_km2,2)}</b><span>${esc(I.t('atlas.prof.km2'))}</span></div>
