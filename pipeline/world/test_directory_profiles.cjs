@@ -170,6 +170,29 @@ async function run() {
   body.querySelector('input').value = '@Union';
   body.querySelector('input').oninput();
   assert.ok(body.querySelector('div').innerHTML.includes('href="https://www.unioncafeboston.com"'));
+  async function searchShops(slug, id, query, type) {
+    currentSlug = slug;
+    const profile = makeNode('div');
+    Directory.mount(profile, slug, {id});
+    const panel = profile.querySelector('.kpis').children[0].children.at(-1);
+    panel.open = true;
+    await panel.ontoggle();
+    const box = panel.querySelector('div');
+    box.querySelector('input').value = query;
+    box.querySelector('select').value = type;
+    box.querySelector('select').onchange();
+    return box.querySelector('div').innerHTML;
+  }
+  const games = await searchShops('newyork', 'MN0502', 'video games', 'video_games');
+  assert.match(games, /Nintendo NEW YORK/);
+  assert.match(games, /en.wikipedia.org\/wiki\/Nintendo_New_York/);
+  assert.ok(games.includes('https://www.nintendo.com/us/retail-locations/new-york/'));
+  assert.ok(games.includes('query=40.757976%2C-73.979414'));
+  assert.doesNotMatch(games, /Midtown Comics/);
+  const hobby = await searchShops('chicago', 'edgewater', 'hobby', 'games');
+  assert.ok(hobby.includes('https://x.com/DiceDojo'));
+  const books = await searchShops('boston', 'back-bay', 'bookstore', 'books');
+  assert.match(books, / · bookstores/);
   assert.doesNotMatch(placeHtml, /x\.com\/search/);
   assert.ok(Object.keys(placeWikidata).length > 0);
   assert.ok(Object.keys(profiles.accounts).length > 0);

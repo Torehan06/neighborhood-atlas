@@ -18,6 +18,20 @@ const Directory = (() => {
     return cache.get(url);
   }
   const fold = s => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ı','i');
+  const shops = {
+    books: 'bookstores', video_games: 'video game stores', games: 'game stores',
+    hobby: 'hobby stores', model: 'model shops', toys: 'toy stores', comics: 'comic book stores',
+    anime: 'anime stores', collector: 'collectibles', trading_cards: 'trading cards',
+    craft: 'craft stores', art_supplies: 'art supplies', fabric: 'fabric stores',
+    wool: 'wool shops', yarn: 'yarn shops', music: 'music stores',
+    musical_instrument: 'musical instruments', sheet_music: 'sheet music'
+  };
+  function placeTerms(type) {
+    const category = type.replaceAll('_', ' ');
+    if (!Object.hasOwn(shops, type)) return category;
+    const aliases = type === 'books' ? 'book stores bookshops' : 'hobby';
+    return [category, shops[type], aliases, type === 'games' ? 'board games tabletop' : ''].join(' ');
+  }
   function places(box, rows, accounts = [], wikidata = {}, websites = []) {
     const sites = new Map(websites.map(([name,type,lat,lon,url]) =>
       [JSON.stringify([name,type,lat,lon]), url]));
@@ -31,7 +45,7 @@ const Directory = (() => {
     const counts = new Map();
     for (const [,type] of rows) counts.set(type, (counts.get(type) || 0) + 1);
     const types = [...counts.keys()].sort();
-    const label = type => text(type.replaceAll('_',' '));
+    const label = type => text(Object.hasOwn(shops, type) ? shops[type] : type.replaceAll('_',' '));
     box.innerHTML = `<p class="mute">${I18n.esc(I18n.t('directory.named_places_inside_this_boundary_from'))} ${link('https://www.openstreetmap.org/copyright','OpenStreetMap contributors')} ${I18n.esc(I18n.t('directory.odbl_coverage_varies_and_can_differ_from'))}</p>`;
     if (!rows.length) {
       box.insertAdjacentHTML('beforeend',`<p>${I18n.esc(I18n.t('directory.no_named_places_matched_this_area'))}</p>`);
@@ -44,7 +58,7 @@ const Directory = (() => {
     let limit = 20;
     function render() {
       const query = fold(input.value.trim());
-      const matches = rows.filter(([name,type]) => (!select.value || select.value === type) && fold(name+' '+type.replaceAll('_',' ')).includes(query));
+      const matches = rows.filter(([name,type]) => (!select.value || select.value === type) && fold(name+' '+placeTerms(type)).includes(query));
       box.querySelector('[aria-live]').textContent = I18n.t('directory.count',{shown:I18n.n(Math.min(matches.length,limit)),total:I18n.n(matches.length)});
       box.querySelector('div').innerHTML = matches.slice(0,limit).map(([name,type,lat,lon,article,item]) =>
         `<article><b>${text(name)}</b> · ${label(type)}<br>${link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(lat+','+lon),'Google Maps')} ${website(sites.get(JSON.stringify([name,type,lat,lon])))} ${wiki(article)} ${/^Q[1-9]\d*$/.test(item) ? link('https://www.wikidata.org/wiki/'+item,'Wikidata') : ''} ${social(name,type,lat,lon,item)}</article>`).join('');
