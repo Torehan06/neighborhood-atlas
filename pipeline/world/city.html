@@ -131,6 +131,7 @@ table.cmp td.win{color:var(--acc);font-weight:600}
 <link rel="stylesheet" href="../directory.css">
 <link rel="stylesheet" href="../ui/ui.css">
 <link rel="stylesheet" href="../ui/atlas.css">
+<link rel="stylesheet" href="../ui/discover.css">
 </head>
 <body>
 <header>
@@ -182,12 +183,14 @@ table.cmp td.win{color:var(--acc);font-weight:600}
 <script src="../i18n/i18n.js"></script>
 <script src="../ui/ui.js"></script>
 <script src="../ui/atlas.js"></script>
+<script src="../ui/metrics.js"></script>
+<script src="../ui/discover.js"></script>
 <script src="../directory.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 (async()=>{
 const I=window.I18n,A=window.AtlasApp,$=s=>document.querySelector(s),esc=I.esc;
-await I.load(['common','cities','atlas','directory','controls','story','terms']);
+await I.load(['common','cities','atlas','discover','directory','controls','story','terms']);
 const clip=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const SEQ=['#fbf3d5','#f6d98f','#f2b14f','#e4802f','#cc4f25','#a12b1f','#5e1717'];
 const HEAT=['#2166ac','#67a9cf','#d1e5f0','#f7f7f7','#fddbc7','#ef8a62','#b2182b'];
@@ -316,6 +319,7 @@ function applyLayer(id,s,sync=true){
   lay.setStyle(style);legend();chipApi?.render();
   if(sync)A.syncUrl({layer:cur.id,sub:cur.s||null});
   if(!$('#explore').hidden)explore();
+  window.AtlasDiscover?.update();
 }
 function setLayer(id,s,sync=true){
   const b=LAYERS.find(l=>l.id===id)||LAYERS[0];
@@ -362,7 +366,7 @@ function profile(p){
     $('#pzoom')?.addEventListener('click',()=>select(p.id,true));
     A.shareButton($('#pshare'),()=>location.href);
     Directory.mount($('#profile'),C.slug,p);
-    loadProfile(p.id).then(()=>{if(sel===p.id)profile(byId[p.id].p)});
+    loadProfile(p.id).then(()=>{if(sel===p.id){profile(byId[p.id].p);window.AtlasDiscover?.update()}});
     return;
   }
   const m=p.m,L=p.land;
@@ -424,7 +428,8 @@ function select(id,zoom,stay=false){const f=byId[id];if(!f)return;sel=id;lay.set
   A.syncUrl({id});
   const el=$('#explore .lab-link');if(el)el.href=`../ui/lab.html?city=${encodeURIComponent(C.slug)}&unit=${encodeURIComponent(id)}${cmp[1]&&cmp[1]!==id?'&cmp='+encodeURIComponent(cmp[1]):(cmp[0]&&cmp[0]!==id?'&cmp='+encodeURIComponent(cmp[0]):'')}`;
   if(zoom)map.fitBounds(f.layer.getBounds(),{maxZoom:14,padding:[30,30]});
-  if(innerWidth<=900&&!zoom&&!stay)$('aside').scrollIntoView({behavior:'smooth'})}
+  if(innerWidth<=900&&!zoom&&!stay)$('aside').scrollIntoView({behavior:'smooth'});
+  window.AtlasDiscover?.update()}
 
 /* ---------------- Explore & Compare ---------------- */
 let MET=null;
@@ -655,6 +660,44 @@ Promise.all([fetch('map.json',{cache:'no-cache'}).then(r=>r.json()),fetch('../ci
   if(u0.id&&byId[u0.id])select(u0.id,true);
   else{const ps=F.filter(f=>f.p.res).map(f=>f.p.pop).sort((a,b)=>a-b),mid=Math.min(5000,ps[ps.length>>1]||0);const top=F.filter(f=>f.p.res&&f.p.pop>=mid).sort((a,b)=>a.p.centre_km-b.p.centre_km)[0];if(top)select(top.p.id,false)}
   addEventListener('hashchange',()=>{const id=decodeURIComponent(location.hash.slice(1));if(byId[id]&&id!==sel)select(id,true)});
+
+  window.AtlasDiscover?.mount({
+    slug:C.slug,
+    cityName:()=>cityName(C.slug),
+    centreName:()=>C.centre_name,
+    cityMeta:C,
+    getUnits:()=>F.map(f=>f.p),
+    getSelected:()=>sel?byId[sel]?.p||null:null,
+    hasUnit:id=>Boolean(byId[id]),
+    getUnit:id=>byId[id]?.p||null,
+    getLayerId:()=>cur?.id||'density',
+    getLayerInfo:()=>({
+      id:cur?.id||'density',
+      colors:R(cur?.div?cur.pal:SEQ),
+      values:cur?F.map(f=>cur.v(f.p)).filter(v=>v!=null&&isFinite(v)):[],
+      valueOf:p=>cur?.v(p)??null,
+      fmt:v=>cur?.fmt?cur.fmt(v):I.n(v,1),
+    }),
+    selectUnit:(id,zoom)=>select(id,zoom),
+    setLayer:(id,sub)=>setLayer(id,sub),
+    openCompare:(a,b)=>{cmp[0]=a||null;cmp[1]=b||null;window.AtlasBoot?.setMode?.('advanced',true);tab('compare')},
+    formatDesc:p=>A.description(p,{fields:C.fields,localLabel,fmtVal,kindOf}),
+    localLabel,
+    fmtVal,
+    kindOf,
+    mountDirectory:(el,p)=>Directory.mount(el,C.slug,p),
+    mountElections:(el,p)=>{
+      if(!C.elections){el.innerHTML=Directory.history(null,p.id);return}
+      el.innerHTML=`<p class="small mute">${esc(I.t('atlas.el.loading'))}</p>`;
+      loadUnitElections(p.id).then(obj=>{if(sel===p.id)el.innerHTML=elBlock(p,obj)}).catch(()=>{el.innerHTML=`<p class="small mute">${esc(I.t('atlas.el.err'))}</p>`});
+    },
+    mountTwins:(el,p)=>{
+      loadUnitTwins(p.id).then(TW=>{const t=TW.twins[p.id];if(sel!==p.id)return;
+        el.innerHTML=t?Object.entries(t).sort((a,b)=>I.collator().compare(cityName(a[0]),cityName(b[0]))).map(([c,list])=>`<div class="twin"><b>${esc(cityName(c))}</b>: ${list.map(id=>{const [n,g]=TW.names[c][id];return cityLink(c,id,n)+` <span class="mute small">${esc(g)}</span>`}).join(', ')}</div>`).join(''):`<p class="small mute">${esc(I.t('atlas.prof.twins_none'))}</p>`}).catch(()=>{el.innerHTML=`<p class="small mute">${esc(I.t('atlas.prof.twins_err'))}</p>`});
+    },
+    aboutHtml:()=>{const tmp=document.createElement('div');tmp.innerHTML=$('#about').innerHTML;tmp.querySelector('.about-foot')?.remove();return tmp.innerHTML},
+    onEnterAdvanced:()=>{legend();if(sel&&byId[sel])profile(byId[sel].p);if(!$('#explore').hidden)explore();if(!$('#compare').hidden)compare()},
+  });
 
   A.mountOnboarding($('#onboard'));
   A.mountCommandPalette({

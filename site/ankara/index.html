@@ -43,6 +43,7 @@ a:hover{text-decoration-color:currentColor}
 <link rel="stylesheet" href="../directory.css">
 <link rel="stylesheet" href="../ui/ui.css">
 <link rel="stylesheet" href="../ui/atlas.css">
+<link rel="stylesheet" href="../ui/discover.css">
 </head>
 <body>
 <style>
@@ -246,12 +247,14 @@ svg.sc circle{cursor:pointer}svg.sc text{font:11px var(--f);fill:var(--mute)}
 <script src="../i18n/i18n.js"></script>
 <script src="../ui/ui.js"></script>
 <script src="../ui/atlas.js"></script>
+<script src="../ui/metrics.js"></script>
+<script src="../ui/discover.js"></script>
 <script src="../directory.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 (async()=>{
 const I=I18n,A=AtlasApp;
-await I.load(['common','atlas','ankara','directory','controls','story','terms']);
+await I.load(['common','atlas','discover','ankara','directory','controls','story','terms']);
 I.apply();
 document.title=I.t('atlas.title',{city:'Ankara'});
 document.querySelector('#title').textContent=I.t('atlas.header.title',{city:'Ankara'});
@@ -445,6 +448,7 @@ function applyLayer(id,sub){
   if(L.sub){const opts=L.sub();ss.hidden=false;ss.innerHTML=opts.map(([k,n])=>`<option value="${esc(k)}">${esc(n)}</option>`).join('');cur.sub=sub&&opts.some(o=>o[0]===sub)?sub:opts[0][0];ss.value=cur.sub}
   else{ss.hidden=true;cur.sub=null}
   A.syncUrl({layer:id,sub:cur.sub});computeBreaks();lay.setStyle(style);legend();
+  window.AtlasDiscover?.update();
 }
 function setLayer(id,sub){
   if(!CORE_IDS.has(id)&&!metricsLoaded){loadMetrics().then(()=>setLayer(id,sub));return}
@@ -552,7 +556,7 @@ function profile(p){
     </div><p class="small mute" style="margin-top:12px">${I18n.esc(I18n.t('common.loading'))}</p>`;
     $('#profile').innerHTML=h;
     Directory.mount($('#profile'),'ankara',p);
-    loadProfile(p.id).then(()=>{if(sel===p.id)profile(byId[p.id].p)});
+    loadProfile(p.id).then(()=>{if(sel===p.id){profile(byId[p.id].p);window.AtlasDiscover?.update()}});
     return;
   }
   const arch=D.archetypes.map(a=>[a.name,p.arch[a.id]]).sort((a,b)=>b[1]-a[1]);
@@ -606,6 +610,7 @@ function select(id,zoom,quiet,stay){
   const el=$('#explore .lab-link');if(el)el.href=`../ui/lab.html?city=ankara&unit=${encodeURIComponent(id)}${cmp[1]&&cmp[1]!==id?'&cmp='+encodeURIComponent(cmp[1]):(cmp[0]&&cmp[0]!==id?'&cmp='+encodeURIComponent(cmp[0]):'')}`;
   if(zoom){map.fitBounds(f.layer.getBounds(),{maxZoom:14,padding:[30,30]})}
   if(!quiet&&innerWidth<=900)$('aside').scrollIntoView({behavior:'smooth'});
+  window.AtlasDiscover?.update();
 }
 
 // ------------------------------------------------ match
@@ -824,6 +829,35 @@ load().then(data=>{
   applyLayer('density',null);
   if(url.layer&&url.layer!=='density'&&LAYERS.some(l=>l.id===url.layer))setLayer(url.layer,url.sub);
   const nc=byId[url.id]||F.find(f=>f.p.name==='Kızılay');if(nc)select(nc.p.id,!!byId[url.id],true);
+  window.AtlasDiscover?.mount({
+    slug:'ankara',
+    cityName:()=>I.has('city.ankara')?I.t('city.ankara'):'Ankara',
+    centreName:()=>'Kızılay',
+    cityMeta:{rail:true,archetypes:D.archetypes,dests:D.dests,source:'TÜİK, YSK, ABB, EGO, OSM, Overture Maps'},
+    getUnits:()=>F.map(f=>f.p),
+    getSelected:()=>sel?byId[sel]?.p||null:null,
+    hasUnit:id=>Boolean(byId[id]),
+    getUnit:id=>byId[id]?.p||null,
+    getLayerId:()=>cur?.id||'density',
+    getLayerInfo:()=>{
+      const L=current();
+      const colors=R(L?.pol||L?.polE?POL:L?.div?(L.pal||DIV):SEQ);
+      const values=L&&L.v?F.map(f=>L.v(f.p,cur.sub)).filter(v=>v!=null&&isFinite(v)):[];
+      return {id:cur?.id||'density',colors,values,valueOf:p=>L?.v?L.v(p,cur.sub):null,fmt:v=>L?.fmt?L.fmt(v):I.n(v,1)};
+    },
+    selectUnit:(id,zoom)=>select(id,zoom),
+    setLayer:(id,sub)=>setLayer(id,sub),
+    openCompare:(a,b)=>{cmp[0]=a||null;cmp[1]=b||null;window.AtlasBoot?.setMode?.('advanced',true);tab('compare')},
+    formatDesc:p=>p.desc?A.description(p):'',
+    kindOf:k=>I.has('atlas.kind.'+k)?I.t('atlas.kind.'+k):k,
+    mountDirectory:(el,p)=>Directory.mount(el,'ankara',p),
+    mountElections:(el,p)=>{
+      el.innerHTML=`<p class="small mute">${esc(I.t('common.loading'))}</p>`;
+      loadEl().then(()=>{if(sel===p.id)el.innerHTML=polHistory(p)}).catch(()=>{el.innerHTML=`<p class="mute small">${esc(I.t('ankara.could_not_load_the_vote_history'))}</p>`});
+    },
+    aboutHtml:()=>{const tmp=document.createElement('div');tmp.innerHTML=$('#about').innerHTML;tmp.querySelector('.about-foot')?.remove();return tmp.innerHTML},
+    onEnterAdvanced:()=>{legend();if(sel&&byId[sel])profile(byId[sel].p);if(!$('#explore').hidden)buildExplore();if(!$('#compare').hidden)buildCompare()},
+  });
   A.mountOnboarding($('#onboard'));
   chips=A.mountCategoryChips({host:$('#cats'),getGroups:()=>[...new Set(LAYERS.map(l=>l.grp))].map(label=>({id:label,label})),getActiveGroup:()=>category,
     onPick:g=>{category=g;fillLayers();if(g&&current().grp!==g)setLayer(LAYERS.find(l=>l.grp===g).id);else $('#layer').value=cur.id;chips.render();$('#layer').focus()}});
