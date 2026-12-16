@@ -8,6 +8,8 @@ Beyond the profile, there are about 60 map layers. They cover every vote since 2
 
 ## Interface and translations
 
+**Discover** and **Advanced** experience modes are toggled from the header switcher across all pages (saved under `atlas-mode` in `localStorage`, or seeded with `?mode=discover` / `?mode=advanced`). Discover (the default for first-time visitors) focuses on everyday questions, story summaries, city spotlights, and visual comparisons without eagerly loading heavy analytical payloads; Advanced preserves all analytical panels, rankings, and the correlation Lab (`ui/lab.html`). Both share canonical metric definitions (`site/ui/metrics.js`), and switching preserves the active city, neighborhood, and comparison pair. See [Experience modes documentation](docs/modes.md).
+
 English is the default. Choose a language from the globe menu, or open a URL with
 `?lang=tr`. The selection is remembered across pages. Use `/` or Ctrl/⌘ K to
 search, `[` and `]` to change layers and `?` for keyboard help.
