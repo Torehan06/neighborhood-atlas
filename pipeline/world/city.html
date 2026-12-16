@@ -471,7 +471,7 @@ function explore(){
   if(!metricsLoaded){$('#explore').innerHTML=`<p class="mute">${esc(I.t('common.loading'))}</p>`;loadMetrics().then(()=>{if(!$('#explore').hidden)explore()});return}
   MET=null;
   const views=[['scatter',I.t('atlas.explore.scatter')],['rank',I.t('atlas.explore.rank')],['groups',groupLabel(C.group||'District')],['dl',I.t('atlas.explore.dl')]];
-  let h=`<h2>${esc(I.t('atlas.explore.title'))}</h2><div class="sub">${views.map(([k,n])=>`<button type="button" data-xv="${k}" class="${xv===k?'on':''}">${esc(n)}</button>`).join('')}</div>`;
+  let h=`<h2>${esc(I.t('atlas.explore.title'))}</h2><p><a class="lab-link" href="../ui/lab.html?city=CITY_SLUG">↗ ${I18n.esc(I18n.t('atlas.explore.title'))} · ${I18n.esc(I18n.t('atlas.header.all_cities'))}</a></p><div class="sub">${views.map(([k,n])=>`<button type="button" data-xv="${k}" class="${xv===k?'on':''}">${esc(n)}</button>`).join('')}</div>`;
   if(xv==='scatter'){
     h+=`<div class="ctl2"><label for="sx">${esc(I.t('atlas.explore.x'))}</label>${metSelect('sx',X.x)}<label for="sy">${esc(I.t('atlas.explore.y'))}</label>${metSelect('sy',X.y)}</div>
     <div class="row small" style="margin-top:8px"><label><input type="checkbox" id="lx"${X.logx?' checked':''}> ${esc(I.t('atlas.explore.log_x'))}</label><label><input type="checkbox" id="ly"${X.logy?' checked':''}> ${esc(I.t('atlas.explore.log_y'))}</label><label><input type="checkbox" id="sz"${X.size?' checked':''}> ${esc(I.t('atlas.explore.size_pop'))}</label><label>${esc(I.t('atlas.explore.min_pop'))} <input type="number" id="mp" value="${X.minpop}" min="0" step="500" style="width:90px;min-height:34px"></label></div><div id="scat"></div>`;
