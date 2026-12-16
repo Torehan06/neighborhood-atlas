@@ -1,11 +1,24 @@
 """Step 3: simplify geometry and write the site's data files.
 
-site/atlas.json      mahalle polygons with every per-mahalle field (features.json + details.json), rail, stations
-site/elections.json  all 15 votes since 2009 per mahalle, loaded by the page on demand
+OUT/atlas.json           mahalle polygons with every per-mahalle field (download / compatibility)
+OUT/elections.json       all 15 votes since 2009 per mahalle, loaded by the page on demand
+OUT/ankara/map.json      compact quantized map + core unit table for fast initial paint
+OUT/ankara/metrics.json  remaining per-unit layer/explore/compare metrics, loaded on demand
+OUT/ankara/profiles/     bucketed full mahalle profile records (~45 mahalle per file)
 """
-from shapely.geometry import shape, mapping
+from collections import defaultdict
+import os
+from pathlib import Path
+from shapely.geometry import shape
 from shapely.ops import unary_union
 from common import *
+from geom_pack import bucket_id, num_buckets, pack_polygons
+
+_env_out = os.environ.get("ATLAS_OUT_DIR")
+OUT = (Path(_env_out) if Path(_env_out).is_absolute() else ROOT / _env_out) if _env_out else (ROOT / "dist")
+OUT.mkdir(parents=True, exist_ok=True)
+ANK = OUT / "ankara"
+ANK.mkdir(parents=True, exist_ok=True)
 
 base = {r["id"]: r for r in load_json(BUILD / "base.json")}
 F = load_json(BUILD / "features.json")
@@ -13,12 +26,6 @@ rail = load_json(ROOT / "data" / "rail.json")
 DET = load_json(BUILD / "details.json")
 EL_IDS = load_json(BUILD / "elections.json")["elections"]
 ST = load_json(BUILD / "stations.json")
-SITE = ROOT / "site"; SITE.mkdir(exist_ok=True)
-
-def rnd(c):
-    if isinstance(c[0], (float, int)):
-        return [round(c[0], 5), round(c[1], 5)]
-    return [rnd(x) for x in c]
 
 feats, by_d = [], {}
 for f in F["features"]:
@@ -56,8 +63,60 @@ out = {"mahalle": {"type": "FeatureCollection", "features": feats},
        "rail": rail["lines"], "stations": ST["stations"], "lines_pop": ST["lines"], "cover": ST["cover"],
        "archetypes": F["archetypes"], "eras": F["eras"], "dests": F["dests"],
        "built": "2026-12-14"}
-dump_json(out, SITE / "atlas.json", separators=(",", ":"))
+dump_json(out, OUT / "atlas.json", separators=(",", ":"), sort_keys=True)
 EL = load_json(BUILD / "elections.json")
-dump_json(EL, SITE / "elections.json", separators=(",", ":"))
-print("atlas.json", (SITE / "atlas.json").stat().st_size // 1024, "KB;",
-      "elections.json", (SITE / "elections.json").stat().st_size // 1024, "KB")
+dump_json(EL, OUT / "elections.json", separators=(",", ":"), sort_keys=True)
+
+# Split outputs for fast initial load
+CORE_KEYS = {"id", "name", "district", "pop2023", "density", "area_km2", "dist_kizilay_km", "osb", "institutional", "rural"}
+PROFILE_ONLY_KEYS = {"desc", "story", "similar"}
+groups = sorted({p["district"] for p in props})
+g_idx = {g: i for i, g in enumerate(groups)}
+n_buckets = num_buckets(len(props))
+
+ank_map = {
+    "built": out["built"],
+    "buckets": n_buckets,
+    "groups": groups,
+    "districts": {
+        "pack": pack_polygons([d["geometry"] for d in dists]),
+        "meta": [d["properties"] for d in dists],
+    },
+    "rail": out["rail"],
+    "stations": out["stations"],
+    "lines_pop": out["lines_pop"],
+    "cover": out["cover"],
+    "archetypes": out["archetypes"],
+    "eras": out["eras"],
+    "dests": out["dests"],
+    "geom": pack_polygons([f["geometry"] for f in feats]),
+    "u": {
+        "id": [p["id"] for p in props],
+        "name": [p["name"] for p in props],
+        "d": [g_idx[p["district"]] for p in props],
+        "pop2023": [p.get("pop2023") for p in props],
+        "density": [p.get("density") for p in props],
+        "area_km2": [p.get("area_km2") for p in props],
+        "dist_kizilay_km": [p.get("dist_kizilay_km") for p in props],
+        "osb": [1 if p.get("osb") else 0 for p in props],
+        "institutional": [1 if p.get("institutional") else 0 for p in props],
+        "rural": [1 if p.get("rural") else 0 for p in props],
+    },
+}
+dump_json(ank_map, ANK / "map.json", separators=(",", ":"), sort_keys=True)
+
+metrics = {p["id"]: {k: v for k, v in p.items() if k not in CORE_KEYS and k not in PROFILE_ONLY_KEYS} for p in props}
+dump_json(metrics, ANK / "metrics.json", separators=(",", ":"), sort_keys=True)
+
+prof_dir = ANK / "profiles"
+prof_dir.mkdir(exist_ok=True)
+buckets = defaultdict(dict)
+for p in props:
+    bkt = bucket_id(p["id"], n_buckets)
+    buckets[bkt][p["id"]] = {k: v for k, v in p.items() if k not in CORE_KEYS}
+for bkt, payload in buckets.items():
+    dump_json(payload, prof_dir / f"{bkt}.json", separators=(",", ":"), sort_keys=True)
+
+print("atlas.json", (OUT / "atlas.json").stat().st_size // 1024, "KB;",
+      "elections.json", (OUT / "elections.json").stat().st_size // 1024, "KB;",
+      "ankara/map.json", (ANK / "map.json").stat().st_size // 1024, "KB")

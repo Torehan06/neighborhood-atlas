@@ -1,11 +1,13 @@
 """Offline validation for all committed profile directories and election joins."""
 from collections import Counter
 import json
+import os
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SITE = ROOT / 'site'
+_env_site = os.environ.get('ATLAS_SITE_DIR')
+SITE = (Path(_env_site) if Path(_env_site).is_absolute() else ROOT / _env_site) if _env_site else (ROOT / 'dist' if (ROOT / 'dist' / 'cities.json').exists() else ROOT / 'site')
 
 
 def read(path):

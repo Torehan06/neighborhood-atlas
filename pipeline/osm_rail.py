@@ -20,8 +20,8 @@ OSM = ROOT / "data" / "osm"
 RAIL = ROOT / "data" / "rail.json"
 HAND = ROOT / "data" / "rail_hand_entered.json"   # frozen baseline, so re-runs keep reporting the same moves
 
-prev = load_json(RAIL)
-hand = load_json(HAND) if HAND.exists() else prev
+hand = load_json(HAND)
+prev = load_json(RAIL) if RAIL.exists() else hand
 routes = load_json(OSM / "rail_routes.json")["elements"]
 st_els = load_json(OSM / "rail_stations.json")["elements"]
 con_els = load_json(OSM / "rail_construction.json")["elements"]

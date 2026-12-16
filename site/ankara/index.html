@@ -271,7 +271,29 @@ const ERA_C={R:'#b5a46a',G:'#c7522a',O:'#6b4226',A:'#e5c185',K:'#74a892',T:'#3d5
 const MIX2={university:[I18n.t('ankara.university_degree'),I18n.t('ankara.medium')],graduate:[I18n.t('ankara.graduate_degree_master_s_phd'),I18n.t('atlas.legend.low')],middle_aged:[I18n.t('ankara.middle_aged_40_64'),I18n.t('ankara.medium')],civil_servants:[I18n.t('ankara.civil_servants_devlet_memurlar'),I18n.t('atlas.legend.low')]};
 const mixv=(p,k)=>k in MIX2?(p.mix2?.[k]??null):p.mix[k];
 const MIX={students:I18n.t('ankara.students'),young_pros:I18n.t('ankara.young_pros_25_35'),white_collar:I18n.t('ankara.white_collar'),families_kids:I18n.t('ankara.families_with_kids'),large_families:I18n.t('ankara.large_families'),retirees:I18n.t('ankara.retirees'),affluent:I18n.t('ankara.affluent'),hs_or_less:I18n.t('ankara.high_school_or_less'),blue_collar:I18n.t('ankara.blue_collar'),migrants:I18n.t('ankara.migrants_refugees'),state_military:I18n.t('ankara.state_military_housing'),villagers:I18n.t('ankara.villagers')};
-let D,F=[],byId={},sel=null,lay,railL,distL,map,matchScore={};
+let D,F=[],byId={},sel=null,lay,railL,distL,map,matchScore={},metricsLoaded=false,MET_P=null;
+const PROF_P=new Map(),CORE_IDS=new Set(['density','pop','area']);
+const CRC=(()=>{const t=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;t[i]=c}return s=>{let c=0xffffffff;for(const b of new TextEncoder().encode(s))c=t[(c^b)&255]^(c>>>8);return(c^0xffffffff)>>>0}})();
+const bucketOf=(id,n)=>n<=1?'00':String(CRC(id)%n).padStart(2,'0');
+const unpackGeom=(pack,idx)=>{const s=pack.scale,[ox,oy]=pack.origin,polys=pack.g[idx];
+  const dec=r=>{const out=[];let x=0,y=0;for(let i=0;i<r.length;i+=2){x+=r[i];y+=r[i+1];out.push([ox+x/s,oy+y/s])}if(out.length)out.push([out[0][0],out[0][1]]);return out};
+  return polys.length===1?{type:'Polygon',coordinates:polys[0].map(dec)}:{type:'MultiPolygon',coordinates:polys.map(p=>p.map(dec))}};
+function loadMetrics(){
+  if(metricsLoaded)return Promise.resolve();
+  return MET_P||(MET_P=fetch('metrics.json',{cache:'no-cache'}).then(r=>r.json()).then(M=>{
+    for(const [id,v] of Object.entries(M))if(byId[id])Object.assign(byId[id].p,v);
+    metricsLoaded=true;
+  }));
+}
+function loadProfile(id){
+  const p=byId[id]?.p;
+  if(!p||p._full)return Promise.resolve();
+  const bkt=bucketOf(id,D.buckets||1);
+  if(!PROF_P.has(bkt))PROF_P.set(bkt,fetch(`profiles/${bkt}.json`,{cache:'no-cache'}).then(r=>r.json()).then(P=>{
+    for(const [uid,v] of Object.entries(P))if(byId[uid])Object.assign(byId[uid].p,v,{_full:true});
+  }));
+  return PROF_P.get(bkt);
+}
 let TH=null,casings=[],distGeo=null;const T=()=>TH||(TH=(s=>Object.fromEntries(['sel','edge','nodata','ink','casing'].map(k=>[k,s.getPropertyValue('--'+k).trim()])))(getComputedStyle(document.documentElement)));
 addEventListener('atlas-theme',()=>{TH=null;if(lay){lay.setStyle(style);legend()}distGeo?.setStyle({color:T().ink});casings.forEach(l=>l.setStyle({color:T().casing}))});
 
@@ -349,9 +371,15 @@ const ARCHC=['#8d6cab','#e4002b','#6b4226','#008080','#9bc53d','#74a892','#b5a46
 
 // ------------------------------------------------ loading
 async function load(){
-  const r=await fetch('../atlas.json',{cache:'no-cache'});const rd=r.body.getReader();let n=0,parts=[];
-  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;$('#load').textContent=I.t('atlas.load_mb',{mb:I.n(n/1048576,1)})}
-  const blob=new Blob(parts);return JSON.parse(await blob.text());
+  const r=await fetch('map.json',{cache:'no-cache'});
+  const raw=await r.json();
+  const mahalle={type:'FeatureCollection',features:raw.u.id.map((id,i)=>({
+    type:'Feature',
+    geometry:unpackGeom(raw.geom,i),
+    properties:{id,name:raw.u.name[i],district:raw.groups[raw.u.d[i]],pop2023:raw.u.pop2023[i],density:raw.u.density[i],area_km2:raw.u.area_km2[i],dist_kizilay_km:raw.u.dist_kizilay_km[i],osb:!!raw.u.osb[i],institutional:!!raw.u.institutional[i],rural:!!raw.u.rural[i]}
+  }))};
+  const districts={type:'FeatureCollection',features:raw.districts.meta.map((props,i)=>({type:'Feature',properties:props,geometry:unpackGeom(raw.districts.pack,i)}))};
+  return {...raw,mahalle,districts};
 }
 
 function quant(vals,k=7){const s=vals.slice().sort((a,b)=>a-b);const br=[];for(let i=1;i<=k;i++)br.push(s[Math.min(s.length-1,Math.floor(i*s.length/k)-1)]);return br}
@@ -409,13 +437,18 @@ function legend(){
 }
 function subName(){const L=current();if(!L.sub)return '';const s=L.sub().find(x=>x[0]===cur.sub);return s?s[1]:''}
 let category='',chips,fillLayers;
-function setLayer(id,sub){
+function applyLayer(id,sub){
   if(category&&LAYERS.find(l=>l.id===id)?.grp!==category){category='';fillLayers();chips.render()}
   cur.id=id;const L=current();$('#layer').value=id;
   const ss=$('#sublayer');
   if(L.sub){const opts=L.sub();ss.hidden=false;ss.innerHTML=opts.map(([k,n])=>`<option value="${esc(k)}">${esc(n)}</option>`).join('');cur.sub=sub&&opts.some(o=>o[0]===sub)?sub:opts[0][0];ss.value=cur.sub}
   else{ss.hidden=true;cur.sub=null}
   A.syncUrl({layer:id,sub:cur.sub});computeBreaks();lay.setStyle(style);legend();
+}
+function setLayer(id,sub){
+  if(!CORE_IDS.has(id)&&!metricsLoaded){loadMetrics().then(()=>setLayer(id,sub));return}
+  if(id==='match'&&!Object.keys(matchScore).length){buildMatch();runMatch()}
+  applyLayer(id,sub);
 }
 
 // ------------------------------------------------ profile
@@ -509,6 +542,18 @@ function urbanBlock(p){const u=p.urban,a=p.access;
   h+=`<h3>${I18n.esc(I18n.t('atlas.prof.amenities'))} <span class="est">${I18n.esc(I18n.t('ankara.osm_overture'))} ${nf(u.poi_total)} ${I18n.esc(I18n.t('ankara.points'))}${u.poi_div!=null?' · mix '+I.n(u.poi_div,2):''}</span></h3>${bars(rows,Math.max(1,...rows.map(r=>r[1])),0,'w')}<p class="small mute" style="margin:6px 0 0">${I18n.esc(I18n.t('ankara.first_number_inside_this_mahalle_s_offic'))}</p>`;
   return h}
 function profile(p){
+  if(!p._full){
+    let h=`<p class="mute small">${esc(p.district)}</p><h2>${esc(p.name)}</h2>
+    <div class="kpis">
+     <div><b>${nf(p.pop2023)}</b><span>${I18n.esc(I18n.t('ankara.people_2023'))}</span></div>
+     <div><b>${p.area_km2<10?I.n(p.area_km2,2):I.n(p.area_km2,1)}</b><span>${I18n.esc(I18n.t('ankara.km_in_area'))}</span></div>
+     <div><b>${nf(p.density)}</b><span>${I18n.esc(I18n.t('atlas.prof.per_km2'))}</span></div>
+    </div><p class="small mute" style="margin-top:12px">${I18n.esc(I18n.t('common.loading'))}</p>`;
+    $('#profile').innerHTML=h;
+    Directory.mount($('#profile'),'ankara',p);
+    loadProfile(p.id).then(()=>{if(sel===p.id)profile(byId[p.id].p)});
+    return;
+  }
   const arch=D.archetypes.map(a=>[a.name,p.arch[a.id]]).sort((a,b)=>b[1]-a[1]);
   const mix=[...Object.entries(MIX).map(([k,n])=>[n,p.mix[k]]),...(p.mix2?Object.entries(MIX2).map(([k,[n,c]])=>[n+(c==='low'?' ·  low conf.':''),p.mix2[k]]):[])].sort((a,b)=>b[1]-a[1]);
   const v=p.voters,vmax=Math.max(...Object.values(v).filter(Boolean),1);
@@ -546,11 +591,12 @@ function profile(p){
   if(cb){const k=cb.shares['Kemal Kılıçdaroğlu'];h+=`<p class="small" style="margin-top:12px">${I18n.esc(I18n.t('ankara.2023_presidential_runoff_turnout'))} ${I.pct(cb.turnout)}</p><div class="ramp" style="height:16px"><i style="flex:${100-k};background:#f2a900"></i><i style="flex:${k};background:#d7191c"></i></div><div class="rlab small"><span>Erdoğan ${(100-k).toFixed(1)}%</span><span>Kılıçdaroğlu ${k.toFixed(1)}%</span></div>`}
   if(!el&&!cb)h+=`<p class="mute small">${I18n.esc(I18n.t('ankara.no_ballot_box_data_matched'))}</p>`;
   const pp=p.pol;if(pp.swing_19_24!=null||pp.enp23!=null)h+=`<div class="kpis"><div><b>${pp.swing_19_24==null?'–':(pp.swing_19_24>0?'+':'')+I.n(pp.swing_19_24,1)+' pp'}</b><span>${I18n.esc(I18n.t('ankara.akp_mhp_bbp_swing_district_mayor_2019_24'))}</span></div><div><b>${pp.enp23==null?'–':I.n(pp.enp23,2)}</b><span>${I18n.esc(I18n.t('ankara.effective_number_of_parties_2023'))}</span></div></div>`;
-  h+=`<div id="polhist">${EL?polHistory(p):`<p class="mute small">${I18n.esc(I18n.t('ankara.loading_the_2009_2024_vote_history'))}</p>`}</div>`;
+  h+=EL?`<div id="polhist">${polHistory(p)}</div>`:`<details class="el" id="elhist-det"><summary>${I18n.esc(I18n.t('ankara.loading_the_2009_2024_vote_history'))}</summary><div id="polhist"><p class="mute small">${I18n.esc(I18n.t('common.loading'))}</p></div></details>`;
   h+=`<div class="row" style="margin-top:18px"><button id="toA">${I18n.esc(I18n.t('atlas.action.compare_a'))}</button><button id="toB">${I18n.esc(I18n.t('atlas.action.compare_b'))}</button></div>`;
   $('#profile').innerHTML=h;
   Directory.mount($('#profile'),'ankara',p);
-  if(!EL)loadEl().then(()=>{if(sel===p.id&&$('#polhist'))$('#polhist').innerHTML=polHistory(p)}).catch(()=>{if($('#polhist'))$('#polhist').innerHTML=`<p class="mute small">${I18n.esc(I18n.t('ankara.could_not_load_the_vote_history'))}</p>`});
+  const elDet=$('#elhist-det');
+  if(elDet)elDet.ontoggle=()=>{if(!elDet.open)return;elDet.ontoggle=null;loadEl().then(()=>{if(sel===p.id&&$('#polhist'))$('#polhist').innerHTML=polHistory(p)}).catch(()=>{if($('#polhist'))$('#polhist').innerHTML=`<p class="mute small">${I18n.esc(I18n.t('ankara.could_not_load_the_vote_history'))}</p>`})};
   if($('#simlist'))$('#simlist').onclick=e=>{const b=e.target.closest('button');if(b)select(b.dataset.id,true)};
   $('#toA').onclick=()=>{cmp[0]=p.id;tab('compare')};$('#toB').onclick=()=>{cmp[1]=p.id;tab('compare')};
 }
@@ -608,6 +654,7 @@ function buildMatch(){
 // ------------------------------------------------ compare
 const cmp=[null,null];
 function buildCompare(){
+  if(!metricsLoaded){$('#compare').innerHTML=`<p class="mute">${I18n.esc(I18n.t('common.loading'))}</p>`;loadMetrics().then(()=>{if(!$('#compare').hidden)buildCompare()});return}
   const opt=F.slice().sort((a,b)=>a.p.name.localeCompare(b.p.name,'tr')).map(f=>`<option value="${esc(f.p.id)}">${esc(f.p.name)} · ${esc(f.p.district)}</option>`).join('');
   const [a,b]=cmp.map(id=>id&&byId[id]?.p);
   let h=`<h2>${I18n.esc(I18n.t('atlas.compare.title'))}</h2><div class="row" style="margin-top:10px"><select id="ca" aria-label="${I18n.esc(I18n.t('ankara.mahalle_a'))}"><option value="">${I18n.esc(I18n.t('atlas.compare.pick_a'))}</option>${opt}</select><select id="cb" aria-label="${I18n.esc(I18n.t('ankara.mahalle_b'))}"><option value="">${I18n.esc(I18n.t('atlas.compare.pick_b'))}</option>${opt}</select></div>`;
@@ -631,6 +678,7 @@ function buildCompare(){
 
 // ------------------------------------------------ archetypes
 function buildArch(){
+  if(!metricsLoaded){$('#arch').innerHTML=`<p class="mute">${I18n.esc(I18n.t('common.loading'))}</p>`;loadMetrics().then(()=>{if(!$('#arch').hidden)buildArch()});return}
   $('#arch').innerHTML=`<h2>${I18n.esc(I18n.t('ankara.16_urban_archetypes'))}</h2><p class="mute small">${I18n.esc(I18n.t('ankara.every_mahalle_gets_a_0_100_score_on_each'))}</p>`+D.archetypes.map((a,i)=>{
     const top=F.filter(f=>!f.p.osb).sort((x,y)=>y.p.arch[a.id]-x.p.arch[a.id]).slice(0,5).map(f=>f.p.name).join(', ');
     return `<h3><button data-a="${a.id}"><span style="color:${ARCHC[i]}" aria-hidden="true">●</span>${esc(a.name)}</button></h3><p class="small" style="margin:0">${esc(a.desc)}</p><p class="small mute" style="margin:2px 0 0">${I18n.esc(I18n.t('ankara.top'))} ${esc(top)}</p>`}).join('');
@@ -676,6 +724,7 @@ ${esc(my.label)}: ${esc(my.fmt(b))}</title></circle>`}
   $('#scat svg').onclick=e=>{const c=e.target.closest('circle[data-id]');if(c)select(c.dataset.id,true,true,true)};
 }
 function buildExplore(){
+  if(!metricsLoaded){$('#explore').innerHTML=`<p class="mute">${I18n.esc(I18n.t('common.loading'))}</p>`;loadMetrics().then(()=>{if(!$('#explore').hidden)buildExplore()});return}
   const views=[['scatter',I.t('atlas.explore.scatter')],['rank',I.t('atlas.explore.rank')],['dist',I.t('atlas.overlay.districts')],['stations',I.t('controls.stations')],['dl',I.t('atlas.explore.dl')]];
   let h=`<h2>${I18n.esc(I18n.t('atlas.explore.title'))}</h2><div class="sub">${views.map(([k,n])=>`<button data-xv="${k}" class="${xv===k?'on':''}">${n}</button>`).join('')}</div>`;
   if(xv==='scatter'){
@@ -708,7 +757,7 @@ function buildExplore(){
   if(xv==='rank'){on('rk','onchange',e=>{X.rk=e.target.value;drawRank()});on('paint','onclick',()=>{const m=metOf(X.rk);setLayer(m.L.id,m.k)});drawRank()}
   if(xv==='dist'){on('dm','onchange',e=>{X.dm=e.target.value;drawDist()});drawDist()}
   if(xv==='stations')$('#stl').onclick=e=>{const b=e.target.closest('button[data-st]');if(!b)return;const s=STL[+b.dataset.st];if(s.m&&byId[s.m])select(s.m,false,true,true);map.setView([s.la,s.lo],15)};
-  if(xv==='dl'){on('dcsv','onclick',dlCSV);on('dgeo','onclick',()=>dl('ankara-mahalle.geojson',JSON.stringify(D.mahalle),'application/geo+json'))}
+  if(xv==='dl'){on('dcsv','onclick',dlCSV);on('dgeo','onclick',()=>fetch('../atlas.json').then(r=>r.json()).then(a=>dl('ankara-mahalle.geojson',JSON.stringify(a.mahalle),'application/geo+json')))}
 }
 function drawRank(){
   const m=metOf(X.rk);const rows=F.map(f=>f.p).filter(p=>(p.pop2023||0)>=X.minpop).map(p=>[m.v(p),p]).filter(([v])=>v!=null&&isFinite(v)).sort((a,b)=>b[0]-a[0]);
@@ -735,7 +784,7 @@ function dlCSV(){
 }
 
 function tab(t){for(const b of document.querySelectorAll('.tabs button'))b.classList.toggle('on',b.dataset.tab===t);for(const s of document.querySelectorAll('.pane'))s.hidden=s.id!==t;
-  if(t==='compare')buildCompare();if(t==='match'){runMatch();setLayer('match')}if(t==='explore')buildExplore()}
+  if(t==='compare')buildCompare();if(t==='match'){if(!metricsLoaded){$('#match').innerHTML=`<p class="mute">${I18n.esc(I18n.t('common.loading'))}</p>`;loadMetrics().then(()=>{buildMatch();runMatch();setLayer('match')})}else{if(!$('#sls'))buildMatch();runMatch();setLayer('match')}}if(t==='explore')buildExplore();if(t==='arch')buildArch()}
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.tab)};
 
 // ------------------------------------------------ init
@@ -769,7 +818,8 @@ load().then(data=>{
   const tp=F.reduce((a,f)=>a+(f.p.pop2023||0),0);
   $('#sub').textContent=I.t('atlas.header.sub_millions',{n:F.length,pop:I.n(tp),country:I.region('TR')});
   const url=A.readUrl();
-  buildMatch();buildArch();setLayer(LAYERS.some(l=>l.id===url.layer)?url.layer:'density',url.sub);
+  applyLayer('density',null);
+  if(url.layer&&url.layer!=='density'&&LAYERS.some(l=>l.id===url.layer))setLayer(url.layer,url.sub);
   const nc=byId[url.id]||F.find(f=>f.p.name==='Kızılay');if(nc)select(nc.p.id,!!byId[url.id],true);
   A.mountOnboarding($('#onboard'));
   chips=A.mountCategoryChips({host:$('#cats'),getGroups:()=>[...new Set(LAYERS.map(l=>l.grp))].map(label=>({id:label,label})),getActiveGroup:()=>category,

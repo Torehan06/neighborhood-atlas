@@ -1,10 +1,13 @@
 """Validate all venue account joins against the committed place directories."""
 from collections import Counter
 import json
+import os
 import re
 from pathlib import Path
 
-site = Path(__file__).resolve().parents[2] / 'site'
+ROOT = Path(__file__).resolve().parents[2]
+_env_site = os.environ.get('ATLAS_SITE_DIR')
+site = (Path(_env_site) if Path(_env_site).is_absolute() else ROOT / _env_site) if _env_site else (ROOT / 'dist' if (ROOT / 'dist' / 'cities.json').exists() else ROOT / 'site')
 RESERVED = {'search', 'home', 'intent', 'share', 'explore', 'hashtag', 'i', 'twitter', 'x', 'status', 'tos', 'privacy'}
 data = json.loads((site / 'place-accounts.json').read_text())
 wd = json.loads((site / 'place-wikidata.json').read_text())

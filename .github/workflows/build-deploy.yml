@@ -52,13 +52,26 @@ jobs:
         run: |
           python3 pipeline/i18n_check.py --strict
           node pipeline/i18n_smoke.cjs
-      - name: Fail if committed outputs are stale
-        run: git diff --exit-code -- data/rail.json README.md site
+      - name: Fail if committed source files were dirtied
+        run: git diff --exit-code -- README.md site
+      - name: Verify built output checksums against manifest
+        run: python3 pipeline/verify_build.py --check --dir dist
+      - name: Verify build determinism (second pass)
+        run: |
+          (cd pipeline && ATLAS_OUT_DIR=dist-verify python3 03_build.py)
+          ATLAS_OUT_DIR=dist-verify python3 pipeline/world/w_build.py
+          python3 pipeline/verify_build.py --compare dist dist-verify
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-dist
+          path: dist
+          retention-days: 1
       - uses: actions/configure-pages@v5
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
-          path: site
+          path: dist
 
   payload-size:
     needs: build
@@ -67,12 +80,21 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.ref }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-dist
+          path: dist
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Measure per-city compressed payload sizes
+      - name: Measure per-city compressed payload sizes and enforce targets
         run: |
-          node pipeline/measure_payloads.mjs --site site --md-out payload-report.md --json-out payload-report.json
+          node pipeline/measure_payloads.mjs --site dist \
+            --baseline docs/payload-baseline.json \
+            --max-bytes 1572864 \
+            --min-heaviest-reduction 75 \
+            --md-out payload-report.md \
+            --json-out payload-report.json
           cat payload-report.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
@@ -89,6 +111,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.ref }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-dist
+          path: dist
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -100,6 +126,8 @@ jobs:
       - name: Install dependencies
         run: pip install -r pipeline/requirements.txt
       - name: Run data sanity, directory, and place checks
+        env:
+          ATLAS_SITE_DIR: dist
         run: |
           python3 -m unittest -v pipeline/test_data_sanity.py
           python3 pipeline/world/check_directory.py

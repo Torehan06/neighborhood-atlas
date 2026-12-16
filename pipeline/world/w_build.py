@@ -1,26 +1,57 @@
 """Assemble the world-city atlases from the committed inputs in data/world/<slug>/ (units, meta, measures, land).
 
-  python3 pipeline/world/w_build.py     ->  site/<slug>/atlas.json, site/<slug>/index.html, site/cities.json,
-                                             site/index.html (the city list, the home page; Ankara lives at site/ankara/)
+  python3 pipeline/world/w_build.py  ->  dist/<slug>/atlas.json, dist/<slug>/map.json, dist/<slug>/metrics.json,
+                                         dist/<slug>/profiles/<bkt>.json, dist/<slug>/twins/<bkt>.json,
+                                         dist/<slug>/el/<bkt>.json, dist/<slug>/rail-q.json,
+                                         dist/<slug>/index.html, dist/cities.json, dist/index.html
 
 Adds walkability (as in Ankara: average percentile of intersection density, everyday places within 500 m, every
 essential within 800 m, bus stop within 300 m and flat ground; once within the city and once across every city),
 five similar units in the same city, and 'twins' in every other city (Ankara included) on measures that are made the
 same way everywhere. Descriptions state measured numbers only. Needs only numpy; deterministic.
 """
-import csv, gzip, json, math, re, shutil
+import csv, gzip, json, math, os, re, shutil
 from bisect import bisect_left, bisect_right
 from collections import defaultdict
+from pathlib import Path
 import numpy as np, shapely
 from shapely.geometry import shape, mapping
 from shapely.ops import unary_union
 import place_areas
 from wcommon import CITIES, ROOT, HERE, data_dir
 from common import ensure_valid_polygonal
+from geom_pack import bucket_id, num_buckets, pack_polygons, pack_rail
 
-SITE = ROOT / "site"
+_env_out = os.environ.get("ATLAS_OUT_DIR")
+SITE = (Path(_env_out) if Path(_env_out).is_absolute() else ROOT / _env_out) if _env_out else (ROOT / "dist")
 EVERYDAY = ("food", "grocery", "pharmacy", "school", "health", "bank")
 RES_MIN = 1000
+
+
+def stage_static_and_snapshots(out_dir):
+    """Copy hand-authored frontend assets from site/ and decompress data/snapshots/*.gz into out_dir."""
+    src_site = ROOT / "site"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for rel in ("directory.js", "directory.css", "ankara/index.html",
+                "places/index.html", "places/finder.js", "places/finder.css"):
+        src = src_site / rel
+        dst = out_dir / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, dst)
+    for folder in ("ui", "i18n"):
+        for src in sorted((src_site / folder).rglob("*")):
+            if src.is_file():
+                dst = out_dir / src.relative_to(src_site)
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(src, dst)
+    snap_root = ROOT / "data" / "snapshots"
+    if snap_root.exists():
+        for gz in sorted(snap_root.rglob("*.gz")):
+            rel = gz.relative_to(snap_root)
+            dst = out_dir / str(rel)[:-3]
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            with gzip.open(gz, "rb") as fin, open(dst, "wb") as fout:
+                shutil.copyfileobj(fin, fout)
 
 
 def g(p, path):
@@ -57,6 +88,13 @@ def districts(feats):
         out.append({"type": "Feature", "properties": {"name": name, "lat": round(lp.y, 4), "lon": round(lp.x, 4)},
                     "geometry": ensure_valid_polygonal(shape(geom))})
     return {"type": "FeatureCollection", "features": out}
+
+
+def count_vertices(geom):
+    coords = geom["coordinates"]
+    if geom["type"] == "Polygon":
+        return sum(len(r) for r in coords)
+    return sum(len(r) for poly in coords for r in poly)
 
 
 def load_city(slug):
@@ -265,7 +303,12 @@ def describe(p, C, pc, cityname, centre_name, fields=(), prefix="Census:"):
     return " ".join(s)
 
 
+def dump_json_det(path, obj):
+    path.write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":"), sort_keys=True), encoding="utf-8")
+
+
 def main():
+    stage_static_and_snapshots(SITE)
     cities = {s: load_city(s) for s in CITIES if (data_dir(s) / "measures.json").exists() and (data_dir(s) / "land.csv").exists()}
     # pooled rows of populated units, for cross-city walkability and twins
     rows = []
@@ -320,31 +363,156 @@ def main():
             p["desc"] = describe(p, C, pc, c["name"], c["centre_name"], meta["fields"], c.get("local_prefix", "Census:"))
         out = SITE / s; out.mkdir(exist_ok=True)
         lp = (data_dir(s) / "land_passes.txt").read_text().split() if (data_dir(s) / "land_passes.txt").exists() else []
-        atlas = {"city": {**{k: c[k] for k in ("name", "country", "centre", "centre_name", "unit", "group", "source", "lang") if k in c}, "notes": c.get("notes", []), "slug": s,
-                          "census": meta["census"], "fields": meta["fields"], "city_avg": {k: (round(v, 1) if v is not None else None) for k, v in C.items()},
-                          "heat_passes": lp, "rail": (data_dir(s) / "rail.json").exists() and bool(json.loads((data_dir(s) / "rail.json").read_text()).get("lines")),
-                          "elections": (data_dir(s) / "elections.json").exists(), "local_tag": c.get("local_tag", "census"), "pop_label": c.get("pop_label", "official count")},
-                 "districts": districts(feats),
+        rail_exists = (data_dir(s) / "rail.json").exists() and bool(json.loads((data_dir(s) / "rail.json").read_text()).get("lines"))
+        el_exists = (data_dir(s) / "elections.json").exists()
+        city_meta = {**{k: c[k] for k in ("name", "country", "centre", "centre_name", "unit", "group", "source", "lang") if k in c},
+                     "notes": c.get("notes", []), "slug": s,
+                     "census": meta["census"], "fields": meta["fields"],
+                     "city_avg": {k: (round(v, 1) if v is not None else None) for k, v in C.items()},
+                     "heat_passes": lp, "rail": rail_exists, "elections": el_exists,
+                     "local_tag": c.get("local_tag", "census"), "pop_label": c.get("pop_label", "official count")}
+        dist_fc = districts(feats)
+        atlas = {"city": city_meta,
+                 "districts": dist_fc,
                  "units": {"type": "FeatureCollection", "features": feats}}
-        (out / "atlas.json").write_text(json.dumps(atlas, ensure_ascii=False, separators=(",", ":"), sort_keys=True), encoding="utf-8")
-        (out / "twins.json").write_text(json.dumps({"names": TN, "twins": TW}, ensure_ascii=False, separators=(",", ":"), sort_keys=True), encoding="utf-8")
-        (out / "index.html").write_text((HERE / "city.html").read_text().replace("CITY_SLUG", s))
-        for extra in ("rail.json", "elections.json"):
-            if (data_dir(s) / extra).exists(): shutil.copyfile(data_dir(s) / extra, out / extra)
+        dump_json_det(out / "atlas.json", atlas)
+        dump_json_det(out / "twins.json", {"names": TN, "twins": TW})
+        (out / "index.html").write_text((HERE / "city.html").read_text(encoding="utf-8").replace("CITY_SLUG", s), encoding="utf-8")
+        if (data_dir(s) / "rail.json").exists():
+            shutil.copyfile(data_dir(s) / "rail.json", out / "rail.json")
+            if rail_exists:
+                rail_obj = json.loads((data_dir(s) / "rail.json").read_text(encoding="utf-8"))
+                dump_json_det(out / "rail-q.json", pack_rail(rail_obj))
+        el_meta = None
+        n_buckets = num_buckets(len(props))
+        if el_exists:
+            shutil.copyfile(data_dir(s) / "elections.json", out / "elections.json")
+            el_data = json.loads((data_dir(s) / "elections.json").read_text(encoding="utf-8"))
+            rev = list(reversed(el_data["elections"]))
+            n_el = max(1, len(el_data["m"]))
+            sub = []
+            for e in rev:
+                tot = defaultdict(float)
+                for m in el_data["m"].values():
+                    if e["id"] in m:
+                        for k, v in m[e["id"]][2].items():
+                            tot[k] += v
+                for k, _ in sorted(((k, v) for k, v in tot.items() if v / n_el >= 3), key=lambda x: -x[1]):
+                    sub.append([f"{e['id']}|{k}", f"{e['label']}: {k}"])
+            has_turnout = any(r[0] is not None for m in el_data["m"].values() for r in m.values())
+            el_meta = {
+                "elections": el_data["elections"],
+                "derived": el_data.get("derived", []),
+                "has_turnout": has_turnout,
+                "sub": sub,
+            }
+            el_dir = out / "el"
+            el_dir.mkdir(exist_ok=True)
+            el_buckets = defaultdict(lambda: {"m": {}, "d": {}, "counts": {}})
+            for p in props:
+                uid = p["id"]
+                bkt = bucket_id(uid, n_buckets)
+                if uid in el_data.get("m", {}):
+                    el_buckets[bkt]["m"][uid] = el_data["m"][uid]
+                if uid in el_data.get("d", {}):
+                    el_buckets[bkt]["d"][uid] = el_data["d"][uid]
+                if uid in el_data.get("counts", {}):
+                    el_buckets[bkt]["counts"][uid] = el_data["counts"][uid]
+            for bkt in {bucket_id(p["id"], n_buckets) for p in props}:
+                payload = {
+                    "elections": el_data["elections"],
+                    "derived": el_data.get("derived", []),
+                    "colors": el_data.get("colors", {}),
+                    "series": el_data.get("series"),
+                    "series_note": el_data.get("series_note"),
+                    "source": el_data.get("source"),
+                    "m": el_buckets[bkt]["m"],
+                    "d": el_buckets[bkt]["d"],
+                }
+                if el_data.get("counts"):
+                    payload["counts"] = el_buckets[bkt]["counts"]
+                dump_json_det(el_dir / f"{bkt}.json", payload)
+
+        # Split map.json, metrics.json, profiles/<bkt>.json, twins/<bkt>.json
+        mean_pts = sum(count_vertices(f["geometry"]) for f in feats) / max(1, len(feats))
+        if mean_pts > 40:
+            map_geoms = [ensure_valid_polygonal(shape(f["geometry"]).simplify(0.00012, preserve_topology=True)) for f in feats]
+        else:
+            map_geoms = [f["geometry"] for f in feats]
+        groups = sorted({p["group"] for p in props})
+        g_idx = {grp: i for i, grp in enumerate(groups)}
+        field_max = {
+            k: round(max(((p.get("local") or {}).get(k) or 0) for p in props) * 1.05, 4)
+            for k, _, fk in meta["fields"] if fk not in ("pct", "age")
+        }
+        has_en = any(p.get("en") for p in props)
+        u_cols = {
+            "id": [p["id"] for p in props],
+            "name": [p["name"] for p in props],
+            "g": [g_idx[p["group"]] for p in props],
+            "pop": [p["pop"] for p in props],
+            "res": [1 if p["res"] else 0 for p in props],
+            "density": [p.get("density") for p in props],
+            "area_km2": [p.get("area_km2") for p in props],
+            "centre_km": [p.get("centre_km") for p in props],
+        }
+        if has_en:
+            u_cols["en"] = [p.get("en") for p in props]
+        map_city = {**city_meta, "buckets": n_buckets, "field_max": field_max}
+        if el_meta is not None:
+            map_city["el_meta"] = el_meta
+        map_obj = {
+            "city": map_city,
+            "groups": groups,
+            "districts": ({
+                "pack": pack_polygons([d["geometry"] for d in dist_fc["features"]]),
+                "meta": [d["properties"] for d in dist_fc["features"]],
+            } if dist_fc else None),
+            "geom": pack_polygons(map_geoms),
+            "u": u_cols,
+        }
+        dump_json_det(out / "map.json", map_obj)
+
+        metrics = {p["id"]: {k: p[k] for k in ("m", "local", "land", "ht", "walk") if k in p} for p in props}
+        dump_json_det(out / "metrics.json", metrics)
+
+        prof_dir = out / "profiles"
+        prof_dir.mkdir(exist_ok=True)
+        prof_buckets = defaultdict(dict)
+        tw_dir = out / "twins"
+        tw_dir.mkdir(exist_ok=True)
+        tw_buckets = defaultdict(dict)
+        for p in props:
+            uid = p["id"]
+            bkt = bucket_id(uid, n_buckets)
+            prof_buckets[bkt][uid] = {k: p[k] for k in ("m", "local", "land", "ht", "walk", "similar", "desc", "story") if k in p}
+            if uid in TW:
+                tw_buckets[bkt][uid] = TW[uid]
+        for bkt, payload in prof_buckets.items():
+            dump_json_det(prof_dir / f"{bkt}.json", payload)
+        for bkt in prof_buckets:
+            tw_sub = tw_buckets.get(bkt, {})
+            names_sub = defaultdict(dict)
+            for peers in tw_sub.values():
+                for oc, ids in peers.items():
+                    for tid in ids:
+                        names_sub[oc][tid] = TN[oc][tid]
+            dump_json_det(tw_dir / f"{bkt}.json", {"names": names_sub, "twins": tw_sub})
+
         tp = sum(p["pop"] for p in props)
         summary.append({"slug": s, "name": c["name"], "country": c["country"], "cc": COUNTRY_CODE[c["country"]], "units": len(props), "pop": tp, "unit": c["unit"],
                         "lon": round(c["centre"][0], 3), "lat": round(c["centre"][1], 3)})
-        print(f"{s}: {len(props)} units, {tp:,} residents, atlas {(out / 'atlas.json').stat().st_size // 1024} KB")
+        print(f"{s}: {len(props)} units, {tp:,} residents, map {(out / 'map.json').stat().st_size // 1024} KB (atlas {(out / 'atlas.json').stat().st_size // 1024} KB)")
     summary.sort(key=lambda x: x["name"])
     summary.append({"slug": "ankara", "name": "Ankara", "country": "Türkiye", "cc": "TR", "units": 497, "pop": 5157000, "unit": "mahalle", "lon": 32.86, "lat": 39.93, "href": "../ankara/"})
     names = {"ankara": "Ankara", **{s: CITIES[s]["name"] for s in cities}}
     (SITE / "cities.json").write_text(json.dumps({"cities": summary, "names": names}, ensure_ascii=False, indent=1), encoding="utf-8")
-    place_areas.build()
+    place_areas.build(out_dir=SITE)
     (SITE / "cities").mkdir(exist_ok=True)
     esc = lambda t: t.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
     rows = "".join(f'<tr data-slug="{x["slug"]}" data-n="{esc(x["name"])}" data-c="{esc(x["country"])}" data-cc="{x["cc"]}" data-p="{x["pop"]}" data-u="{x["units"]}" data-unit="{esc(x["unit"])}" data-lat="{x["lat"]}" data-lon="{x["lon"]}"><td><a href="{x["slug"]}/">{esc(x["name"])}</a></td><td>{esc(x["country"])}</td><td class="n">{x["units"]:,}</td><td class="u">{esc(x["unit"])}</td><td class="n">{x["pop"]:,}</td></tr>' for x in sorted(summary, key=lambda x: (x["country"], x["name"])))
     # the city list is the home page; /cities/ (the old address) forwards to it
-    (SITE / "index.html").write_text((HERE / "index_cities.html").read_text().replace("<!--ROWS-->", rows).replace("<!--N-->", str(len(summary))), encoding="utf-8")
+    (SITE / "index.html").write_text((HERE / "index_cities.html").read_text(encoding="utf-8").replace("<!--ROWS-->", rows).replace("<!--N-->", str(len(summary))), encoding="utf-8")
     (SITE / "cities" / "index.html").write_text('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Neighbourhood atlas</title>'
                                                 '<meta http-equiv="refresh" content="0; url=../"><link rel="canonical" href="../"></head>'
                                                 '<body><a href="../">Neighbourhood atlas: every city</a></body></html>\n', encoding="utf-8")

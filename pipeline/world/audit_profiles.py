@@ -1,11 +1,14 @@
 """Audit the same representative joins used by site/directory.js."""
 import csv
 import json
+import os
 import re
 import sys
 from pathlib import Path
 
-SITE = Path(__file__).resolve().parents[2] / "site"
+ROOT = Path(__file__).resolve().parents[2]
+_env_site = os.environ.get("ATLAS_SITE_DIR")
+SITE = (Path(_env_site) if Path(_env_site).is_absolute() else ROOT / _env_site) if _env_site else (ROOT / "dist" if (ROOT / "dist" / "cities.json").exists() else ROOT / "site")
 RESERVED_HANDLES = {"search", "home", "intent", "share", "explore", "hashtag", "i", "twitter", "x", "status"}
 
 
