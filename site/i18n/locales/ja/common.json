@@ -15,15 +15,10 @@
  "common.footer.classic": "従来のデザインに切り替える",
  "common.footer.new": "新しいデザインに切り替える",
  "common.footer.classic.note": "新しいデザインはいつでもオフにできます。ほかの設定は変わりません。",
+ "common.footer.analytics": "Cookieを使わない集計アクセス解析（GoatCounter）を使用しています。Cookieも追跡IDもありません。",
  "common.unit.pp": "{v}ポイント",
  "common.unit.m2": "{v} m²",
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
- "common.unit.fl": "{v}階",
- "common.analytics.label": "アクセス解析のお知らせ",
- "common.analytics.notice": "この非営利プロジェクトでは、アトラスの改善のために匿名の利用統計を収集しています。広告や個人データはなく、個人を特定できる情報は記録されません。",
- "common.analytics.ok": "了解",
- "common.analytics.optout": "無効にする",
- "common.analytics.on": "アクセス解析：オン",
- "common.analytics.off": "アクセス解析：オフ"
+ "common.unit.fl": "{v}階"
 }

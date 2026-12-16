@@ -15,15 +15,10 @@
  "common.footer.classic": "Váltás a klasszikus kinézetre",
  "common.footer.new": "Váltás az új kinézetre",
  "common.footer.classic.note": "Az új kinézet bármikor kikapcsolható; semmi más nem változik.",
+ "common.footer.analytics": "Süti nélküli, összesített analitikát használ (GoatCounter). Nincsenek sütik, nincsenek nyomkövető azonosítók.",
  "common.unit.pp": "{v} százalékpont",
  "common.unit.m2": "{v} m²",
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
- "common.unit.fl": "{v} emelet",
- "common.analytics.label": "Elemzési tájékoztató",
- "common.analytics.notice": "Ez a nem kereskedelmi projekt névtelen használati statisztikákat gyűjt az atlasz fejlesztéséhez. Nincsenek hirdetések, nincsenek személyes adatok, és semmi sem követhető vissza Önhöz.",
- "common.analytics.ok": "Rendben",
- "common.analytics.optout": "Kikapcsolás",
- "common.analytics.on": "Elemzés: be",
- "common.analytics.off": "Elemzés: ki"
+ "common.unit.fl": "{v} emelet"
 }

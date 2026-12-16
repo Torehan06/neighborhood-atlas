@@ -2,20 +2,13 @@
    - theme    dark (default) or light, remembered across the whole atlas
    - ui       "2" is the current look; ?ui=classic (or the footer link) switches back to the previous one, ?ui=new returns
    - language English by default; ?lang=xx or the language menu changes it, and the choice is remembered
-   Also configures privacy-hardened GA4 (G-XVE72G820R) on top of the <head> Google Tag (GTM-TPTG35GP) on live HTTP(S) hosts (skipped on localhost, file://, or opt-out).
+   Also provides cookieless GoatCounter event helpers for city and neighborhood selections.
    Nothing here depends on the page, so every page includes the same file. */
 (() => {
   const d = document.documentElement;
   const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const put = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { } };
   const q = new URLSearchParams(location.search);
-
-  let siteRootPath = '/';
-  try {
-    if (document.currentScript && document.currentScript.src) {
-      siteRootPath = new URL('../', document.currentScript.src).pathname;
-    }
-  } catch (e) { }
 
   /* theme */
   const TK = 'atlas-theme';
@@ -27,7 +20,6 @@
     if (!e.target.closest('.theme')) return;
     const next = d.dataset.theme === 'dark' ? 'light' : 'dark';
     setTheme(next, 1);
-    track('theme_change', { theme: next });
   });
   addEventListener('storage', e => { if (e.key === TK) setTheme(e.newValue === 'light' ? 'light' : 'dark'); });
 
@@ -43,122 +35,62 @@
   let lang = norm(q.get('lang'));
   if (lang) put('atlas-lang', lang); else lang = norm(get('atlas-lang')) || 'en';
   d.lang = lang; d.dir = lang === 'ar' || lang === 'fa' ? 'rtl' : 'ltr';
-  /* analytics (privacy-hardened GA4 on top of <head> Google Tag, skipped on localhost, file://, and opt-out) */
-  const GA_ID = 'G-XVE72G820R', GTM_ID = 'GTM-TPTG35GP', AK = 'atlas-analytics', ANK = 'atlas-analytics-notice';
-  const liveHost = /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname);
-  window.dataLayer = window.dataLayer || [];
-  if (typeof window.gtag !== 'function') {
-    window.gtag = function () { window.dataLayer.push(arguments); };
-  }
-  const hasGoogleTag = () => Boolean(typeof document.querySelector === 'function' && document.querySelector('script[src*="googletagmanager.com/"]'));
-  let gaConfigured = false, consentDefaultSet = false;
+  /* analytics (cookieless GoatCounter event helpers; pageviews & localhost filtering handled by count.js) */
+  const CHAR_MAP = { 'ı': 'i', 'İ': 'i', 'ß': 'ss', 'ø': 'o', 'Ø': 'o', 'œ': 'oe', 'Œ': 'oe', 'æ': 'ae', 'Æ': 'ae', 'ł': 'l', 'Ł': 'l', 'đ': 'd', 'Đ': 'd', 'ð': 'd', 'Ð': 'd', 'þ': 'th', 'Þ': 'th' };
+  const slugify = str => String(str || '')
+    .replace(/[ıİßøØœŒæÆłŁđĐðÐþÞ]/g, ch => CHAR_MAP[ch] || ch)
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
 
-  const pageContext = () => {
-    let rel = location.pathname || '/';
-    if (siteRootPath && rel.startsWith(siteRootPath)) rel = rel.slice(siteRootPath.length);
-    rel = rel.replace(/^\/+|\/+$/g, '').replace(/(?:^|\/)index\.html$/i, '').replace(/\/+$/g, '');
-    const seg = rel.split('/').filter(Boolean)[0] || '';
-    const page_type = !seg ? 'home' : seg === 'places' ? 'places' : 'city';
-    const ctx = {
-      page_type,
-      site_lang: d.lang || lang,
-      site_theme: d.dataset.theme || 'dark',
-      site_ui: d.dataset.ui || '2',
-    };
-    if (page_type === 'city') ctx.city_slug = seg;
-    else if (page_type === 'places') {
-      const c = new URLSearchParams(location.search).get('city');
-      if (c) ctx.city_slug = c;
+  const gcQueue = [];
+  let gcTimer = null, gcTries = 0, lastCity = null;
+  const flushGC = () => {
+    if (typeof window.goatcounter?.count !== 'function') return false;
+    while (gcQueue.length) {
+      const item = gcQueue.shift();
+      window.goatcounter.count(item);
     }
-    return ctx;
+    if (gcTimer) { clearInterval(gcTimer); gcTimer = null; }
+    return true;
   };
+  addEventListener('load', flushGC);
 
-  const sanitize = obj => {
-    const out = {};
-    for (const [k, v] of Object.entries(obj || {})) {
-      if (v === undefined || v === null || v === '') continue;
-      if (typeof v === 'number') { if (Number.isFinite(v)) out[k] = v; }
-      else if (typeof v === 'boolean') out[k] = v;
-      else out[k] = String(v).slice(0, 100);
+  const countEvent = (path, title) => {
+    const payload = { path, title: title || path, event: true };
+    if (flushGC()) {
+      window.goatcounter.count(payload);
+      return;
     }
-    return out;
-  };
-
-  const ensureGA = () => {
-    if (!liveHost || gaConfigured) return;
-    gaConfigured = true;
-    window['ga-disable-' + GA_ID] = false;
-    if (!consentDefaultSet) {
-      consentDefaultSet = true;
-      window.gtag('consent', 'default', {
-        ad_storage: 'denied',
-        ad_user_data: 'denied',
-        ad_personalization: 'denied',
-        analytics_storage: 'granted',
-      });
+    gcQueue.push(payload);
+    if (!gcTimer) {
+      gcTries = 0;
+      gcTimer = setInterval(() => {
+        if (flushGC() || ++gcTries >= 100) { clearInterval(gcTimer); gcTimer = null; }
+      }, 100);
     }
-    if (!hasGoogleTag()) {
-      const s = document.createElement('script');
-      s.async = true;
-      s.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
-      (document.head || document.documentElement).appendChild(s);
-      window.gtag('js', new Date());
-    }
-    window.gtag('config', GA_ID, sanitize({
-      allow_google_signals: false,
-      allow_ad_personalization_signals: false,
-      ...pageContext(),
-    }));
   };
 
-  const track = (eventName, params = {}) => {
-    if (!liveHost || get(AK) === 'off' || typeof window.gtag !== 'function') return;
-    window.gtag('event', String(eventName).slice(0, 40), sanitize({ ...pageContext(), ...params }));
+  const trackCity = (slug, name) => {
+    if (!slug) { lastCity = null; return; }
+    const cSlug = slugify(slug);
+    if (!cSlug || cSlug === lastCity) return;
+    lastCity = cSlug;
+    countEvent('city/' + cSlug, name || cSlug);
   };
 
-  const applyOptOut = off => {
-    window['ga-disable-' + GA_ID] = off;
-    if (off) {
-      window.gtag('consent', 'update', { analytics_storage: 'denied' });
-    } else if (liveHost) {
-      window.gtag('consent', 'update', { analytics_storage: 'granted' });
-      ensureGA();
-    }
-    dispatchEvent(new Event('atlas-analytics'));
+  const trackHood = (citySlug, hoodName, hoodId, cityName) => {
+    const cSlug = slugify(citySlug);
+    const hSlug = slugify(hoodName) || slugify(hoodId) || String(hoodId || '').toLowerCase();
+    if (!cSlug || !hSlug) return;
+    const label = hoodName || hoodId || hSlug;
+    const title = cityName ? `${cityName}: ${label}` : `${cSlug}: ${label}`;
+    countEvent(`hood/${cSlug}/${hSlug}`, title);
   };
 
-  const setOptOut = off => {
-    put(AK, off ? 'off' : null);
-    if (off) put(ANK, '1');
-    applyOptOut(off);
-  };
+  const analytics = { slugify, countEvent, trackCity, trackHood };
 
-  if (!liveHost || get(AK) === 'off') {
-    window['ga-disable-' + GA_ID] = true;
-    consentDefaultSet = true;
-    window.gtag('consent', 'default', {
-      ad_storage: 'denied',
-      ad_user_data: 'denied',
-      ad_personalization: 'denied',
-      analytics_storage: 'denied',
-    });
-  } else {
-    ensureGA();
-  }
-
-  addEventListener('storage', e => {
-    if (e.key === AK) applyOptOut(e.newValue === 'off');
-  });
-
-  const analytics = {
-    get enabled() { return get(AK) !== 'off'; },
-    isNoticeDismissed: () => get(ANK) === '1' || get(AK) === 'off',
-    dismissNotice: () => put(ANK, '1'),
-    optOut: () => setOptOut(true),
-    optIn: () => setOptOut(false),
-    track,
-    pageContext,
-  };
-
-  window.AtlasBoot = { lang, ui: d.dataset.ui, get, put, norm, CODES, analytics, track };
+  window.AtlasBoot = { lang, ui: d.dataset.ui, get, put, norm, CODES, analytics };
 })();

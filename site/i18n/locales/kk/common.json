@@ -15,15 +15,10 @@
  "common.footer.classic": "Классикалық дизайнға ауысу",
  "common.footer.new": "Жаңа дизайнға ауысу",
  "common.footer.classic.note": "Жаңа дизайнды кез келген уақытта өшіруге болады; басқа ештеңе өзгермейді.",
+ "common.footer.analytics": "Cookie файлдарынсыз жиынтық аналитиканы (GoatCounter) пайдаланады. Cookie файлдары да, бақылау идентификаторлары да жоқ.",
  "common.unit.pp": "{v} п.т.",
  "common.unit.m2": "{v} м²",
  "common.unit.km2": "{v} км²",
  "common.unit.per_km2": "{v}/км²",
- "common.unit.fl": "{v} қаб.",
- "common.analytics.label": "Аналитика туралы хабарлама",
- "common.analytics.notice": "Бұл коммерциялық емес жоба атласты жақсарту үшін анонимді пайдалану статистикасын жинайды. Жарнама жоқ, жеке деректер жоқ және сізді анықтау мүмкін емес.",
- "common.analytics.ok": "Түсінікті",
- "common.analytics.optout": "Бас тарту",
- "common.analytics.on": "Аналитика: қосулы",
- "common.analytics.off": "Аналитика: өшірулі"
+ "common.unit.fl": "{v} қаб."
 }

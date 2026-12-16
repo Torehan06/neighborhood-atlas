@@ -1,7 +1,6 @@
 'use strict';
 (async () => {
   const I = I18n, $ = id => document.getElementById(id);
-  const track = (name, params) => window.AtlasBoot?.analytics?.track?.(name, params);
   const {fold, placeCard, placeLabel, placeTerms} = Directory;
   const city = $('city'), type = $('type'), district = $('district'), area = $('area'), q = $('q');
   const params = new URLSearchParams(location.search);
@@ -39,8 +38,7 @@
     button.value = t;
     button.onclick = () => {
       type.value = type.value === t ? '' : t;
-      track('places_quick_category', { category: t, active: type.value === t });
-      filter(true);
+      filter();
     };
     $('quick').append(button);
   }
@@ -64,11 +62,14 @@
     const slug = city.value;
     $('prompt').textContent = I.t(slug ? 'directory.search_name_or_category' : 'home.search');
     if (!slug) {
+      window.AtlasBoot?.analytics?.trackCity?.(null);
       options(type,I.t('directory.all_categories'),categories.map(t => [t,label(t)]),type.value);
       ready = true;
       filter();
       return;
     }
+    const cObj = cities.find(c => c.slug === slug);
+    window.AtlasBoot?.analytics?.trackCity?.(slug, cObj?.name || slug);
     const base = '../'+slug+'/';
     const optional = url => json(url).catch(() => ({}));
     try {
@@ -103,18 +104,7 @@
       if (current === generation) $('status').textContent = I.t('common.error.load',{message:e.message});
     }
   }
-  function trackFilter() {
-    if (!ready) return;
-    track('places_filter', {
-      target_city: city.value || 'all',
-      category: type.value || 'all',
-      has_district: Boolean(district.value),
-      has_area: Boolean(area.value),
-      has_query: Boolean(q.value.trim()),
-      result_count: city.value ? matches.length : $('cities').childElementCount,
-    });
-  }
-  function filter(emit = false) {
+  function filter() {
     if (!ready) return;
     const slug = city.value, category = type.value;
     const url = new URL(location.href);
@@ -140,14 +130,12 @@
         target.searchParams.set('city',c.slug);
         link.href = target;
         link.className = 'city';
-        link.onclick = () => track('places_city_select', { target_city: c.slug, source: 'city_card' });
         link.innerHTML = '<b>'+I.esc(cityName(c))+'</b><span>'+I.n(n)+'</span><small>'+I.esc(country)+'</small>';
         $('cities').append(link);
         total += n;
       }
       $('status').textContent = $('cities').childElementCount ?
         I.t('home.count.all',{n:$('cities').childElementCount})+' · '+I.n(total)+' '+I.t('directory.places') : I.t('home.none');
-      if (emit) trackFilter();
       return;
     }
     const group = district.value, unit = area.value;
@@ -166,12 +154,10 @@
     $('results').hidden = !matches.length;
     if (!matches.length) {
       $('status').textContent = I.t('directory.no_named_places_matched_this_area');
-      if (emit) trackFilter();
       return;
     }
     more();
     drawMap();
-    if (emit) trackFilter();
   }
   function profile(r) {
     const [group,name] = areas[r.id];
@@ -186,7 +172,6 @@
         const button = document.createElement('button');
         button.textContent = I.t('atlas.explore.show_map');
         button.onclick = () => {
-          track('places_show_on_map', { target_city: city.value, category: r.item[1] });
           $('map').scrollIntoView({block:'nearest'});
           map.setView(r.item.slice(2,4),17,{animate:false});
           popup(r);
@@ -217,15 +202,11 @@
       const r = cell[0], point = r.item.slice(2,4);
       if (cell.length === 1) {
         L.circleMarker(point,{radius:7,weight:2,color:'#fff',fillColor:'#3342ae',fillOpacity:1})
-          .bindTooltip(() => I.esc(r.item[0])).on('click',() => {
-            track('places_map_pin_click', { target_city: city.value, category: r.item[1], is_cluster: false });
-            popup(r);
-          }).addTo(pins);
+          .bindTooltip(() => I.esc(r.item[0])).on('click',() => popup(r)).addTo(pins);
       } else {
         const box = L.latLngBounds(cell.map(v => v.item.slice(2,4)));
         const icon = L.divIcon({className:'cluster',html:I.n(cell.length),iconSize:[40,40]});
         L.marker(box.getCenter(),{icon}).on('click',() => {
-          track('places_map_pin_click', { target_city: city.value, category: type.value || 'mixed', is_cluster: true });
           if (map.getZoom() < 19) map.fitBounds(box,{maxZoom:19});
           else L.popup({maxHeight:240}).setLatLng(box.getCenter())
             .setContent(cell.map(v => v.card(v.item)+profile(v)).join('<hr>')).openOn(map);
@@ -250,23 +231,25 @@
   }
   window.addEventListener('load',() => { if (ready && matches.length && !map && window.L) filter(); });
   city.onchange = () => {
-    track('places_city_select', { target_city: city.value || 'all', source: 'dropdown' });
     q.value = '';
     loadCity();
   };
-  district.onchange = () => { areaOptions(); filter(true); };
-  area.onchange = type.onchange = () => filter(true);
-  let timer, qTrackTimer;
+  district.onchange = () => { areaOptions(); filter(); };
+  type.onchange = () => filter();
+  area.onchange = () => {
+    if (city.value && area.value && areas[area.value]) {
+      const cObj = cities.find(c => c.slug === city.value);
+      const areaName = areas[area.value][1].split(' · ')[0];
+      window.AtlasBoot?.analytics?.trackHood?.(city.value, areaName, area.value, cObj?.name || city.value);
+    }
+    filter();
+  };
+  let timer;
   q.oninput = () => {
     clearTimeout(timer); timer = setTimeout(filter,140);
-    clearTimeout(qTrackTimer); qTrackTimer = setTimeout(trackFilter,800);
   };
-  $('more').onclick = () => {
-    more();
-    track('places_load_more', { target_city: city.value, category: type.value || 'all', shown_count: shown, total_count: matches.length });
-  };
+  $('more').onclick = () => more();
   $('clear').onclick = () => {
-    track('places_clear_filters', { target_city: city.value });
     q.value = type.value = district.value = '';
     areaOptions();
     filter();

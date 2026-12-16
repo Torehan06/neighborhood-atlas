@@ -15,15 +15,10 @@
  "common.footer.classic": "切换到经典版",
  "common.footer.new": "切换到新版",
  "common.footer.classic.note": "新版可随时关闭,其他内容不会改变。",
+ "common.footer.analytics": "使用无 Cookie 的聚合统计（GoatCounter）。不使用 Cookie，也没有跟踪 ID。",
  "common.unit.pp": "{v} 个百分点",
  "common.unit.m2": "{v} m²",
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
- "common.unit.fl": "{v} 层",
- "common.analytics.label": "统计说明",
- "common.analytics.notice": "本非商业项目仅收集匿名使用统计数据以改进地图集。不含广告，不收集个人数据，且无法追溯到您的个人身份。",
- "common.analytics.ok": "知道了",
- "common.analytics.optout": "停用",
- "common.analytics.on": "统计：开",
- "common.analytics.off": "统计：关"
+ "common.unit.fl": "{v} 层"
 }

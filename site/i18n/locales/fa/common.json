@@ -15,15 +15,10 @@
  "common.footer.classic": "تغییر به نمای کلاسیک",
  "common.footer.new": "تغییر به نمای جدید",
  "common.footer.classic.note": "نمای جدید را هر زمان می‌توانید خاموش کنید؛ هیچ چیز دیگری تغییر نمی‌کند.",
+ "common.footer.analytics": "از تحلیل‌های تجمیعی بدون کوکی (GoatCounter) استفاده می‌کند. بدون کوکی و بدون شناسه ردیابی.",
  "common.unit.pp": "{v} واحد درصد",
  "common.unit.m2": "{v} متر مربع",
  "common.unit.km2": "{v} کیلومتر مربع",
  "common.unit.per_km2": "{v} در کیلومتر مربع",
- "common.unit.fl": "{v} طبقه",
- "common.analytics.label": "اعلان آمار",
- "common.analytics.notice": "این پروژه غیرتجاری برای بهبود اطلس، آمار استفاده را به‌صورت ناشناس گردآوری می‌کند. بدون تبلیغات، بدون داده شخصی و بدون هیچ اطلاعاتی که به شما قابل ردیابی باشد.",
- "common.analytics.ok": "متوجه شدم",
- "common.analytics.optout": "غیرفعال کردن",
- "common.analytics.on": "آمار: روشن",
- "common.analytics.off": "آمار: خاموش"
+ "common.unit.fl": "{v} طبقه"
 }

@@ -15,15 +15,10 @@
  "common.footer.classic": "Revenir à l’affichage classique",
  "common.footer.new": "Passer au nouvel affichage",
  "common.footer.classic.note": "Le nouvel affichage peut être désactivé à tout moment ; rien d’autre ne change.",
+ "common.footer.analytics": "Utilise des statistiques agrégées sans cookies (GoatCounter). Sans cookies ni identifiants de suivi.",
  "common.unit.pp": "{v} pts",
  "common.unit.m2": "{v} m²",
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
- "common.unit.fl": "{v} ét.",
- "common.analytics.label": "Information sur les statistiques",
- "common.analytics.notice": "Ce projet non commercial utilise des statistiques d'usage anonymes pour améliorer l'atlas. Sans publicité, sans données personnelles et sans possibilité de vous identifier.",
- "common.analytics.ok": "Compris",
- "common.analytics.optout": "Désactiver",
- "common.analytics.on": "Statistiques : activées",
- "common.analytics.off": "Statistiques : désactivées"
+ "common.unit.fl": "{v} ét."
 }
