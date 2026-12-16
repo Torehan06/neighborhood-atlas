@@ -16,6 +16,7 @@ from shapely.geometry import shape, mapping
 from shapely.ops import unary_union
 import place_areas
 from wcommon import CITIES, ROOT, HERE, data_dir
+from common import ensure_valid_polygonal
 
 SITE = ROOT / "site"
 EVERYDAY = ("food", "grocery", "pharmacy", "school", "health", "bank")
@@ -54,7 +55,7 @@ def districts(feats):
         if not big.contains(lp): lp = big.representative_point()
         geom = mapping(shapely.MultiPolygon(parts) if len(parts) > 1 else parts[0])
         out.append({"type": "Feature", "properties": {"name": name, "lat": round(lp.y, 4), "lon": round(lp.x, 4)},
-                    "geometry": json.loads(json.dumps(geom), parse_float=lambda v: round(float(v), 5))})
+                    "geometry": ensure_valid_polygonal(shape(geom))})
     return {"type": "FeatureCollection", "features": out}
 
 
@@ -68,6 +69,7 @@ def load_city(slug):
     num = lambda v, f=float: f(v) if v not in (None, "") else None
     feats = []
     for f in fc["features"]:
+        f["geometry"] = ensure_valid_polygonal(shape(f["geometry"]))
         p = f["properties"]; m = M[p["id"]]; L = land.get(p["id"], {})
         p.update({k: m[k] for k in ("area_km2", "density", "centre_km")})
         p["en"] = m.get("en")
