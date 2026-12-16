@@ -29,7 +29,7 @@ const { I18n: I, AtlasApp: A } = context.window;
 async function test() {
   assert.equal(I.lang, 'en');
   assert.equal(I.LANGS.length, 26);
-  await I.load(['common', 'cities', 'home', 'atlas', 'directory', 'ankara', 'controls', 'story']);
+  await I.load(['common', 'cities', 'home', 'atlas', 'directory', 'ankara', 'controls', 'story', 'terms']);
   const unit = { name: 'İstasyon', area_km2: 1.25, pop: 12345, density: 9876, m: { rail800: 0 } };
   for (const { code } of I.LANGS) {
     await I.setLang(code, { persist: false, url: false });

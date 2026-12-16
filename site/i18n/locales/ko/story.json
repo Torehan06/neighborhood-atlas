@@ -40,7 +40,7 @@
  "story.travel": "Kızılay로가는 대중 교통은 약 {time}를받습니다.",
  "story.remote": "대부분의 주택은 기차역에서 800m 이상 떨어져 있습니다.",
  "story.bus": "주민 중 {share} 명만이 버스 정류장에서 300m 이내에 살고 있습니다.",
- "story.vote": "2023년 대선 결선에서 Kılıçdaroğlu표는 이곳에서 {share}표, 9개 지역구에서 {average}표를 얻었다.",
+ "story.vote": "2023년 대통령 선거 결선 투표에서 Kılıçdaroğlu의 득표율은 이 지역에서 {share}, 9개 구 전체에서 {average}였습니다.",
  "story.left": "이것은 야당에게 가장 강력한 지역 중 하나입니다.",
  "story.right": "이것은 Erdoğan에 대한 가장 강한 지역 중 하나입니다.",
  "story.more": "야당에 대한 지지도는 도시 평균을 초과합니다.",
