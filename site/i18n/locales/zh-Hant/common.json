@@ -19,5 +19,11 @@
  "common.unit.m2": "{v} m²",
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
- "common.unit.fl": "{v} 層樓"
+ "common.unit.fl": "{v} 層樓",
+ "common.analytics.label": "統計說明",
+ "common.analytics.notice": "本非商業專案僅收集匿名使用統計資料以改進地圖集。不含廣告，不收集個人資料，且無法追溯到您的個人身分。",
+ "common.analytics.ok": "知道了",
+ "common.analytics.optout": "停用",
+ "common.analytics.on": "統計：開",
+ "common.analytics.off": "統計：關"
 }

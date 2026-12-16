@@ -19,5 +19,11 @@
  "common.unit.m2": "{v} m²",
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
- "common.unit.fl": "{v} kond."
+ "common.unit.fl": "{v} kond.",
+ "common.analytics.label": "Informacja o statystykach",
+ "common.analytics.notice": "Ten niekomercyjny projekt zbiera anonimowe statystyki użycia, aby ulepszać atlas. Bez reklam, bez danych osobowych i bez możliwości powiązania ich z Tobą.",
+ "common.analytics.ok": "Rozumiem",
+ "common.analytics.optout": "Wyłącz",
+ "common.analytics.on": "Statystyki: wł.",
+ "common.analytics.off": "Statystyki: wył."
 }

@@ -19,5 +19,11 @@
  "common.unit.m2": "{v} м²",
  "common.unit.km2": "{v} км²",
  "common.unit.per_km2": "{v}/км²",
- "common.unit.fl": "{v} эт."
+ "common.unit.fl": "{v} эт.",
+ "common.analytics.label": "Уведомление об аналитике",
+ "common.analytics.notice": "Этот некоммерческий проект собирает анонимную статистику использования для улучшения атласа. Без рекламы, без персональных данных и без возможности установить вашу личность.",
+ "common.analytics.ok": "Понятно",
+ "common.analytics.optout": "Отключить",
+ "common.analytics.on": "Аналитика: вкл.",
+ "common.analytics.off": "Аналитика: выкл."
 }

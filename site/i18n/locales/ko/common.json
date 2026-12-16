@@ -19,5 +19,11 @@
  "common.unit.m2": "{v} m²",
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
- "common.unit.fl": "{v}층"
+ "common.unit.fl": "{v}층",
+ "common.analytics.label": "분석 안내",
+ "common.analytics.notice": "이 비상업적 프로젝트는 아틀라스를 개선하기 위해 익명 사용 통계를 수집합니다. 광고나 개인정보는 없으며 사용자를 추적할 수 있는 정보는 기록되지 않습니다.",
+ "common.analytics.ok": "확인",
+ "common.analytics.optout": "비활성화",
+ "common.analytics.on": "분석: 켜짐",
+ "common.analytics.off": "분석: 꺼짐"
 }

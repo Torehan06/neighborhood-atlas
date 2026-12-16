@@ -19,5 +19,11 @@
  "common.unit.m2": "{v} m²",
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
- "common.unit.fl": "{v} vån."
+ "common.unit.fl": "{v} vån.",
+ "common.analytics.label": "Information om analys",
+ "common.analytics.notice": "Det här icke-kommersiella projektet använder anonym användningsstatistik för att förbättra atlasen. Inga annonser, inga personuppgifter och inget som kan spåras tillbaka till dig.",
+ "common.analytics.ok": "Uppfattat",
+ "common.analytics.optout": "Stäng av",
+ "common.analytics.on": "Analys: på",
+ "common.analytics.off": "Analys: av"
 }

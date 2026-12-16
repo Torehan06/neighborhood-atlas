@@ -19,5 +19,11 @@
  "common.unit.m2": "{v} m²",
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
- "common.unit.fl": "{v} verd."
+ "common.unit.fl": "{v} verd.",
+ "common.analytics.label": "Melding over statistieken",
+ "common.analytics.notice": "Dit niet-commerciële project gebruikt anonieme gebruiksstatistieken om de atlas te verbeteren. Geen advertenties, geen persoonsgegevens en niets dat naar jou te herleiden is.",
+ "common.analytics.ok": "Begrepen",
+ "common.analytics.optout": "Uitschakelen",
+ "common.analytics.on": "Statistieken: aan",
+ "common.analytics.off": "Statistieken: uit"
 }

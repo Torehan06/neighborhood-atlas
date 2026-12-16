@@ -19,5 +19,11 @@
  "common.unit.m2": "{v} m²",
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
- "common.unit.fl": "{v} kat"
+ "common.unit.fl": "{v} kat",
+ "common.analytics.label": "Analitik bildirimi",
+ "common.analytics.notice": "Bu ticari olmayan proje, atlası geliştirmek için anonim kullanım istatistikleri toplar. Reklam yok, kişisel veri yok ve size geri izlenebilecek hiçbir bilgi kaydedilmez.",
+ "common.analytics.ok": "Anladım",
+ "common.analytics.optout": "Devre dışı bırak",
+ "common.analytics.on": "Analitik: açık",
+ "common.analytics.off": "Analitik: kapalı"
 }

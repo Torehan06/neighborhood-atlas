@@ -19,5 +19,11 @@
  "common.unit.m2": "{v} م²",
  "common.unit.km2": "{v} كم²",
  "common.unit.per_km2": "{v}/كم²",
- "common.unit.fl": "{v} طابق"
+ "common.unit.fl": "{v} طابق",
+ "common.analytics.label": "إشعار الإحصاءات",
+ "common.analytics.notice": "يستخدم هذا المشروع غير التجاري إحصاءات استخدام مجهولة الهوية لتحسين الأطلس. لا إعلانات، ولا بيانات شخصية، ولا يمكن تتبعها للوصول إليك.",
+ "common.analytics.ok": "حسناً",
+ "common.analytics.optout": "إيقاف",
+ "common.analytics.on": "الإحصاءات: مفعّلة",
+ "common.analytics.off": "الإحصاءات: متوقفة"
 }

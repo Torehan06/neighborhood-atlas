@@ -19,5 +19,11 @@
  "common.unit.m2": "{v} m²",
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
- "common.unit.fl": "{v} p."
+ "common.unit.fl": "{v} p.",
+ "common.analytics.label": "Informativa sulle statistiche",
+ "common.analytics.notice": "Questo progetto non commerciale utilizza statistiche anonime per migliorare l'atlante. Niente pubblicità, nessun dato personale e nulla che possa risalire a te.",
+ "common.analytics.ok": "Ho capito",
+ "common.analytics.optout": "Disattiva",
+ "common.analytics.on": "Statistiche: attive",
+ "common.analytics.off": "Statistiche: disattive"
 }

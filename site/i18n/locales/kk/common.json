@@ -19,5 +19,11 @@
  "common.unit.m2": "{v} м²",
  "common.unit.km2": "{v} км²",
  "common.unit.per_km2": "{v}/км²",
- "common.unit.fl": "{v} қаб."
+ "common.unit.fl": "{v} қаб.",
+ "common.analytics.label": "Аналитика туралы хабарлама",
+ "common.analytics.notice": "Бұл коммерциялық емес жоба атласты жақсарту үшін анонимді пайдалану статистикасын жинайды. Жарнама жоқ, жеке деректер жоқ және сізді анықтау мүмкін емес.",
+ "common.analytics.ok": "Түсінікті",
+ "common.analytics.optout": "Бас тарту",
+ "common.analytics.on": "Аналитика: қосулы",
+ "common.analytics.off": "Аналитика: өшірулі"
 }

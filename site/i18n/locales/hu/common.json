@@ -19,5 +19,11 @@
  "common.unit.m2": "{v} m²",
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
- "common.unit.fl": "{v} emelet"
+ "common.unit.fl": "{v} emelet",
+ "common.analytics.label": "Elemzési tájékoztató",
+ "common.analytics.notice": "Ez a nem kereskedelmi projekt névtelen használati statisztikákat gyűjt az atlasz fejlesztéséhez. Nincsenek hirdetések, nincsenek személyes adatok, és semmi sem követhető vissza Önhöz.",
+ "common.analytics.ok": "Rendben",
+ "common.analytics.optout": "Kikapcsolás",
+ "common.analytics.on": "Elemzés: be",
+ "common.analytics.off": "Elemzés: ki"
 }
