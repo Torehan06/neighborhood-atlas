@@ -44,5 +44,20 @@
  "home.card.open": "Deschide atlasul",
  "home.data.title": "Date deschise, metodă deschisă",
  "home.data.text": "Fiecare cifră de pe fiecare pagină poate fi descărcată în format CSV sau GeoJSON, iar fluxul de procesare care o reconstruiește este pe GitHub. Fiecare strat indică dacă este măsurat, modelat sau estimat.",
- "home.data.link": "Cod sursă și metodă"
+ "home.data.link": "Cod sursă și metodă",
+ "home.discover.hero.title": "Fiecare cartier, pe înțelesul tuturor.",
+ "home.discover.hero.lede": "Începe cu întrebări de zi cu zi: cum este viața acolo, cât de ușor te deplasezi fără mașină, cine locuiește în zonă și cum se compară cu altele.",
+ "home.discover.how.1.title": "Alege un oraș",
+ "home.discover.how.1.text": "Folosește o temă de mai jos, caută după nume sau apasă pe orice punct de pe hartă.",
+ "home.discover.how.2.title": "Pune întrebări obișnuite",
+ "home.discover.how.2.text": "Schimbă perspectiva de la mers pe jos și transport la spații verzi, căldură sau viață locală.",
+ "home.discover.how.3.title": "Compară față în față",
+ "home.discover.how.3.text": "Deschide povestea oricărei zone, află ce o diferențiază și compar-o cu alta.",
+ "home.discover.themes.label": "Explorează după temă",
+ "home.discover.theme.all": "Toate orașele",
+ "home.discover.theme.mega": "Megaorașe (5M+)",
+ "home.discover.theme.mid": "Sub 2M locuitori",
+ "home.discover.theme.europe": "Europa",
+ "home.discover.theme.americas": "Americile",
+ "home.discover.theme.asia_pacific": "Asia și Pacific"
 }

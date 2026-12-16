@@ -44,5 +44,20 @@
  "home.card.open": "Otevřít atlas",
  "home.data.title": "Otevřená data, otevřená metoda",
  "home.data.text": "Každé číslo na každé stránce si lze stáhnout ve formátu CSV nebo GeoJSON a postup zpracování, který je znovu vytváří, je na GitHubu. U každé vrstvy je uvedeno, zda jde o data měřená, modelovaná nebo odhadovaná.",
- "home.data.link": "Zdrojový kód a metodika"
+ "home.data.link": "Zdrojový kód a metodika",
+ "home.discover.hero.title": "Každá čtvrť, srozumitelně.",
+ "home.discover.hero.lede": "Začněte běžnými otázkami: jaký je tu každodenní život, jak snadné je obejít se bez auta, kdo tu žije a jak si stojí ve srovnání s okolím.",
+ "home.discover.how.1.title": "Vyberte město",
+ "home.discover.how.1.text": "Zvolte téma níže, vyhledejte podle názvu nebo klikněte na bod na hvězdné mapě.",
+ "home.discover.how.2.title": "Ptejte se na běžný život",
+ "home.discover.how.2.text": "Přepínejte pohledy od chůze a MHD po zeleň, letní horko nebo místní zázemí.",
+ "home.discover.how.3.title": "Porovnejte bok po boku",
+ "home.discover.how.3.text": "Otevřete příběh čtvrti, všimněte si jejích typických znaků a porovnejte ji s jinou.",
+ "home.discover.themes.label": "Prozkoumat podle tématu",
+ "home.discover.theme.all": "Všechna města",
+ "home.discover.theme.mega": "Megaměsta (5M+)",
+ "home.discover.theme.mid": "Pod 2 miliony obyvatel",
+ "home.discover.theme.europe": "Evropa",
+ "home.discover.theme.americas": "Amerika",
+ "home.discover.theme.asia_pacific": "Asie a Tichomoří"
 }

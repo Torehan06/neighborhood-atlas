@@ -44,5 +44,20 @@
  "home.card.open": "Abrir atlas",
  "home.data.title": "Dados abertos, método aberto",
  "home.data.text": "Todos os números de todas as páginas podem ser baixados em CSV ou GeoJSON, e o pipeline que os reconstrói está no GitHub. Cada camada indica se é medida, modelada ou estimada.",
- "home.data.link": "Código-fonte e método"
+ "home.data.link": "Código-fonte e método",
+ "home.discover.hero.title": "Cada bairro, contado com clareza.",
+ "home.discover.hero.lede": "Comece com perguntas do dia a dia: como é a vida cotidiana, quão fácil é se locomover sem carro, quem mora lá e como se compara com outros lugares.",
+ "home.discover.how.1.title": "Escolha uma cidade",
+ "home.discover.how.1.text": "Use um tema abaixo, busque pelo nome ou clique em qualquer ponto no mapa estelar.",
+ "home.discover.how.2.title": "Faça perguntas cotidianas",
+ "home.discover.how.2.text": "Alterne entre caminhada e transporte, áreas verdes, calor de verão ou vida local.",
+ "home.discover.how.3.title": "Compare lado a lado",
+ "home.discover.how.3.text": "Abra a história de qualquer área, veja o que a destaca e compare-a com outra.",
+ "home.discover.themes.label": "Explorar por tema",
+ "home.discover.theme.all": "Todas as cidades",
+ "home.discover.theme.mega": "Megacidades (5M+)",
+ "home.discover.theme.mid": "Menos de 2M habitantes",
+ "home.discover.theme.europe": "Europa",
+ "home.discover.theme.americas": "Américas",
+ "home.discover.theme.asia_pacific": "Ásia e Pacífico"
 }

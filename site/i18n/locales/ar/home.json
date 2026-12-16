@@ -44,5 +44,20 @@
  "home.card.open": "افتح الأطلس",
  "home.data.title": "بيانات مفتوحة، ومنهجية مفتوحة",
  "home.data.text": "يمكن تنزيل كل رقم في كل صفحة بصيغة CSV أو GeoJSON، وتتوفر على GitHub مسارات المعالجة التي تعيد بناءه. وتوضّح كل طبقة ما إذا كانت بياناتها مقيسة أو منمذجة أو مقدّرة.",
- "home.data.link": "الشيفرة المصدرية والمنهجية"
+ "home.data.link": "الشيفرة المصدرية والمنهجية",
+ "home.discover.hero.title": "كل حيّ، برؤية واضحة.",
+ "home.discover.hero.lede": "ابدأ بأسئلة الحياة اليومية: كيف تبدو المعيشة فيه، ومدى سهولة التنقل دون سيارة، ومن يسكنه، وكيف يقارن بالأحياء المجاورة.",
+ "home.discover.how.1.title": "اختر مدينة",
+ "home.discover.how.1.text": "استخدم موضوعاً أدناه أو ابحث بالاسم أو انقر على أي نقطة على خريطة النجوم.",
+ "home.discover.how.2.title": "اطرح أسئلة يومية",
+ "home.discover.how.2.text": "بدّل العدسات من المشي والمواصلات إلى المساحات الخضراء أو الحرارة أو الحياة المحلية.",
+ "home.discover.how.3.title": "قارن جنباً إلى جنب",
+ "home.discover.how.3.text": "افتح قصة أي حي، وتعرّف على أبرز سماته، وقارنه بحي آخر.",
+ "home.discover.themes.label": "استكشف حسب الموضوع",
+ "home.discover.theme.all": "كل المدن",
+ "home.discover.theme.mega": "مدن كبرى (+5 مليون)",
+ "home.discover.theme.mid": "أقل من مليوني نسمة",
+ "home.discover.theme.europe": "أوروبا",
+ "home.discover.theme.americas": "الأمريكتان",
+ "home.discover.theme.asia_pacific": "آسيا والمحيط الهادئ"
 }

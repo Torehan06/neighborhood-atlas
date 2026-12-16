@@ -44,5 +44,20 @@
  "home.card.open": "アトラスを開く",
  "home.data.title": "オープンデータ、オープンな手法",
  "home.data.text": "各ページのすべての数値をCSVまたはGeoJSONでダウンロードでき、数値を再構築するパイプラインもGitHubで公開しています。各レイヤーには、実測、モデル推計、推定のどれにあたるかを示しています。",
- "home.data.link": "ソースコードと手法"
+ "home.data.link": "ソースコードと手法",
+ "home.discover.hero.title": "すべての街区を、わかりやすく。",
+ "home.discover.hero.lede": "日々の暮らし、車なしでの移動のしやすさ、住んでいる人々、周辺の地区との違いなど、身近な疑問から街を読み解けます。",
+ "home.discover.how.1.title": "都市を選ぶ",
+ "home.discover.how.1.text": "下のテーマや検索を使うか、マップ上の点をクリックしてください。",
+ "home.discover.how.2.title": "身近な視点で切り替える",
+ "home.discover.how.2.text": "徒歩と鉄道の便利さ、緑地、夏の暑さ、暮らしの指標を自在に切り替えられます。",
+ "home.discover.how.3.title": "並べて比べる",
+ "home.discover.how.3.text": "地区のストーリーを開き、際立つ特徴を見つけて別の地区と比較できます。",
+ "home.discover.themes.label": "テーマ別に探す",
+ "home.discover.theme.all": "すべての都市",
+ "home.discover.theme.mega": "メガシティ (500万人以上)",
+ "home.discover.theme.mid": "200万人未満",
+ "home.discover.theme.europe": "ヨーロッパ",
+ "home.discover.theme.americas": "アメリカ大陸",
+ "home.discover.theme.asia_pacific": "アジア・太平洋"
 }

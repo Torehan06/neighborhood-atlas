@@ -44,5 +44,20 @@
  "home.card.open": "開啟地圖集",
  "home.data.title": "開放資料,開放方法",
  "home.data.text": "每個頁面上的每項數據都可下載為 CSV 或 GeoJSON 格式,重新建置數據的處理流程也公開於 GitHub。每個圖層都會標示其為實測、模型推算或估計資料。",
- "home.data.link": "原始碼與方法"
+ "home.data.link": "原始碼與方法",
+ "home.discover.hero.title": "每個街區，一目了然。",
+ "home.discover.hero.lede": "從日常問題出發：這裡的日常生活如何、不開車出行是否便利、居住人口特徵以及與周邊街區的對比。",
+ "home.discover.how.1.title": "選擇一座城市",
+ "home.discover.how.1.text": "使用下方主題篩選、依名稱搜尋，或點擊星圖上的任一城市圓點。",
+ "home.discover.how.2.title": "探索日常問題",
+ "home.discover.how.2.text": "在步行與軌道交通、綠地空間、夏季熱感與在地生活之間自由切換。",
+ "home.discover.how.3.title": "並排對比",
+ "home.discover.how.3.text": "開啟任一街區的故事，發掘其顯著特徵，並與另一處直接比較。",
+ "home.discover.themes.label": "依主題瀏覽",
+ "home.discover.theme.all": "全部城市",
+ "home.discover.theme.mega": "超大城市 (500萬+)",
+ "home.discover.theme.mid": "200萬以下",
+ "home.discover.theme.europe": "歐洲",
+ "home.discover.theme.americas": "美洲",
+ "home.discover.theme.asia_pacific": "亞太地區"
 }
