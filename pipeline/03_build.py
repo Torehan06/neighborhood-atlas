@@ -82,7 +82,7 @@ ank_map = {
         "pack": pack_polygons([d["geometry"] for d in dists]),
         "meta": [d["properties"] for d in dists],
     },
-    "rail": out["rail"],
+    "rail": [{**r, "chip": {"B": "Başkentray", "T": r["name"]}.get(r["id"], r["id"])} for r in out["rail"]],   # chip: short label for line badges
     "stations": out["stations"],
     "lines_pop": out["lines_pop"],
     "cover": out["cover"],
@@ -120,12 +120,65 @@ for e in rev:
             for k, v in m[e["id"]][2].items(): tot[k] += v
     for k, _ in sorted(((k, v) for k, v in tot.items() if v / n_el >= 3), key=lambda x: -x[1]):
         sub.append([f"{e['id']}|{k}", f"{e['label']}: {k}"])
+# "Data & honesty" text: i18n keys (site/i18n/locales/*/ankara.json), rendered by the one city page in this order
+ABOUT = {
+ "title": "ankara.what_s_measured_and_what_s_guessed",
+ "intro": "ankara.each_layer_is_tagged_measured_model_or_e",
+ "sections": [
+  {
+   "h": "ankara.measured",
+   "items": [
+    "ankara.boundaries_ankara_b_y_k_ehir_belediyesi_",
+    "ankara.population_t_i_k_adnks_31_dec_2023_by_ma",
+    "ankara.voters_and_elections_ysk_ballot_box_data",
+    "ankara.building_heights_where_a_mahalle_has_at_",
+    "ankara.land_heat_and_hazards_are_measured_heigh",
+    "ankara.walkability_averages_five_percentiles_in",
+    "ankara.median_age_and_share_aged_65_are_estimat",
+    "ankara.under_18_share_1_2023_voters_population_",
+    "ankara.every_vote_since_2009_15_elections_and_r",
+    "ankara.buildings_and_earthquake_codes_abb_build",
+    "ankara.bus_stops_are_ego_s_own_list_of_10_351_s",
+    "ankara.streets_and_buildings_openstreetmap_odbl",
+    "ankara.amenities_osm_s_shops_and_services_are_t"
+   ]
+  },
+  {
+   "h": "ankara.model",
+   "items": [
+    "ankara.rail_stations_and_track_come_from_openst",
+    "ankara.commute_walk_80_m_min_or_a_feeder_bus_be",
+    "ankara.where_people_live_each_mahalle_s_t_i_k_p",
+    "ankara.when_dikimevi_natoyolu_opens_the_same_co",
+    "ankara.rent_and_sale_per_m_district_averages_em"
+   ]
+  },
+  {
+   "h": "ankara.estimate_written_by_claude",
+   "items": [
+    "ankara.floors_where_osm_coverage_is_thin_buildi",
+    "ankara.resident_mix_blends_those_hand_tags_60_w",
+    "ankara.university_degree_graduate_degree_middle",
+    "ankara.newcomers_since_2019_measured_net_growth",
+    "ankara.archetype_scores_are_formulas_over_all_o"
+   ]
+  },
+  {
+   "h": "atlas.tabs.explore",
+   "items": [],
+   "p": [
+    "ankara.the_explore_tab_plots_any_number_against"
+   ]
+  }
+ ]
+}
+ABOUT["built"] = out["built"]
 ank_map["city"] = {
     "name": "Ankara", "country": "Türkiye", "centre": [32.8545, 39.9207], "centre_name": "Kızılay", "unit": "mahalle", "group": "District",
     "source": "TÜİK ADNKS 2023 mahalle population; YSK election results (hamikumbasar/turkiye-secim-haritasi, CC BY-SA 4.0); ABB building and bus-stop data; OpenStreetMap",
     "lang": "tr", "notes": [], "slug": "ankara", "census": "TÜİK", "fields": [], "city_avg": {}, "field_max": {}, "heat_passes": [],
     "rail": True, "elections": True, "local_tag": "estimates + records", "pop_label": None, "buckets": n_buckets,
-    "elections_url": "../elections.json", "atlas_url": "../atlas.json", "atlas_key": "mahalle",
+    "about": ABOUT, "elections_url": "../elections.json", "atlas_url": "../atlas.json", "atlas_key": "mahalle",
     "el_meta": {"elections": EL["elections"], "derived": [], "has_turnout": any(r[0] is not None for m in EL["m"].values() for r in m.values()), "sub": sub},
 }
 el_b = defaultdict(lambda: {"m": {}})
