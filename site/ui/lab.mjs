@@ -26,7 +26,8 @@ const withCity=(r,k)=>peers.get(r.slug)[r.level].refs[k];
 const normalize=(r,k)=>s.norm==='raw'?r[k]:withCity(r,k)?.[s.norm](r[k]);
 const fmt=x=>finite(x)?format.format(x):'—';
 const picked=r=>selected.has(id(r));
-const available=c=>c==='ankara'||cache.get(c).map.city?.el_meta?.elections?.length;
+const available=c=>cache.get(c).map.city?.el_meta?.elections?.length;
+const voterRolls=c=>cache.get(c)?.map.city?.vhist_ids;   // cities whose units carry registered-voter counts per election (vhist)
 function fields() {
   const labels={pop:t('layer.pop'),area:t('compare.row.area'),density:t('compare.row.density')};
   for(const [k,u] of Object.entries({green:'%',greenpc:'m²',rail:'%',bus:'%',ess:'%',cover:'%',inter:'',heat:'°C',slope:'%',elev:'m'}))
@@ -196,7 +197,7 @@ function chart(data) {
     </article>`;
 }
 function historyTable(data,download=false) {
-  const ank=s.city==='ankara';
+  const ank=voterRolls(s.city);
   const series=data.elections?.series||[];
   const choices=Object.fromEntries(series.map((sr,i)=>['s'+i,sr.n]));
   if(data.map.city?.el_meta?.has_turnout) choices.turnout=t('layer.turnout');
@@ -209,7 +210,7 @@ function historyTable(data,download=false) {
     const values=sr.parties.map(k=>result?.[2]?.[k]).filter(finite);
     return values.length?values.reduce((a,b)=>a+b,0):null;
   }
-  const dates=ank?'2009yerel 2010referandum 2011 2014yerel 2014cb 2015Haziran 2015Kasim 2017referandum 2018 2018cb 2019yerel 2023 2023cb1tur 2023cb2tur 2024yerel'.split(' ').map((label,i)=>({label,id:i})):
+  const dates=ank?ank.map((label,i)=>({label,id:i})):
     data.elections.elections.filter(d=>!sr||sr.ids.includes(d.id)).sort((a,b)=>a.date-b.date);
   const eligible=s.balanced?shown.filter(r=>dates.every(d=>finite(observed(r,d.id)))):shown;
   const records=dates.map(({id,label})=>{
@@ -248,7 +249,7 @@ function render() {
   const pins=compute(),data=cache.get(s.city);
   const cityRow=peers.get(s.city).city.list[0];
   views={hist:t('distribution'),map:t('map.aria'),scatter:t('explore.scatter'),matrix:s.rankCorr?'Spearman ρ':'Pearson r',box:t('box')};
-  if(available(s.city)&&s.level==='unit') views.history=s.city==='ankara'?t('el.voters'):t('el.share_time');
+  if(available(s.city)&&s.level==='unit') views.history=voterRolls(s.city)?t('el.voters'):t('el.share_time');
   if(!Object.hasOwn(views,s.view)) s.view='hist';
   const sources=[...cache].sort(([a],[b])=>Number(b===s.city)-Number(a===s.city)).map(([slug,{map}])=>sourceNotes(slug,map)).join('');
   document.title=t('title')+' · '+cities[s.city];
@@ -402,7 +403,7 @@ async function refresh() {
     }
     const data=cache.get(s.city);
     if(s.level==='group'&&data.map.groups.length<2) s.level='unit';
-    if(s.view==='history'&&s.city!=='ankara'&&available(s.city)&&!data.elections) {
+    if(s.view==='history'&&!voterRolls(s.city)&&available(s.city)&&!data.elections) {
       $('status').textContent=I.t('common.loading');
       data.elections=await json(s.city+'/elections');
       if(rev!==revision) return;

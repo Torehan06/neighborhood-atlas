@@ -503,6 +503,33 @@ def main():
         summary.append({"slug": s, "name": c["name"], "country": c["country"], "cc": COUNTRY_CODE[c["country"]], "units": len(props), "pop": tp, "unit": c["unit"],
                         "lon": round(c["centre"][0], 3), "lat": round(c["centre"][1], 3)})
         print(f"{s}: {len(props)} units, {tp:,} residents, map {(out / 'map.json').stat().st_size // 1024} KB (atlas {(out / 'atlas.json').stat().st_size // 1024} KB)")
+    # Ankara is built by 03_build.py, but its twins come from the same pooled rows and distance as every other city's
+    ank_rows = [j for j, r in enumerate(rows) if r["city"] == "ankara"]
+    if ank_rows and (SITE / "ankara" / "map.json").exists():
+        nb = json.loads((SITE / "ankara" / "map.json").read_text(encoding="utf-8"))["city"]["buckets"]
+        a_tw, a_tn = {}, defaultdict(dict)
+        for j in ank_rows:
+            tw = {}
+            for oc in allc:
+                if oc == "ankara": continue
+                idx = by_city[oc]; d = ((Z[idx] - Z[j]) ** 2).sum(1)
+                best = [rows[idx[k]] for k in np.argsort(d, kind="stable")[:2]]
+                tw[oc] = [r["id"] for r in best]
+                for r in best: a_tn[oc][r["id"]] = [r["name"], r["group"]]
+            a_tw[rows[j]["id"]] = tw
+        out = SITE / "ankara"
+        dump_json_det(out / "twins.json", {"names": a_tn, "twins": a_tw})
+        tw_dir = out / "twins"; tw_dir.mkdir(exist_ok=True)
+        by_bkt = defaultdict(dict)
+        for uid, peers in a_tw.items(): by_bkt[bucket_id(uid, nb)][uid] = peers
+        for bkt in range(nb):
+            sub = by_bkt.get(f"{bkt:02d}", {})
+            names_sub = defaultdict(dict)
+            for peers in sub.values():
+                for oc, ids in peers.items():
+                    for tid in ids: names_sub[oc][tid] = a_tn[oc][tid]
+            dump_json_det(tw_dir / f"{bkt:02d}.json", {"names": names_sub, "twins": sub})
+        print(f"ankara: twins for {len(a_tw)} mahalle in {len(allc) - 1} other cities")
     summary.sort(key=lambda x: x["name"])
     summary.append({"slug": "ankara", "name": "Ankara", "country": "Türkiye", "cc": "TR", "units": 497, "pop": 5157000, "unit": "mahalle", "lon": 32.86, "lat": 39.93, "href": "../ankara/"})
     names = {"ankara": "Ankara", **{s: CITIES[s]["name"] for s in cities}}
@@ -519,7 +546,7 @@ def main():
     mans = manifest.build(SITE)   # <slug>/manifest.json for every city, Ankara included (docs/manifest.md)
     tpl = (HERE / "city.html").read_text(encoding="utf-8")
     for slug, m in mans.items():   # every city page, Ankara included, comes from the one template
-        (SITE / slug / "index.html").write_text(page.render(tpl, slug, page.layout_flags(m)), encoding="utf-8")
+        (SITE / slug / "index.html").write_text(page.render(tpl, slug, page.layout_flags(m), names.get(slug, slug)), encoding="utf-8")
 
 
 if __name__ == "__main__":

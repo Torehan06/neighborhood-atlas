@@ -31,10 +31,10 @@ for(const {slug,units:count} of cities) {
   for(const [i,r] of rows.entries()) {
     assert(map.groups.includes(r.group));
     const m=metrics[r.id];
-    const src=slug==='ankara'?m.urban:m.m;
-    assert.equal(r.pop,(slug==='ankara'?map.u.pop2023:map.u.pop)[i]);
+    const src=m.m;
+    assert.equal(r.pop,map.u.pop[i]);
     assert.equal(r.green,src?.green_pct);
-    assert.equal(r.rail,(slug==='ankara'?m.access:m.m)?.rail800);
+    assert.equal(r.rail,m.m?.rail800);
     assert.equal(r.heat,m.land?.heat);
     if(r.pop>0&&Number.isFinite(src?.poi?.cafe))
       assert(Math.abs(rates[i].cafe-1000*src.poi.cafe/r.pop)<1e-8);

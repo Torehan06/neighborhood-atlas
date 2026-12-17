@@ -1,30 +1,28 @@
 """Render a city page from the one template (pipeline/world/city.html).
 
-The template carries build-time conditionals:
-    <!--@if rich--> ... <!--@else--> ... <!--@endif-->
-`rich` is true for cities whose manifest has the full set of Ankara-grade features (see layout_flags), so the page
-only contains the panels and script for data the city really has. CITY_SLUG is replaced by the city's slug.
+Every city, Ankara included, is rendered from the same template and runs the same program (site/ui/city-core.js). What a
+city has beyond the generic layers comes from capability modules (site/ui/mod-*.js) that the page loads when the city's
+manifest lists the feature, so the template carries no per-city sections. It still supports build-time conditionals,
+`<!--@if flag--> ... <!--@else--> ... <!--@endif-->`, for flags passed to render(). CITY_SLUG and CITY_NAME are replaced.
 """
 import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-RICH_NEEDS = ("archetypes", "commute", "priorities_match")
 
 
 def layout_flags(manifest):
-    feats = (manifest or {}).get("features", {})
-    return {"rich": all(feats.get(k, {}).get("available") for k in RICH_NEEDS)}
+    return {}
 
 
-def render(template, slug, flags):
+def render(template, slug, flags, name=None):
     out, stack = [], []          # stack of [parent_active, cond_value, in_else]
     active = True
     for line in template.split("\n"):
         s = line.strip()
         if s.startswith("<!--@if ") and s.endswith("-->"):
-            name = s[8:-3].strip()
-            stack.append([active, bool(flags.get(name)), False])
+            name_ = s[8:-3].strip()
+            stack.append([active, bool(flags.get(name_)), False])
             active = active and stack[-1][1]
         elif s == "<!--@else-->":
             top = stack[-1]
@@ -35,10 +33,10 @@ def render(template, slug, flags):
         elif active:
             out.append(line)
     assert not stack, "unbalanced @if in city.html"
-    return "\n".join(out).replace("CITY_SLUG", slug)
+    return "\n".join(out).replace("CITY_SLUG", slug).replace("CITY_NAME", (name or slug).replace("&", "&amp;").replace('"', "&quot;"))
 
 
-def render_for(slug, manifest_path, template=None):
+def render_for(slug, manifest_path, template=None, name=None):
     tpl = template if template is not None else (HERE / "city.html").read_text(encoding="utf-8")
     m = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
-    return render(tpl, slug, layout_flags(m))
+    return render(tpl, slug, layout_flags(m), name)
