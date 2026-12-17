@@ -31,6 +31,7 @@ def ghsl_window(x0, y0, x1, y1, url=GHSL):
     for r in range(int((TOP - y1) // STEP) + 1, int((TOP - y0) // STEP) + 2):
         for c in range(int((x0 - LEFT) // STEP) + 1, int((x1 - LEFT) // STEP) + 2):
             name = f"R{r}_C{c}"; z = ROOT / "data" / "raw" / "world" / "ghsl" / Path(url.format(r=r, c=c)).name
+            z.parent.mkdir(parents=True, exist_ok=True)
             try: get(url.format(r=r, c=c), z)
             except Exception as e: print(f"  no GHSL tile {name} ({e})"); continue
             zf = zipfile.ZipFile(z); buf = zf.read(next(n for n in zf.namelist() if n.endswith(".tif")))
@@ -96,6 +97,7 @@ def main_ankara():
     dst = ROOT / "data" / "ankara"; dst.mkdir(exist_ok=True)
     json.dump(out, open(dst / "heights.json", "w"), separators=(",", ":"), sort_keys=True)
     print(f"ankara: {len(ids)} units, GHSL heights {n_gh}")
+    if n_gh == 0: sys.exit("no GHSL heights for Ankara: tile download failed")
 
 
 if __name__ == "__main__":
