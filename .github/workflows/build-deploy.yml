@@ -48,6 +48,8 @@ jobs:
         run: python3 check_stations.py
       - name: Build the world-city atlases from committed inputs (data/world/)
         run: python3 pipeline/world/w_build.py
+      - name: Unit tests for the refresh data diff and PR gate
+        run: python3 -m unittest -v pipeline/test_refresh_diff.py
       - name: Check the locale files (placeholders, plural forms, tags)
         run: |
           python3 pipeline/i18n_check.py --strict

@@ -6,10 +6,17 @@ on:
   schedule:
     - cron: "17 3 * * 1"   # 03:17 UTC every Monday (06:17 in Ankara)
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Build and diff only: write the data-diff report as a workflow artifact, open no PR"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
   pull-requests: write
+  statuses: write
+  actions: write
 
 concurrency:
   group: refresh-osm
@@ -32,6 +39,12 @@ jobs:
           cache-dependency-path: pipeline/requirements.txt
       - run: pip install -r pipeline/requirements.txt
       - run: bash pipeline/fetch_sources.sh
+      - name: Baseline build of the committed snapshot (the "before" side of the data diff)
+        run: |
+          (cd pipeline && python3 01_base.py && python3 osm_rail.py && python3 osm_levels.py && python3 02_features.py \
+            && python3 04_details.py && ATLAS_OUT_DIR="$GITHUB_WORKSPACE/dist-before" python3 03_build.py)
+          ATLAS_OUT_DIR="$GITHUB_WORKSPACE/dist-before" python3 pipeline/world/w_build.py
+          cp data/rail.json "$RUNNER_TEMP/rail-before.json"
       - name: EGO bus stops and building earthquake codes from ABB's GIS
         working-directory: pipeline
         # ABB's servers sometimes refuse foreign runners; keep the committed snapshot if so
@@ -83,21 +96,57 @@ jobs:
         run: |
           python3 pipeline/world/w_build.py
           python3 pipeline/verify_build.py --update --dir dist
+      - name: Data diff and anomaly report (before vs after)
+        id: diff
+        run: |
+          STAMP="$(date -u +%F-%H%M)"
+          echo "stamp=$STAMP" >> "$GITHUB_OUTPUT"
+          python3 pipeline/data_diff.py --before dist-before --after dist \
+            --before-rail "$RUNNER_TEMP/rail-before.json" --after-rail data/rail.json \
+            --out-dir data/refresh-reports --name "$STAMP" --summary-out "$RUNNER_TEMP/pr-body.md" \
+            --link "data/refresh-reports/$STAMP.md on the PR branch"
+          cat "$RUNNER_TEMP/pr-body.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: refresh-data-diff
+          path: |
+            data/refresh-reports
+            ${{ runner.temp }}/pr-body.md
+          retention-days: 30
       - id: commit
         name: Open PR if snapshot changed
+        if: ${{ !inputs.dry_run }}
         env:
           GH_TOKEN: ${{ github.token }}
+          STAMP: ${{ steps.diff.outputs.stamp }}
         run: |
           git add data/osm data/abb data/overture data/terrain data/heat README.md pipeline/build-checksums.sha256
           if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
-          BRANCH="refresh-osm-$(date -u +%F-%H%M)"
+          git add "data/refresh-reports/$STAMP.md" "data/refresh-reports/$STAMP.json"
+          BRANCH="refresh-osm-$STAMP"
           git checkout -b "$BRANCH"
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Refresh OSM, ABB and Overture snapshot ($(date -u +%F))"
           git push origin "$BRANCH"
-          gh pr create --title "Refresh OSM, ABB and Overture snapshot ($(date -u +%F))" --body "Automated weekly snapshot refresh." --base main --head "$BRANCH" || true
+          SHA="$(git rev-parse HEAD)"
+          TITLE="Refresh OSM, ABB and Overture snapshot ($(date -u +%F))"
+          { echo "Automated weekly snapshot refresh. The snapshot differences between the live build and the refreshed build are below."
+            echo; cat "$RUNNER_TEMP/pr-body.md"; } > "$RUNNER_TEMP/pr-full.md"
+          PR=$(gh api repos/${{ github.repository }}/pulls -f title="$TITLE" -f head="$BRANCH" -f base=main \
+                 -F body=@"$RUNNER_TEMP/pr-full.md" --jq .number)
+          echo "pr=$PR" >> "$GITHUB_OUTPUT"
           echo "changed=true" >> "$GITHUB_OUTPUT"
+          # PRs opened with the Actions token do not trigger other workflows: run the build checks on the branch
+          # explicitly, and publish the anomaly gate status ourselves.
+          gh workflow run build-deploy.yml --ref "$BRANCH" || echo "::warning::could not dispatch build-deploy on $BRANCH"
+          gh api -X POST repos/${{ github.repository }}/labels -f name=data-anomaly -f color=d93f0b \
+            -f description="Weekly refresh found data anomalies; needs a human review" >/dev/null 2>&1 || true
+          gh api -X POST repos/${{ github.repository }}/labels -f name=anomaly-reviewed -f color=0e8a16 \
+            -f description="Maintainer reviewed the refresh anomalies; lifts the refresh-anomaly-gate block" >/dev/null 2>&1 || true
+          if python3 pipeline/refresh_gate.py --pr "$PR" --sha "$SHA"; then :; else
+            gh api -X POST repos/${{ github.repository }}/issues/$PR/labels -f 'labels[]=data-anomaly' >/dev/null
+          fi
 
   deploy:
     needs: refresh
