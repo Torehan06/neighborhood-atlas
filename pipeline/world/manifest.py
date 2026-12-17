@@ -140,6 +140,9 @@ def features(v):
                     "walking and rail; ride times are modelled, not timetables")
     if ent:
         F["reach"].update({"id": rid, "bytes": ent.get("bytes")})
+    ct = _load(v.d / "commute.json") or {}
+    F["centre_travel_time"] = _f(len(ct.get("min", {})) >= max(1, int(v.n * MIN_SHARE)), "shared reach engine on the shared reach dataset v1 (walking and rail)",
+                                 "model: modelled ride times, centroid of each neighbourhood to the centre point")
     pj = _load(v.d / "reach-poi.json") or {}
     F["reach_poi"] = _f(bool(pj.get("grocery")) and bool(pj.get("park")), "OpenStreetMap and Overture Maps places; OpenStreetMap public green areas",
                         "food shops and parks counted per reach area")
