@@ -15,7 +15,12 @@ import json, re, sys
 from collections import Counter
 from pathlib import Path
 
-LOCALES = Path(__file__).resolve().parent.parent / "site" / "i18n" / "locales"
+ROOT = Path(__file__).resolve().parent.parent
+LOCALES = ROOT / "site" / "i18n" / "locales"
+REF_DIRS = (ROOT / "site", ROOT / "pipeline" / "world")
+REF_ATTR_RE = re.compile(r'data-i18n(?:-html)?=["\']([^"\']+)["\']')
+REF_ATTR_MAP_RE = re.compile(r'data-i18n-attr=["\']([^"\']+)["\']')
+REF_CALL_RE = re.compile(r'\b(?:I18n|I)\.(?:t|th)\(\s*["\']([^"\']+)["\']')
 LANGS = ["en", "tr", "fr", "kk", "de", "es", "it", "ja", "nl", "sv", "ru", "ca", "pt", "ko", "zh-Hans", "zh-Hant", "ar", "pl", "uk", "el", "ro", "id", "hi", "fa", "cs", "hu"]
 # Intl.PluralRules(lang).resolvedOptions().pluralCategories
 PLURALS = {
@@ -108,6 +113,39 @@ def check_msg(lang, key, en, msg):
     return errs
 
 
+def check_refs(en):
+    """Verify static i18n key references in site/ and pipeline/world/ exist in English."""
+    problems = 0
+    for base_dir in REF_DIRS:
+        if not base_dir.exists():
+            continue
+        for p in sorted(base_dir.rglob("*")):
+            if not p.is_file() or p.suffix not in {".html", ".js", ".mjs"}:
+                continue
+            if LOCALES in p.parents:
+                continue
+            rel = p.relative_to(ROOT).as_posix()
+            for lineno, line in enumerate(p.read_text("utf-8", errors="ignore").splitlines(), 1):
+                for m in REF_ATTR_RE.finditer(line):
+                    key = m.group(1)
+                    if key not in en:
+                        print(f"{rel}:{lineno}: unknown i18n key {key}")
+                        problems += 1
+                for m in REF_ATTR_MAP_RE.finditer(line):
+                    for pair in m.group(1).split(";"):
+                        _, sep, key = pair.partition(":")
+                        key = key.strip()
+                        if sep and key and key not in en:
+                            print(f"{rel}:{lineno}: unknown i18n key {key}")
+                            problems += 1
+                for m in REF_CALL_RE.finditer(line):
+                    key = m.group(1)
+                    if not key.endswith(".") and key not in en:
+                        print(f"{rel}:{lineno}: unknown i18n key {key}")
+                        problems += 1
+    return problems
+
+
 def main():
     strict, listing = "--strict" in sys.argv, "--missing" in sys.argv
     en_files = {f.stem: json.loads(f.read_text("utf-8")) for f in sorted((LOCALES / "en").glob("*.json"))}
@@ -132,6 +170,7 @@ def main():
                 if key not in have: miss.setdefault(ns, {})[key] = base[key]
         missing[lang] = miss
         untranslated[lang] = sum(len(v) for v in miss.values())
+    problems += check_refs(en)
     if listing:
         print(json.dumps(missing, ensure_ascii=False, indent=1)); return 0
     total = len(en)
