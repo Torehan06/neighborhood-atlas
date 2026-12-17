@@ -19,8 +19,10 @@ query parameter). Switch back with `?ui=new` or the interface link under the
 data notes. This changes the layout while keeping the current data and runtime.
 For a full code rollback, revert the atlas UI merge and rebuild the site.
 
-Edit the world map template in `pipeline/world/city.html` and the separate
-Ankara map in `site/ankara/index.html`. Locale files live under
+Edit the one city-page template, `pipeline/world/city.html`, which builds every
+city page including Ankara (build-time `<!--@if rich-->` sections are chosen from
+each city's capability manifest, see `docs/manifest.md`; scripts live in
+`site/ui/city-core.js` and `site/ui/city-rich.js`). Locale files live under
 `site/i18n/locales/<language>/`. Keep original names, code literals and
 placeholders intact. The English profiles retain their detailed source narratives.
 Other languages render the same selected facts from the structured story stored alongside each English description.
