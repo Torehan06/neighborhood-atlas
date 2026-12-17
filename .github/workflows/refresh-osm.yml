@@ -106,6 +106,7 @@ jobs:
             --out-dir data/refresh-reports --name "$STAMP" --summary-out "$RUNNER_TEMP/pr-body.md" \
             --link "data/refresh-reports/$STAMP.md on the PR branch"
           cat "$RUNNER_TEMP/pr-body.md" >> "$GITHUB_STEP_SUMMARY"
+          head -c 20000 "$RUNNER_TEMP/pr-body.md"   # also in the job log, for runs nobody opens the summary of
       - uses: actions/upload-artifact@v4
         with:
           name: refresh-data-diff
