@@ -125,6 +125,8 @@ def main() -> None:
         shutil.copytree(stage / 'reach', target)
         (dist / 'ui').mkdir(exist_ok=True)
         shutil.copyfile(tmpd / 'reach-engine.js', dist / 'ui' / 'reach-engine.js')
+    # the capability manifests list `reach` for the cities the dataset covers (data/reach-cities.json maps differing ids)
+    subprocess.run([sys.executable, str(ROOT / 'pipeline' / 'world' / 'manifest.py'), '--dir', str(dist)], check=True, stdout=subprocess.DEVNULL)
     size = sum(f.stat().st_size for f in target.rglob('*') if f.is_file())
     total = sum(f.stat().st_size for f in dist.rglob('*') if f.is_file())
     print(f'reach data {lock["tag"]}: {cities} cities, {n} files, {size / 1e6:.1f} MB; engine {(dist / "ui" / "reach-engine.js").stat().st_size / 1e3:.0f} kB; '

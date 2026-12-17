@@ -221,3 +221,6 @@ for bkt, payload in buckets.items():
 print("atlas.json", (OUT / "atlas.json").stat().st_size // 1024, "KB;",
       "elections.json", (OUT / "elections.json").stat().st_size // 1024, "KB;",
       "ankara/map.json", (ANK / "map.json").stat().st_size // 1024, "KB")
+
+from reach_poi import main as _reach_poi
+_reach_poi(ANK)

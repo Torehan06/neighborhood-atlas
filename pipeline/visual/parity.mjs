@@ -15,6 +15,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascri
 const NO_SURFACE = {
   websites: 'per-neighbourhood links inside the profile, not a city-level element',
   directory: 'per-neighbourhood officials inside the profile, not a city-level element',
+  reach_poi: 'food-shop and park rows inside the reach result table, which exists only after a point is picked',
   representatives: 'per-neighbourhood seat holders inside the profile, not a city-level element',
 };
 

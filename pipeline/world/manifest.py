@@ -13,6 +13,7 @@ from pathlib import Path
 SCHEMA = 1
 MIN_SHARE = 0.10   # a per-unit metric must be non-null for this share of units to count as present
 ELEC_FILE_ROOT = {"ankara": "elections.json"}
+REACH_IDS = Path(__file__).resolve().parents[2] / "data" / "reach-cities.json"   # atlas slug -> reach dataset id, where they differ
 
 
 def _load(p):
@@ -131,6 +132,17 @@ def features(v):
     root_off = _load(v.root / "officials.json") or {}
     F["directory"] = _f(v.slug in root_off and bool(root_off[v.slug].get("units")), "official registers and Wikidata")
     F["representatives"] = _f(v.file("seats.json") or v.file("city_elections.json") or v.file("district_elections.json"), "official results and rosters")
+    # --- shared reach dataset (installed into the site by pipeline/fetch_reach.py, after the build)
+    rid = (_load(REACH_IDS) or {}).get("map", {}).get(v.slug, v.slug)
+    idx = _load(v.root / "reach" / "v1" / "index.json") or {}
+    ent = next((c for c in idx.get("cities", []) if c.get("id") == rid), None)
+    F["reach"] = _f(bool(ent), "shared reach dataset v1 (OpenStreetMap streets, stations and lines; GHSL GHS-POP 2025) and reach engine",
+                    "walking and rail; ride times are modelled, not timetables")
+    if ent:
+        F["reach"].update({"id": rid, "bytes": ent.get("bytes")})
+    pj = _load(v.d / "reach-poi.json") or {}
+    F["reach_poi"] = _f(bool(pj.get("grocery")) and bool(pj.get("park")), "OpenStreetMap and Overture Maps places; OpenStreetMap public green areas",
+                        "food shops and parks counted per reach area")
     return F
 
 
