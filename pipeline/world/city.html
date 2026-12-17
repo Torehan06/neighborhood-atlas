@@ -332,7 +332,7 @@ table.cmp td.win{color:var(--acc);font-weight:600}
     </div>
   </div>
   <div class="hctl">
-    <select id="city" aria-label="City" data-i18n-attr="aria-label:atlas.header.city"></select>
+    <select id="city" aria-label="City" data-i18n-attr="aria-label:atlas.header.city_aria"></select>
     <a class="finder-link" href="../places/?city=CITY_SLUG" data-i18n="directory.search_places">Search places</a>
     <a href="../" data-i18n="atlas.header.all_cities">All cities</a>
     <input id="q" class="classic-only" type="search" list="names" placeholder="Find a neighbourhood…" aria-label="Find a neighbourhood" data-i18n-attr="aria-label:atlas.search.short;placeholder:atlas.search.short">
@@ -348,9 +348,9 @@ table.cmp td.win{color:var(--acc);font-weight:600}
   <div id="mapbox">
     <div id="map"></div>
     <div class="ctl">
-      <div class="cats v2only" id="cats" role="toolbar" aria-label="Layer categories" data-i18n-attr="aria-label:atlas.ctl.cats"></div>
-      <select id="layer" aria-label="Map layer" data-i18n-attr="aria-label:atlas.ctl.layer"></select>
-      <select id="sublayer" hidden aria-label="Choice or contest" data-i18n-attr="aria-label:atlas.ctl.sublayer"></select>
+      <div class="cats v2only" id="cats" role="toolbar" aria-label="Layer categories" data-i18n-attr="aria-label:atlas.cmdk.grp.layers"></div>
+      <select id="layer" aria-label="Map layer" data-i18n-attr="aria-label:atlas.layer.label"></select>
+      <select id="sublayer" hidden aria-label="Choice or contest" data-i18n-attr="aria-label:atlas.layer.sub"></select>
     </div>
     <div id="legend"></div>
     <div class="tog" id="tog"></div>
@@ -358,12 +358,12 @@ table.cmp td.win{color:var(--acc);font-weight:600}
   </div>
   <aside>
     <div class="tabs" role="tablist">
-      <button type="button" data-tab="profile" class="on" data-i18n="atlas.tab.profile">Profile</button>
-      <button type="button" data-tab="explore" data-i18n="atlas.tab.explore">Explore</button>
-      <button type="button" data-tab="compare" data-i18n="atlas.tab.compare">Compare</button>
-      <button type="button" data-tab="about" data-i18n="atlas.tab.about">About</button>
+      <button type="button" data-tab="profile" class="on" data-i18n="atlas.tabs.profile">Profile</button>
+      <button type="button" data-tab="explore" data-i18n="atlas.tabs.explore">Explore</button>
+      <button type="button" data-tab="compare" data-i18n="atlas.tabs.compare">Compare</button>
+      <button type="button" data-tab="about" data-i18n="atlas.tabs.about">Data & honesty</button>
     </div>
-    <div class="pane" id="profile"><div id="onboard" class="v2only"></div><p class="mute" data-i18n="atlas.prof.tap">Tap any neighbourhood on the map.</p></div>
+    <div class="pane" id="profile"><div id="onboard" class="v2only"></div><h2 data-i18n="atlas.prof.empty">Tap a neighbourhood</h2><p class="mute small" data-i18n="atlas.prof.empty_hint"></p></div>
     <div class="pane" id="explore" hidden></div>
     <div class="pane" id="compare" hidden></div>
     <div class="pane about" id="about" hidden></div>

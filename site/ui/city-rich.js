@@ -1,6 +1,6 @@
 (async()=>{
 const I=I18n,A=AtlasApp;
-await I.load(['common','atlas','discover','ankara','directory','controls','story','terms']);
+await I.load(['common','cities','atlas','discover','ankara','directory','controls','story','terms']);
 I.apply();
 document.title=I.t('atlas.title',{city:'Ankara'});
 document.querySelector('#title').textContent=I.t('atlas.header.title',{city:'Ankara'});

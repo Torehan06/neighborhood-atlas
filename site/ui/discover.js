@@ -112,7 +112,7 @@
       const on = activeLens && activeLens.id === l.id;
       return `<button type="button" class="disc-lens" data-lens="${esc(l.id)}" data-layer="${esc(l.layer)}"${l.sub ? ` data-sub="${esc(l.sub)}"` : ''} aria-pressed="${on}">${ICONS[l.id] || ''}<span class="disc-lens-lbl">${esc(I.t(l.labelKey))}</span></button>`;
     }).join('');
-    lensEl.innerHTML = `<div class="disc-lens-track" role="toolbar" aria-label="${esc(I.t('atlas.ctl.cats'))}">${btns}</div><button type="button" class="disc-surprise" id="disc-surprise">${ICONS.spark}<span>${esc(I.t('discover.lens.surprise'))}</span></button>`;
+    lensEl.innerHTML = `<div class="disc-lens-track" role="toolbar" aria-label="${esc(I.t('atlas.cmdk.grp.layers'))}">${btns}</div><button type="button" class="disc-surprise" id="disc-surprise">${ICONS.spark}<span>${esc(I.t('discover.lens.surprise'))}</span></button>`;
   }
 
   function renderLegend() {
