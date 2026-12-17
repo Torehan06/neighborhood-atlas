@@ -101,5 +101,7 @@ def pack_rail(rail_obj, scale=100000):
         }
         if line.get("ref"):
             rec["ref"] = line["ref"]
+        if line.get("status") and line["status"] != "open":
+            rec["status"] = line["status"]    # planned / under construction / disused lines are drawn dashed
         out_lines.append(rec)
     return {"scale": scale, "origin": [olat, olon], "lines": out_lines}
