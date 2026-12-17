@@ -6,3 +6,5 @@ dist-verify/
 __pycache__/
 *.pyc
 .venv/
+pipeline/visual/node_modules/
+pipeline/visual/out/

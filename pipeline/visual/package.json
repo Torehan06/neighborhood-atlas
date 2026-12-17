@@ -1,0 +1,12 @@
+{
+  "name": "atlas-visual-gate",
+  "private": true,
+  "description": "Screenshot-diff gate for the city pages (see pipeline/visual/shots.mjs)",
+  "type": "module",
+  "dependencies": {
+    "leaflet": "1.9.4",
+    "pixelmatch": "6.0.0",
+    "playwright-core": "1.49.1",
+    "pngjs": "7.0.0"
+  }
+}

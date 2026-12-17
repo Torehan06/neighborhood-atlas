@@ -77,6 +77,93 @@ jobs:
         with:
           path: dist
 
+  # Pull requests only: build the base too and compare screenshots of the city pages.
+  build-base:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+      - run: pip install -r pipeline/requirements.txt
+      - run: bash pipeline/fetch_sources.sh
+      - name: Build the base ref (same steps as the build job, without the checks)
+        working-directory: pipeline
+        run: |
+          python3 01_base.py
+          python3 osm_rail.py
+          python3 osm_levels.py
+          python3 02_features.py
+          python3 04_details.py
+          python3 03_build.py
+      - run: python3 pipeline/world/w_build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-dist-base
+          path: dist
+          retention-days: 1
+
+  visual-diff:
+    if: github.event_name == 'pull_request'
+    needs: [build, build-base]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-dist
+          path: dist-head
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-dist-base
+          path: dist-base
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install the screenshot tooling
+        working-directory: pipeline/visual
+        run: npm ci --no-audit --no-fund
+      - name: Screenshot base and head (desktop + mobile, fixed states)
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        working-directory: pipeline/visual
+        run: |
+          node shots.mjs capture --site ../../dist-base --out ../../shots/base &
+          node shots.mjs capture --site ../../dist-head --out ../../shots/head &
+          wait -n; s1=$?; wait; s2=$?
+          [ "$s1" = 0 ] && [ "$s2" = 0 ]
+      - name: Diff
+        id: diff
+        continue-on-error: true
+        working-directory: pipeline/visual
+        run: node shots.mjs diff --a ../../shots/base --b ../../shots/head --out ../../shots/diff --md ../../shots/summary.md
+      - name: Summary
+        if: always()
+        run: cat shots/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-diff
+          path: shots
+          retention-days: 14
+      - name: Fail on unintended visual changes
+        if: steps.diff.outcome == 'failure'
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if printf '%s\n' "$BODY" | tr -d '\r' | grep -qiE '^[[:space:]]*visual-change:[[:space:]]*intended[[:space:]]*$'; then
+            echo "Pixel changes found, but the PR body says 'visual-change: intended'."
+          else
+            echo "::error::Screenshots changed. If intended, add the line 'visual-change: intended' to the PR description and re-run this job."
+            exit 1
+          fi
+
   payload-size:
     needs: build
     runs-on: ubuntu-latest
