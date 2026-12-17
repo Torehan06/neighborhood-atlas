@@ -113,7 +113,7 @@ def features(v):
     rail = _load(v.d / "rail.json") if W else None
     has_lines = bool((rail or {}).get("lines")) if W else bool(v.map.get("rail"))
     F["rail"] = _f(has_lines, "OpenStreetMap" + (" with Ankara metro/rail inventory" if ank else ""))
-    F["rail_q"] = _f(W and v.file("rail-q.json"), "OpenStreetMap")
+    F["rail_q"] = _f(v.file("rail-q.json"), "OpenStreetMap")
     F["station_catchments"] = _f(ank and any("p800" in s for s in v.map.get("stations", [])), "TUIK residents within 800 m and 1.5 km of each station")
     # --- politics
     ne = len((v.el or {}).get("elections", []))
@@ -123,7 +123,7 @@ def features(v):
     F["contests"] = _f(ne > 0 and (bool((v.city.get("el_meta") or {}).get("sub")) if W else v.has("ge2023.CHP", "el2024.shares")), "official results", "per-contest, per-choice vote layers")
     F["political_history"] = _f(ne >= 2 and (v.has("vhist") if ank else True), "official results")
     # --- cross-city and directory
-    tw = _load(v.d / "twins.json") if W else None
+    tw = _load(v.d / "twins.json")
     F["twins"] = _f(bool((tw or {}).get("twins")) and v.nonempty_dir("twins"), "nearest neighbours across cities on measures built the same way everywhere")
     pl = _load(v.d / "places.json")
     F["places"] = _f(bool(pl), "OpenStreetMap / Overture places by neighbourhood")
