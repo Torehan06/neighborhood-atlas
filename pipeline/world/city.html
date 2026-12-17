@@ -9,11 +9,20 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!--@if rich-->
+<title>Ankara mahalle atlas</title>
+<meta name="claude:search" content="An interactive atlas of Ankara's neighbourhoods (mahalle) across nine central districts. Pick a layer such as density, rail and bus access, building footprints, street intersections, green space, amenities, every election since 2009, swing and turnout, rent or archetype scores; tap a neighbourhood for its full profile and vote history, rank neighbourhoods, compare two side by side, or plot any metric against any other. A choropleth city map with metro lines, like a census atlas or neighbourhood explorer.">
+<!--@else-->
 <title>Neighbourhood atlas</title>
+<!--@endif-->
 <script src="../ui/boot.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!--@if rich-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap">
+<!--@else-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<!--@endif-->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 /* One neutral palette, dark first. Blue is the only accent: links, focus, bars. */
@@ -36,10 +45,51 @@ a:hover{text-decoration-color:currentColor}
 .theme svg{width:14px;height:14px}
 .theme[aria-pressed=true]{background:var(--soft)}
 @media(min-width:901px){select,input[type=search],input[type=number]{font-size:14px}}
+<!--@if rich-->
+.sub button[aria-pressed=true],button.on{background:var(--soft);border-color:var(--ink);font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<link rel="stylesheet" href="../directory.css">
+<link rel="stylesheet" href="../ui/ui.css">
+<link rel="stylesheet" href="../ui/atlas.css">
+<link rel="stylesheet" href="../ui/discover.css">
+</head>
+<body>
+<style>
+<!--@endif-->
 header{flex:none;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:8px 16px;border-bottom:1px solid var(--line)}
 header h1{font-size:18px}
 header p{margin:0;color:var(--mute);font-size:12px}
+<!--@if rich-->
+.hctl{flex:none;display:flex;gap:8px;align-items:center}#q{width:280px}
+@media(max-width:900px){header{padding:8px 12px}.hctl{width:100%;flex:auto}#q{flex:1;width:auto}.theme span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.theme{width:36px;padding:0;justify-content:center}}
+</style>
+<header>
+  <div class="htitle">
+    <a class="hbrand v2only" href="../" aria-label="All cities" data-i18n-attr="aria-label:atlas.header.all_cities;title:atlas.header.all_cities"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--acc)"/><stop offset="1" stop-color="var(--acc2)"/></linearGradient></defs><path d="M16 2l11.3 6.5v13L16 28 4.7 21.5v-13z" fill="none" stroke="url(#lg)" stroke-width="2"/><path d="M16 9l5.2 3v6L16 21l-5.2-3v-6z" fill="url(#lg)"/></svg></a>
+    <div>
+      <h1 id="title">Neighbourhood atlas</h1>
+      <p id="sub"></p>
+    </div>
+  </div>
+  <div class="hctl">
+    <a class="finder-link" href="../places/?city=CITY_SLUG" data-i18n="directory.search_places">Search places</a>
+    <a href="../" data-i18n="atlas.header.all_cities">All cities</a>
+    <input id="q" class="classic-only" type="search" list="names" placeholder="Find a neighbourhood…" aria-label="Find a neighbourhood" data-i18n-attr="aria-label:atlas.search.short;placeholder:atlas.search.short">
+    <datalist id="names"></datalist>
+    <button type="button" class="cmdk-trigger v2only" id="cmdk-btn"><span>Search…</span><kbd>/</kbd></button>
+    <button type="button" class="kbd-btn v2only" id="kbd-btn" aria-label="Keyboard shortcuts">?</button>
+    <div data-mode-switch></div>
+    <div data-lang-menu></div>
+    <button type="button" class="theme" aria-pressed="true" aria-label="Dark mode" title="Dark mode on or off" data-i18n-attr="aria-label:common.theme.dark;title:common.theme.title"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="currentColor"/></svg><span data-i18n="common.theme.dark">Dark mode</span></button>
+  </div>
+</header>
+
+
+<style>
+<!--@else-->
 .hctl{flex:none;display:flex;gap:8px;align-items:center}#q{width:240px}
+<!--@endif-->
 .wrap{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1fr) 440px;min-height:560px;height:0}
 #mapbox{position:relative;background:var(--map)}
 #map{position:absolute;inset:0;background:var(--map)}
@@ -61,8 +111,38 @@ header p{margin:0;color:var(--mute);font-size:12px}
 .leaflet-tooltip{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.2);font:12px/1.4 var(--f);padding:4px 8px}
 .leaflet-tooltip b{font-weight:600}
 .leaflet-tooltip-left::before{border-left-color:var(--line)}.leaflet-tooltip-right::before{border-right-color:var(--line)}
+<!--@if rich-->
+.tog{position:absolute;z-index:500;right:12px;top:88px;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:2px}
+.tog label{padding:0 10px 0 8px;font-size:12px;display:flex;gap:6px;align-items:center;min-height:32px;cursor:pointer}
+.tog label+label{border-top:1px solid var(--line)}
+.tog input{accent-color:var(--acc);margin:0}
+.dlab{font-size:12px;font-weight:600;color:var(--ink);text-shadow:0 0 2px var(--bg),0 0 3px var(--bg),0 0 4px var(--bg);white-space:nowrap;pointer-events:none}
+#legend .est{margin-left:4px;font-weight:400}
+.cats{display:flex;flex-wrap:wrap;gap:4px 12px}.cats span{display:inline-flex;gap:6px;align-items:center}.cats i{width:10px;height:10px;display:inline-block}
+@media(max-width:900px){html,body{height:auto}body{display:block}.wrap{grid-template-columns:1fr;height:auto;min-height:0}#mapbox{height:62vh;min-height:420px}.leaflet-control-attribution{white-space:nowrap;overflow-x:auto;max-width:calc(100vw - 12px)}#legend{bottom:28px;padding:6px 8px}}
+</style>
+<div class="wrap">
+  <div id="mapbox">
+    <div id="map" role="img" aria-label="Map of neighbourhoods" data-i18n-attr="aria-label:atlas.map.aria"></div>
+    <div id="load" data-i18n="atlas.load">Loading atlas…</div>
+    <div class="ctl">
+      <div class="cat-chips v2only" id="cats"></div>
+      <div class="ctl-bar"><select id="layer" aria-label="Map layer" data-i18n-attr="aria-label:atlas.layer.label"></select><select id="sublayer" aria-label="Layer option" data-i18n-attr="aria-label:atlas.layer.sub" hidden></select></div>
+    </div>
+    <div id="legend"></div>
+    <div class="tog">
+      <label><input type="checkbox" id="trail" checked> <span data-i18n="atlas.overlay.rail">Rail</span></label>
+      <label><input type="checkbox" id="tdist" checked> <span data-i18n="atlas.overlay.districts">Districts</span></label>
+    </div>
+  </div>
+
+<style>
+aside{border-left:1px solid var(--line);overflow-y:auto;display:flex;flex-direction:column;scrollbar-gutter:stable}
+.tabs{flex:none;display:flex;gap:16px;padding:0 16px;border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:0;background:var(--bg);z-index:2}
+<!--@else-->
 aside{border-inline-start:1px solid var(--line);overflow-y:auto;display:flex;flex-direction:column;scrollbar-gutter:stable}
 .tabs{flex:none;display:flex;gap:14px;padding:0 16px;border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:0;background:var(--bg);z-index:2}
+<!--@endif-->
 .tabs button{flex:none;border:0;border-radius:0;background:none;height:40px;padding:0;color:var(--mute);font-size:13px;font-weight:600;box-shadow:inset 0 -2px 0 transparent}
 .tabs button:hover{color:var(--ink)}
 .tabs button.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
@@ -80,14 +160,29 @@ aside{border-inline-start:1px solid var(--line);overflow-y:auto;display:flex;fle
 .bar{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center;font-size:12px;line-height:1.3;min-height:20px}
 .bar .t{height:8px;background:var(--soft);position:relative}.bar .t i{display:block;height:100%;background:var(--data)}
 .bar .t u{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--ink)}
+<!--@if rich-->
+.bar em{font-style:normal;text-align:right}
+<!--@else-->
 .bar em{font-style:normal;text-align:end}
+<!--@endif-->
 .desc{line-height:1.5;margin:8px 0 0;max-width:62ch}
+<!--@if rich-->
+.sim{margin:4px 0 0;padding-left:20px;columns:2;column-gap:16px}.sim li{break-inside:avoid;padding:2px 0}
+<!--@else-->
 .sim{margin:4px 0 0;padding-inline-start:20px;columns:2;column-gap:16px}.sim li{break-inside:avoid;padding:2px 0}
+<!--@endif-->
 .lst{list-style:none;margin:0;padding:0}.lst li{border-bottom:1px solid var(--line)}
 .lst button{all:unset;cursor:pointer;display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:8px;width:100%;padding:6px 4px;box-sizing:border-box;align-items:baseline}
 .lst button:hover{background:var(--soft)}.lst button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+<!--@if rich-->
+.lst button>b{color:var(--mute);font-weight:400;font-size:12px;text-align:right}
+<!--@else-->
 .lst button>b{color:var(--mute);font-weight:400;font-size:12px;text-align:end}
+<!--@endif-->
 .lst button>span:last-child{font-weight:600}
+<!--@if rich-->
+.about p,.about li{max-width:68ch}.about li{margin:0 0 8px}.about ul{padding-left:20px}
+<!--@else-->
 .about p,.about li{max-width:68ch}.about li{margin:0 0 8px}.about ul{padding-inline-start:20px}
 .twin{margin:4px 0 8px;line-height:1.45}.twin b{font-weight:600}
 .tog{position:absolute;z-index:500;right:12px;top:88px;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:2px}
@@ -96,8 +191,45 @@ aside{border-inline-start:1px solid var(--line);overflow-y:auto;display:flex;fle
 .tog label+label{border-top:1px solid var(--line)}
 .tog input{accent-color:var(--acc);margin:0}
 .dlab{font-size:12px;font-weight:600;color:var(--ink);text-shadow:0 0 2px var(--bg),0 0 3px var(--bg),0 0 4px var(--bg);white-space:nowrap;pointer-events:none}
+<!--@endif-->
 .chart{width:100%;display:block;overflow:visible}
 .chart text{font:11px var(--f);fill:var(--mute)}
+<!--@if rich-->
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;margin-top:4px}.leg span{display:inline-flex;gap:6px;align-items:center}.leg i{width:12px;height:2px;display:inline-block}
+details.el summary{cursor:pointer;font-size:12px;margin-top:12px;color:var(--mute)}
+details.el summary:hover{color:var(--ink)}
+table.el{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}table.el td{padding:4px;border-bottom:1px solid var(--line)}table.el td:nth-child(n+3){text-align:right}
+.dot{display:inline-block;width:8px;height:8px;margin-right:6px}
+#profile>.row+.kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 12px}
+/* six tabs: spread them so all fit in the 440px panel */
+.tabs{gap:4px;padding:0 12px;justify-content:space-between}
+.bar.hi .t i{background:var(--acc)}.bar.hi>span:first-child{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{display:inline-flex;align-items:center;border-radius:2px;padding:0 4px;font-size:11px;font-weight:600;color:#fff;line-height:16px;vertical-align:1px}
+.vibe{font-size:14px;line-height:1.45;margin:8px 0 0}
+.estt{font-style:normal;display:block;font-size:11px;color:var(--mute)}
+.sim button{background:none;border:0;height:auto;padding:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);text-underline-offset:2px}
+.sim button:hover{text-decoration-color:currentColor}
+.sky{width:100%;height:120px;display:block}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row .est+.est::before{content:"· ";margin-right:2px}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) 120px 1.5em;gap:8px;align-items:center;margin:2px 0}
+.sl input{accent-color:var(--acc);height:28px}
+.sl output,.sl span:last-child{font-weight:600;text-align:right}
+table.cmp{width:100%;border-collapse:collapse;font-size:12px}
+table.cmp td,table.cmp th{padding:4px;border-bottom:1px solid var(--line);text-align:right}
+table.cmp th{font-weight:600;border-bottom-color:var(--ink);vertical-align:bottom}
+table.cmp td:first-child,table.cmp th:first-child{text-align:left;color:var(--mute)}
+.win{font-weight:600;color:var(--acc)}
+.sub{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0 12px}
+.sub button{font-size:13px}
+.ctl2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;font-size:13px}
+svg.sc circle{cursor:pointer}svg.sc text{font:11px var(--f);fill:var(--mute)}
+.stat{font-size:13px;margin:8px 0}
+#arch h3 button{height:32px;font-weight:600;font-size:14px;display:inline-flex;gap:6px;align-items:center}
+@media(max-width:900px){aside{border-left:0;border-top:1px solid var(--line)}.pane{padding:12px 12px 28px}}
+@media(max-width:420px){#profile>.row+.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.bars{column-gap:8px}.sim{columns:1}}
+<!--@else-->
 .leg{display:flex;flex-wrap:wrap;gap:6px 12px;margin:4px 0 8px;font-size:12px;color:var(--mute)}
 .leg span{display:inline-flex;align-items:center;gap:5px}
 .leg i{display:inline-block;width:12px;height:3px}
@@ -127,7 +259,64 @@ table.cmp td.win{color:var(--acc);font-weight:600}
 @media(max-width:900px){html,body{height:auto}body{display:block}.wrap{grid-template-columns:1fr;height:auto;min-height:0}#mapbox{height:62vh;min-height:420px}aside{border-inline-start:0;border-top:1px solid var(--line)}.leaflet-control-attribution{white-space:nowrap;overflow-x:auto;scrollbar-width:none;max-width:calc(100vw - 12px)}.leaflet-control-attribution::-webkit-scrollbar{display:none}#legend{bottom:28px;padding:6px 8px}header{padding:8px 12px}.hctl{width:100%;flex:auto;flex-wrap:wrap}#city{flex:0 0 34%}#q{flex:1;width:auto;min-width:120px}.theme span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.theme{width:36px;padding:0;justify-content:center}.pane{padding:12px 12px 28px}}
 @media(max-width:520px){.kpis.k4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+<!--@endif-->
 </style>
+<!--@if rich-->
+  <aside><div id="onboard" hidden></div>
+    <nav class="tabs" role="tablist">
+      <button data-tab="profile" class="on" data-i18n-html="atlas.tabs.profile">Profile</button>
+      <button data-tab="explore" data-i18n-html="atlas.tabs.explore">Explore</button>
+      <button data-tab="match" data-i18n-html="ankara.match_me">Match me</button>
+      <button data-tab="compare" data-i18n-html="atlas.tabs.compare">Compare</button>
+      <button data-tab="arch" data-i18n-html="ankara.archetypes">Archetypes</button>
+      <button data-tab="about" data-i18n="atlas.tabs.about">Data & honesty</button>
+    </nav>
+    <section class="pane" id="profile"><h2 data-i18n-html="ankara.tap_a_mahalle">Tap a mahalle</h2><p class="mute" data-i18n-html="ankara.every_neighbourhood_has_a_full_profile_p">Every neighbourhood has a full profile: population, density, rail and commute times, building heights and era, who lives there, rents, elections, and a 0–100 score on 16 urban archetypes.</p></section>
+    <section class="pane" id="match" hidden></section>
+    <section class="pane" id="compare" hidden></section>
+    <section class="pane" id="arch" hidden></section>
+    <section class="pane" id="explore" hidden></section>
+    <section class="pane about" id="about" hidden>
+      <h2 data-i18n-html="ankara.what_s_measured_and_what_s_guessed">What's measured and what's guessed</h2>
+      <p data-i18n-html="ankara.each_layer_is_tagged_measured_model_or_e">Each layer is tagged <span class="est">measured</span>, <span class="est">model</span> or <span class="est">estimate</span>.</p>
+      <h3 data-i18n-html="ankara.measured">Measured</h3>
+      <ul>
+        <li data-i18n-html="ankara.boundaries_ankara_b_y_k_ehir_belediyesi_"><b>Boundaries</b>: Ankara Büyükşehir Belediyesi, Şeffaf Ankara MAKS mahalle layer (CC BY 4.0), via ttezer/turkiye-harita-verisi. 497 polygons including 8 OSBs; Çankaya's Namık Kemal has no population record.</li>
+        <li data-i18n-html="ankara.population_t_i_k_adnks_31_dec_2023_by_ma"><b>Population</b>: TÜİK ADNKS, 31 Dec 2023, by mahalle (via furkanipek/turkiye-veritabani). Density is gross: forests, campuses and fields count as area.</li>
+        <li data-i18n-html="ankara.voters_and_elections_ysk_ballot_box_data"><b>Voters and elections</b>: YSK ballot-box data aggregated to mahalle by hamikumbasar/turkiye-secim-haritasi (CC BY-SA 4.0). 2024 is the <i>district</i> mayoral race. Registered voters 2014→2024 stand in for "then vs now", because mahalle population history isn't in the bundle.</li>
+        <li data-i18n-html="ankara.building_heights_where_a_mahalle_has_at_"><b>Building heights</b>: where a mahalle has at least 30 OpenStreetMap buildings tagged with <code>building:levels</code>, typical floors are their median and "tallest" their 90th percentile (© OpenStreetMap contributors, ODbL). Elsewhere floors stay hand estimates (below). The profile badge says which.</li>
+        <li data-i18n-html="ankara.land_heat_and_hazards_are_measured_heigh"><b>Land, heat and hazards</b> are measured. <b>Height and slope</b>: Copernicus 30 m elevation model, slope on a ~150 m smoothed surface so buildings don't count as hills, averaged where people live. <b>Summer heat</b>: Landsat 8/9 surface temperature from seven clear July–August passes (2023–25, about 11:30), with clouds and water masked, shown against the city average of each pass. This is how hot roofs, roads and ground get, not the air temperature. <b>Floods</b>: 2017–25 fire-brigade flood callouts from ABB's GIS. <b>Faults</b>: the MTA active-fault map as served by ABB. <b>Main roads</b>: residents within 100 m of an OSM motorway, trunk or primary road. A citywide ground-condition (liquefaction, landslide) layer isn't public: ABB's geological survey layer covers only one 6 km² area.</li>
+        <li data-i18n-html="ankara.walkability_averages_five_percentiles_in"><b>Walkability</b> averages five percentiles (intersection density, everyday places within 500 m, essentials within 800 m, bus stop within 300 m, flat ground). <b>Mahalle like this one</b> finds the five nearest on twelve standardised measures.</li>
+        <li data-i18n-html="ankara.median_age_and_share_aged_65_are_estimat"><b>Median age and share aged 65+ are estimates.</b> No public source gives ages by mahalle for Ankara. Each district's figures add up exactly to TÜİK's official 2023 0–14 / 15–64 / 65+ totals. Within a district, mahalle are spread by the share of residents who are not on the 2023 voter roll (mostly children): each mahalle gets a real age pyramid (Kadıköy 2023, TÜİK, single years) tilted to match that share. Tested where real mahalle data exists: on Kadıköy's 21 mahalle the 65+ estimate is off by 2.8 points on average, against 4.1 for using the district average everywhere. For Turkey as a whole it gives a median age of 33.5 (TÜİK: 34.0). Marked low confidence where under 65% of residents vote here (students, conscripts, non-citizens) or under 1,000 people live; prisons, dorm campuses and workplaces get their district's average.</li>
+        <li data-i18n-html="ankara.under_18_share_1_2023_voters_population_"><b>Under-18 share</b> = 1 − (2023 voters ÷ population). A proxy: foreign residents, prisoners, conscripts and dorm students who vote back home all push it up.</li>
+        <li data-i18n-html="ankara.every_vote_since_2009_15_elections_and_r"><b>Every vote since 2009</b>: 15 elections and referendums, mahalle by mahalle (YSK via turkiye-secim-haritasi, CC BY-SA 4.0). The local races are the <i>district mayor</i> vote. Alliances decide who runs (in 2019 the opposition candidate was CHP in some districts and İYİ in others), so local results are compared as blocs: the <b>swing</b> is the change in AKP+MHP+BBP share between the 2019 and 2024 district-mayor races. "Erdoğan / Yes" is his share in the 2014, 2018 and 2023 presidential votes and the Yes share in the 2010 and 2017 referendums, which he campaigned for. <b>Party fragmentation</b> is the effective number of parties, 1 ÷ Σ(share²), in the 2023 general election, with the small parties YSK lumps as "Diğer" counted as one. Turnout above 100% (a known YSK data issue) is left blank. Mahalle that were split or renamed since 2009 have gaps in their early history.</li>
+        <li data-i18n-html="ankara.buildings_and_earthquake_codes_abb_build"><b>Buildings and earthquake codes</b> (ABB building report, official): every mahalle's building count, split by the seismic code in force when each was built. Ankara reports its older stock inconsistently: some mahalle split it at 1998, others don't. So the comparable figures are the share built before the 2007 code and the share built under the 2018 code.</li>
+        <li data-i18n-html="ankara.bus_stops_are_ego_s_own_list_of_10_351_s"><b>Bus stops</b> are EGO's own list of 10,351 stops (ABB city-guide map), not OSM. OSM's stops are thin in Sincan, Etimesgut and Pursaklar.</li>
+        <li data-i18n-html="ankara.streets_and_buildings_openstreetmap_odbl"><b>Streets and buildings</b> (OpenStreetMap, ODbL): footprint coverage (share of the ground under a building), median footprint, street intersections (nodes where three or more segments of public streets meet, excluding motorways, links, service roads and footpaths) per km², and public green space (parks, gardens, playgrounds and recreation grounds not tagged private). OSM has fewer than half of ABB's buildings in about 200 mahalle (mostly gecekondu and newer edges), so footprint figures are blank where it has under 70%, and the <i>OSM building completeness</i> layer shows where. </li>
+        <li data-i18n-html="ankara.amenities_osm_s_shops_and_services_are_t"><b>Amenities</b>: OSM's shops and services are thin in Ankara (about 2,500 places to eat mapped for 5.2 million people), so each group is also counted from <a href="https://overturemaps.org/">Overture Maps</a> places (release 2026-11-18; Meta, Microsoft, Foursquare, AllThePlaces; CDLA-Permissive-2.0, Apache-2.0, CC0), keeping only entries with Overture confidence ≥ 0.5 that aren't marked closed. Each mahalle shows the higher of the two counts, since both undercount. Pharmacies and places of worship are fuller in OSM; restaurants, cafés, shops, banks and ATMs, clinics, cinemas and theatres are fuller in Overture. For the essentials-within-800 m measure, a place in either source counts. Overture has some stale or miscategorised listings. ATMs inside bank branches are often listed only as the bank.</li>
+      </ul>
+      <h3 data-i18n-html="ankara.model">Model</h3>
+      <ul>
+        <li data-i18n-html="ankara.rail_stations_and_track_come_from_openst"><b>Rail</b>: stations and track come from OpenStreetMap route relations (© OpenStreetMap contributors, ODbL), snapshot in <code>data/osm/</code>. Dikimevi–Natoyolu is drawn dashed: under construction. Walk distance is the median over points spread evenly across the polygon, × 1.25 for street detours.</li>
+        <li data-i18n-html="ankara.commute_walk_80_m_min_or_a_feeder_bus_be"><b>Commute</b>: walk (80 m/min) or a feeder bus beyond ~1.2 km, plus half a headway, plus ride time at average line speed, plus 4 min per transfer. Car-free, off-peak, no traffic. Buses that go straight to the destination aren't modelled, except as a rough direct-bus fallback.</li>
+        <li data-i18n-html="ankara.where_people_live_each_mahalle_s_t_i_k_p"><b>Where people live</b>: each mahalle's TÜİK population is spread over its residential-looking OSM buildings (not shops, mosques, schools, warehouses and the like) in proportion to footprint area. Where OSM lacks buildings that ABB counts, the residents of the missing ones are spread evenly over the mahalle, and mahalle with fewer than five usable buildings use evenly spaced points only. From that come "residents within 800 m of a station", "within 300 m of a bus stop", <b>everyday essentials</b> (a grocer or bakery, a pharmacy, a school, a park of at least 0.1 ha, and a bus stop or station, all within 800 m), and each station's catchment. Distances are straight lines, so real walks are about 25% longer.</li>
+        <li data-i18n-html="ankara.when_dikimevi_natoyolu_opens_the_same_co"><b>When Dikimevi–Natoyolu opens</b>: the same commute model, run again with the line in service at its assumed speed and headway. Only the minutes it saves are shown.</li>
+        <li data-i18n-html="ankara.rent_and_sale_per_m_district_averages_em"><b>Rent and sale per m²</b>: district averages (Emlakjet/Evdeğer, mid-2026, nudged forward to late 2026) spread across mahalle by my wealth estimate and building age. Use it for ranking, not budgeting.</li>
+      </ul>
+      <h3 data-i18n-html="ankara.estimate_written_by_claude">Estimate (written by Claude)</h3>
+      <ul>
+        <li data-i18n-html="ankara.floors_where_osm_coverage_is_thin_buildi"><b>Floors where OSM coverage is thin, building era, renewal, wealth (1–5), resident mix and the one-line vibe</b> were written by hand for about 380 mahalle. Former villages got a rural default. Each row carries a confidence level (shown in the profile). Well-known places such as Kavaklıdere, Çukurambar, Eryaman and Tuzluçayır are solid. Many interchangeable Dikmen, Keçiören and Sincan blocks are educated guesses.</li>
+        <li data-i18n-html="ankara.resident_mix_blends_those_hand_tags_60_w"><b>Resident mix</b> blends those hand tags (60%) with the measured under-18 and adult shares (40%).</li>
+        <li data-i18n-html="ankara.university_degree_graduate_degree_middle"><b>University degree, graduate degree, middle-aged and civil servants</b>: TÜİK doesn't publish education, age or occupation per mahalle, and its district tables only sit behind interactive query tools. So these are indices built from what's already here, scaled so the 99th percentile = 100. University degree comes from the wealth level and the white-collar and young-professional estimates. Graduate degree adds how close residents live to a university campus (OSM). Middle-aged comes from the measured adult share and building era. Civil servants come from state/military housing, 1980s–2000s cooperative estates (many built by civil-servant co-ops) and white-collar estimates. Graduate degree and civil servants are low confidence.</li>
+        <li data-i18n-html="ankara.newcomers_since_2019_measured_net_growth"><b>Newcomers since 2019</b> (measured): net growth of the voter roll from 2019 to 2024, as a share of 2024 voters. It's net, so a mahalle where as many people leave as arrive shows 0.</li>
+        <li data-i18n-html="ankara.archetype_scores_are_formulas_over_all_o"><b>Archetype scores</b> are formulas over all of the above, scaled so the 99th percentile = 100. They're relative: 100 means "among the most X in this set".</li>
+      </ul>
+      <h3 data-i18n-html="atlas.tabs.explore">Explore</h3>
+      <p data-i18n-html="ankara.the_explore_tab_plots_any_number_against">The <i>Explore</i> tab plots any number against any other (Pearson r on the scale shown, Spearman ρ on ranks), ranks mahalle, averages by district (weighted by population, or by registered voters for votes), lists the residents around every station, and downloads everything as CSV or GeoJSON.</p>
+      <p class="mute small" id="built">Built 14 Dec 2026. The pipeline that rebuilds every number ships alongside this page.</p>
+    <div class="about-foot"><span data-ui-switch></span></div>
+    </section>
+<!--@else-->
 <link rel="stylesheet" href="../directory.css">
 <link rel="stylesheet" href="../ui/ui.css">
 <link rel="stylesheet" href="../ui/atlas.css">
@@ -178,8 +367,12 @@ table.cmp td.win{color:var(--acc);font-weight:600}
     <div class="pane" id="explore" hidden></div>
     <div class="pane" id="compare" hidden></div>
     <div class="pane about" id="about" hidden></div>
+<!--@endif-->
   </aside>
 </div>
+<!--@if rich-->
+
+<!--@endif-->
 <script src="../i18n/i18n.js"></script>
 <script src="../ui/ui.js"></script>
 <script src="../ui/atlas.js"></script>
@@ -187,6 +380,10 @@ table.cmp td.win{color:var(--acc);font-weight:600}
 <script src="../ui/discover.js"></script>
 <script src="../directory.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<!--@if rich-->
+<script src="../ui/city-rich.js"></script>
+<!--@else-->
 <script src="../ui/city-core.js"></script>
+<!--@endif-->
 </body>
 </html>
