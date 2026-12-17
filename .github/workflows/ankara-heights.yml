@@ -1,7 +1,7 @@
 name: Ankara building heights (GHS-BUILT-H)
 
 # One-off, manual. Computes per-mahalle building heights for Ankara from the GHS-BUILT-H 2018 grid (EU JRC), the same
-# source and rule as the other cities (pipeline/world/w_height.py), and pushes data/ankara/heights.json on a branch.
+# source and rule as the other cities (pipeline/world/w_height.py), and pushes data/ankara/heights.json on a branch named data/ankara-heights-<run id>.
 on:
   workflow_dispatch:
 
@@ -31,7 +31,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b data/ankara-heights
+          git checkout -b data/ankara-heights-${{ github.run_id }}
           git add data/ankara/heights.json
           git commit -m "Ankara building heights from GHS-BUILT-H 2018"
-          git push origin data/ankara-heights
+          git push origin data/ankara-heights-${{ github.run_id }}
