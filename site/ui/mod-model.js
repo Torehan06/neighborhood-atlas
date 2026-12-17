@@ -36,18 +36,21 @@ const PRESETS={
 let W={rail:3,commute:3,lively:2,young:3,cheap:1,center:2},mDest='kizilay',mMaxRent=0,mMinPop=2000;
 function runMatch(){
   const tot=Object.values(W).reduce((a,b)=>a+b,0)||1;matchScore={};
-  for(const f of M.F){const p=f.p;if((p.pop||0)<mMinPop||!p.res)continue;if(mMaxRent&&p.rent_m2&&p.rent_m2>mMaxRent)continue;
+  const WH=AtlasCore.where?.state,WT=WH?.dest&&WH.times;
+  for(const f of M.F){const p=f.p;if((p.pop||0)<mMinPop||!p.res)continue;if(WT&&(WT[p.id]==null||WT[p.id]>WH.max))continue;if(mMaxRent&&p.rent_m2&&p.rent_m2>mMaxRent)continue;
     let s=0;for(const [k,,fn] of CRIT)if(W[k])s+=W[k]*fn(p,mDest);matchScore[p.id]=100*s/tot}
   const top=Object.entries(matchScore).sort((a,b)=>b[1]-a[1]).slice(0,15);
-  $('#mlist').innerHTML=top.map(([id,s],i)=>{const p=M.byId[id].p;return `<li><button data-id="${esc(id)}"><b>${i+1}</b><span>${esc(p.name)} <span class="mute small">${esc(p.group)}</span></span><span>${Math.round(s)}</span></button></li>`}).join('');
+  $('#mlist').innerHTML=top.map(([id,s],i)=>{const p=M.byId[id].p;return `<li><button data-id="${esc(id)}"><b>${i+1}</b><span>${esc(p.name)} <span class="mute small">${esc(p.group)}</span></span><span>${WT&&WT[id]!=null?I.mins(WT[id])+'<br>':''}${Math.round(s)}</span></button></li>`}).join('');
   if(M.cur.id==='match')M.restyle()
 }
 function buildMatch(){
   $('#match').innerHTML=`<h2>${I.esc(I.t('ankara.rank_every_mahalle_against_what_you_want'))}</h2><p class="mute small">${I.esc(I.t('ankara.set_how_much_each_thing_matters_0_3_the_'))}</p>
   <div class="row" id="pres">${Object.keys(PRESETS).map((k,i)=>`<button data-preset="${esc(k)}">${esc(I.t("controls.preset."+i))}</button>`).join('')}</div>
   <div id="sls" style="margin-top:12px">${CRIT.map(([k,l])=>`<div class="sl"><label for="w_${k}">${esc(l)}${k==='commute'?` <select id="mdest" aria-label="${I.esc(I.t('ankara.destination'))}">${Object.entries(M.raw.dests).map(([d,n])=>`<option value="${d}">${esc(n)}</option>`).join('')}</select>`:''}</label><input type="range" min="0" max="3" step="1" id="w_${k}" value="${W[k]||0}"><b id="o_${k}">${W[k]||0}</b></div>`).join('')}</div>
+  <div id="wh-dp"></div>
   <div class="row" style="margin-top:8px"><label class="small">${I.esc(I.t('ankara.max_rent_m'))} <input type="number" id="mrent" min="0" step="10" placeholder="${I.esc(I.t('ankara.any'))}" style="width:110px"></label><label class="small">${I.esc(I.t('ankara.min_population'))} <input type="number" id="mpop" min="0" step="500" value="2000" style="width:110px"></label></div>
   <h3>${I.esc(I.t('ankara.best_matches'))}</h3><ol class="lst" id="mlist"></ol>`;
+  if($('#wh-dp')&&AtlasCore.where&&AtlasCore.features.where_live?.available){AtlasCore.where.destPanel($('#wh-dp'));AtlasCore.where.onChange=()=>runMatch()}
   for(const [k] of CRIT)$('#w_'+k).oninput=e=>{W[k]=+e.target.value;$('#o_'+k).textContent=e.target.value;runMatch()};
   $('#mdest').onchange=e=>{mDest=e.target.value;runMatch()};
   $('#mrent').oninput=e=>{mMaxRent=+e.target.value||0;runMatch()};
