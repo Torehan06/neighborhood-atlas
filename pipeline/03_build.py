@@ -39,6 +39,10 @@ for f in F["features"]:
     det["pol"] = {k: v for k, v in det["pol"].items() if k != "voters"}   # full results live in elections.json
     feats.append({"type": "Feature", "geometry": gm,
                   "properties": {**f, **det}})
+HT = load_json(ROOT / "data" / "ankara" / "heights.json") if (ROOT / "data" / "ankara" / "heights.json").exists() else {}   # pipeline/world/w_height.py --ankara
+for p_ in (f["properties"] for f in feats):
+    h_ = HT.get(p_["id"])
+    if h_ and h_[0] is not None: p_["ht"] = {"m": h_[0], "m90": h_[1]}      # GHS-BUILT-H 2018 average building height, same as the other cities
 from age import estimate as estimate_age
 from derived import walkability, similar
 props = [f["properties"] for f in feats]
