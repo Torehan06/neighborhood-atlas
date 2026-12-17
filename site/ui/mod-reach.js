@@ -40,6 +40,13 @@ function ensure() {
 }
 AtlasCore.reach = { rpc, ensure, id: () => feat()?.id, hasPoi: () => poiOn, base: BASE, get info() { return info; }, get meta() { return meta; } };
 
+/* ---- travel time to the city centre (manifest feature centre_travel_time): dist/<slug>/commute.json, read before the layers are built */
+let TT = null;
+const hasTT = () => AtlasCore.features.centre_travel_time?.available;
+if (hasTT()) (AtlasCore.pending = AtlasCore.pending || []).push(fetch('commute.json', { cache: 'no-cache' }).then(r => r.json()).then(d => { TT = d; }).catch(() => {}));
+const ttOf = p => TT?.min?.[p.id] ?? null;
+const ttName = () => TT?.centreName || M.C.centre_name;
+
 const pane = () => $('#reach');
 const fmtKm2 = v => I.km2(v, v < 10 ? 2 : v < 100 ? 1 : 0);
 function clear() {
@@ -129,6 +136,20 @@ AtlasCore.pick = ll => {
   run(ll.lng, ll.lat); return true;
 };
 AtlasCore.register({
+  layers(ctx) {
+    if (!hasTT() || !TT) return [];
+    const c = ttName();
+    return [{ grp: 'transit', id: 'tt_centre', tag: 'model', label: I.t('reach.tt.layer', { centre: c }), def: I.t('reach.tt.def', { centre: c }), v: ttOf, fmt: v => I.mins(v) }].map(ctx.L);
+  },
+  profile(ctx, p) {
+    const v = hasTT() && TT ? ttOf(p) : null;
+    if (v == null) return '';
+    return `<h3>${esc(I.t('reach.tt.profile', { centre: ttName() }))} <span class="est">${esc(I.t('atlas.tag.model'))}</span></h3>
+  <div class="kpis"><div><b>${esc(I.mins(v))}</b><span>${esc(I.t('reach.tt.sub'))}</span></div></div><p class="small mute">${esc(I.t('reach.tt.note'))}</p>`;
+  },
+  compareRows() {
+    return hasTT() && TT ? [[I.t('reach.tt.row', { centre: ttName() }), p => ttOf(p), v => (v == null ? '–' : I.mins(v)), -1]] : [];
+  },
   tabs() {
     if (!feat()?.available) return [];
     return [{ id: 'reach', before: 'about', label: () => I.t('reach.tab'), build() { if (!$('#rc-out')) shell(); } }];
