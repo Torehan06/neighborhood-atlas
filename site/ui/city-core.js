@@ -405,7 +405,7 @@ function overlays(HOVER){
     const R=unpackRail(raw),lines=R.lines;
     casings=lines.flatMap(l=>l.geometry.map(g=>L.polyline(g,{color:T().casing,weight:l.mode==='tram'?4:5.5,opacity:.85,interactive:false})));
     railL=L.layerGroup([...casings,
-      ...lines.flatMap(l=>l.geometry.map(g=>L.polyline(g,{color:l.color,weight:l.mode==='tram'?2:3,opacity:.95,interactive:false}))),
+      ...lines.flatMap(l=>l.geometry.map(g=>L.polyline(g,{color:l.color,weight:l.mode==='tram'?2:3,opacity:.95,interactive:false,dashArray:l.status?'6 6':null}))),
       ...lines.flatMap(l=>l.stops.map(s=>{const m=L.circleMarker([s[1],s[2]],{radius:l.mode==='tram'?2:3,color:l.color,weight:1.5,fillColor:'#fff',fillOpacity:1,interactive:HOVER});
         return HOVER?m.bindTooltip(()=>`${esc(s[0]||I.t('atlas.prof.unnamed_stop'))} · ${esc(l.ref&&!l.name.includes(l.ref)?l.ref+' ':'')}${esc(l.name)} (${esc(kindOf(l.mode))})`):m}))]);
     if($('#trail').checked)railL.addTo(map);

@@ -12,7 +12,7 @@ from pathlib import Path
 from shapely.geometry import shape
 from shapely.ops import unary_union
 from common import *
-from geom_pack import bucket_id, num_buckets, pack_polygons
+from geom_pack import bucket_id, num_buckets, pack_polygons, pack_rail
 
 _env_out = os.environ.get("ATLAS_OUT_DIR")
 OUT = (Path(_env_out) if Path(_env_out).is_absolute() else ROOT / _env_out) if _env_out else (ROOT / "dist")
@@ -103,9 +103,53 @@ ank_map = {
         "rural": [1 if p.get("rural") else 0 for p in props],
     },
 }
+# --- world-layout keys, added next to the Ankara-specific ones so the one city program (site/ui/city-core.js) loads
+# Ankara like every other city. Same names as pipeline/world/w_build.py writes: u.g/pop/res/centre_km, city{}, m{}, land.passes.
+def is_res(p): return not p.get("osb") and not p.get("institutional") and (p.get("pop2023") or 0) > 0
+ank_map["u"].update({"g": ank_map["u"]["d"], "pop": ank_map["u"]["pop2023"], "centre_km": ank_map["u"]["dist_kizilay_km"],
+                     "res": [1 if is_res(p) else 0 for p in props]})
+EL_OUT = ANK / "el"
+EL_OUT.mkdir(exist_ok=True)
+rev = list(reversed(EL["elections"]))
+n_el = max(1, len(EL["m"]))
+sub = []
+for e in rev:
+    tot = defaultdict(float)
+    for m in EL["m"].values():
+        if e["id"] in m:
+            for k, v in m[e["id"]][2].items(): tot[k] += v
+    for k, _ in sorted(((k, v) for k, v in tot.items() if v / n_el >= 3), key=lambda x: -x[1]):
+        sub.append([f"{e['id']}|{k}", f"{e['label']}: {k}"])
+ank_map["city"] = {
+    "name": "Ankara", "country": "Türkiye", "centre": [32.8545, 39.9207], "centre_name": "Kızılay", "unit": "mahalle", "group": "District",
+    "source": "TÜİK ADNKS 2023 mahalle population; YSK election results (hamikumbasar/turkiye-secim-haritasi, CC BY-SA 4.0); ABB building and bus-stop data; OpenStreetMap",
+    "lang": "tr", "notes": [], "slug": "ankara", "census": "TÜİK", "fields": [], "city_avg": {}, "field_max": {}, "heat_passes": [],
+    "rail": True, "elections": True, "local_tag": "estimates + records", "pop_label": None, "buckets": n_buckets,
+    "elections_url": "../elections.json", "atlas_url": "../atlas.json", "atlas_key": "mahalle",
+    "el_meta": {"elections": EL["elections"], "derived": [], "has_turnout": any(r[0] is not None for m in EL["m"].values() for r in m.values()), "sub": sub},
+}
+el_b = defaultdict(lambda: {"m": {}})
+for p in props:
+    if p["id"] in EL["m"]: el_b[bucket_id(p["id"], n_buckets)]["m"][p["id"]] = EL["m"][p["id"]]
+for bkt in {bucket_id(p["id"], n_buckets) for p in props}:
+    dump_json({"elections": EL["elections"], "derived": [], "colors": {}, "series": None, "source": None, "m": el_b[bkt]["m"], "d": {}}, EL_OUT / f"{bkt}.json", separators=(",", ":"), sort_keys=True)
+
+def world_keys(p):
+    u, a, h = p.get("urban") or {}, p.get("access") or {}, p.get("hazard") or {}
+    m = {k: u[k] for k in ("cover", "fp_med", "inter_km2", "green_pct", "green_pc", "poi", "poi_near", "bldg") if u.get(k) is not None}
+    m.update({k: a[k] for k in ("rail800", "bus300", "ess800") if a.get(k) is not None})
+    if h.get("road100") is not None: m["road100"] = h["road100"]
+    out = {"m": m}
+    if p.get("land"): out["land"] = {**p["land"], "passes": p["land"].get("heat_passes")}
+    return out
+
+rail_obj = {"lines": [{"id": r["id"], "name": r["name"], "ref": r["id"], "mode": r["mode"], "color": r["color"], "status": r["status"],
+                      "geometry": r["geometry"], "stops": r["stations"]} for r in out["rail"]]}
+dump_json(rail_obj, ANK / "rail.json", separators=(",", ":"), sort_keys=True)
+dump_json(pack_rail(rail_obj), ANK / "rail-q.json", separators=(",", ":"), sort_keys=True)
 dump_json(ank_map, ANK / "map.json", separators=(",", ":"), sort_keys=True)
 
-metrics = {p["id"]: {k: v for k, v in p.items() if k not in CORE_KEYS and k not in PROFILE_ONLY_KEYS} for p in props}
+metrics = {p["id"]: {**{k: v for k, v in p.items() if k not in CORE_KEYS and k not in PROFILE_ONLY_KEYS}, **world_keys(p)} for p in props}
 dump_json(metrics, ANK / "metrics.json", separators=(",", ":"), sort_keys=True)
 
 prof_dir = ANK / "profiles"
@@ -113,7 +157,7 @@ prof_dir.mkdir(exist_ok=True)
 buckets = defaultdict(dict)
 for p in props:
     bkt = bucket_id(p["id"], n_buckets)
-    buckets[bkt][p["id"]] = {k: v for k, v in p.items() if k not in CORE_KEYS}
+    buckets[bkt][p["id"]] = {**{k: v for k, v in p.items() if k not in CORE_KEYS}, **world_keys(p)}
 for bkt, payload in buckets.items():
     dump_json(payload, prof_dir / f"{bkt}.json", separators=(",", ":"), sort_keys=True)
 
