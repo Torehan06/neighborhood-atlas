@@ -26,7 +26,7 @@ const PROF_P=new Map(),TWP_P=new Map(),ELB_P=new Map();
 const CORE_IDS=new Set(['density','pop','centre']);
 /* Capability modules: ui/mod-*.js files are loaded only for cities whose manifest lists the feature as available, and
    register hooks here (layers, profile blocks, tabs, explore views, about notes). One program renders every city. */
-const MODS=[],MODFILES={building_age:'mod-buildings.js',earthquake_code:'mod-buildings.js',hazards:'mod-hazards.js',commute:'mod-transit.js',station_catchments:'mod-transit.js',age:'mod-people.js',political_history:'mod-politics.js',archetypes:'mod-model.js',priorities_match:'mod-model.js',rent:'mod-model.js',reach:'mod-reach.js'};
+const MODS=[],MODFILES={building_age:'mod-buildings.js',earthquake_code:'mod-buildings.js',hazards:'mod-hazards.js',commute:'mod-transit.js',station_catchments:'mod-transit.js',age:'mod-people.js',political_history:'mod-politics.js',archetypes:'mod-model.js',priorities_match:'mod-model.js',rent:'mod-model.js',reach:'mod-reach.js',centre_travel_time:'mod-reach.js'};
 const feats=()=>window.AtlasCore.features;
 const hook=(name,...a)=>MODS.flatMap(m=>m[name]?[].concat(m[name](CTX,...a)||[]):[]);
 const CTX={I,A,$,esc,clip,SEQ,HEAT,DIV,POL,R,L:d=>NORM(d),fmtVal:(...a)=>fmtVal(...a),hfmt:(...a)=>hfmt(...a),bars,select:(...a)=>select(...a),bars:(...a)=>bars(...a),setLayer:(...a)=>setLayer(...a),tab:t=>tab(t),loadMetrics:()=>loadMetrics(),
@@ -487,7 +487,7 @@ function mountTabs(){
 function tab(t){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));document.querySelectorAll('aside .pane').forEach(x=>x.hidden=x.id!==t);if(t==='explore')explore();if(t==='compare')compare();XT.find(x=>x.id===t)?.build(CTX)}
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.tab)};
 
-loadModules().then(()=>Promise.all([fetch('map.json',{cache:'no-cache'}).then(r=>r.json()),fetch('../cities.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({cities:[],names:{}}))])).then(([raw,cl])=>{
+loadModules().then(()=>Promise.all([fetch('map.json',{cache:'no-cache'}).then(r=>r.json()),fetch('../cities.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({cities:[],names:{}})),...(window.AtlasCore.pending||[])])).then(([raw,cl])=>{
   const units={type:'FeatureCollection',features:raw.u.id.map((id,i)=>({
     type:'Feature',
     geometry:unpackGeom(raw.geom,i),

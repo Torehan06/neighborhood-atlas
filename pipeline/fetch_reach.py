@@ -125,6 +125,8 @@ def main() -> None:
         shutil.copytree(stage / 'reach', target)
         (dist / 'ui').mkdir(exist_ok=True)
         shutil.copyfile(tmpd / 'reach-engine.js', dist / 'ui' / 'reach-engine.js')
+    # travel time from every neighbourhood to the city centre, from the engine just installed (dist/<slug>/commute.json)
+    subprocess.run(['node', str(ROOT / 'pipeline' / 'reach_commute.mjs'), '--dist', str(dist)], check=True, stdout=subprocess.DEVNULL)
     # the capability manifests list `reach` for the cities the dataset covers (data/reach-cities.json maps differing ids)
     subprocess.run([sys.executable, str(ROOT / 'pipeline' / 'world' / 'manifest.py'), '--dir', str(dist)], check=True, stdout=subprocess.DEVNULL)
     size = sum(f.stat().st_size for f in target.rglob('*') if f.is_file())
