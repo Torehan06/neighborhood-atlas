@@ -1,0 +1,25 @@
+name: probe mirrors
+on:
+  push:
+    branches: [probe/mirrors]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in https://download.geofabrik.de/europe/turkey-latest.osm.pbf \
+                   https://download.geofabrik.de/europe/turkey.html \
+                   https://download.openstreetmap.fr/extracts/asia/turkey.osm.pbf \
+                   https://download.openstreetmap.fr/extracts/asia/turkey-latest.osm.pbf \
+                   https://download.openstreetmap.fr/extracts/europe/turkey.osm.pbf \
+                   https://download.openstreetmap.fr/extracts/asia/ \
+                   https://download.bbbike.org/osm/bbbike/Ankara/Ankara.osm.pbf \
+                   https://download.bbbike.org/osm/bbbike/Istanbul/Istanbul.osm.pbf \
+                   https://osm-download.example.invalid/x; do
+            echo "== $u"; curl -sI -4 --connect-timeout 20 -m 40 "$u" | head -4 || echo curlfail
+          done
+          echo "== geofabrik repeated"
+          for i in 1 2 3; do curl -4 -s -o /dev/null -w "%{http_code} %{time_connect}\n" --connect-timeout 20 https://download.geofabrik.de/europe/turkey.html; curl -6 -s -o /dev/null -w "v6 %{http_code}\n" --connect-timeout 10 https://download.geofabrik.de/europe/turkey.html; done
+          curl -s https://download.openstreetmap.fr/extracts/asia/ | grep -io 'href="[^"]*turk[^"]*"' | head
