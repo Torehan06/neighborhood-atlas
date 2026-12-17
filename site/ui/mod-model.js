@@ -1,7 +1,8 @@
 /* Capability module: archetypes, "Match me" priorities, rent and sale estimates, resident-mix estimates
    (manifest features archetypes, priorities_match, rent). Two tabs, layers and profile blocks. */
 (()=>{
-const I=window.I18n,nf=n=>I.n(n),pct=v=>I.pct(v),esc=I.esc,clip=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),on=f=>AtlasCore.features[f]?.available;
+const I=window.I18n,nf=n=>I.n(n),pct=v=>I.pct(v),esc=I.esc,clip=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),on=f=>AtlasCore.features[f]?.available&&shape(f);
+const shape=f=>!['age','political_history','rent'].includes(f)||(AtlasCore.ctx.C?.ext||[]).includes(f);
 const M=AtlasCore.ctx,$=s=>document.querySelector(s);
 M.archs=()=>M.raw.archetypes.map(a=>({...a,name:I.t('ankara.arch.'+a.id+'.name'),desc:I.t('ankara.arch.'+a.id+'.desc')}));
 const select=(...a)=>M.select(...a),setLayer=(...a)=>M.setLayer(...a),tab=t=>M.tab(t);

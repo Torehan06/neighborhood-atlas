@@ -1,6 +1,7 @@
 /* Capability module: election history and politics layers, voter-roll growth (manifest features political_history, elections). */
 (()=>{
-const I=window.I18n,nf=n=>I.n(n),pct=v=>I.pct(v),esc=I.esc,on=f=>AtlasCore.features[f]?.available;
+const I=window.I18n,nf=n=>I.n(n),pct=v=>I.pct(v),esc=I.esc,on=f=>AtlasCore.features[f]?.available&&shape(f);
+const shape=f=>!['age','political_history','rent'].includes(f)||(AtlasCore.ctx.C?.ext||[]).includes(f);
 const PARTY={'CHP':'#d7191c','AK Parti':'#f2a900','YENİDEN REFAH':'#1b8a3c','MHP':'#a3262a','İYİ Parti':'#3aa6d8','DEM Parti':'#7b3fa0','HDP':'#7b3fa0','YEŞİL SOL':'#7b3fa0','ZP':'#1f3f8f','BBP':'#5b2c83','SP':'#6d9c3a','DSP':'#4a7fb5','DP':'#9b5d3b','Bağımsız':'#8a8a8a','Diğer':'#bbbbbb',
  'Evet':'#f2a900','Hayır':'#d7191c','Recep Tayyip Erdoğan':'#f2a900','Kemal Kılıçdaroğlu':'#d7191c','Ekmeleddin İhsanoğlu':'#d7191c','Muharrem İnce':'#d7191c','Selahattin Demirtaş':'#7b3fa0','Meral Akşener':'#3aa6d8','Sinan Oğan':'#1f3f8f','Temel Karamollaoğlu':'#6d9c3a','Doğu Perinçek':'#555'};
 const ESS={ess800:I.t('terms.all'),grocery800:I.t('terms.shop'),pharmacy800:I.t('atlas.amen.pharmacy'),school800:I.t('atlas.amen.school'),park800:I.t('terms.park'),transit800:I.t('terms.stop')};

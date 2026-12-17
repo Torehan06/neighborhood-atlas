@@ -1,6 +1,7 @@
 /* Capability module: estimated age, under-18 proxy and area layers (manifest feature age). */
 (()=>{
-const I=window.I18n,nf=n=>I.n(n),esc=I.esc,on=f=>AtlasCore.features[f]?.available;
+const I=window.I18n,nf=n=>I.n(n),esc=I.esc,on=f=>AtlasCore.features[f]?.available&&shape(f);
+const shape=f=>!['age','political_history','rent'].includes(f)||(AtlasCore.ctx.C?.ext||[]).includes(f);
 const AGEC={low:I.t('ankara.low_confidence'),district:I.t('ankara.district_average')};
 AtlasCore.register({
   layers(ctx){
