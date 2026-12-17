@@ -19,8 +19,10 @@ query parameter). Switch back with `?ui=new` or the interface link under the
 data notes. This changes the layout while keeping the current data and runtime.
 For a full code rollback, revert the atlas UI merge and rebuild the site.
 
-Edit the world map template in `pipeline/world/city.html` and the separate
-Ankara map in `site/ankara/index.html`. Locale files live under
+Edit the one city-page template, `pipeline/world/city.html`, which builds every
+city page including Ankara (build-time `<!--@if rich-->` sections are chosen from
+each city's capability manifest, see `docs/manifest.md`; scripts live in
+`site/ui/city-core.js` and `site/ui/city-rich.js`). Locale files live under
 `site/i18n/locales/<language>/`. Keep original names, code literals and
 placeholders intact. The English profiles retain their detailed source narratives.
 Other languages render the same selected facts from the structured story stored alongside each English description.
@@ -46,7 +48,7 @@ python3 03_build.py                # → site/atlas.json, site/elections.json
 python3 check_stations.py          # every station inside an official mahalle polygon; OSM disagreements listed
 ```
 
-The OSM inputs are a committed snapshot in `data/osm/`, the two ABB GIS layers (EGO bus stops; buildings by earthquake code) one in `data/abb/` (refresh with `python3 fetch_abb.py`), and Overture places one in `data/overture/` (refresh with `pip install overturemaps && python3 fetch_overture.py`), so builds never hit Overpass, ABB or Overture. To refresh it, run `python3 fetch_osm.py` (needs Overpass access) and `python3 fetch_osm.py --only buildings urban --pbf ankara.osm.pbf` on a Geofabrik Turkey extract cut with `osmium extract -s smart -b 32.23,39.24,33.18,40.22`, or let `.github/workflows/refresh-osm.yml` do it: it runs every Monday (or on demand), rebuilds, runs the station check, and commits and redeploys only if everything passes.
+The OSM inputs are a committed snapshot in `data/osm/`, the two ABB GIS layers (EGO bus stops; buildings by earthquake code) one in `data/abb/` (refresh with `python3 fetch_abb.py`), and Overture places one in `data/overture/` (refresh with `pip install overturemaps && python3 fetch_overture.py`), so builds never hit Overpass, ABB or Overture. To refresh it, run `python3 fetch_osm.py` (needs Overpass access) and `python3 fetch_osm.py --only buildings urban --pbf ankara.osm.pbf` on a Geofabrik Turkey extract cut with `osmium extract -s smart -b 32.23,39.24,33.18,40.22`, or let `.github/workflows/refresh-osm.yml` do it. It runs every Monday (or on demand): it first builds the atlas from the committed snapshot, then re-pulls the sources, rebuilds, runs the station check, and compares the two builds with `pipeline/data_diff.py`. If anything changed it opens a pull request whose body is a readable data diff (per city: stations and lines added, removed or renamed, how many neighbourhoods changed per metric, the largest swings in absolute terms and in %, and building and mapped-place totals before and after); the full report is committed as `data/refresh-reports/<date>.md`. The anomaly rules and their thresholds are in `pipeline/refresh_anomalies.json` (a station or line vanished, a neighbourhood metric beyond its limit, a city-wide total moving more than 10%, neighbourhoods added or removed). When any rule fires the PR is labelled `data-anomaly` and its `refresh-anomaly-gate` status is red, so it cannot be merged on green; a maintainer lifts it after reviewing, by adding the `anomaly-reviewed` label or committing `data/refresh-reports/<date>.ack` (`pipeline/refresh_gate.py`, `.github/workflows/refresh-gate.yml`). Start the workflow with `dry_run` to get the report as a workflow artifact without opening a PR. To make the red status a hard block, mark `refresh-anomaly-gate` as a required status check in the repository's branch rules. The refresh never commits to main directly and redeploys only after its PR is merged.
 
 ## What's measured, modelled and estimated
 

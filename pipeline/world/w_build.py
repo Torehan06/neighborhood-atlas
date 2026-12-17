@@ -3,7 +3,7 @@
   python3 pipeline/world/w_build.py  ->  dist/<slug>/atlas.json, dist/<slug>/map.json, dist/<slug>/metrics.json,
                                          dist/<slug>/profiles/<bkt>.json, dist/<slug>/twins/<bkt>.json,
                                          dist/<slug>/el/<bkt>.json, dist/<slug>/rail-q.json,
-                                         dist/<slug>/index.html, dist/cities.json, dist/index.html
+                                         dist/<slug>/index.html (every city, from city.html), dist/<slug>/manifest.json, dist/cities.json, dist/index.html
 
 Adds walkability (as in Ankara: average percentile of intersection density, everyday places within 500 m, every
 essential within 800 m, bus stop within 300 m and flat ground; once within the city and once across every city),
@@ -18,6 +18,7 @@ import numpy as np, shapely
 from shapely.geometry import shape, mapping
 from shapely.ops import unary_union
 import place_areas
+import manifest, page
 from wcommon import CITIES, ROOT, HERE, data_dir
 from common import ensure_valid_polygonal
 from geom_pack import bucket_id, num_buckets, pack_polygons, pack_rail
@@ -32,7 +33,7 @@ def stage_static_and_snapshots(out_dir):
     """Copy hand-authored frontend assets from site/ and decompress data/snapshots/*.gz into out_dir."""
     src_site = ROOT / "site"
     out_dir.mkdir(parents=True, exist_ok=True)
-    for rel in ("directory.js", "directory.css", "ankara/index.html",
+    for rel in ("directory.js", "directory.css",
                 "places/index.html", "places/finder.js", "places/finder.css"):
         src = src_site / rel
         dst = out_dir / rel
@@ -377,7 +378,6 @@ def main():
                  "units": {"type": "FeatureCollection", "features": feats}}
         dump_json_det(out / "atlas.json", atlas)
         dump_json_det(out / "twins.json", {"names": TN, "twins": TW})
-        (out / "index.html").write_text((HERE / "city.html").read_text(encoding="utf-8").replace("CITY_SLUG", s), encoding="utf-8")
         if (data_dir(s) / "rail.json").exists():
             shutil.copyfile(data_dir(s) / "rail.json", out / "rail.json")
             if rail_exists:
@@ -516,6 +516,10 @@ def main():
     (SITE / "cities" / "index.html").write_text('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Neighbourhood atlas</title>'
                                                 '<meta http-equiv="refresh" content="0; url=../"><link rel="canonical" href="../"></head>'
                                                 '<body><a href="../">Neighbourhood atlas: every city</a></body></html>\n', encoding="utf-8")
+    mans = manifest.build(SITE)   # <slug>/manifest.json for every city, Ankara included (docs/manifest.md)
+    tpl = (HERE / "city.html").read_text(encoding="utf-8")
+    for slug, m in mans.items():   # every city page, Ankara included, comes from the one template
+        (SITE / slug / "index.html").write_text(page.render(tpl, slug, page.layout_flags(m)), encoding="utf-8")
 
 
 if __name__ == "__main__":

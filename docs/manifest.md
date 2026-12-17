@@ -1,0 +1,26 @@
+# Capability manifest
+
+The build writes `<slug>/manifest.json` for every city (Ankara included) with `pipeline/world/manifest.py`, called at the end of `pipeline/world/w_build.py`. It reads only the built output, so a feature is `available` exactly when the data for it is present.
+
+```json
+{"schema": 1, "slug": "london",
+ "features": {"heat": {"available": true, "source": "Landsat 8/9 surface temperature", "note": "..."},
+              "commute": {"available": false}}}
+```
+
+- `available`: the city's generated data contains the feature. Per-unit metrics count when at least 10% of units have a value; file-based features need a non-empty file.
+- `source`: where the data comes from (only when available).
+- `note`: optional caveat, for example that a value is a model or an estimate.
+- `schema`: bumped when the shape changes.
+
+Features: density, walkability, amenities, street_connectivity, green_space, building_cover, footprints, transit_access, centre_distance, heat, terrain, skyline, floors, building_age, earthquake_code, hazards, census, age, income, housing_tenure, rent, archetypes, commute, priorities_match, similar_places, rail, rail_q, station_catchments, elections, election_turnout, contests, political_history, twins, places, websites, directory, representatives.
+
+A missing feature is hidden, never filled in. Run `python3 pipeline/world/manifest.py --dir dist` to rebuild the manifests and print per-feature availability counts.
+
+## Page layout flag
+
+`pipeline/world/page.py` renders every city page, Ankara included, from `pipeline/world/city.html`. The template has build-time sections (`<!--@if rich--> ... <!--@else--> ... <!--@endif-->`). `rich` is true when the manifest has `archetypes`, `commute` and `priorities_match` available, so those panels and `site/ui/city-rich.js` are only in pages whose data supports them. Everything else uses `site/ui/city-core.js`.
+
+## Parity test
+
+`node pipeline/visual/parity.mjs --site dist` (a CI job) opens every city page in Advanced mode and checks that every feature with `available: true` has a visible, non-empty element carrying `data-feature="<id>"`. The hooks are stamped by `site/ui/features.js`, which holds the one table of which page element renders which feature, for both page flavours. `websites`, `directory` and `representatives` appear only inside per-neighbourhood sections and are not checked. Gaps that exist today are listed with reasons in `pipeline/parity_known_gaps.json`; the test fails on a new gap and also when a listed gap has been fixed, so the list can only shrink.

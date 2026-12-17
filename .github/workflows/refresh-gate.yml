@@ -1,0 +1,25 @@
+name: Refresh anomaly gate
+
+# Re-evaluates the weekly refresh PR when a person pushes to it (for example an .ack file) or changes its labels.
+# refresh-osm.yml publishes the first verdict itself, because PRs opened with the Actions token trigger no workflows.
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, labeled, unlabeled]
+
+permissions:
+  contents: read
+  pull-requests: read
+  statuses: write
+
+jobs:
+  gate:
+    if: startsWith(github.head_ref, 'refresh-osm-') && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Fail while the data diff lists anomalies nobody reviewed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 pipeline/refresh_gate.py --pr ${{ github.event.pull_request.number }} --sha ${{ github.event.pull_request.head.sha }}
