@@ -1,0 +1,10 @@
+{
+  "note": "Features the capability manifest lists as available that the city page does not render yet. The parity test (pipeline/visual/parity.mjs) fails if a feature is missing from this list and not rendering, and also fails if a listed gap now renders, so this file can only shrink.",
+  "gaps": [
+    {
+      "city": "ankara",
+      "feature": "centre_distance",
+      "reason": "The Ankara page has no distance-to-centre map layer; the data (dist_kizilay_km in map.json) is used in Discover but the rich page does not expose it. Closed when the layers of both page flavours are merged."
+    }
+  ]
+}
