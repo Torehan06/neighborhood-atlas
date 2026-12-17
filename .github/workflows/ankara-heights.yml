@@ -1,0 +1,37 @@
+name: Ankara building heights (GHS-BUILT-H)
+
+# One-off, manual. Computes per-mahalle building heights for Ankara from the GHS-BUILT-H 2018 grid (EU JRC), the same
+# source and rule as the other cities (pipeline/world/w_height.py), and pushes data/ankara/heights.json on a branch.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  heights:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+      - run: pip install -r pipeline/requirements.txt
+      - name: Fetch raw inputs
+        run: bash pipeline/fetch_sources.sh
+      - name: Ankara mahalle boundaries
+        working-directory: pipeline
+        run: python3 01_base.py
+      - name: Building heights
+        run: python3 pipeline/world/w_height.py --ankara
+      - name: Push the result on a branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b data/ankara-heights
+          git add data/ankara/heights.json
+          git commit -m "Ankara building heights from GHS-BUILT-H 2018"
+          git push origin data/ankara-heights
