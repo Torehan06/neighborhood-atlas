@@ -16,3 +16,7 @@ The build writes `<slug>/manifest.json` for every city (Ankara included) with `p
 Features: density, walkability, amenities, street_connectivity, green_space, building_cover, footprints, transit_access, centre_distance, heat, terrain, skyline, floors, building_age, earthquake_code, hazards, census, age, income, housing_tenure, rent, archetypes, commute, priorities_match, similar_places, rail, rail_q, station_catchments, elections, election_turnout, contests, political_history, twins, places, websites, directory, representatives.
 
 A missing feature is hidden, never filled in. Run `python3 pipeline/world/manifest.py --dir dist` to rebuild the manifests and print per-feature availability counts.
+
+## Page layout flag
+
+`pipeline/world/page.py` renders every city page, Ankara included, from `pipeline/world/city.html`. The template has build-time sections (`<!--@if rich--> ... <!--@else--> ... <!--@endif-->`). `rich` is true when the manifest has `archetypes`, `commute` and `priorities_match` available, so those panels and `site/ui/city-rich.js` are only in pages whose data supports them. Everything else uses `site/ui/city-core.js`.
