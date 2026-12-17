@@ -106,8 +106,8 @@
 
   function renderLenses() {
     if (!lensEl) return;
-    const lenses = M.lenses({ isAnkara: B.slug === 'ankara', hasRail: B.cityMeta.rail !== false });
-    const activeLens = M.lensForLayer(B.getLayerId(), { isAnkara: B.slug === 'ankara', hasRail: B.cityMeta.rail !== false });
+    const lenses = M.lenses({ hasRail: B.cityMeta.rail !== false });
+    const activeLens = M.lensForLayer(B.getLayerId(), { hasRail: B.cityMeta.rail !== false });
     const btns = lenses.map(l => {
       const on = activeLens && activeLens.id === l.id;
       return `<button type="button" class="disc-lens" data-lens="${esc(l.id)}" data-layer="${esc(l.layer)}"${l.sub ? ` data-sub="${esc(l.sub)}"` : ''} aria-pressed="${on}">${ICONS[l.id] || ''}<span class="disc-lens-lbl">${esc(I.t(l.labelKey))}</span></button>`;
@@ -117,8 +117,8 @@
 
   function renderLegend() {
     if (!legEl) return;
-    const lenses = M.lenses({ isAnkara: B.slug === 'ankara', hasRail: B.cityMeta.rail !== false });
-    const active = M.lensForLayer(B.getLayerId(), { isAnkara: B.slug === 'ankara', hasRail: B.cityMeta.rail !== false }) || lenses[0];
+    const lenses = M.lenses({ hasRail: B.cityMeta.rail !== false });
+    const active = M.lensForLayer(B.getLayerId(), { hasRail: B.cityMeta.rail !== false }) || lenses[0];
     const info = B.getLayerInfo();
     const selP = B.getSelected();
     const curVal = selP && info?.valueOf ? info.valueOf(selP) : null;
@@ -200,7 +200,7 @@
     if (r.ess != null) meters.push([I.t('discover.conn.essentials'), r.ess]);
 
     let commuteHtml = '';
-    if (B.slug === 'ankara' && p.commute && B.cityMeta.dests) {
+    if (p.commute && B.cityMeta.dests) {
       const entries = Object.entries(B.cityMeta.dests);
       commuteHtml = `<h4 class="disc-subh">${esc(I.t('discover.conn.commutes'))}</h4><div class="disc-meters">${entries.map(([k, lbl]) => {
         const mins = p.commute[k];
@@ -240,7 +240,7 @@
   function renderWhoSection(r, p) {
     const cn = B.cityName();
     let body = '';
-    if (B.slug === 'ankara') {
+    if (p.age?.median != null || p.top_arch || p.rent_m2) {   // estimate blocks of the age, archetype and rent modules
       const parts = [];
       if (p.age?.median != null) {
         parts.push(`<p class="disc-lead-p">${esc(I.t('discover.who.ankara_summary', {
@@ -361,7 +361,7 @@
         <section class="disc-sec">
           <h3>${esc(I.t('discover.q.compare'))}</h3>
           ${simCards ? `<h4 class="disc-subh">${esc(I.t('discover.sim.title', { city: cn }))}</h4><div class="disc-sim-grid">${simCards}</div>` : ''}
-          ${B.slug !== 'ankara' && r.res && (r.pop || 0) >= 1000 ? `<details class="disc-det" id="disc-twins-det"><summary>${esc(I.t('discover.twins.title'))}</summary><div id="disc-twins-body"><p class="small mute">${esc(I.t('common.loading'))}</p></div></details>` : ''}
+          ${B.hasTwins?.() !== false && r.res && (r.pop || 0) >= 1000 ? `<details class="disc-det" id="disc-twins-det"><summary>${esc(I.t('discover.twins.title'))}</summary><div id="disc-twins-body"><p class="small mute">${esc(I.t('common.loading'))}</p></div></details>` : ''}
           <details class="disc-det" id="disc-about-det"><summary>${esc(I.t('discover.about.title'))}</summary><div id="disc-about-body"></div></details>
         </section>
       `;
@@ -461,7 +461,7 @@
     activeVibes = activeVibes.filter(id => vibes.some(v => v.id === id));
     const matches = M.filterVibes(B.slug, units, activeVibes, B.cityMeta);
     const districts = M.districtSummaries(B.slug, units);
-    const lenses = M.lenses({ isAnkara: B.slug === 'ankara', hasRail: B.cityMeta.rail !== false });
+    const lenses = M.lenses({ hasRail: B.cityMeta.rail !== false });
 
     const spotCards = spots.map(sp => {
       const key = sp.id === 'transit' && sp.isBus ? 'discover.spot.bus' : 'discover.spot.' + sp.id;

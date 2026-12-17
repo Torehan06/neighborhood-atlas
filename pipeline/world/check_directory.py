@@ -21,6 +21,7 @@ def check():
     assert set(officials) == cities
     place_counts = read(SITE/'places/counts.json')
     assert set(place_counts) == cities
+    names = read(SITE/'cities.json').get('names', {})
     total = named = places = wiki = wikidata = seats = results = 0
     for slug in sorted(cities):
         folder = SITE/slug
@@ -29,7 +30,7 @@ def check():
         assert f'../places/?city={slug}"' in html, slug
         sys.path.insert(0, str(ROOT/'pipeline/world'))
         import page
-        assert html == page.render_for(slug, folder/'manifest.json'), slug
+        assert html == page.render_for(slug, folder/'manifest.json', name=names.get(slug, slug)), slug
         features = read(base/'atlas.json')['mahalle' if slug == 'ankara' else 'units']['features']
         rows = {f['properties']['id']: f['properties'] for f in features}
         groups = {p.get('district') or p.get('group') for p in rows.values()}

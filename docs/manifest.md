@@ -17,9 +17,9 @@ Features: density, walkability, amenities, street_connectivity, green_space, bui
 
 A missing feature is hidden, never filled in. Run `python3 pipeline/world/manifest.py --dir dist` to rebuild the manifests and print per-feature availability counts.
 
-## Page layout flag
+## One page, capability modules
 
-`pipeline/world/page.py` renders every city page, Ankara included, from `pipeline/world/city.html`. The template has build-time sections (`<!--@if rich--> ... <!--@else--> ... <!--@endif-->`). `rich` is true when the manifest has `archetypes`, `commute` and `priorities_match` available, so those panels and `site/ui/city-rich.js` are only in pages whose data supports them. Everything else uses `site/ui/city-core.js`.
+`pipeline/world/page.py` renders every city page, Ankara included, from `pipeline/world/city.html`, and every page runs `site/ui/city-core.js`. At load the page reads `<slug>/manifest.json` and loads a module file only for the features that city has: `mod-buildings.js` (building_age, earthquake_code), `mod-hazards.js` (hazards), `mod-people.js` (age), `mod-transit.js` (commute, station_catchments), `mod-politics.js` (political_history) and `mod-model.js` (archetypes, priorities_match, rent). The table is `MODFILES` in `city-core.js`. A module registers hooks: extra layers, profile blocks, tabs, Explore views, compare rows, election blocks and old layer-id aliases. A city adds a capability by shipping the data and the manifest feature; nothing in `site/ui` is keyed on a city slug.
 
 ## Parity test
 
