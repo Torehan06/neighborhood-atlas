@@ -37,7 +37,7 @@ async function loadModules(){
   try{const r=await fetch('manifest.json',{cache:'no-cache'});if(r.ok)window.AtlasCore.features=(await r.json()).features||{}}catch(e){}
   const files=[...new Set(Object.entries(MODFILES).filter(([k])=>feats()[k]?.available).map(([,f])=>f))];
   if(files.length)await I.load(['ankara']);
-  await Promise.all(files.map(f=>new Promise(ok=>{const sc=document.createElement('script');sc.src='../ui/'+f;sc.onload=sc.onerror=ok;document.head.appendChild(sc)})));
+  await Promise.all(files.map(f=>new Promise(ok=>{const sc=document.createElement('script');sc.src='../ui/'+f;sc.async=false;sc.onload=sc.onerror=ok;document.head.appendChild(sc)})));
 }
 /* Layer definitions written as {sub:()=>[...], v:(p,sub)=>..., cat/cats, div:[lo,0,hi], pol/polE} are turned into the core shape. */
 const NORM=d=>{const o={...d,metrics:true},cats=d.cats;
