@@ -189,7 +189,7 @@ function legend(){
   const tg=leg.querySelector('.leg-toggle');if(tg)tg.onclick=()=>{legCollapsed=!legCollapsed;legend()};
 }
 function bars(rows,max=100){return '<div class="bars">'+rows.map(([l,v,txt,mark,mx])=>{const M=mx??max;return `<div class="bar"><span>${esc(l)}</span><span class="t"><i style="width:${clip((v??0)/M)*100}%"></i>${mark!=null?`<u style="left:${clip(mark/M)*100}%"></u>`:''}</span><em>${esc(txt)}</em></div>`}).join('')+'</div>'}
-function cityLink(c,id,label){const href=c==='ankara'?'../ankara/':`../${c}/#${encodeURIComponent(id)}`;return `<a href="${href}">${esc(label)}</a>`}
+function cityLink(c,id,label){const href=`../${c}/#${encodeURIComponent(id)}`;return `<a href="${href}">${esc(label)}</a>`}
 
 function profile(p){
   const cn=cityName(C.slug);
@@ -255,7 +255,7 @@ function profile(p){
    <div><b>${L.heat==null?'–':esc(I.tempDelta(L.heat,1))}</b><span>${esc(I.t('atlas.prof.heat'))}${L.lst_c!=null?` (${esc(I.t('atlas.prof.heat_detail',{temp:I.temp(Math.round(L.lst_c),0),passes:L.passes}))})`:''}</span></div>
    <div><b>${m.road100==null?'–':esc(I.pct(Math.round(m.road100)))}</b><span>${esc(I.t('atlas.prof.road100'))}</span></div></div>`;
   if(p.similar?.length)h+=`<h3>${esc(I.t('atlas.prof.similar',{city:cn}))} <span class="est">${esc(I.t('atlas.prof.similar_tag'))}</span></h3><ol class="sim">${p.similar.filter(id=>byId[id]).map(id=>{const q=byId[id].p;return `<li><a href="#${encodeURIComponent(id)}">${esc(q.en||q.name)}</a> <span class="mute small">${esc(q.group)}</span></li>`}).join('')}</ol>`;
-  if(p.res&&p.pop>=1000){h+=`<details class="prof-det" id="twins-det"><summary>${esc(I.t('atlas.prof.twins'))} <span class="est">${esc(I.t('atlas.prof.twins_tag'))}</span></summary><div id="twins"><p class="small mute">${esc(I.t('common.loading'))}</p></div><p class="small mute">${esc(I.t('atlas.prof.twins_note'))}</p></details>`}
+  if(p.res&&p.pop>=1000&&feats().twins?.available!==false){h+=`<details class="prof-det" id="twins-det"><summary>${esc(I.t('atlas.prof.twins'))} <span class="est">${esc(I.t('atlas.prof.twins_tag'))}</span></summary><div id="twins"><p class="small mute">${esc(I.t('common.loading'))}</p></div><p class="small mute">${esc(I.t('atlas.prof.twins_note'))}</p></details>`}
   h+=hook('profile',p).join('');
   $('#profile').innerHTML=h;
   $('#toA')?.addEventListener('click',()=>{cmp[0]=p.id;tab('compare')});
@@ -494,7 +494,7 @@ loadModules().then(()=>Promise.all([fetch('map.json',{cache:'no-cache'}).then(r=
     properties:{id,name:raw.u.name[i],en:raw.u.en?raw.u.en[i]:null,group:raw.groups[raw.u.g[i]],pop:raw.u.pop[i],res:!!raw.u.res[i],density:raw.u.density[i],area_km2:raw.u.area_km2[i],centre_km:raw.u.centre_km[i]}
   }))};
   const districts=raw.districts?{type:'FeatureCollection',features:raw.districts.meta.map((props,i)=>({type:'Feature',properties:props,geometry:unpackGeom(raw.districts.pack,i)}))}:null;
-  D={city:raw.city,districts,units,raw};C=D.city;NAMES=cl.names||{};CITIES=cl.cities||[];LAYERS=layers();cur=LAYERS[0];$('#load').remove();
+  D={city:raw.city,districts,units,raw};C=D.city;window.AtlasMetrics?.setCity(C);NAMES=cl.names||{};CITIES=cl.cities||[];LAYERS=layers();cur=LAYERS[0];$('#load').remove();
   fillCities();$('#city').onchange=e=>{location.href=`../${e.target.value}/`};
   map=L.map('map',{zoomControl:false,zoomSnap:.25,preferCanvas:true}).setView([C.centre[1],C.centre[0]],11);
   L.control.zoom({position:'topright'}).addTo(map);
@@ -529,7 +529,8 @@ loadModules().then(()=>Promise.all([fetch('map.json',{cache:'no-cache'}).then(r=
     slug:C.slug,
     cityName:()=>cityName(C.slug),
     centreName:()=>C.centre_name,
-    cityMeta:C,
+    cityMeta:{...C,dests:D.raw.dests,archetypes:CTX.archs?.()},
+    hasTwins:()=>feats().twins?.available!==false,
     getUnits:()=>F.map(f=>f.p),
     getSelected:()=>sel?byId[sel]?.p||null:null,
     hasUnit:id=>Boolean(byId[id]),

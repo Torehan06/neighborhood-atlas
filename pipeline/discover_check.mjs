@@ -23,22 +23,18 @@ for (const { slug } of cities) {
     id,
     name: map.u.name[i],
     en: map.u.en ? map.u.en[i] : null,
-    group: map.groups[(map.u.g || map.u.d)[i]],
+    group: map.groups[map.u.g[i]],
     pop: map.u.pop ? map.u.pop[i] : undefined,
-    pop2023: map.u.pop2023 ? map.u.pop2023[i] : undefined,
     res: map.u.res ? !!map.u.res[i] : undefined,
-    osb: map.u.osb ? !!map.u.osb[i] : undefined,
-    institutional: map.u.institutional ? !!map.u.institutional[i] : undefined,
     density: map.u.density[i],
     area_km2: map.u.area_km2[i],
     centre_km: map.u.centre_km ? map.u.centre_km[i] : undefined,
-    dist_kizilay_km: map.u.dist_kizilay_km ? map.u.dist_kizilay_km[i] : undefined,
   }));
 
   const bench = M.coreBenchmarks(mapProps, slug);
   assert(Number.isFinite(bench.medDensity) && bench.medDensity > 0, `${slug} medDensity`);
 
-  const lenses = M.lenses({ isAnkara: slug === 'ankara', hasRail: map.city?.rail !== false });
+  const lenses = M.lenses({ hasRail: map.city?.rail !== false });
   assert.equal(lenses.length, 6);
 
   for (let i = 0; i < expected.length; i++) {

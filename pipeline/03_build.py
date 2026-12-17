@@ -178,7 +178,7 @@ ank_map["city"] = {
     "source": "TÜİK ADNKS 2023 mahalle population; YSK election results (hamikumbasar/turkiye-secim-haritasi, CC BY-SA 4.0); ABB building and bus-stop data; OpenStreetMap",
     "lang": "tr", "notes": [], "slug": "ankara", "census": "TÜİK", "fields": [], "city_avg": {}, "field_max": {}, "heat_passes": [],
     "rail": True, "elections": True, "local_tag": "estimates + records", "pop_label": None, "buckets": n_buckets,
-    "about": ABOUT, "elections_url": "../elections.json", "atlas_url": "../atlas.json", "atlas_key": "mahalle",
+    "heat_min_passes": 4, "vhist_ids": [e["id"] for e in EL_IDS], "about": ABOUT, "elections_url": "../elections.json", "atlas_url": "../atlas.json", "atlas_key": "mahalle",
     "el_meta": {"elections": EL["elections"], "derived": [], "has_turnout": any(r[0] is not None for m in EL["m"].values() for r in m.values()), "sub": sub},
 }
 el_b = defaultdict(lambda: {"m": {}})

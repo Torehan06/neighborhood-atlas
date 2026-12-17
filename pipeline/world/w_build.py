@@ -519,10 +519,7 @@ def main():
     mans = manifest.build(SITE)   # <slug>/manifest.json for every city, Ankara included (docs/manifest.md)
     tpl = (HERE / "city.html").read_text(encoding="utf-8")
     for slug, m in mans.items():   # every city page, Ankara included, comes from the one template
-        flags = page.layout_flags(m)
-        (SITE / slug / "index.html").write_text(page.render(tpl, slug, flags), encoding="utf-8")
-        if flags["rich"]:   # preview of the same city on the one generic page while the two are being merged (removed with the rich branch)
-            (SITE / slug / "core.html").write_text(page.render(tpl, slug, {**flags, "rich": False}), encoding="utf-8")
+        (SITE / slug / "index.html").write_text(page.render(tpl, slug, page.layout_flags(m), names.get(slug, slug)), encoding="utf-8")
 
 
 if __name__ == "__main__":

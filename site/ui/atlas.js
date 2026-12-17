@@ -458,7 +458,7 @@
     if (I.lang === 'en' && p.desc) return p.desc;
     if (p.story?.length && I.has('story.people')) return storyText(p, context);
     // Older cached data may lack the structured facts.
-    const pop = p.pop2023 ?? p.pop, rail = p.access?.rail800 ?? p.m?.rail800;
+    const pop = p.pop, rail = p.m?.rail800;
     const sentences = [];
     if (Number.isFinite(p.area_km2)) {
       sentences.push(I.t(pop > 0 ? 'atlas.summary.people' : 'atlas.summary.area',
@@ -523,7 +523,7 @@
           if (Date.now() - lastDownloadAt > 100) {
             track('data_download', {
               format: isCsv ? 'csv' : 'geojson',
-              filename: isCsv ? 'ankara-mahalle.csv' : 'ankara-mahalle.geojson',
+              filename: location.pathname.replace(/\/+$/, '').split('/').pop() + (isCsv ? '-atlas.csv' : '-atlas.geojson'),
             });
           }
         }, 0);

@@ -4,36 +4,35 @@
   const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
   const EVERY = ['food', 'grocery', 'pharmacy', 'school', 'health', 'bank'];
 
+  let minPasses = 3;   // clear satellite passes needed before a unit's heat value is shown (city setting: heat_min_passes)
+  function setCity(meta) { minPasses = (meta && meta.heat_min_passes) || 3; }
+
   function read(slug, p) {
     if (!p) return null;
-    const isAnkara = slug === 'ankara';
-    const m = p.m || p.urban || {};
-    const access = p.access || m;
+    const m = p.m || {};
+    const access = m;
     const land = p.land || {};
     const ht = p.ht || {};
-    const pop = p.pop ?? p.pop2023 ?? null;
+    const pop = p.pop ?? null;
     const area = p.area_km2 ?? null;
     const density = p.density ?? null;
-    const centre = p.centre_km ?? p.dist_kizilay_km ?? null;
-    const group = p.group ?? p.district ?? '';
-    const res = isAnkara ? (!p.osb && !p.institutional && (pop || 0) > 0) : Boolean(p.res);
-    const passes = isAnkara ? (land.heat_passes || 0) : (land.passes || 0);
-    const minPasses = isAnkara ? 4 : 3;
+    const centre = p.centre_km ?? null;
+    const group = p.group ?? '';
+    const res = Boolean(p.res);
+    const passes = land.passes || 0;
     const poi = m.poi || null;
     const poiNear = m.poi_near || null;
     const everyNear = poiNear ? EVERY.reduce((a, k) => a + (poiNear[k] || 0), 0) : null;
     const floors = ht.osm ?? p.floors?.typ ?? (ht.m != null ? Math.max(1, Math.round(ht.m / 3.3)) : null);
     const height = ht.m ?? (p.floors?.typ != null ? p.floors.typ * 3.3 : null);
-    const station = isAnkara
-      ? (p.rail?.nearest ? { name: p.rail.nearest, kind: 'rail', m: p.rail.median_m } : null)
-      : (m.station || null);
+    const station = m.station || (p.rail?.nearest ? { name: p.rail.nearest, kind: 'rail', m: p.rail.median_m } : null);
     return {
       id: p.id,
       name: p.en || p.name || p.id,
       nativeName: p.name || p.id,
       group,
       res,
-      full: Boolean(p._full || p.m || p.urban),
+      full: Boolean(p._full || p.m),
       pop,
       area,
       density,
@@ -69,7 +68,7 @@
     };
   }
 
-  function lenses({ isAnkara = false, hasRail = true } = {}) {
+  function lenses({ hasRail = true } = {}) {
     return [
       {
         id: 'liveliness',
@@ -82,7 +81,7 @@
       },
       {
         id: 'walkability',
-        layer: isAnkara ? 'walkscore' : 'walk',
+        layer: 'walk',
         sub: null,
         labelKey: 'discover.lens.walkability',
         qKey: 'discover.lens.walkability_q',
@@ -91,7 +90,7 @@
       },
       {
         id: 'transit',
-        layer: isAnkara ? 'resrail' : (hasRail ? 'rail' : 'bus'),
+        layer: hasRail ? 'rail' : 'bus',
         sub: null,
         labelKey: 'discover.lens.transit',
         qKey: hasRail ? 'discover.lens.transit_q' : 'discover.lens.bus_q',
@@ -100,7 +99,7 @@
       },
       {
         id: 'green',
-        layer: isAnkara ? 'greenpct' : 'green',
+        layer: 'green',
         sub: null,
         labelKey: 'discover.lens.green',
         qKey: 'discover.lens.green_q',
@@ -119,8 +118,8 @@
       },
       {
         id: 'everyday',
-        layer: isAnkara ? 'ess' : 'every',
-        sub: isAnkara ? 'ess800' : null,
+        layer: 'every',
+        sub: null,
         labelKey: 'discover.lens.everyday',
         qKey: 'discover.lens.everyday_q',
         loKey: 'discover.scale.fewer',
@@ -154,15 +153,12 @@
   }
 
   function coreBenchmarks(unitPropsList, slug) {
-    const isAnkara = slug === 'ankara';
-    const resUnits = unitPropsList.filter(p => (
-      isAnkara ? (!p.osb && !p.institutional && (p.pop2023 || 0) > 0) : Boolean(p.res)
-    ));
+    const resUnits = unitPropsList.filter(p => Boolean(p.res));
     const pool = resUnits.length ? resUnits : unitPropsList;
     return {
       medDensity: median(pool.map(p => p.density)) || 1,
-      medPop: median(pool.map(p => p.pop ?? p.pop2023)) || 1,
-      medCentre: median(pool.map(p => p.centre_km ?? p.dist_kizilay_km)) || 5,
+      medPop: median(pool.map(p => p.pop)) || 1,
+      medCentre: median(pool.map(p => p.centre_km)) || 5,
       resCount: resUnits.length,
     };
   }
@@ -493,6 +489,7 @@
     read,
     lenses,
     lensForLayer,
+    setCity,
     quantile,
     median,
     coreBenchmarks,
