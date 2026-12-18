@@ -1,0 +1,58 @@
+name: Official rent and building-age tables (per city)
+
+# Manual. Runs pipeline/world/x_extras.py for each city (open-data hosts that only Actions can reach) and pushes
+# data/world/<slug>/extras-*.json on a branch named data/official-extras-<run id>. Values are copied from the official tables, never estimated.
+on:
+  workflow_dispatch:
+    inputs:
+      cities:
+        description: "JSON list of city slugs"
+        default: '["boston","chicago","losangeles","newyork","philadelphia","sanfrancisco","washington"]'
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        city: ${{ fromJSON(github.event.inputs.cities) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+      - run: pip install -r pipeline/requirements.txt openpyxl
+      - run: cd pipeline/world && python3 x_extras.py ${{ matrix.city }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: official-${{ matrix.city }}
+          path: data/world/${{ matrix.city }}/extras-*.json
+          if-no-files-found: ignore
+          retention-days: 3
+
+  collect:
+    needs: fetch
+    if: always() && needs.fetch.result != 'cancelled'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: official-*
+          path: data/world
+          merge-multiple: false
+      - name: Push the result on a branch
+        run: |
+          for d in data/world/official-*; do [ -d "$d" ] || continue; c=${d#data/world/official-}; find "$d" -type f -exec mv {} "data/world/$c/" \; ; rm -rf "$d"; done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b data/official-extras-${{ github.run_id }}
+          git add data/world
+          git commit -m "Official rent and building-age tables per city"
+          git push origin data/official-extras-${{ github.run_id }}

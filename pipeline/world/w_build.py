@@ -120,7 +120,37 @@ def load_city(slug):
         if h and (h[0] is not None or h[2] is not None):
             p["ht"] = {"osm": h[0], "osm90": h[1], "m": h[2], "m90": h[3]}
         feats.append(f)
+    add_extras(slug, feats, meta)
     return feats, meta
+
+
+def add_extras(slug, feats, meta):
+    """Optional per-unit fields from outside the main census adapter, merged into the unit's `local` values and the city's field list:
+    data/world/<slug>/extras-*.json (official rent / building-age tables: {"source", "fields": [[key, label, kind]], "values": {unit id: {key: value}}})
+    and, for a city with no official building-age field, age-osm.json (building age from OpenStreetMap start_date tags where most
+    residential buildings carry one). A value that is missing stays missing. Extra fields are kept out of the twin matching so twins do
+    not change when a city gains one."""
+    d = data_dir(slug)
+    docs = [json.load(open(p, encoding="utf-8")) for p in sorted(d.glob("extras-*.json"))]
+    if not any(k.startswith("built_") for doc in docs for k, _, _ in doc["fields"]) and (d / "age-osm.json").exists():
+        a = json.load(open(d / "age-osm.json", encoding="utf-8"))
+        vals = {u: {"built_pre1945": r["pre1945"], "built_since2000": r["since2000"]} for u, r in a["u"].items() if "pre1945" in r}
+        if len(vals) >= max(1, int(0.10 * len(feats))):
+            docs.append({"source": f"OpenStreetMap start_date tags ({a['dated']:,} of {a['buildings']:,} residential buildings dated; only neighbourhoods where at least half are dated)",
+                         "fields": [["built_pre1945", "Buildings built before 1945 (share of those with a year in OpenStreetMap)", "pct"],
+                                    ["built_since2000", "Buildings built since 2000 (share of those with a year in OpenStreetMap)", "pct"]], "values": vals})
+    extra = meta.setdefault("extra_keys", [])
+    have = {k for k, _, _ in meta["fields"]}
+    for doc in docs:
+        n = 0
+        for k, label, kind in doc["fields"]:
+            if k in have: continue
+            meta["fields"].append((k, label, kind)); have.add(k); extra.append(k)
+        for f in feats:
+            v = doc["values"].get(f["properties"]["id"])
+            if v:
+                loc = f["properties"].setdefault("local", {}); loc.update({k: x for k, x in v.items() if k in extra and x is not None}); n += 1
+        if n: meta["census"] = meta["census"] + "; " + doc["source"]
 
 
 def tier1(p):
@@ -331,8 +361,9 @@ def main():
         R = [{"t": tier1(p)} for p in res]
         cw = walk_scores(R)
         loc_keys = [k for k, _, _ in meta["fields"]]
-        sim_rows = [{"t": {**tier1(p), **{("l_" + k): (p.get("local") or {}).get(k) for k in loc_keys}}} for p in res]
-        Zs = zmatrix(sim_rows, TWIN + [("l_" + k, None) for k in loc_keys])
+        sim_keys = [k for k in loc_keys if k not in meta.get("extra_keys", [])]
+        sim_rows = [{"t": {**tier1(p), **{("l_" + k): (p.get("local") or {}).get(k) for k in sim_keys}}} for p in res]
+        Zs = zmatrix(sim_rows, TWIN + [("l_" + k, None) for k in sim_keys])
         D = ((Zs[:, None, :] - Zs[None, :, :]) ** 2).sum(-1); np.fill_diagonal(D, np.inf)
         # percentiles within the city, for descriptions and the city-average line
         paths = ["density", "streetlife", "m.green_pc", "land.slope"] + ["local." + k for k in loc_keys]
@@ -378,6 +409,8 @@ def main():
                  "units": {"type": "FeatureCollection", "features": feats}}
         dump_json_det(out / "atlas.json", atlas)
         dump_json_det(out / "twins.json", {"names": TN, "twins": TW})
+        if (data_dir(s) / "reach-poi.json").exists():
+            shutil.copyfile(data_dir(s) / "reach-poi.json", out / "reach-poi.json")
         if (data_dir(s) / "rail.json").exists():
             shutil.copyfile(data_dir(s) / "rail.json", out / "rail.json")
             if rail_exists:

@@ -59,6 +59,10 @@ class View:
         need = max(1, int(self.n * MIN_SHARE))
         return any(self.counts.get(p, 0) >= need for p in paths)
 
+    def local_count(self, key):
+        """Units with a non-null value for one census/extra field (world layout: metrics.json `local`)."""
+        return self.counts.get("local." + key, 0)
+
     def file(self, name):
         return (self.d / name).exists()
 
@@ -97,7 +101,9 @@ def features(v):
     # --- buildings
     F["skyline"] = _f(v.has("ht.m"), "GHS-BUILT-H 2018 (EU JRC) building height", "modelled height, 100 m grid")
     F["floors"] = _f(v.has("ht.osm", "m.floors", "floors.typ"), "OpenStreetMap building:levels where well tagged")
-    F["building_age"] = _f(v.has("urban.pre2007", "urban.code2018", "era"), "ABB building report by earthquake code" if ank else None, "share of buildings by construction period / earthquake code" if ank else None)
+    bfields = [k for k in v.fields if k.startswith("built_")]
+    F["building_age"] = _f(v.has("urban.pre2007", "urban.code2018", "era") or bool(bfields) and any(v.local_count(k) >= max(1, int(v.n * MIN_SHARE)) for k in bfields),
+                           "ABB building report by earthquake code" if ank else census, "share of buildings by construction period / earthquake code" if ank else "fields: " + ", ".join(bfields))
     F["earthquake_code"] = _f(v.has("urban.pre2007", "urban.code2018"), "ABB building report by earthquake code" if ank else None)
     F["hazards"] = _f(v.has("hazard.fault_km", "hazard.flood_calls"), "fault distance and flood call records" if ank else None)
     # --- people
