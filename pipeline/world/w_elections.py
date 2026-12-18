@@ -20,6 +20,12 @@ from wcommon import ROOT, city, data_dir, load_units
 sys.path.insert(0, str(ROOT / "pipeline"))
 
 
+# Atlas mahalle ids whose YSK spelling differs (district-prefixed norm of the YSK name -> atlas id).
+TR_UID_ALIASES = {"gursu-canbazlarkoyu": "gursu-canbazlar", "nilufer-yaylacik": "nilufer-yayalacik",
+                  "osmangazi-ahmetpasa": "osmangazi-ahmatpasa", "osmangazi-alacamescit": "osmangazi-alacamascit",
+                  "beyoglu-mueyyetzade": "beyoglu-mueyyedzade"}
+
+
 def turkey(c, U):
     """YSK ballot-box results aggregated to mahalle (hamikumbasar/turkiye-secim-haritasi, CC BY-SA 4.0): the same 15
     votes and derived measures as the Ankara atlas. Local races are the district-mayor vote."""
@@ -44,6 +50,7 @@ def turkey(c, U):
             for rid, v in d.get(k, {}).items():
                 nm = names.get(k, {}).get(rid, {}).get("ad")
                 uid = f"{norm(dn)}-{norm(nm)}" if nm else None
+                uid = TR_UID_ALIASES.get(uid, uid)
                 if uid not in ids or not v.get("gecerliOy"): continue
                 tot = v["gecerliOy"]; turn = v.get("katilim")
                 shares = {p: round(100 * x["oy"] / tot, 1) for p, x in sorted(v["oy"].items(), key=lambda t: (-t[1]["oy"], t[0]))}
