@@ -369,4 +369,26 @@ export const CHECKS = [
       t.assert(/2008/.test(txt), 'no created-in-2008 note');
       t.assert(/1991/.test(txt) && /2004/.test(txt), 'no 1991–2007 results');
     } },
+  ...[['13b', 'istanbul', ['beykoz-polonezkoy', 'beyoglu-asmalimescit', 'sariyer-merkez', 'sisli-bozkurt', 'arnavutkoy-imrahor', 'maltepe-kucukyalimerkez'], ['Okumuş', 'SARI', 'YILDIRIM', 'ECE', 'ERKİN', 'TİMUR']], ['13c', 'adana', ['dortagac'], ['']]].map(([id, slug, units, names]) => ({
+    id, title: `${slug}: muhtar shown for name-paired neighbourhoods`,
+    async run(t) {
+      await t.goto(`${t.A}/${slug}/?mode=advanced`);
+      await helpers.atlasReady(t, { sel: false });
+      for (let k = 0; k < units.length; k++) {
+        const uid = await t.page.evaluate(u => { const c = window.AtlasCore.ctx, f = c.F.find(f => f.p.id === u) || c.F.find(f => f.p.id.endsWith(u)); if (!f) return null; c.select(f.p.id, false); return f.p.id; }, units[k]);
+        t.assert(uid, `unit ${units[k]} not found`);
+        await t.page.waitForFunction(u => window.AtlasCore.ctx.sel === u && document.querySelector('#profile .directory details > summary'), uid, { timeout: 20000 });
+        const txt = await t.page.evaluate(async () => {
+          const d = document.querySelector('#profile .directory details');
+          d.open = true; d.dispatchEvent(new Event('toggle'));
+          const body = d.querySelector('div');
+          for (let i = 0; i < 100; i++) { await new Promise(r => setTimeout(r, 200)); if (body.querySelector('p,li,table')) break; }
+          return body.innerText || body.textContent;
+        });
+        const m = /[^\n]*muhtar[^\n]*(\n[^\n]*){0,2}/i.exec(txt);
+        t.note(`${uid}: ${m ? m[0].replace(/\s+/g, ' ').slice(0, 120) : 'NO MUHTAR LINE'}`);
+        t.assert(m, `${uid}: no muhtar in representatives`);
+        if (names[k]) t.assert(txt.toLocaleUpperCase('tr').includes(names[k].toLocaleUpperCase('tr')), `${uid}: muhtar ${names[k]} not shown`);
+      }
+    } })),
 ];
