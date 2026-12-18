@@ -74,7 +74,80 @@ def acs(slug):
                        "values": vals})
 
 
+# ---------------------------------------------------------------- Paris: INSEE census 2021, IRIS table "logement" (period of construction)
+def paris_age(slug):
+    """Share of main residences built before 1946, from INSEE's IRIS housing table (P21_RP_ACH1919 + P21_RP_ACH1945 of P21_RP_ACHTOT),
+    copied for each IRIS (the atlas's neighbourhood id is the IRIS code)."""
+    import csv, io, zipfile
+    from adapters import INSEE
+    path = INSEE["log"]
+    zb = get(f"https://www.insee.fr/fr/statistiques/fichier/{path}", raw_dir(slug) / path.split("/")[1], headers={"User-Agent": "Mozilla/5.0 (neighborhood-atlas data pipeline)"}).read_bytes()
+    z = zipfile.ZipFile(io.BytesIO(zb)); name = [n for n in z.namelist() if not n.lower().startswith("meta")][0]
+    rd = csv.reader(io.TextIOWrapper(z.open(name), encoding="utf-8"), delimiter=";"); head = next(rd); ix = {h: i for i, h in enumerate(head)}
+    need = ["P21_RP_ACHTOT", "P21_RP_ACH1919", "P21_RP_ACH1945", "P21_RP_ACH2005", "P21_RP_ACH2018"]
+    if any(k not in ix for k in need): sys.exit(f"{slug}: INSEE columns missing; have {[h for h in head if 'ACH' in h]}")
+    f = lambda r, k: float(r[ix[k]].replace(",", ".")) if r[ix[k]] not in ("", "s", "nd") else None
+    ids = {u["id"] for u in load_units(slug)}; vals = {}
+    for r in rd:
+        i = r[ix["IRIS"]]
+        if i not in ids: continue
+        t, a, b, c, d = (f(r, k) for k in need)
+        v = {}
+        if t and t >= 20 and None not in (a, b): v["built_pre1945"] = round(100 * (a + b) / t)
+        if t and t >= 20 and None not in (c, d): v["built_since2000"] = round(100 * (c + d) / t)
+        vals[i] = v
+    save(slug, "insee", {"source": "INSEE Recensement de la population 2021, IRIS table logement (main residences by period of construction; IRIS with fewer than 20 main residences left out)",
+                         "fields": [["built_pre1945", "Main residences built before 1946", "pct"], ["built_since2000", "Main residences built since 2006", "pct"]], "values": vals})
+
+
+# ---------------------------------------------------------------- Toronto: City of Toronto 2021 Neighbourhood Profiles (Statistics Canada census)
+def toronto_profile(slug):
+    """Median monthly shelter cost of rented dwellings (rent plus utilities and fees, as the census defines it) and the share of
+    dwellings built before 1961, from the same 158-neighbourhood profile workbook the atlas already uses."""
+    from xlsx import read_xlsx
+    T = "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/"
+    R = read_xlsx(get(T + "6e19a90f-971c-46b3-852c-0c48c436d1fc/resource/19d4a806-7385-4889-acf2-256f1e079060/download/nbhd_2021_census_profile_full_158model.xlsx", raw_dir(slug) / "profile2021.xlsx"))
+    lab = lambda r: (r[0] or "").strip()
+    idx = lambda pred, start=0: next((k for k in range(start, len(R)) if pred(lab(R[k]))), None)
+    num = next(r for r in R if lab(r) == "Neighbourhood Number")
+    col = {str(int(float(v))): j for j, v in enumerate(num) if j and v}
+    shelter = idx(lambda l: l.startswith("Median monthly shelter costs for rented dwellings"))
+    top = idx(lambda l: l.startswith("Total - Occupied private dwellings by period of construction"))
+    if shelter is None or top is None:
+        print([lab(r) for r in R if "shelter" in lab(r).lower() or "period of construction" in lab(r).lower()]); sys.exit(f"{slug}: profile rows not found")
+    old = idx(lambda l: l == "1960 or before", top)
+    num_ = lambda r, j: float(r[j]) if r[j] not in (None, "", "x", "F") else None
+    vals = {}
+    for u in load_units(slug):
+        j = col.get(str(u["id"]))
+        if j is None: continue
+        v = {}
+        s = num_(R[shelter], j)
+        if s: v["rent"] = int(round(s, -1))
+        t, o = num_(R[top], j), num_(R[old], j)
+        if t and o is not None and t >= 100: v["built_pre1961"] = round(100 * o / t)
+        vals[u["id"]] = v
+    save(slug, "profile", {"source": "Statistics Canada 2021 Census via the City of Toronto Neighbourhood Profiles (25% sample); shelter cost is rent plus utilities and fees, for tenant households",
+                           "fields": [["rent", "Median monthly shelter cost of rented dwellings (C$; rent plus utilities)", "cad"], ["built_pre1961", "Dwellings built in 1960 or before", "pct"]],
+                           "values": vals})
+
+
+def probe(slug):
+    """Print what a source offers (used while looking for a city's open data; writes nothing)."""
+    import re
+    if slug == "london":
+        for u in ("https://www.gov.uk/government/statistics/council-tax-stock-of-properties-2024", "https://www.gov.uk/government/collections/valuation-office-agency-council-tax-stock-of-properties"):
+            try:
+                t = get(u).text; print(u, len(t)); print(sorted(set(re.findall(r'https://assets\.publishing[^"\' ]+', t)))[:60])
+            except Exception as e: print(u, e)
+    if slug == "stockholm":
+        for u in ("https://api.scb.se/OV0104/v1/doris/en/ssd/START/BO/BO0104", "https://api.scb.se/OV0104/v1/doris/en/ssd/START/BO/BO0104/BO0104Y"):
+            try: print(u, get(u).text[:3000])
+            except Exception as e: print(u, e)
+
+
 SOURCES = {s: [acs] for s in ("boston", "chicago", "losangeles", "newyork", "philadelphia", "sanfrancisco", "washington")}
+SOURCES.update({"paris": [paris_age], "toronto": [toronto_profile], "london": [probe], "stockholm": [probe]})
 
 if __name__ == "__main__":
     for fn in SOURCES.get(sys.argv[1], []): fn(sys.argv[1])
