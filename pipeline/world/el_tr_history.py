@@ -32,11 +32,12 @@ ELECTIONS = [
 # Districts created in the 2008 splits have no returns under their own name before then.
 # Each maps to the pre-2008 districts that held its area (English Wikipedia district articles,
 # "In 2008 the district X was created from part(s) of ..."). Only parents that exist as present
-# districts in the atlas can be shown. Başakşehir and Arnavutköy are left out: no source found.
+# districts in the atlas can be shown. Başakşehir is left out: no source found for its parents.
 PREDECESSORS = {
     "adana": {"Çukurova": ["Seyhan"], "Sarıçam": ["Yüreğir"]},
     "izmir": {"Bayraklı": ["Karşıyaka"], "Karabağlar": ["Konak"]},
     "istanbul": {
+        "Arnavutköy": ["Çatalca", "Gaziosmanpaşa"],
         "Ataşehir": ["Kadıköy", "Üsküdar", "Ümraniye", "Kartal"],
         "Sultangazi": ["Gaziosmanpaşa", "Eyüpsultan", "Esenler"],
         "Esenyurt": ["Büyükçekmece"],
