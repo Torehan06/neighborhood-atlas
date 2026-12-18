@@ -131,25 +131,29 @@ def toronto_profile(slug):
                            "values": vals})
 
 
-def probe(slug):
-    """Print what a source offers (used while looking for a city's open data; writes nothing)."""
-    import io, zipfile
-    if slug == "london":
-        for z, n in (("66854b7c7541f54efe51b92b/CTSOP3-1-2020-2024.zip", "CTSOP3_1_2024_03_31.csv"), ("66854c5eab5fc5929851b930/CTSOP4-1-2020-2024.zip", "CTSOP4_1_2024_03_31.csv")):
-            zf = zipfile.ZipFile(io.BytesIO(get("https://assets.publishing.service.gov.uk/media/" + z).content))
-            with zf.open(n) as f:
-                for i, line in enumerate(f):
-                    if i < 6 or b"E02000001" in line or b"E02000002" in line: print(n, line.decode("utf-8", "replace").strip()[:400])
-                    if i > 400000: break
-    if slug == "stockholm":
-        u = "https://api.scb.se/OV0104/v1/doris/en/ssd/START/BO/BO0104/BO0104D/BO0104T02"
-        md = get(u).json()
-        for v in md["variables"]:
-            print(v["code"], v["text"], len(v["values"]), v["values"][:6], v["valueTexts"][:6], v["valueTexts"][-3:])
+def london_age(slug):
+    """Council Tax stock of properties (Valuation Office Agency, 2024), table CTSOP4.1: dwellings by property build period for each MSOA
+    (all Council Tax bands). Matched to the atlas's MSOAs by code; an MSOA whose code is not in the table is left without a value.
+    Suppressed cells ("-") count as 0. The table has no 1940-44 band, so "before 1940" is the four bands up to 1939."""
+    import csv, io, zipfile
+    z = "66854c5eab5fc5929851b930/CTSOP4-1-2020-2024.zip"
+    zf = zipfile.ZipFile(io.BytesIO(get("https://assets.publishing.service.gov.uk/media/" + z).content))
+    ids = {u["id"] for u in load_units(slug)}; vals = {}
+    old = ["bp_pre_1900", "bp_1900_1918", "bp_1919_1929", "bp_1930_1939"]
+    new = ["bp_2000_2008", "bp_2009", "bp_2010", "bp_2011", "bp_2012", "bp_2013", "bp_2014", "bp_2015", "bp_2016", "bp_2017", "bp_2018", "bp_2019", "bp_2020", "bp_2021", "bp_2022_2024"]
+    with zf.open("CTSOP4_1_2024_03_31.csv") as f:
+        for r in csv.DictReader(io.TextIOWrapper(f, encoding="utf-8-sig")):
+            if r["geography"] != "MSOA" or r["band"] != "All" or r["ecode"] not in ids: continue
+            n = lambda k: float(r[k]) if r[k] not in ("-", "", "N/A") else 0.0
+            tot = n("all_properties") - n("bp_unkw")
+            if tot >= 500: vals[r["ecode"]] = {"built_pre1940": round(100 * sum(map(n, old)) / tot), "built_since2000": round(100 * sum(map(n, new)) / tot)}
+    save(slug, "voa", {"source": "Valuation Office Agency, Council Tax stock of properties 2024 (table CTSOP4.1: dwellings by build period, by MSOA; dwellings of unknown age left out of the shares)",
+                       "fields": [["built_pre1940", "Dwellings built before 1940", "pct"], ["built_since2000", "Dwellings built since 2000", "pct"]], "values": vals})
+    print(f"{slug}: {len(vals)} of {len(ids)} MSOAs matched by code")
 
 
 SOURCES = {s: [acs] for s in ("boston", "chicago", "losangeles", "newyork", "philadelphia", "sanfrancisco", "washington")}
-SOURCES.update({"paris": [paris_age], "toronto": [toronto_profile], "london": [probe], "stockholm": [probe]})
+SOURCES.update({"paris": [paris_age], "toronto": [toronto_profile], "london": [london_age]})
 
 if __name__ == "__main__":
     for fn in SOURCES.get(sys.argv[1], []): fn(sys.argv[1])
