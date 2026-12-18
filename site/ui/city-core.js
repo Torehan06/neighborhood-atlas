@@ -26,7 +26,7 @@ const PROF_P=new Map(),TWP_P=new Map(),ELB_P=new Map();
 const CORE_IDS=new Set(['density','pop','centre']);
 /* Capability modules: ui/mod-*.js files are loaded only for cities whose manifest lists the feature as available, and
    register hooks here (layers, profile blocks, tabs, explore views, about notes). One program renders every city. */
-const MODS=[],MODFILES={building_age:'mod-buildings.js',earthquake_code:'mod-buildings.js',hazards:'mod-hazards.js',commute:'mod-transit.js',station_catchments:'mod-transit.js',age:'mod-people.js',political_history:'mod-politics.js',archetypes:'mod-model.js',archetypes_v2:'mod-archetypes.js',priorities_match:'mod-model.js',rent:'mod-model.js',reach:'mod-reach.js',centre_travel_time:'mod-reach.js',where_live:'mod-where.js',change_flipped:'mod-change.js',change_grew:'mod-change.js',change_densified:'mod-change.js'};
+const MODS=[],MODFILES={building_age:'mod-buildings.js',earthquake_code:'mod-buildings.js',hazards:'mod-hazards.js',commute:'mod-transit.js',station_catchments:'mod-transit.js',age:'mod-people.js',political_history:'mod-politics.js',archetypes:'mod-model.js',archetypes_v2:'mod-archetypes.js',priorities_match:'mod-model.js',rent:'mod-model.js',reach:'mod-reach.js',transit_reach_link:'mod-trlink.js',centre_travel_time:'mod-reach.js',where_live:'mod-where.js',change_flipped:'mod-change.js',change_grew:'mod-change.js',change_densified:'mod-change.js'};
 const feats=()=>window.AtlasCore.features;
 const hook=(name,...a)=>MODS.flatMap(m=>m[name]?[].concat(m[name](CTX,...a)||[]):[]);
 const CTX={I,A,$,esc,clip,SEQ,HEAT,DIV,POL,R,L:d=>NORM(d),fmtVal:(...a)=>fmtVal(...a),hfmt:(...a)=>hfmt(...a),bars,select:(...a)=>select(...a),bars:(...a)=>bars(...a),setLayer:(...a)=>setLayer(...a),tab:t=>tab(t),loadMetrics:()=>loadMetrics(),
@@ -522,6 +522,8 @@ loadModules().then(()=>Promise.all([fetch('map.json',{cache:'no-cache'}).then(r=
   applyLayer('density',null,false);
   const al=hook('aliases')[0]?.[u0.layer];if(al&&!u0.sub)Object.assign(u0,typeof al==='string'?{layer:al}:al);
   if(u0.layer&&u0.layer!=='density')setLayer(u0.layer,u0.sub,false);
+  const at=window.AtlasDeepLink?.parsePoint(new URLSearchParams(location.search).get('at'));   // from Transit Reach: the neighbourhood that contains this point
+  if(!u0.id&&at)u0.id=window.AtlasDeepLink.unitAt(D.units.features,at[0],at[1])||'';
   if(u0.id&&byId[u0.id])select(u0.id,true);
   else{const ps=F.filter(f=>f.p.res).map(f=>f.p.pop).sort((a,b)=>a-b),mid=Math.min(5000,ps[ps.length>>1]||0);const top=F.filter(f=>f.p.res&&f.p.pop>=mid).sort((a,b)=>a.p.centre_km-b.p.centre_km)[0];if(top)select(top.p.id,false)}
   addEventListener('hashchange',()=>{const id=decodeURIComponent(location.hash.slice(1));if(byId[id]&&id!==sel)select(id,true)});

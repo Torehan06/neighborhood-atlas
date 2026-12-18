@@ -13,7 +13,7 @@ The build writes `<slug>/manifest.json` for every city (Ankara included) with `p
 - `note`: optional caveat, for example that a value is a model or an estimate.
 - `schema`: bumped when the shape changes.
 
-Features: density, walkability, amenities, street_connectivity, green_space, building_cover, footprints, transit_access, centre_distance, heat, terrain, skyline, floors, building_age, earthquake_code, hazards, census, age, income, housing_tenure, rent, archetypes, archetypes_v2, change_flipped, change_grew, change_densified, commute, priorities_match, similar_places, rail, rail_q, station_catchments, elections, election_turnout, contests, political_history, twins, places, websites, directory, representatives, reach, reach_poi, centre_travel_time, where_live.
+Features: density, walkability, amenities, street_connectivity, green_space, building_cover, footprints, transit_access, centre_distance, heat, terrain, skyline, floors, building_age, earthquake_code, hazards, census, age, income, housing_tenure, rent, archetypes, archetypes_v2, change_flipped, change_grew, change_densified, commute, priorities_match, similar_places, rail, rail_q, station_catchments, elections, election_turnout, contests, political_history, twins, places, websites, directory, representatives, reach, transit_reach_link, reach_poi, centre_travel_time, where_live.
 
 A missing feature is hidden, never filled in. Run `python3 pipeline/world/manifest.py --dir dist` to rebuild the manifests and print per-feature availability counts.
 
@@ -43,3 +43,11 @@ A missing feature is hidden, never filled in. Run `python3 pipeline/world/manife
 - `change_densified`: change of the built-up share of the neighbourhood (percentage points) where at least 10% was already built at the start year; elsewhere the change is growth into open land and shows under Growth.
 - No second vintage of a census exists for the world cities, so "grew" there is built-up surface only. GHS-BUILT-S is read from satellite imagery in 100 m cells; small decreases are detection noise, not demolition.
 - Shareable state: `?chg=flip|grew|dens&cy=<year>&cs=<election kind or source>`; `?layer=chg_flip|chg_grew|chg_dens` also works.
+
+## Links to and from Transit Reach (`transit_reach_link`)
+
+Every feature has one home: neighbourhood-first work lives here, station- and line-first work lives in Transit Reach, and each side shows at most one number and a link to the other. `transit_reach_link` is available wherever `reach` is. The neighbourhood profile (`mod-trlink.js`) gets one line: "Transit coverage in Transit Reach", opening `https://torehan06.github.io/transit-reach/#city=<id>&at=<lon>,<lat>&bb=<w,s,e,n>&nm=<name>&nb=<unit id>&lang=<xx>&mode=<m>&from=atlas`, and the share of the city's residents within 800 m on foot of a station, read from the `check` block of `reach/v1/<id>/manifest.json` (the reference values of Transit Reach's published curves, so both sites print the same figure for a city). It is the city's number, not the neighbourhood's: the shared dataset has no per-cell positions, so a per-neighbourhood figure would be an invention.
+
+The other direction: `<slug>/?at=<lon>,<lat>&lang=<xx>&mode=<m>` selects the neighbourhood whose polygon contains the point (`AtlasDeepLink.unitAt`); `#<unit id>` still wins when both are given. Outside every polygon nothing is selected and the default view loads. All the link building is in `site/ui/deeplink.js` (no DOM; tested by `pipeline/deeplink_test.mjs`, a CI step).
+
+City ids are in `data/reach-cities.json`: `map` (Atlas slug to reach and Transit Reach id where they differ, e.g. `newyork` to `new-york`) and `atlas` (the cities that have an Atlas page). Transit Reach keeps a copy and its CI compares it with this file. A city in only one of the two products gets no link.

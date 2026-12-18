@@ -15,7 +15,7 @@
     archetypes: opt('arch'), archetypes_v2: opt('arch2'), change_flipped: opt('chg_flip'), change_grew: opt('chg_grew'), change_densified: opt('chg_dens'), commute: opt('commute'), priorities_match: '.tabs [data-tab=match]',
     similar_places: '#profile .sim', rail: '#trail', rail_q: '#trail', station_catchments: '#stl',
     elections: opt('vote'), election_turnout: opt('turnout'), contests: opt('vote'), political_history: '#contests',
-    twins: '#twins-det', reach: '.tabs [data-tab=reach]', centre_travel_time: opt('tt_centre'), where_live: '.tabs [data-tab=where], .tabs [data-tab=match]', places: 'a.finder-link',
+    twins: '#twins-det', reach: '.tabs [data-tab=reach]', transit_reach_link: '#profile .tr-link', centre_travel_time: opt('tt_centre'), where_live: '.tabs [data-tab=where], .tabs [data-tab=match]', places: 'a.finder-link',
   };
   function stamp() {
     for (const [id, sel] of Object.entries(TABLE)) {

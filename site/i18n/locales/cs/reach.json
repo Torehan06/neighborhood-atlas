@@ -22,5 +22,7 @@
  "reach.tt.profile": "Travel to {centre}",
  "reach.tt.sub": "on foot and by rail, from the neighbourhood centre",
  "reach.tt.note": "Shared reach engine and dataset v1: walking at 4.8 km/h, rides modelled from line geometry, half the headway as waiting time, 3 minutes per transfer. The search runs from the centre point; walking and riding are symmetric enough to read it both ways.",
- "reach.tt.row": "Travel time to {centre}"
+ "reach.tt.row": "Travel time to {centre}",
+ "reach.tr.link": "Dostupnost dopravy v Transit Reach",
+ "reach.tr.share": "{pct} obyvatel města {city} bydlí do 800 m pěšky od stanice"
 }
