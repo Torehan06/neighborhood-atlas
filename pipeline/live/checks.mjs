@@ -254,7 +254,11 @@ export const CHECKS = [
       await t.goto(`${t.T}/#city=amsterdam&lang=nl`);
       await helpers.trReady(t);
       const box = await t.page.locator('#map canvas').first().boundingBox();
-      const xs = t.mobile ? [.5, .4, .6, .3, .7] : [.65, .55, .75, .5, .8], ys = t.mobile ? [.25, .3, .2, .35, .15] : [.45, .5, .4, .55, .6];
+      // Street and dot tiles load after the figures; a click before they are drawn hits nothing. Give them time,
+      // then try a denser grid over the visible map (on phones the bottom sheet covers the lower half).
+      await t.page.waitForTimeout(3000);
+      const xs = t.mobile ? [.5, .4, .6, .3, .7, .45, .55, .35, .65] : [.65, .55, .75, .5, .8, .6, .7, .45, .85];
+      const ys = t.mobile ? [.25, .3, .2, .35, .15, .4, .1] : [.45, .5, .4, .55, .6, .35, .3];
       let found = false;
       for (const fy of ys) { for (const fx of xs) {
         await t.page.mouse.click(box.x + box.width * fx, box.y + box.height * fy);
@@ -340,7 +344,9 @@ export const CHECKS = [
       await t.page.waitForSelector('#sketch-card:not(.hidden)', { timeout: 30000 });
       await t.page.waitForSelector('#sketch-share:not(.hidden)', { timeout: 30000 });
       t.assert(/older estimate/i.test(await t.page.locator('#sketch-card .scenario-title').innerText()), 'card is not labelled as the older estimate');
-      t.assert((await t.page.locator('#sketch-body').innerText()).trim().length > 0, 'sketch body is empty');
+      // the figures are computed on a short timer after the card opens
+      const filled = await t.page.waitForFunction(() => (document.getElementById('sketch-body')?.textContent || '').trim().length > 0, null, { timeout: 20000 }).then(() => true, () => false);
+      t.assert(filled, 'sketch body is empty');
     } },
   { id: '12c', title: 'Transit Reach kirklareli: data warning',
     async run(t) {
