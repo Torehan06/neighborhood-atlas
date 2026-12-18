@@ -257,6 +257,7 @@ jobs:
           python3 pipeline/world/check_directory.py
           python3 pipeline/world/verify_places.py
           node pipeline/world/test_directory_profiles.cjs
+          node pipeline/deeplink_test.mjs --dist dist
 
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

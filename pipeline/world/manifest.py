@@ -153,6 +153,8 @@ def features(v):
                     "walking and rail; ride times are modelled, not timetables")
     if ent:
         F["reach"].update({"id": rid, "bytes": ent.get("bytes")})
+    F["transit_reach_link"] = _f(F["reach"]["available"], "link to the same city in Transit Reach, and its share of residents within 800 m of a station from the shared reach dataset v1",
+                                 "the number is the city's, the same one Transit Reach shows; the neighbourhood profile stays here and station analysis stays in Transit Reach")
     ct = _load(v.d / "commute.json") or {}
     F["centre_travel_time"] = _f(len(ct.get("min", {})) >= max(1, int(v.n * MIN_SHARE)), "shared reach engine on the shared reach dataset v1 (walking and rail)",
                                  "model: modelled ride times, centroid of each neighbourhood to the centre point")
