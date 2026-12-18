@@ -343,4 +343,43 @@ export const CHECKS = [
       await t.page.click('#scenario-btn');
       await t.page.waitForSelector('#sketch-card:not(.hidden)', { timeout: 10000 });
     } },
+  { id: '14a', title: 'Bursa: alias-fixed neighbourhoods show 2009–2024 results',
+    async run(t) {
+      await t.goto(`${t.A}/bursa/?mode=advanced`);
+      await helpers.atlasReady(t, { sel: false });
+      for (const u of ['gursu-canbazlar', 'nilufer-yayalacik', 'osmangazi-ahmatpasa', 'osmangazi-alacamascit']) {
+        const ok = await t.page.evaluate(u => { const c = window.AtlasCore.ctx, f = c.F.find(f => f.p.id === u); if (!f) return false; c.select(u, false); return true; }, u);
+        t.assert(ok, `${u} not found`);
+        await t.page.waitForFunction(u => window.AtlasCore.ctx.sel === u && document.querySelector('#el-det'), u, { timeout: 20000 });
+        const txt = await t.page.evaluate(async () => {
+          const d = document.querySelector('#el-det'); d.open = true; d.dispatchEvent(new Event('toggle'));
+          const b = document.querySelector('#contests');
+          for (let i = 0; i < 100; i++) { await new Promise(r => setTimeout(r, 200)); if (/20(09|1\d|2\d)/.test(b.textContent) && !b.querySelector('.mute:only-child')) break; }
+          return document.querySelector('#contests').innerText;
+        });
+        const yrs = [...new Set((txt.match(/\b20(0[9]|1\d|2[0-4])\b/g) || []))].sort();
+        t.note(`${u}: years ${yrs.join(',')} | ${txt.replace(/\s+/g, ' ').slice(0, 90)}`);
+        t.assert(yrs.includes('2009') || yrs.includes('2014'), `${u}: no 2009–2014 results`);
+        t.assert(yrs.includes('2024'), `${u}: no 2024 results`);
+      }
+    } },
+  { id: '14b', title: 'Barcelona: neighbourhood pages show the district regidor with party',
+    async run(t) {
+      await t.goto(`${t.A}/barcelona/?mode=advanced`);
+      await helpers.atlasReady(t, { sel: false });
+      const ids = await t.page.evaluate(() => { const c = window.AtlasCore.ctx, seen = new Map(); for (const f of c.F) { const g = f.p.district || f.p.group; if (g && !seen.has(g)) seen.set(g, f.p.id); } return [...seen.values()].slice(0, 4); });
+      for (const u of ids) {
+        await t.page.evaluate(u => window.AtlasCore.ctx.select(u, false), u);
+        await t.page.waitForFunction(u => window.AtlasCore.ctx.sel === u && document.querySelector('#profile .directory details > summary'), u, { timeout: 20000 });
+        const txt = await t.page.evaluate(async () => {
+          const d = document.querySelector('#profile .directory details'); d.open = true; d.dispatchEvent(new Event('toggle'));
+          const b = d.querySelector('div');
+          for (let i = 0; i < 100; i++) { await new Promise(r => setTimeout(r, 200)); if (b.querySelector('p,li,table')) break; }
+          return b.innerText;
+        });
+        const m = /[^\n]*(regidor|district)[^\n]*(\n[^\n]*){0,2}/i.exec(txt);
+        t.note(`${u}: ${m ? m[0].replace(/\s+/g, ' ').slice(0, 160) : 'NO DISTRICT LINE'}`);
+        t.assert(m && /regidor/i.test(txt), `${u}: no district regidor`);
+      }
+    } },
 ];
