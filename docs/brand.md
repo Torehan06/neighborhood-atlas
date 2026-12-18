@@ -31,5 +31,5 @@ with an integrity hash because:
 
 ## Family name
 
-The family name is the constant `FAMILY` in `brand.js` ("Open City Tools"). It is a placeholder for the owner to rename; the strip and
+The family name is the constant `FAMILY` in `brand.js` ("Mahalle", chosen by the owner); the strip and
 nothing else uses it.
