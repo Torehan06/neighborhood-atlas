@@ -135,18 +135,17 @@ def probe(slug):
     """Print what a source offers (used while looking for a city's open data; writes nothing)."""
     import io, zipfile
     if slug == "london":
-        for z in ("66854b7c7541f54efe51b92b/CTSOP3-1-2020-2024.zip", "66854c5eab5fc5929851b930/CTSOP4-1-2020-2024.zip"):
-            try:
-                zf = zipfile.ZipFile(io.BytesIO(get("https://assets.publishing.service.gov.uk/media/" + z).content))
-                for n in zf.namelist():
-                    print(z.split("/")[1], n, zf.getinfo(n).file_size)
-                    if n.lower().endswith(".csv") and "MSOA" in n.upper():
-                        print(zf.open(n).read(1500).decode("utf-8", "replace"))
-            except Exception as e: print(z, e)
+        for z, n in (("66854b7c7541f54efe51b92b/CTSOP3-1-2020-2024.zip", "CTSOP3_1_2024_03_31.csv"), ("66854c5eab5fc5929851b930/CTSOP4-1-2020-2024.zip", "CTSOP4_1_2024_03_31.csv")):
+            zf = zipfile.ZipFile(io.BytesIO(get("https://assets.publishing.service.gov.uk/media/" + z).content))
+            with zf.open(n) as f:
+                for i, line in enumerate(f):
+                    if i < 6 or b"E02000001" in line or b"E02000002" in line: print(n, line.decode("utf-8", "replace").strip()[:400])
+                    if i > 400000: break
     if slug == "stockholm":
-        for u in ("https://api.scb.se/OV0104/v1/doris/en/ssd/START/BO/BO0104/BO0104D",):
-            try: print(u, get(u).text[:3500])
-            except Exception as e: print(u, e)
+        u = "https://api.scb.se/OV0104/v1/doris/en/ssd/START/BO/BO0104/BO0104D/BO0104T02"
+        md = get(u).json()
+        for v in md["variables"]:
+            print(v["code"], v["text"], len(v["values"]), v["values"][:6], v["valueTexts"][:6], v["valueTexts"][-3:])
 
 
 SOURCES = {s: [acs] for s in ("boston", "chicago", "losangeles", "newyork", "philadelphia", "sanfrancisco", "washington")}
