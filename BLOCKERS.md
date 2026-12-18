@@ -15,7 +15,6 @@ Items from [ROADMAP.md](ROADMAP.md) that cannot ship as specified, with the spec
 
 - **Refresh PRs opened by Actions.** GitHub refuses PR creation from workflows (HTTP 403) until the owner enables Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests". Until then the refresh job pushes its branch and the PR is opened by hand (as for #114).
 - **Refresh PR #114** is held by the anomaly gate (a large swing in one Ankara access metric). It needs a human look before merging, which is the gate working as designed.
-- **Brand family name.** The shared header uses the placeholder "Open City Tools"; the final name is the owner's call.
 
 ## Other
 
