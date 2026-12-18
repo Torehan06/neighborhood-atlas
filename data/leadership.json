@@ -3590,7 +3590,145 @@
     "party": "D66",
     "url": "https://d66.nl/amsterdam/"
    }
-  ]
+  ],
+  "groups": {
+   "Centrum": [
+    {
+     "name": "Amélie Strens",
+     "party": "D66",
+     "role": "voorzitter dagelijks bestuur",
+     "url": "https://www.amsterdam.nl/bestuur-stadsdeel-centrum"
+    },
+    {
+     "name": "Nienke van Renssen",
+     "party": "PRO",
+     "role": "lid dagelijks bestuur",
+     "url": "https://www.amsterdam.nl/bestuur-stadsdeel-centrum"
+    }
+   ],
+   "Nieuw-West": [
+    {
+     "name": "Lotte Terwel",
+     "party": "PRO",
+     "role": "voorzitter dagelijks bestuur",
+     "url": "https://www.amsterdam.nl/bestuur-stadsdeel-nieuw-west"
+    },
+    {
+     "name": "Loubna el Fahim",
+     "party": "PRO",
+     "role": "lid dagelijks bestuur",
+     "url": "https://www.amsterdam.nl/bestuur-stadsdeel-nieuw-west"
+    },
+    {
+     "name": "Nazmi Türkkol",
+     "party": "D66",
+     "role": "lid dagelijks bestuur",
+     "url": "https://www.amsterdam.nl/bestuur-stadsdeel-nieuw-west"
+    }
+   ],
+   "Noord": [
+    {
+     "name": "Yassmine el Ksaihi",
+     "party": "D66",
+     "role": "voorzitter dagelijks bestuur",
+     "url": "https://www.amsterdam.nl/bestuur-stadsdeel-noord"
+    },
+    {
+     "name": "Talitha Koek",
+     "party": "PRO",
+     "role": "lid dagelijks bestuur",
+     "url": "https://www.amsterdam.nl/bestuur-stadsdeel-noord"
+    },
+    {
+     "name": "Ester Fabriek",
+     "party": "PRO",
+     "role": "lid dagelijks bestuur",
+     "url": "https://www.amsterdam.nl/bestuur-stadsdeel-noord"
+    }
+   ],
+   "Oost": [
+    {
+     "name": "Emre Ünver",
+     "party": "PRO",
+     "role": "voorzitter dagelijks bestuur",
+     "url": "https://www.amsterdam.nl/bestuur-stadsdeel-oost"
+    },
+    {
+     "name": "Zeeger Ernsting",
+     "party": "PRO",
+     "role": "lid dagelijks bestuur",
+     "url": "https://www.amsterdam.nl/bestuur-stadsdeel-oost"
+    }
+   ],
+   "Weesp": [
+    {
+     "name": "Esther Overweter",
+     "party": "PRO",
+     "role": "lid dagelijks bestuur",
+     "url": "https://www.amsterdam.nl/bestuur-weesp"
+    },
+    {
+     "name": "Katinka Hilders-van de Wetering",
+     "party": "CDA",
+     "role": "lid dagelijks bestuur",
+     "url": "https://www.amsterdam.nl/bestuur-weesp"
+    },
+    {
+     "name": "Gerben Hiemstra",
+     "party": "D66",
+     "role": "lid dagelijks bestuur",
+     "url": "https://www.amsterdam.nl/bestuur-weesp"
+    }
+   ],
+   "West": [
+    {
+     "name": "Carolien de Heer",
+     "party": "PRO",
+     "role": "voorzitter dagelijks bestuur",
+     "url": "https://www.amsterdam.nl/bestuur-stadsdeel-west"
+    },
+    {
+     "name": "Danielle de Jager",
+     "party": "D66",
+     "role": "lid dagelijks bestuur",
+     "url": "https://www.amsterdam.nl/bestuur-stadsdeel-west"
+    }
+   ],
+   "Zuid": [
+    {
+     "name": "Thomas Hermans",
+     "party": "D66",
+     "role": "voorzitter dagelijks bestuur",
+     "url": "https://www.amsterdam.nl/bestuur-stadsdeel-zuid"
+    },
+    {
+     "name": "Jelmer Peter",
+     "party": "PRO",
+     "role": "lid dagelijks bestuur",
+     "url": "https://www.amsterdam.nl/bestuur-stadsdeel-zuid"
+    }
+   ],
+   "Zuidoost": [
+    {
+     "name": "Vincent de Kom",
+     "party": "PRO",
+     "role": "voorzitter dagelijks bestuur",
+     "url": "https://www.amsterdam.nl/bestuur-stadsdeel-zuidoost"
+    },
+    {
+     "name": "Tyas Bijlholt",
+     "party": "D66",
+     "role": "lid dagelijks bestuur",
+     "url": "https://www.amsterdam.nl/bestuur-stadsdeel-zuidoost"
+    },
+    {
+     "name": "Rosamunde Dors",
+     "party": "PRO",
+     "role": "lid dagelijks bestuur",
+     "url": "https://www.amsterdam.nl/bestuur-stadsdeel-zuidoost"
+    }
+   ]
+  }
  },
  "paris": {
   "city": [
@@ -16447,7 +16585,177 @@
     "party": "Partido Popular",
     "url": "https://www.asambleamadrid.es/organizacion/diputados"
    }
-  ]
+  ],
+  "groups": {
+   "Arganzuela": [
+    {
+     "name": "María Dolores Navarro Ruiz",
+     "party": "PP",
+     "role": "Concejal Presidente",
+     "url": "https://www.madrid.es/portales/munimadrid/arganzuela.html"
+    }
+   ],
+   "Barajas": [
+    {
+     "name": "Juan Antonio Peña Ochoa",
+     "party": "PP",
+     "role": "Concejal Presidente",
+     "url": "https://www.madrid.es/portales/munimadrid/barajas.html"
+    }
+   ],
+   "Carabanchel": [
+    {
+     "name": "Carlos Izquierdo Torres",
+     "party": "PP",
+     "role": "Concejal Presidente",
+     "url": "https://www.madrid.es/portales/munimadrid/carabanchel.html"
+    }
+   ],
+   "Centro": [
+    {
+     "name": "Carlos Segura Gutiérrez",
+     "party": "PP",
+     "role": "Concejal Presidente",
+     "url": "https://www.madrid.es/portales/munimadrid/centro.html"
+    }
+   ],
+   "Chamartín": [
+    {
+     "name": "María Yolanda Estrada Madrid",
+     "party": "PP",
+     "role": "Concejal Presidente",
+     "url": "https://www.madrid.es/portales/munimadrid/chamartin.html"
+    }
+   ],
+   "Chamberí": [
+    {
+     "name": "Jaime González Taboada",
+     "party": "PP",
+     "role": "Concejal Presidente",
+     "url": "https://www.madrid.es/portales/munimadrid/chamberi.html"
+    }
+   ],
+   "Ciudad Lineal": [
+    {
+     "name": "María Nadia Álvarez Padilla",
+     "party": "PP",
+     "role": "Concejal Presidente",
+     "url": "https://www.madrid.es/portales/munimadrid/distritos.html"
+    }
+   ],
+   "Fuencarral-El Pardo": [
+    {
+     "name": "José Antonio Martínez Páramo",
+     "party": "PP",
+     "role": "Concejal Presidente",
+     "url": "https://www.madrid.es/portales/munimadrid/fuencarral.html"
+    }
+   ],
+   "Hortaleza": [
+    {
+     "name": "David Pérez García",
+     "party": "PP",
+     "role": "Concejal Presidente",
+     "url": "https://www.madrid.es/portales/munimadrid/hortaleza.html"
+    }
+   ],
+   "Latina": [
+    {
+     "name": "Alberto González Díaz",
+     "party": "PP",
+     "role": "Concejal Presidente",
+     "url": "https://www.madrid.es/portales/munimadrid/latina.html"
+    }
+   ],
+   "Moncloa-Aravaca": [
+    {
+     "name": "Francisco de Borja Fanjul Fernández-Pita",
+     "party": "PP",
+     "role": "Concejal Presidente",
+     "url": "https://www.madrid.es/portales/munimadrid/moncloa.html"
+    }
+   ],
+   "Moratalaz": [
+    {
+     "name": "Ignacio José Pezuela Cabañes",
+     "party": "PP",
+     "role": "Concejal Presidente",
+     "url": "https://www.madrid.es/portales/munimadrid/moratalaz.html"
+    }
+   ],
+   "Puente de Vallecas": [
+    {
+     "name": "Ángel Niño Quesada",
+     "party": "PP",
+     "role": "Concejal Presidente",
+     "url": "https://www.madrid.es/portales/munimadrid/distritos.html"
+    }
+   ],
+   "Retiro": [
+    {
+     "name": "Andrea Levy Soler",
+     "party": "PP",
+     "role": "Concejal Presidente",
+     "url": "https://www.madrid.es/portales/munimadrid/retiro.html"
+    }
+   ],
+   "Salamanca": [
+    {
+     "name": "María Cayetana Hernández de la Riva",
+     "party": "PP",
+     "role": "Concejal Presidente",
+     "url": "https://www.madrid.es/portales/munimadrid/salamanca.html"
+    }
+   ],
+   "San Blas - Canillejas": [
+    {
+     "name": "Almudena Maíllo del Valle",
+     "party": "PP",
+     "role": "Concejal Presidente",
+     "url": "https://www.madrid.es/portales/munimadrid/distritos.html"
+    }
+   ],
+   "Tetuán": [
+    {
+     "name": "Paula Gómez-Angulo Amorós",
+     "party": "PP",
+     "role": "Concejal Presidente",
+     "url": "https://www.madrid.es/portales/munimadrid/tetuan.html"
+    }
+   ],
+   "Usera": [
+    {
+     "name": "Sonia Cea Quintana",
+     "party": "PP",
+     "role": "Concejal Presidente",
+     "url": "https://www.madrid.es/portales/munimadrid/usera.html"
+    }
+   ],
+   "Vicálvaro": [
+    {
+     "name": "Ángel Ramos Sánchez",
+     "party": "PP",
+     "role": "Concejal Presidente",
+     "url": "https://www.madrid.es/portales/munimadrid/vicalvaro.html"
+    }
+   ],
+   "Villa de Vallecas": [
+    {
+     "name": "Carlos González Pereira",
+     "party": "PP",
+     "role": "Concejal Presidente",
+     "url": "https://www.madrid.es/portales/munimadrid/distritos.html"
+    }
+   ],
+   "Villaverde": [
+    {
+     "name": "Orlando Chacón Tabares",
+     "party": "PP",
+     "role": "Concejal Presidente",
+     "url": "https://www.madrid.es/portales/munimadrid/villaverde.html"
+    }
+   ]
+  }
  },
  "barcelona": {
   "city": [
