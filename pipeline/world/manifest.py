@@ -107,6 +107,14 @@ def features(v):
     F["housing_tenure"] = _f(any(k in v.fields for k in ("owner", "renter", "private_rent", "social_rent")), census)
     F["rent"] = _f(v.has("rent_m2") or "rent" in v.fields, "Emlakjet/Evdeger district averages spread by estimated wealth and era" if ank else census, "model, labelled as an estimate" if ank else None)
     F["archetypes"] = _f(v.has("arch.downtown", "arch.young_urban") and bool(v.map.get("archetypes")), "formulas in pipeline/02_features.py", "derived scores from measured fields")
+    ch = _load(v.d / "change.json") or {}
+    ser = (ch.get("vote") or {}).get("series") or []
+    F["change_flipped"] = _f(bool(ser), (ch.get("vote") or {}).get("source"),
+                             "winner of the same kind of election, consecutive elections only: " + ", ".join(f"{x['kind']} {int(min(d for d in x['dates'] if d))}-{int(max(d for d in x['dates'] if d))}" for x in ser[:6] if any(x["dates"])))
+    yrs = (ch.get("built") or {}).get("epochs") or []
+    F["change_grew"] = _f(bool(yrs) or bool(ch.get("voters")), "; ".join(x for x in [(ch.get("built") or {}).get("source"), (ch.get("voters") or {}).get("source")] if x),
+                          "built-up surface" + (f" {yrs[0]}-{yrs[-1]} in 5-year steps" if yrs else "") + ("; registered voters 2014, 2019, 2023, 2024" if ch.get("voters") else ""))
+    F["change_densified"] = _f(bool(yrs), (ch.get("built") or {}).get("source"), "change of built-up share of the neighbourhood, where at least 10% was built at the start")
     F["commute"] = _f(v.has("commute.kizilay", "commute.ulus") and bool(v.map.get("dests")), "commute model on the rail network", "model")
     F["priorities_match"] = _f(F["archetypes"]["available"] and F["commute"]["available"] and F["rent"]["available"], "weights over measured fields and models")
     F["similar_places"] = _f(v.nonempty_dir("profiles"), "nearest neighbours on measured fields")

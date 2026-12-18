@@ -12,7 +12,7 @@
     census: ['#layer option[value^="l_"]', opt('mix')].join(','), age: ['l_median_age', 'l_mean_age', 'l_p65', 'medage'].map(opt).join(','),
     income: ['l_income', 'l_income_hh', 'l_high_income', 'l_low_income', 'l_rich', 'ses'].map(opt).join(','),
     housing_tenure: ['l_owner', 'l_renter', 'l_private_rent', 'l_social_rent'].map(opt).join(','), rent: any('l_rent', 'rent'),
-    archetypes: opt('arch'), commute: opt('commute'), priorities_match: '.tabs [data-tab=match]',
+    archetypes: opt('arch'), change_flipped: opt('chg_flip'), change_grew: opt('chg_grew'), change_densified: opt('chg_dens'), commute: opt('commute'), priorities_match: '.tabs [data-tab=match]',
     similar_places: '#profile .sim', rail: '#trail', rail_q: '#trail', station_catchments: '#stl',
     elections: opt('vote'), election_turnout: opt('turnout'), contests: opt('vote'), political_history: '#contests',
     twins: '#twins-det', reach: '.tabs [data-tab=reach]', centre_travel_time: opt('tt_centre'), where_live: '.tabs [data-tab=where], .tabs [data-tab=match]', places: 'a.finder-link',

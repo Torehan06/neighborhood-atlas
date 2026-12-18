@@ -18,7 +18,7 @@ import numpy as np, shapely
 from shapely.geometry import shape, mapping
 from shapely.ops import unary_union
 import place_areas
-import manifest, page
+import change, manifest, page
 from wcommon import CITIES, ROOT, HERE, data_dir
 from common import ensure_valid_polygonal
 from geom_pack import bucket_id, num_buckets, pack_polygons, pack_rail
@@ -543,6 +543,7 @@ def main():
     (SITE / "cities" / "index.html").write_text('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Neighbourhood atlas</title>'
                                                 '<meta http-equiv="refresh" content="0; url=../"><link rel="canonical" href="../"></head>'
                                                 '<body><a href="../">Neighbourhood atlas: every city</a></body></html>\n', encoding="utf-8")
+    change.build(SITE)   # <slug>/change.json: what flipped, grew and densified, from the years that exist
     mans = manifest.build(SITE)   # <slug>/manifest.json for every city, Ankara included (docs/manifest.md)
     tpl = (HERE / "city.html").read_text(encoding="utf-8")
     for slug, m in mans.items():   # every city page, Ankara included, comes from the one template
