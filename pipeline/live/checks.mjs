@@ -14,7 +14,10 @@ export const helpers = {
     await t.page.waitForFunction(({ sel }) => {
       try { const c = window.AtlasCore?.ctx; return !!(c && c.F && c.F.length > 0 && c.map && (!sel || c.sel)); } catch { return false; }
     }, { sel }, { timeout: 45000 });
-    await t.visible('#map .leaflet-pane', 'map pane');
+    // .leaflet-map-pane (the first .leaflet-pane) has a 0x0 box; check the container and that something is drawn instead
+    await t.visible('#map.leaflet-container', 'map');
+    await t.page.waitForFunction(() => !!document.querySelector('#map .leaflet-overlay-pane path, #map .leaflet-overlay-pane canvas'), null, { timeout: 30000 })
+      .catch(() => { throw new Error('map has no drawn neighbourhoods (empty overlay pane)'); });
   },
   /* select a mid-sized residential neighbourhood the way a click does; returns its id */
   async selectUnit(t) {
@@ -297,22 +300,23 @@ export const CHECKS = [
     } },
 
   /* 12. Transit Reach what-if editor and data warnings */
-  { id: '12a', title: 'Transit Reach delft: what-if editor opens',
+  { id: '12a', title: 'Transit Reach amsterdam: what-if editor opens',
     async run(t) {
-      await t.goto(`${t.T}/#city=delft`);
+      await t.goto(`${t.T}/#city=amsterdam`);
       await helpers.trReady(t);
       await t.page.waitForSelector('#scenario-btn:not(.hidden)', { timeout: 30000 });
       await t.page.click('#scenario-btn');
       await t.page.waitForSelector('#scenario-card:not(.hidden)', { timeout: 10000 });
       t.assert(await t.page.locator('#scenario-card .seg-btn[data-tool]').count() >= 2, 'editor has no tools');
     } },
-  { id: '12b', title: 'Transit Reach delft sk= link opens a sketch in the editor',
+  { id: '12b', title: 'Transit Reach delft sk= link opens the older sketch card',
     async run(t) {
       await t.goto(`${t.T}/#city=delft&sk=800_xn4.b58g.b4.5k`);
       await helpers.trReady(t);
-      await t.page.waitForSelector('#scenario-card:not(.hidden)', { timeout: 30000 });
-      await t.page.waitForSelector('#scenario-share:not(.hidden)', { timeout: 30000 });
-      t.assert((await t.page.locator('#scenario-body').innerText()).trim().length > 0, 'editor body is empty');
+      await t.page.waitForSelector('#sketch-card:not(.hidden)', { timeout: 30000 });
+      await t.page.waitForSelector('#sketch-share:not(.hidden)', { timeout: 30000 });
+      t.assert(/older estimate/i.test(await t.page.locator('#sketch-card .scenario-title').innerText()), 'card is not labelled as the older estimate');
+      t.assert((await t.page.locator('#sketch-body').innerText()).trim().length > 0, 'sketch body is empty');
     } },
   { id: '12c', title: 'Transit Reach kirklareli: data warning',
     async run(t) {
@@ -326,5 +330,15 @@ export const CHECKS = [
       await t.goto(`${t.T}/#city=cape-town`);
       await helpers.trReady(t);
       t.assert((await t.page.inputValue('#city-select')) === 'cape-town', 'city select is not cape-town');
+    } },
+  { id: '12e', title: 'Transit Reach delft: new-line button is visible (Sketch a line)',
+    async run(t) {
+      await t.goto(`${t.T}/#city=delft`);
+      await helpers.trReady(t);
+      await t.visible('#scenario-btn', 'new-line button');
+      const label = (await t.page.locator('#scenario-btn').innerText()).trim();
+      t.assert(/sketch a line/i.test(label), `button says "${label}"`);
+      await t.page.click('#scenario-btn');
+      await t.page.waitForSelector('#sketch-card:not(.hidden)', { timeout: 10000 });
     } },
 ];
