@@ -139,6 +139,28 @@ export const CHECKS = [
       t.assert(cells.length >= 6 && cells.every(c => num.test(c)), `poi cells without numbers: ${cells.join('|')}`);
     } },
 
+  { id: '4c', title: 'World cities reach: food and park rows (Amsterdam, Tokyo)',
+    async run(t) {
+      for (const [slug, at] of [['amsterdam', '4.90,52.37'], ['tokyo', '139.7671,35.6812']]) {
+        await t.goto(`${t.A}/${slug}/?mode=advanced&reach=${at}`);
+        await helpers.atlasReady(t, { sel: false });
+        await t.page.waitForSelector('#rc-out table.cmp', { timeout: 90000 });
+        const labels = await t.page.locator('#rc-out table.cmp tr td:first-child').allInnerTexts();
+        t.assert(labels.some(l => /food|grocer/i.test(l)), `${slug}: no food row (${labels.join('|')})`);
+        t.assert(labels.some(l => /park/i.test(l)), `${slug}: no park row (${labels.join('|')})`);
+        const cells = await t.page.locator('#rc-out table.cmp tr:has(td:text-matches("food|grocer|park","i")) td:not(:first-child)').allInnerTexts();
+        t.assert(cells.length >= 6 && cells.every(c => num.test(c)), `${slug}: poi cells without numbers: ${cells.join('|')}`);
+      }
+    } },
+  { id: '4d', title: 'Rent and building-age layers exist where a source was found',
+    async run(t) {
+      for (const [slug, layers] of [['newyork', ['l_rent', 'l_built_pre1950']], ['toronto', ['l_rent', 'l_built_pre1961']], ['london', ['l_built_pre1940']], ['paris', ['l_built_pre1945']], ['amsterdam', ['l_built_pre1945']]]) {
+        await t.goto(`${t.A}/${slug}/?mode=advanced`);
+        await helpers.atlasReady(t, { sel: false });
+        for (const l of layers) t.assert(await t.page.locator(`#layer option[value="${l}"]`).count() === 1, `${slug}: layer ${l} missing`);
+      }
+    } },
+
   /* 5. travel time */
   { id: '5', title: 'London layer=tt_centre: legend',
     async run(t) {
