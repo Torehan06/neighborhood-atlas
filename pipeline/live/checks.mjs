@@ -38,6 +38,8 @@ export const helpers = {
   async tabVisible(t, tab) { await t.visible(`.tabs button[data-tab="${tab}"]`, `tab ${tab}`); },
   async brand(t) {
     await t.visible('.brand-strip .brand-pick > button', 'product strip and city picker');
+    const fam = (await t.page.locator('.brand-strip .brand-mark b').first().textContent() || '').trim();
+    t.assert(fam === 'Mahalle', `brand name is "${fam}", expected "Mahalle"`);
   },
   async picker(t, min = 10) {
     await t.page.click('.brand-pick > button');
