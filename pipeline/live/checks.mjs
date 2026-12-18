@@ -151,8 +151,8 @@ export const CHECKS = [
       await t.goto(`${t.A}/amsterdam/?mode=advanced&where=4.9,52.37&max=35&w=green:3,walk:2`);
       await helpers.atlasReady(t, { sel: false });
       await t.visible('.tabs button[data-tab="where"]', 'where tab');
-      await t.page.waitForSelector('#wh-out ul.lst li', { timeout: 90000 });
-      const n = await t.page.locator('#wh-out ul.lst li').count();
+      await t.page.waitForSelector('#wh-out ol.lst li', { timeout: 90000 });
+      const n = await t.page.locator('#wh-out ol.lst li').count();
       t.assert(n > 0, 'ranked list is empty');
       t.note(`${n} ranked neighbourhoods`);
     } },
@@ -336,7 +336,7 @@ export const CHECKS = [
       await t.goto(`${t.T}/#city=delft`);
       await helpers.trReady(t);
       await t.visible('#scenario-btn', 'new-line button');
-      const label = (await t.page.locator('#scenario-btn').innerText()).trim();
+      const label = ((await t.page.locator('#scenario-btn-label').textContent()) || '').trim(); // textContent: the label is hidden on phones
       t.assert(/sketch a line/i.test(label), `button says "${label}"`);
       await t.page.click('#scenario-btn');
       await t.page.waitForSelector('#sketch-card:not(.hidden)', { timeout: 10000 });
