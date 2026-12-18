@@ -107,6 +107,11 @@ def features(v):
     F["housing_tenure"] = _f(any(k in v.fields for k in ("owner", "renter", "private_rent", "social_rent")), census)
     F["rent"] = _f(v.has("rent_m2") or "rent" in v.fields, "Emlakjet/Evdeger district averages spread by estimated wealth and era" if ank else census, "model, labelled as an estimate" if ank else None)
     F["archetypes"] = _f(v.has("arch.downtown", "arch.young_urban") and bool(v.map.get("archetypes")), "formulas in pipeline/02_features.py", "derived scores from measured fields")
+    a2 = _load(v.d / "arch2.json") or {}
+    a2n = sum(1 for sc in (a2.get("u") or {}).values() if any(x is not None for x in sc))
+    loc = [d["id"] for d in a2.get("defs", []) if d.get("scope") == "local"]
+    F["archetypes_v2"] = _f(a2n >= max(1, int(v.n * MIN_SHARE)), "measured inputs only, the same formulas in every city; see docs/archetypes-v2.md",
+                            "derived scores from measured fields" + ("; local: " + ", ".join(loc) if loc else ""))
     ch = _load(v.d / "change.json") or {}
     ser = (ch.get("vote") or {}).get("series") or []
     F["change_flipped"] = _f(bool(ser), (ch.get("vote") or {}).get("source"),

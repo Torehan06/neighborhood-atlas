@@ -13,7 +13,7 @@ The build writes `<slug>/manifest.json` for every city (Ankara included) with `p
 - `note`: optional caveat, for example that a value is a model or an estimate.
 - `schema`: bumped when the shape changes.
 
-Features: density, walkability, amenities, street_connectivity, green_space, building_cover, footprints, transit_access, centre_distance, heat, terrain, skyline, floors, building_age, earthquake_code, hazards, census, age, income, housing_tenure, rent, archetypes, commute, priorities_match, similar_places, rail, rail_q, station_catchments, elections, election_turnout, contests, political_history, twins, places, websites, directory, representatives, reach, reach_poi, centre_travel_time, where_live.
+Features: density, walkability, amenities, street_connectivity, green_space, building_cover, footprints, transit_access, centre_distance, heat, terrain, skyline, floors, building_age, earthquake_code, hazards, census, age, income, housing_tenure, rent, archetypes, archetypes_v2, change_flipped, change_grew, change_densified, commute, priorities_match, similar_places, rail, rail_q, station_catchments, elections, election_turnout, contests, political_history, twins, places, websites, directory, representatives, reach, reach_poi, centre_travel_time, where_live.
 
 A missing feature is hidden, never filled in. Run `python3 pipeline/world/manifest.py --dir dist` to rebuild the manifests and print per-feature availability counts.
 
