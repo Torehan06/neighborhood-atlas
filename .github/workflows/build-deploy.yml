@@ -108,7 +108,7 @@ jobs:
           python3 04_details.py
           python3 03_build.py
       - run: python3 pipeline/world/w_build.py
-      - name: Add the shared reach dataset and engine, as the build job does (otherwise every PR differs from its base by the reach tabs)
+      - name: Add the shared reach dataset and engine, as the build job does (only where the base has the script)
         env:
           GH_TOKEN: ${{ github.token }}
         run: if [ -f pipeline/fetch_reach.py ]; then python3 pipeline/fetch_reach.py --dist dist; fi
