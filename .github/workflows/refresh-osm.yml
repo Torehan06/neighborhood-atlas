@@ -140,8 +140,11 @@ jobs:
           TITLE="Refresh OSM, ABB and Overture snapshot ($(date -u +%F))"
           { echo "Automated weekly snapshot refresh. The snapshot differences between the live build and the refreshed build are below."
             echo; cat "$RUNNER_TEMP/pr-body.md"; } > "$RUNNER_TEMP/pr-full.md"
-          PR=$(gh api repos/${{ github.repository }}/pulls -f title="$TITLE" -f head="$BRANCH" -f base=main \
-                 -F body=@"$RUNNER_TEMP/pr-full.md" --jq .number)
+          if ! PR=$(gh api repos/${{ github.repository }}/pulls -f title="$TITLE" -f head="$BRANCH" -f base=main \
+                 -F body=@"$RUNNER_TEMP/pr-full.md" --jq .number); then
+            echo "::error::The refresh branch $BRANCH is pushed, but the pull request could not be opened. If the message above says Actions may not create pull requests, enable Settings > Actions > General > 'Allow GitHub Actions to create and approve pull requests', then open a PR from $BRANCH by hand (the diff report is in data/refresh-reports/$STAMP.md)."
+            exit 1
+          fi
           echo "pr=$PR" >> "$GITHUB_OUTPUT"
           echo "changed=true" >> "$GITHUB_OUTPUT"
           # PRs opened with the Actions token do not trigger other workflows: run the build checks on the branch
