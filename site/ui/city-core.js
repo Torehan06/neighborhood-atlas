@@ -26,7 +26,7 @@ const PROF_P=new Map(),TWP_P=new Map(),ELB_P=new Map();
 const CORE_IDS=new Set(['density','pop','centre']);
 /* Capability modules: ui/mod-*.js files are loaded only for cities whose manifest lists the feature as available, and
    register hooks here (layers, profile blocks, tabs, explore views, about notes). One program renders every city. */
-const MODS=[],MODFILES={building_age:'mod-buildings.js',earthquake_code:'mod-buildings.js',hazards:'mod-hazards.js',commute:'mod-transit.js',station_catchments:'mod-transit.js',age:'mod-people.js',political_history:'mod-politics.js',archetypes:'mod-model.js',priorities_match:'mod-model.js',rent:'mod-model.js',reach:'mod-reach.js',centre_travel_time:'mod-reach.js',where_live:'mod-where.js'};
+const MODS=[],MODFILES={building_age:'mod-buildings.js',earthquake_code:'mod-buildings.js',hazards:'mod-hazards.js',commute:'mod-transit.js',station_catchments:'mod-transit.js',age:'mod-people.js',political_history:'mod-politics.js',archetypes:'mod-model.js',archetypes_v2:'mod-archetypes.js',priorities_match:'mod-model.js',rent:'mod-model.js',reach:'mod-reach.js',centre_travel_time:'mod-reach.js',where_live:'mod-where.js'};
 const feats=()=>window.AtlasCore.features;
 const hook=(name,...a)=>MODS.flatMap(m=>m[name]?[].concat(m[name](CTX,...a)||[]):[]);
 const CTX={I,A,$,esc,clip,SEQ,HEAT,DIV,POL,R,L:d=>NORM(d),fmtVal:(...a)=>fmtVal(...a),hfmt:(...a)=>hfmt(...a),bars,select:(...a)=>select(...a),bars:(...a)=>bars(...a),setLayer:(...a)=>setLayer(...a),tab:t=>tab(t),loadMetrics:()=>loadMetrics(),
@@ -36,7 +36,7 @@ window.AtlasCore={features:{},register:m=>MODS.push(m),ctx:CTX};
 async function loadModules(){
   try{const r=await fetch('manifest.json',{cache:'no-cache'});if(r.ok)window.AtlasCore.features=(await r.json()).features||{}}catch(e){}
   const files=[...new Set(Object.entries(MODFILES).filter(([k])=>feats()[k]?.available).map(([,f])=>f))];
-  if(files.length)await I.load(['ankara']);if(feats().reach?.available)await I.load(['reach','where']);
+  if(files.length)await I.load(['ankara']);if(feats().reach?.available)await I.load(['reach','where']);if(feats().archetypes_v2?.available)await I.load(['arch2']);
   await Promise.all(files.map(f=>new Promise(ok=>{const sc=document.createElement('script');sc.src='../ui/'+f;sc.async=false;sc.onload=sc.onerror=ok;document.head.appendChild(sc)})));
 }
 /* Layer definitions written as {sub:()=>[...], v:(p,sub)=>..., cat/cats, div:[lo,0,hi], pol/polE} are turned into the core shape. */
