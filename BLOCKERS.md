@@ -9,7 +9,7 @@ Items from [ROADMAP.md](ROADMAP.md) that cannot ship as specified, with the spec
 - **Archetypes v2 local categories for Turkish and Kazakh cities.** No open neighbourhood-level census categories exist for them; archetypes there use the measured inputs only.
 - **Change view, "grew" for world cities.** Only one census vintage is committed, so "grew" uses the GHSL built-up history and population growth is not shown. **"Flipped"** is hidden for the 6 cities without a comparable election series.
 - **Deep link numbers are city-level.** `reach-data-v1` has no per-cell coordinates in the index, so the Atlas → Transit Reach link shows the city figure; a per-place figure needs dataset v2.
-- **Ankara commute.** Ankara shows the reach-engine number next to its existing modelled commute times, labelled; the model stays because it covers buses that are not in the shared dataset.
+- **Ankara commute.** Ankara shows the reach-engine number next to its existing modelled commute times, both labelled with their source; the two are different methods, so they can differ.
 
 ## Needs the owner
 
