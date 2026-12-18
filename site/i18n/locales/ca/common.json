@@ -29,5 +29,12 @@
  "common.mode.label": "Mode d’experiència",
  "common.mode.discover": "Descobrir",
  "common.mode.advanced": "Avançat",
- "common.mode.open_lab": "Espai d’anàlisi"
+ "common.mode.open_lab": "Espai d’anàlisi",
+ "brand.atlas": "Barris",
+ "brand.transit": "Transport",
+ "brand.nav": "Producte",
+ "brand.picker": "Ciutat",
+ "brand.search": "Cerca ciutats",
+ "brand.none": "Cap ciutat coincideix",
+ "brand.more": "Més ciutats a Transit Reach"
 }

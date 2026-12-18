@@ -23,6 +23,7 @@ function href(ctx, p) {
   const lon = k >= 0 ? c.xy[2 * k] : b.getCenter().lng, lat = k >= 0 ? c.xy[2 * k + 1] : b.getCenter().lat;
   return DL.trUrl({ reachId: rid, lon, lat, bbox: [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()], name: p.en || p.name, unitId: p.id, lang: I.lang, mode: document.documentElement.dataset.mode });
 }
+AtlasCore.trHref = p => href(AtlasCore.ctx, p);   // the product switcher in the page strip uses the same link for the selected neighbourhood
 AtlasCore.register({
   profile(ctx, p) {
     if (!feat()?.available) return '';

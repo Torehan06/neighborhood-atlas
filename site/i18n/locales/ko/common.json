@@ -29,5 +29,12 @@
  "common.mode.label": "탐색 모드",
  "common.mode.discover": "둘러보기",
  "common.mode.advanced": "고급",
- "common.mode.open_lab": "분석 작업공간"
+ "common.mode.open_lab": "분석 작업공간",
+ "brand.atlas": "동네",
+ "brand.transit": "교통",
+ "brand.nav": "제품",
+ "brand.picker": "도시",
+ "brand.search": "도시 검색",
+ "brand.none": "일치하는 도시가 없습니다",
+ "brand.more": "Transit Reach의 더 많은 도시"
 }

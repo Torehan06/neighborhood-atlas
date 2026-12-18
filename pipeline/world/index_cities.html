@@ -165,9 +165,11 @@ html[data-mode="advanced"] .disc-themes,html[data-ui="classic"] .disc-themes{dis
 @media(max-width:380px){.cards{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="ui/ui.css">
+<link rel="stylesheet" href="shared/brand/v1/brand.css">
 <script>if(location.hash.length>1)location.replace('ankara/'+location.hash)</script>
 </head>
 <body>
+<div id="brand"></div>
 <a class="skip v2only" href="#cities" data-i18n="common.skip">Skip to content</a>
 <header class="site-h v2only"><div class="in">
   <a class="brand" href="./" aria-label="Neighbourhood atlas" data-i18n-attr="aria-label:common.brand"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--acc)"/><stop offset="1" stop-color="var(--acc2)"/></linearGradient></defs><path d="M16 2l11.3 6.5v13L16 28 4.7 21.5v-13z" fill="none" stroke="url(#lg)" stroke-width="2"/><path d="M16 9l5.2 3v6L16 21l-5.2-3v-6z" fill="url(#lg)"/></svg><span data-i18n="common.brand">Neighbourhood atlas</span></a>
@@ -229,6 +231,9 @@ html[data-mode="advanced"] .disc-themes,html[data-ui="classic"] .disc-themes{dis
 </main>
 <script src="i18n/i18n.js"></script>
 <script src="ui/ui.js"></script>
+<script src="ui/deeplink.js"></script>
+<script src="shared/brand/v1/brand.js"></script>
+<script src="ui/brand-atlas.js"></script>
 <script>
 (async()=>{
 const I=window.I18n,$=s=>document.querySelector(s);

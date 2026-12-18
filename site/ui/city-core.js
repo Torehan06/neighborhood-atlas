@@ -467,10 +467,6 @@ function fillLayers(){
   $('#layer').innerHTML=[...new Set(list.map(l=>l.grp))].map(g=>`<optgroup label="${esc(grpL(g))}">${list.filter(l=>l.grp===g).map(l=>`<option value="${l.id}">${esc(l.label)}</option>`).join('')}</optgroup>`).join('');
   if(cid&&list.some(l=>l.id===cid))$('#layer').value=cid;
 }
-function fillCities(){
-  const sorted=CITIES.slice().sort((a,b)=>I.collator().compare(cityName(a.slug),cityName(b.slug)));
-  $('#city').innerHTML=sorted.map(c=>`<option value="${esc(c.slug)}"${c.slug===C.slug?' selected':''}>${esc(cityName(c.slug))}</option>`).join('');
-}
 function headerText(){
   const cn=cityName(C.slug),cc=CC[C.country]?I.region(CC[C.country]):C.country;
   const tp=F.reduce((a,f)=>a+(f.p.pop||0),0);
@@ -495,7 +491,6 @@ loadModules().then(()=>Promise.all([fetch('map.json',{cache:'no-cache'}).then(r=
   }))};
   const districts=raw.districts?{type:'FeatureCollection',features:raw.districts.meta.map((props,i)=>({type:'Feature',properties:props,geometry:unpackGeom(raw.districts.pack,i)}))}:null;
   D={city:raw.city,districts,units,raw};C=D.city;window.AtlasMetrics?.setCity(C);NAMES=cl.names||{};CITIES=cl.cities||[];LAYERS=layers();cur=LAYERS[0];$('#load').remove();
-  fillCities();$('#city').onchange=e=>{location.href=`../${e.target.value}/`};
   map=L.map('map',{zoomControl:false,zoomSnap:.25,preferCanvas:true}).setView([C.centre[1],C.centre[0]],11);
   L.control.zoom({position:'topright'}).addTo(map);
   map.attributionControl.setPrefix('').addAttribution(`© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL) · Overture Maps · Copernicus DEM · Landsat (USGS) · ${esc(C.source)}`);
@@ -517,7 +512,7 @@ loadModules().then(()=>Promise.all([fetch('map.json',{cache:'no-cache'}).then(r=
   $('#sublayer').onchange=e=>setLayer(cur.id,e.target.value);
   $('#names').innerHTML=F.map(f=>`<option value="${esc(nameOf(f.p))} · ${esc(f.p.group)}">`).join('');
   $('#q').onchange=e=>{const v=I.fold(e.target.value);const f=F.find(f=>I.fold(nameOf(f.p)+' · '+f.p.group)===v)||F.find(f=>I.fold(nameOf(f.p)).includes(v.split(' · ')[0]));if(f)select(f.p.id,true)};
-  headerText();about();
+  headerText();about();dispatchEvent(new Event('atlas-city'));   // the page strip reads the city's capabilities (is it in Transit Reach?)
   const u0=A.readUrl();
   applyLayer('density',null,false);
   const al=hook('aliases')[0]?.[u0.layer];if(al&&!u0.sub)Object.assign(u0,typeof al==='string'?{layer:al}:al);
@@ -595,7 +590,7 @@ loadModules().then(()=>Promise.all([fetch('map.json',{cache:'no-cache'}).then(r=
   });
   addEventListener('atlas-lang',()=>{
     const cid=cur?.id,csub=cur?.s;
-    LAYERS=layers();MET=null;fillCities();fillLayers();chipApi.render();headerText();about();
+    LAYERS=layers();MET=null;fillLayers();chipApi.render();headerText();about();
     const td=$('.tdist-l'),tr=$('.trail-l');if(td)td.textContent=groupLabel(C.group||'Districts');if(tr)tr.textContent=I.t('atlas.overlay.rail');
     if(cid)setLayer(cid,csub,false);
     if(sel&&byId[sel])profile(byId[sel].p);

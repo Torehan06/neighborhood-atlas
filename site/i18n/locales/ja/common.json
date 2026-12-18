@@ -29,5 +29,12 @@
  "common.mode.label": "表示モード",
  "common.mode.discover": "ディスカバー",
  "common.mode.advanced": "詳細分析",
- "common.mode.open_lab": "分析ワークスペース"
+ "common.mode.open_lab": "分析ワークスペース",
+ "brand.atlas": "近隣地区",
+ "brand.transit": "交通",
+ "brand.nav": "プロダクト",
+ "brand.picker": "都市",
+ "brand.search": "都市を検索",
+ "brand.none": "該当する都市がありません",
+ "brand.more": "Transit Reach のその他の都市"
 }

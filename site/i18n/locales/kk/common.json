@@ -29,5 +29,12 @@
  "common.mode.label": "Тәжірибе режимі",
  "common.mode.discover": "Шолу",
  "common.mode.advanced": "Кеңейтілген",
- "common.mode.open_lab": "Талдау ортасы"
+ "common.mode.open_lab": "Талдау ортасы",
+ "brand.atlas": "Аудандар",
+ "brand.transit": "Көлік",
+ "brand.nav": "Өнім",
+ "brand.picker": "Қала",
+ "brand.search": "Қала іздеу",
+ "brand.none": "Сәйкес қала жоқ",
+ "brand.more": "Transit Reach-тегі басқа қалалар"
 }

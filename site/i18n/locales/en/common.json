@@ -29,5 +29,12 @@
  "common.mode.label": "Experience mode",
  "common.mode.discover": "Discover",
  "common.mode.advanced": "Advanced",
- "common.mode.open_lab": "Analysis workspace"
+ "common.mode.open_lab": "Analysis workspace",
+ "brand.atlas": "Neighborhoods",
+ "brand.transit": "Transit",
+ "brand.nav": "Product",
+ "brand.picker": "City",
+ "brand.search": "Search cities",
+ "brand.none": "No city matches",
+ "brand.more": "More cities in Transit Reach"
 }

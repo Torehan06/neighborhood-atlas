@@ -29,5 +29,12 @@
  "common.mode.label": "अनुभव मोड",
  "common.mode.discover": "खोजें",
  "common.mode.advanced": "उन्नत",
- "common.mode.open_lab": "विश्लेषण कार्यक्षेत्र"
+ "common.mode.open_lab": "विश्लेषण कार्यक्षेत्र",
+ "brand.atlas": "मोहल्ले",
+ "brand.transit": "परिवहन",
+ "brand.nav": "उत्पाद",
+ "brand.picker": "शहर",
+ "brand.search": "शहर खोजें",
+ "brand.none": "कोई शहर नहीं मिला",
+ "brand.more": "Transit Reach में और शहर"
 }
