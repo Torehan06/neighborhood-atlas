@@ -547,7 +547,8 @@ def metropolitan_muhtars(data):
                        ('yuregir', 'pttevleri'): 'ptt', ('yuregir', 'kislamerkez'): 'kisla',
                        ('yuregir', 'cumhuriyetmerkez'): 'cumhuriyet', ('yenimahalle', 'ayahyalar'): 'asagiyahyalar',
                        ('gursu', 'canbazlarkoyu'): 'canbazlar', ('nilufer', 'yaylacik'): 'yayalacik',
-                       ('osmangazi', 'ahmetpasa'): 'ahmatpasa', ('osmangazi', 'alacamescit'): 'alacamascit'}
+                       ('osmangazi', 'ahmetpasa'): 'ahmatpasa', ('osmangazi', 'alacamescit'): 'alacamascit',
+                       ('seyhan', 'kdortagac'): 'dortagac'}
             uid = index.get((location[0], aliases.get(location, location[1])))
             name = ' '.join(name.split())
             if uid and len(name.split()) >= 2 and not re.search(r'[0-9@]', name):
