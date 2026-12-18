@@ -6,7 +6,7 @@
 Same definitions as the Ankara pipeline (fetch_osm.py): points of interest, public green, street intersections,
 main roads, plus rail/subway/tram stations, bus stops, buildings and named places (for English names in Tokyo).
 """
-import csv, gzip, io, json, subprocess, sys
+import csv, gzip, io, json, re, subprocess, sys
 from pathlib import Path
 import numpy as np, osmium, shapely
 from shapely.geometry import shape
@@ -49,6 +49,20 @@ def station_kind(t):
     return None
 
 
+YEAR = re.compile(r"(?<!\d)(1[0-9]{3}|20[0-2][0-9])(?!\d)")
+
+
+def build_year(t):
+    """Year a building was built, from its start_date (or building:year) tag: the first four-digit year, nan when untagged or a
+    century or other range that names no year (e.g. C19)."""
+    for k in ("start_date", "building:year", "year_of_construction"):
+        v = t.get(k)
+        if v:
+            m = YEAR.search(v)
+            if m and not v.upper().startswith("C"): return float(m.group(1))
+    return np.nan
+
+
 def main(slug):
     c = city(slug); U = load_units(slug)
     area = shapely.union_all([u["geometry"] for u in U]); w, s, e, n = area.bounds; pad = 0.015
@@ -70,7 +84,7 @@ def main(slug):
     inside = lambda la, lo: s - pad <= la <= n + pad and w - pad <= lo <= e + pad
     gj = osmium.geom.GeoJSONFactory()
     pois, green, stations, bus, places = {}, [], [], [], []
-    B_lat, B_lon, B_area, B_lv, B_kind = [], [], [], [], []
+    B_lat, B_lon, B_area, B_lv, B_kind, B_yr = [], [], [], [], [], []
     keys = osmium.filter.KeyFilter(*POI_KEYS, "landuse", "building", "railway", "public_transport", "highway", "place", "station")
     for o in osmium.FileProcessor(str(small)).with_areas().with_filter(keys):
         t = o.tags
@@ -93,6 +107,7 @@ def main(slug):
             except ValueError: lv = np.nan
             B_lat.append(la); B_lon.append(lo); B_area.append(max(a, 0)); B_lv.append(lv if 0 < lv < 200 else np.nan)
             B_kind.append(t.get("building"))
+            B_yr.append(build_year(t))
         for k in POI_KEYS:
             v = t.get(k)
             if v and v not in ("no", "yes", "vacant"):
@@ -127,7 +142,7 @@ def main(slug):
     wr.writerows((f"{la:.5f}", f"{lo:.5f}", cat) for _, (la, lo, cat) in sorted(pois.items()))
     write_gz(out / "pois.csv.gz", buf.getvalue())
     np.savez_compressed(out / "buildings.npz", lat=np.array(B_lat), lon=np.array(B_lon), area=np.array(B_area),
-                        lv=np.array(B_lv), kind=np.array(B_kind))
+                        lv=np.array(B_lv), kind=np.array(B_kind), yr=np.array(B_yr))
     np.savez_compressed(out / "points.npz", inter=inter, bus=np.array(bus))
     green.sort(key=lambda x: x[0])
     write_gz(out / "green.wkb.json.gz", json.dumps([shapely.to_wkb(g, hex=True) for _, g in green]))
