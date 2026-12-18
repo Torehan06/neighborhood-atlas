@@ -17268,7 +17268,89 @@
     "url": "https://es.wikipedia.org/wiki/José_Zaragoza_Alonso",
     "wiki": "es:José Zaragoza Alonso"
    }
-  ]
+  ],
+  "groups": {
+   "Gràcia": [
+    {
+     "role": "Regidor del districte · Gràcia",
+     "name": "Laia Bonet Rull",
+     "party": "PSC",
+     "url": "https://ajuntament.barcelona.cat/ca/organitzacio-municipal/equip-de-govern"
+    }
+   ],
+   "Sarrià - Sant Gervasi": [
+    {
+     "role": "Regidor del districte · Sarrià - Sant Gervasi",
+     "name": "Maria Eugènia Gay Rosell",
+     "party": "PSC",
+     "url": "https://ajuntament.barcelona.cat/ca/organitzacio-municipal/equip-de-govern"
+    }
+   ],
+   "Ciutat Vella": [
+    {
+     "role": "Regidor del districte · Ciutat Vella",
+     "name": "Albert Batlle Bastardas",
+     "party": "PSC",
+     "url": "https://ajuntament.barcelona.cat/ca/organitzacio-municipal/equip-de-govern"
+    }
+   ],
+   "l'Eixample": [
+    {
+     "role": "Regidor del districte · l'Eixample",
+     "name": "Jordi Valls Riera",
+     "party": "PSC",
+     "url": "https://ajuntament.barcelona.cat/ca/organitzacio-municipal/equip-de-govern"
+    }
+   ],
+   "Horta-Guinardó": [
+    {
+     "role": "Regidor del districte · Horta-Guinardó",
+     "name": "Sara Belbeida Bedoui",
+     "party": "PSC",
+     "url": "https://ajuntament.barcelona.cat/ca/organitzacio-municipal/equip-de-govern"
+    }
+   ],
+   "les Corts": [
+    {
+     "role": "Regidor del districte · les Corts",
+     "name": "David Escudé Rodríguez",
+     "party": "PSC",
+     "url": "https://ajuntament.barcelona.cat/ca/organitzacio-municipal/equip-de-govern"
+    }
+   ],
+   "Sant Martí": [
+    {
+     "role": "Regidor del districte · Sant Martí",
+     "name": "David Escudé Rodríguez",
+     "party": "PSC",
+     "url": "https://ajuntament.barcelona.cat/ca/organitzacio-municipal/equip-de-govern"
+    }
+   ],
+   "Sant Andreu": [
+    {
+     "role": "Regidor del districte · Sant Andreu",
+     "name": "Marta Villanueva Cendán",
+     "party": "PSC",
+     "url": "https://ajuntament.barcelona.cat/ca/organitzacio-municipal/equip-de-govern"
+    }
+   ],
+   "Sants-Montjuïc": [
+    {
+     "role": "Regidor del districte · Sants-Montjuïc",
+     "name": "Raquel Gil Eiroá",
+     "party": "PSC",
+     "url": "https://ajuntament.barcelona.cat/ca/organitzacio-municipal/equip-de-govern"
+    }
+   ],
+   "Nou Barris": [
+    {
+     "role": "Regidor del districte · Nou Barris",
+     "name": "Francesc Xavier Marcé Carol",
+     "party": "PSC",
+     "url": "https://ajuntament.barcelona.cat/ca/organitzacio-municipal/equip-de-govern"
+    }
+   ]
+  }
  },
  "toronto": {
   "city": [
