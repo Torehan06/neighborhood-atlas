@@ -29,5 +29,12 @@
  "common.mode.label": "Ansichtsmodus",
  "common.mode.discover": "Entdecken",
  "common.mode.advanced": "Erweitert",
- "common.mode.open_lab": "Analysebereich"
+ "common.mode.open_lab": "Analysebereich",
+ "brand.atlas": "Stadtviertel",
+ "brand.transit": "Nahverkehr",
+ "brand.nav": "Produkt",
+ "brand.picker": "Stadt",
+ "brand.search": "Städte suchen",
+ "brand.none": "Keine Stadt gefunden",
+ "brand.more": "Weitere Städte in Transit Reach"
 }

@@ -29,5 +29,12 @@
  "common.mode.label": "Modo de experiencia",
  "common.mode.discover": "Descubrir",
  "common.mode.advanced": "Avanzado",
- "common.mode.open_lab": "Espacio de análisis"
+ "common.mode.open_lab": "Espacio de análisis",
+ "brand.atlas": "Barrios",
+ "brand.transit": "Transporte",
+ "brand.nav": "Producto",
+ "brand.picker": "Ciudad",
+ "brand.search": "Buscar ciudades",
+ "brand.none": "Ninguna ciudad coincide",
+ "brand.more": "Más ciudades en Transit Reach"
 }

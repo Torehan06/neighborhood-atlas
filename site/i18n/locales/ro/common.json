@@ -29,5 +29,12 @@
  "common.mode.label": "Mod de explorare",
  "common.mode.discover": "Descoperă",
  "common.mode.advanced": "Avansat",
- "common.mode.open_lab": "Spațiu de analiză"
+ "common.mode.open_lab": "Spațiu de analiză",
+ "brand.atlas": "Cartiere",
+ "brand.transit": "Transport",
+ "brand.nav": "Produs",
+ "brand.picker": "Oraș",
+ "brand.search": "Caută orașe",
+ "brand.none": "Niciun oraș nu se potrivește",
+ "brand.more": "Mai multe orașe în Transit Reach"
 }

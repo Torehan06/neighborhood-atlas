@@ -29,5 +29,12 @@
  "common.mode.label": "Mode pengalaman",
  "common.mode.discover": "Jelajah",
  "common.mode.advanced": "Lanjutan",
- "common.mode.open_lab": "Ruang kerja analisis"
+ "common.mode.open_lab": "Ruang kerja analisis",
+ "brand.atlas": "Lingkungan",
+ "brand.transit": "Transportasi",
+ "brand.nav": "Produk",
+ "brand.picker": "Kota",
+ "brand.search": "Cari kota",
+ "brand.none": "Tidak ada kota yang cocok",
+ "brand.more": "Kota lain di Transit Reach"
 }

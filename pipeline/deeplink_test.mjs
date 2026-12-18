@@ -40,6 +40,11 @@ t('a name with separators survives', () => {
   const p = new URLSearchParams(new URL(DL.trUrl({ reachId: 'x', lon: 1, lat: 2, name: 'A&B=C #1, ü' })).hash.slice(1));
   assert.equal(p.get('nm'), 'A&B=C #1, ü');
 });
+t('city-only link (the product switcher): language and mode, no point', () => {
+  const p = new URLSearchParams(new URL(DL.trCityUrl({ reachId: 'amsterdam', lang: 'nl', mode: 'discover' })).hash.slice(1));
+  assert.equal(p.get('city'), 'amsterdam'); assert.equal(p.get('lang'), 'nl'); assert.equal(p.get('mode'), 'discover'); assert.equal(p.has('at'), false);
+  assert.equal(new URLSearchParams(new URL(DL.trCityUrl({ lang: 'fr' })).hash.slice(1)).has('city'), false);
+});
 t('bad input gives no link', () => {
   assert.equal(DL.trUrl({ reachId: '', lon: 1, lat: 2 }), null);
   assert.equal(DL.trUrl({ reachId: 'x', lon: NaN, lat: 2 }), null);

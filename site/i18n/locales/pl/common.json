@@ -29,5 +29,12 @@
  "common.mode.label": "Tryb przeglądania",
  "common.mode.discover": "Odkrywaj",
  "common.mode.advanced": "Zaawansowany",
- "common.mode.open_lab": "Przestrzeń analizy"
+ "common.mode.open_lab": "Przestrzeń analizy",
+ "brand.atlas": "Dzielnice",
+ "brand.transit": "Transport",
+ "brand.nav": "Produkt",
+ "brand.picker": "Miasto",
+ "brand.search": "Szukaj miast",
+ "brand.none": "Brak pasującego miasta",
+ "brand.more": "Więcej miast w Transit Reach"
 }

@@ -29,5 +29,12 @@
  "common.mode.label": "حالت نمایش",
  "common.mode.discover": "کاوش",
  "common.mode.advanced": "پیشرفته",
- "common.mode.open_lab": "محیط تحلیل"
+ "common.mode.open_lab": "محیط تحلیل",
+ "brand.atlas": "محله‌ها",
+ "brand.transit": "حمل‌ونقل",
+ "brand.nav": "محصول",
+ "brand.picker": "شهر",
+ "brand.search": "جست‌وجوی شهر",
+ "brand.none": "شهری پیدا نشد",
+ "brand.more": "شهرهای بیشتر در Transit Reach"
 }

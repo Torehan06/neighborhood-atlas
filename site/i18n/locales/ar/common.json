@@ -29,5 +29,12 @@
  "common.mode.label": "وضع التجربة",
  "common.mode.discover": "استكشاف",
  "common.mode.advanced": "متقدم",
- "common.mode.open_lab": "مساحة التحليل"
+ "common.mode.open_lab": "مساحة التحليل",
+ "brand.atlas": "الأحياء",
+ "brand.transit": "النقل",
+ "brand.nav": "المنتج",
+ "brand.picker": "المدينة",
+ "brand.search": "ابحث عن مدينة",
+ "brand.none": "لا توجد مدينة مطابقة",
+ "brand.more": "مدن أخرى في Transit Reach"
 }

@@ -29,5 +29,12 @@
  "common.mode.label": "Režim zobrazení",
  "common.mode.discover": "Objevovat",
  "common.mode.advanced": "Pokročilý",
- "common.mode.open_lab": "Analytické prostředí"
+ "common.mode.open_lab": "Analytické prostředí",
+ "brand.atlas": "Čtvrti",
+ "brand.transit": "Doprava",
+ "brand.nav": "Produkt",
+ "brand.picker": "Město",
+ "brand.search": "Hledat města",
+ "brand.none": "Žádné město nevyhovuje",
+ "brand.more": "Další města v Transit Reach"
 }

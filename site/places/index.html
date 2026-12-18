@@ -12,10 +12,12 @@
 <title>Search places · Neighbourhood atlas</title>
 <script src="../ui/boot.js"></script>
 <link rel="stylesheet" href="../ui/ui.css">
+<link rel="stylesheet" href="../shared/brand/v1/brand.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="finder.css?v=3b46c0d74e00">
 </head>
 <body>
+<div id="brand"></div>
 <header><a href="../" data-i18n="common.brand">Neighbourhood atlas</a>
 <a id="atlas" hidden></a><div data-mode-switch></div><div data-lang-menu></div>
 <button type="button" class="theme" data-i18n-attr="aria-label:common.theme.title">◐</button></header>
@@ -42,6 +44,9 @@
 </main>
 <script src="../i18n/i18n.js"></script>
 <script src="../ui/ui.js"></script>
+<script src="../ui/deeplink.js"></script>
+<script src="../shared/brand/v1/brand.js"></script>
+<script src="../ui/brand-atlas.js"></script>
 <script src="../directory.js?v=3ac5ec6b873e"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" async></script>
 <script src="finder.js?v=11267624bdea"></script>

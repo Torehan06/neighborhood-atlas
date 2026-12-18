@@ -27,6 +27,16 @@
     return base + '#' + p.toString();
   }
 
+  /** Transit Reach URL for a whole city (no place), or for no city at all: language and mode still ride along. */
+  function trCityUrl({ reachId, lang, mode, base = TR }) {
+    const p = new URLSearchParams();
+    if (reachId) p.set('city', reachId);
+    if (lang) p.set('lang', lang);
+    if (mode) p.set('mode', mode);
+    p.set('from', 'atlas');
+    return base + '#' + p.toString();
+  }
+
   /** Atlas URL for a point (station), or null when the city has no Atlas page. `slug` is the Atlas slug. */
   function atlasUrl({ slug, lon, lat, lang, mode, base = ATLAS }) {
     if (!slug || !/^[a-z0-9-]+$/.test(slug) || !num(lon) || !num(lat)) return null;
@@ -90,5 +100,5 @@
     return best / c.totalPopulation;
   }
 
-  return { TR, ATLAS, trUrl, atlasUrl, reachId, atlasSlug, parsePoint, unitAt, checkShare };
+  return { TR, ATLAS, trUrl, trCityUrl, atlasUrl, reachId, atlasSlug, parsePoint, unitAt, checkShare };
 });

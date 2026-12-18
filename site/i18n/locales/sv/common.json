@@ -29,5 +29,12 @@
  "common.mode.label": "Upplevelseläge",
  "common.mode.discover": "Upptäck",
  "common.mode.advanced": "Avancerat",
- "common.mode.open_lab": "Analysarbetsyta"
+ "common.mode.open_lab": "Analysarbetsyta",
+ "brand.atlas": "Stadsdelar",
+ "brand.transit": "Kollektivtrafik",
+ "brand.nav": "Produkt",
+ "brand.picker": "Stad",
+ "brand.search": "Sök städer",
+ "brand.none": "Ingen stad matchar",
+ "brand.more": "Fler städer i Transit Reach"
 }

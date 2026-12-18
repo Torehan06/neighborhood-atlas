@@ -29,5 +29,12 @@
  "common.mode.label": "Режим перегляду",
  "common.mode.discover": "Огляд",
  "common.mode.advanced": "Розширений",
- "common.mode.open_lab": "Робочий простір аналізу"
+ "common.mode.open_lab": "Робочий простір аналізу",
+ "brand.atlas": "Райони",
+ "brand.transit": "Транспорт",
+ "brand.nav": "Продукт",
+ "brand.picker": "Місто",
+ "brand.search": "Пошук міст",
+ "brand.none": "Місто не знайдено",
+ "brand.more": "Більше міст у Transit Reach"
 }

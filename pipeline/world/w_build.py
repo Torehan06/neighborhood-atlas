@@ -39,7 +39,7 @@ def stage_static_and_snapshots(out_dir):
         dst = out_dir / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src, dst)
-    for folder in ("ui", "i18n"):
+    for folder in ("ui", "i18n", "shared"):
         for src in sorted((src_site / folder).rglob("*")):
             if src.is_file():
                 dst = out_dir / src.relative_to(src_site)

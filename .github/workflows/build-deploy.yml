@@ -196,6 +196,11 @@ jobs:
           CHROME_PATH: /usr/bin/google-chrome
         working-directory: pipeline/visual
         run: node parity.mjs --site ../../dist
+      - name: Shared product strip and city picker (switch links, picker, phone width)
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        working-directory: pipeline/visual
+        run: node brand.mjs --site ../../dist
 
   payload-size:
     needs: build
@@ -258,6 +263,7 @@ jobs:
           python3 pipeline/world/verify_places.py
           node pipeline/world/test_directory_profiles.cjs
           node pipeline/deeplink_test.mjs --dist dist
+          node pipeline/brand_test.mjs --dist dist
 
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
