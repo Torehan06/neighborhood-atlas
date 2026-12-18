@@ -1,0 +1,58 @@
+name: Live check
+
+# Opens the LIVE Atlas and Transit Reach sites in a real browser (desktop 1366x900 and an iPhone 13) and checks the
+# pages, deep links and data that visitors use. Checks are listed in pipeline/live/checks.mjs.
+on:
+  workflow_dispatch:
+    inputs:
+      wait:
+        description: "Seconds to wait first (Pages propagation)"
+        default: "0"
+      only:
+        description: "Only these check ids, comma separated (empty: all)"
+        default: ""
+  workflow_run:
+    workflows: ["Build atlas and deploy to Pages"]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: "23 5 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-check
+  cancel-in-progress: true
+
+jobs:
+  live:
+    # after a deploy, only when the deploy itself succeeded
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: pipeline/live/package-lock.json
+      - name: Install Playwright and Chromium
+        working-directory: pipeline/live
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Check the live sites
+        working-directory: pipeline/live
+        env:
+          WAIT_S: ${{ github.event_name == 'workflow_run' && '75' || inputs.wait || '0' }}
+          ONLY: ${{ inputs.only }}
+        run: node run.mjs ${ONLY:+--only "$ONLY"} --out live-out
+      - name: Upload screenshots and results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-check-${{ github.run_id }}
+          path: pipeline/live/live-out
+          retention-days: 14
