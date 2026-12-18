@@ -33,8 +33,8 @@ const yrs=()=>st.mode==='flip'?null:st.mode==='grew'&&st.src==='voters'?[CH.vote
 function refreshLayer(id){const L=(M.layers||[]).find(l=>l.id===id);
   if(L){const y=yrs();
     if(id==='chg_flip'){const s=ser(),[a,b]=pairOf();L.def=I.t('change.flip_def',{a:s.labels[a],b:s.labels[b]})+(s.coarse[a]||s.coarse[b]?' '+I.t('change.coarse'):'')}
-    else if(id==='chg_grew')L.def=st.src==='voters'?I.t('change.voters_def',{a:y[0],b:y[1]}):I.t('change.grew_def',{a:y[0],b:y[1]});
-    else L.def=I.t('change.dens_def',{a:y[0],b:y[1]})}
+    else if(id==='chg_grew')L.def=st.src==='voters'?I.t('change.voters_def',{a:String(y[0]),b:String(y[1])}):I.t('change.grew_def',{a:String(y[0]),b:String(y[1])});
+    else L.def=I.t('change.dens_def',{a:String(y[0]),b:String(y[1])})}
   if(M.cur?.id===id)M.setLayer(id,id==='chg_grew'?st.src:undefined,false)}
 function setUrl(){const u=new URL(location.href);for(const k of ['chg','cy','cs'])u.searchParams.delete(k);
   if(st.mode){u.searchParams.set('chg',st.mode);const y=curYear();if(y!=null)u.searchParams.set('cy',y);
@@ -61,12 +61,12 @@ function summary(){
   }else if(st.mode==='grew'&&st.src==='voters'){
     const e=clipI(st.vi??99,CH.voters.years.length),s0=st.since?0:Math.max(0,e-1);let t0=0,t1=0;
     for(const u of Object.values(CH.voters.u))if(u[s0]!=null&&u[e]!=null){t0+=u[s0];t1+=u[e]}
-    h=`<p>${esc(I.t('change.voters_sum',{a:CH.voters.years[s0],b:CH.voters.years[e],n:I.n(t1-t0),pct:(100*(t1/t0-1)).toFixed(1)}))}</p>`;
+    h=`<p>${esc(I.t('change.voters_sum',{a:String(CH.voters.years[s0]),b:String(CH.voters.years[e]),n:I.n(t1-t0),pct:(100*(t1/t0-1)).toFixed(1)}))}</p>`;
     CH.voters.years.forEach((y,k)=>{let t=0;for(const u of Object.values(CH.voters.u))if(u[k]!=null)t+=u[k];rows.push([String(y),t,I.compact?I.compact(t,1):nf(t),k===e])});
   }else{
     const E=CH.built.epochs,e=bEnd(),s0=bStart();let t=E.map(()=>0);
     for(const u of Object.values(CH.built.u))E.forEach((_,k)=>{t[k]+=u[1+k]});
-    h=`<p>${esc(I.t('change.built_sum',{a:E[s0],b:E[e],km:I.n((t[e]-t[s0])/1e6,1),pct:t[s0]?(100*(t[e]/t[s0]-1)).toFixed(0):'–'}))}</p>`;
+    h=`<p>${esc(I.t('change.built_sum',{a:String(E[s0]),b:String(E[e]),km:I.n((t[e]-t[s0])/1e6,1),pct:t[s0]?(100*(t[e]/t[s0]-1)).toFixed(0):'–'}))}</p>`;
     E.forEach((y,k)=>rows.push([String(y),t[k],I.n(t[k]/1e6,0)+' km²',k===e||k===s0]));
   }
   const mx=Math.max(...rows.map(r=>r[1]),1e-9);
@@ -78,9 +78,9 @@ function render(){
   const ys=years(),i=idx(),sr=st.mode==='flip'&&CH.vote.series.length>1,so=st.mode==='grew'&&srcs().length>1;
   const cum=st.mode!=='flip'&&!(st.mode==='grew'&&st.src==='voters'&&false);
   pane.innerHTML=`<h2>${esc(I.t('change.title'))}</h2><p class="mute small">${esc(I.t('change.intro'))}</p>
-  <div class="row" id="chg-modes">${ms.map(([m])=>`<button type="button" data-m="${m}"${m===st.mode?' aria-pressed="true" class="on"':''}>${esc(MT()[m])}</button>`).join('')}</div>
-  ${sr?`<label class="small">${esc(I.t('change.series'))} <select id="chg-ser">${CH.vote.series.map((s,k)=>`<option value="${k}"${k===st.series?' selected':''}>${esc(s.kind)}: ${esc(s.labels[0])} … ${esc(s.labels[s.labels.length-1])}</option>`).join('')}</select></label>`:''}
-  ${so?`<label class="small">${esc(I.t('change.source'))} <select id="chg-src">${srcs().map(k=>`<option value="${k}"${k===st.src?' selected':''}>${esc(ST()[k])}</option>`).join('')}</select></label>`:''}
+  <div class="row sub" id="chg-modes">${ms.map(([m])=>`<button type="button" data-m="${m}"${m===st.mode?' aria-pressed="true" class="on"':''}>${esc(MT()[m])}</button>`).join('')}</div>
+  ${sr?`<label class="small">${esc(I.t('change.series'))} <select id="chg-ser" style="max-width:100%">${CH.vote.series.map((s,k)=>`<option value="${k}"${k===st.series?' selected':''}>${esc(s.kind)}: ${esc(s.labels[0])} … ${esc(s.labels[s.labels.length-1])}</option>`).join('')}</select></label>`:''}
+  ${so?`<label class="small">${esc(I.t('change.source'))} <select id="chg-src" style="max-width:100%">${srcs().map(k=>`<option value="${k}"${k===st.src?' selected':''}>${esc(ST()[k])}</option>`).join('')}</select></label>`:''}
   <div style="margin:12px 0 2px"><label for="chg-sl" class="small"><b id="chg-yr">${esc(ys[i]?.t||'')}</b></label>
   <input type="range" id="chg-sl" min="0" max="${ys.length-1}" step="1" value="${i}" style="width:100%" aria-label="${esc(I.t('change.slider'))}">
   <div class="small mute" style="display:flex;justify-content:space-between">${ys.length<=11?ys.map(y=>`<span>${esc(String(y.y))}</span>`).join(''):`<span>${esc(String(ys[0].y))}</span><span>${esc(String(ys[ys.length-1].y))}</span>`}</div></div>
