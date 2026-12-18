@@ -8,7 +8,7 @@
     density: opt('density'), walkability: opt('walk'), amenities: opt('every'), street_connectivity: opt('inter'),
     green_space: opt('green'), building_cover: opt('cover'), footprints: opt('fp'), transit_access: opt('bus'),
     centre_distance: opt('centre'), heat: opt('heat'), terrain: opt('slope'), skyline: opt('height'), floors: any('floors', 'fl'),
-    building_age: opt('era'), earthquake_code: opt('pre07'), hazards: opt('flood'),
+    building_age: [opt('era'), '#layer option[value^="l_built_"]'].join(','), earthquake_code: opt('pre07'), hazards: opt('flood'),
     census: ['#layer option[value^="l_"]', opt('mix')].join(','), age: ['l_median_age', 'l_mean_age', 'l_p65', 'medage'].map(opt).join(','),
     income: ['l_income', 'l_income_hh', 'l_high_income', 'l_low_income', 'l_rich', 'ses'].map(opt).join(','),
     housing_tenure: ['l_owner', 'l_renter', 'l_private_rent', 'l_social_rent'].map(opt).join(','), rent: any('l_rent', 'rent'),
