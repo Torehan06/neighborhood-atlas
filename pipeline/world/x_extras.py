@@ -160,6 +160,11 @@ def probe(slug):
            "milan": ("https://dati.comune.milano.it/api/3/action/package_search", ["epoca costruzione", "affitto", "canone"]),
            "berlin": ("https://daten.berlin.de/api/3/action/package_search", ["Baualter", "Mieten", "Angebotsmieten"]),
            "amsterdam": ("https://api.data.amsterdam.nl/v1/", None)}
+    if slug == "barcelona":
+        for u in ("https://opendata-ajuntament.barcelona.cat/data/dataset/61c678d0-76cc-4c58-8d60-cb83c3ee9de1/resource/50e0edf3-c999-464a-afc2-0af71140fd0b/download",
+                  "https://opendata-ajuntament.barcelona.cat/data/dataset/4aa55f1c-da17-43bf-947e-33eb7797e8f2/resource/278d9f8e-2220-457e-a3ab-d6863914acae/download"):
+            t = get(u).text.splitlines(); print(u[-60:], len(t)); print("\n".join(t[:6]))
+        return
     if slug not in cat: return
     url, qs = cat[slug]
     for q in qs or []:
