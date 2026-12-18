@@ -29,5 +29,12 @@
  "common.mode.label": "Режим просмотра",
  "common.mode.discover": "Обзор",
  "common.mode.advanced": "Расширенный",
- "common.mode.open_lab": "Аналитическая среда"
+ "common.mode.open_lab": "Аналитическая среда",
+ "brand.atlas": "Районы",
+ "brand.transit": "Транспорт",
+ "brand.nav": "Продукт",
+ "brand.picker": "Город",
+ "brand.search": "Поиск городов",
+ "brand.none": "Город не найден",
+ "brand.more": "Больше городов в Transit Reach"
 }

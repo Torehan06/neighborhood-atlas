@@ -29,5 +29,12 @@
  "common.mode.label": "體驗模式",
  "common.mode.discover": "探索",
  "common.mode.advanced": "進階",
- "common.mode.open_lab": "分析工作區"
+ "common.mode.open_lab": "分析工作區",
+ "brand.atlas": "街區",
+ "brand.transit": "交通",
+ "brand.nav": "產品",
+ "brand.picker": "城市",
+ "brand.search": "搜尋城市",
+ "brand.none": "沒有符合的城市",
+ "brand.more": "在 Transit Reach 中查看更多城市"
 }

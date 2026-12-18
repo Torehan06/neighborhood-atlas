@@ -26,7 +26,7 @@ const PROF_P=new Map(),TWP_P=new Map(),ELB_P=new Map();
 const CORE_IDS=new Set(['density','pop','centre']);
 /* Capability modules: ui/mod-*.js files are loaded only for cities whose manifest lists the feature as available, and
    register hooks here (layers, profile blocks, tabs, explore views, about notes). One program renders every city. */
-const MODS=[],MODFILES={building_age:'mod-buildings.js',earthquake_code:'mod-buildings.js',hazards:'mod-hazards.js',commute:'mod-transit.js',station_catchments:'mod-transit.js',age:'mod-people.js',political_history:'mod-politics.js',archetypes:'mod-model.js',priorities_match:'mod-model.js',rent:'mod-model.js',reach:'mod-reach.js',centre_travel_time:'mod-reach.js',where_live:'mod-where.js'};
+const MODS=[],MODFILES={building_age:'mod-buildings.js',earthquake_code:'mod-buildings.js',hazards:'mod-hazards.js',commute:'mod-transit.js',station_catchments:'mod-transit.js',age:'mod-people.js',political_history:'mod-politics.js',archetypes:'mod-model.js',archetypes_v2:'mod-archetypes.js',priorities_match:'mod-model.js',rent:'mod-model.js',reach:'mod-reach.js',transit_reach_link:'mod-trlink.js',centre_travel_time:'mod-reach.js',where_live:'mod-where.js',change_flipped:'mod-change.js',change_grew:'mod-change.js',change_densified:'mod-change.js'};
 const feats=()=>window.AtlasCore.features;
 const hook=(name,...a)=>MODS.flatMap(m=>m[name]?[].concat(m[name](CTX,...a)||[]):[]);
 const CTX={I,A,$,esc,clip,SEQ,HEAT,DIV,POL,R,L:d=>NORM(d),fmtVal:(...a)=>fmtVal(...a),hfmt:(...a)=>hfmt(...a),bars,select:(...a)=>select(...a),bars:(...a)=>bars(...a),setLayer:(...a)=>setLayer(...a),tab:t=>tab(t),loadMetrics:()=>loadMetrics(),
@@ -36,7 +36,7 @@ window.AtlasCore={features:{},register:m=>MODS.push(m),ctx:CTX};
 async function loadModules(){
   try{const r=await fetch('manifest.json',{cache:'no-cache'});if(r.ok)window.AtlasCore.features=(await r.json()).features||{}}catch(e){}
   const files=[...new Set(Object.entries(MODFILES).filter(([k])=>feats()[k]?.available).map(([,f])=>f))];
-  if(files.length)await I.load(['ankara']);if(feats().reach?.available)await I.load(['reach','where']);
+  if(files.length)await I.load(['ankara']);if(feats().reach?.available)await I.load(['reach','where']);if(feats().archetypes_v2?.available)await I.load(['arch2']);if(['change_flipped','change_grew','change_densified'].some(k=>feats()[k]?.available))await I.load(['change']);
   await Promise.all(files.map(f=>new Promise(ok=>{const sc=document.createElement('script');sc.src='../ui/'+f;sc.async=false;sc.onload=sc.onerror=ok;document.head.appendChild(sc)})));
 }
 /* Layer definitions written as {sub:()=>[...], v:(p,sub)=>..., cat/cats, div:[lo,0,hi], pol/polE} are turned into the core shape. */
@@ -467,10 +467,6 @@ function fillLayers(){
   $('#layer').innerHTML=[...new Set(list.map(l=>l.grp))].map(g=>`<optgroup label="${esc(grpL(g))}">${list.filter(l=>l.grp===g).map(l=>`<option value="${l.id}">${esc(l.label)}</option>`).join('')}</optgroup>`).join('');
   if(cid&&list.some(l=>l.id===cid))$('#layer').value=cid;
 }
-function fillCities(){
-  const sorted=CITIES.slice().sort((a,b)=>I.collator().compare(cityName(a.slug),cityName(b.slug)));
-  $('#city').innerHTML=sorted.map(c=>`<option value="${esc(c.slug)}"${c.slug===C.slug?' selected':''}>${esc(cityName(c.slug))}</option>`).join('');
-}
 function headerText(){
   const cn=cityName(C.slug),cc=CC[C.country]?I.region(CC[C.country]):C.country;
   const tp=F.reduce((a,f)=>a+(f.p.pop||0),0);
@@ -495,7 +491,6 @@ loadModules().then(()=>Promise.all([fetch('map.json',{cache:'no-cache'}).then(r=
   }))};
   const districts=raw.districts?{type:'FeatureCollection',features:raw.districts.meta.map((props,i)=>({type:'Feature',properties:props,geometry:unpackGeom(raw.districts.pack,i)}))}:null;
   D={city:raw.city,districts,units,raw};C=D.city;window.AtlasMetrics?.setCity(C);NAMES=cl.names||{};CITIES=cl.cities||[];LAYERS=layers();cur=LAYERS[0];$('#load').remove();
-  fillCities();$('#city').onchange=e=>{location.href=`../${e.target.value}/`};
   map=L.map('map',{zoomControl:false,zoomSnap:.25,preferCanvas:true}).setView([C.centre[1],C.centre[0]],11);
   L.control.zoom({position:'topright'}).addTo(map);
   map.attributionControl.setPrefix('').addAttribution(`© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL) · Overture Maps · Copernicus DEM · Landsat (USGS) · ${esc(C.source)}`);
@@ -517,11 +512,13 @@ loadModules().then(()=>Promise.all([fetch('map.json',{cache:'no-cache'}).then(r=
   $('#sublayer').onchange=e=>setLayer(cur.id,e.target.value);
   $('#names').innerHTML=F.map(f=>`<option value="${esc(nameOf(f.p))} · ${esc(f.p.group)}">`).join('');
   $('#q').onchange=e=>{const v=I.fold(e.target.value);const f=F.find(f=>I.fold(nameOf(f.p)+' · '+f.p.group)===v)||F.find(f=>I.fold(nameOf(f.p)).includes(v.split(' · ')[0]));if(f)select(f.p.id,true)};
-  headerText();about();
+  headerText();about();dispatchEvent(new Event('atlas-city'));   // the page strip reads the city's capabilities (is it in Transit Reach?)
   const u0=A.readUrl();
   applyLayer('density',null,false);
   const al=hook('aliases')[0]?.[u0.layer];if(al&&!u0.sub)Object.assign(u0,typeof al==='string'?{layer:al}:al);
   if(u0.layer&&u0.layer!=='density')setLayer(u0.layer,u0.sub,false);
+  const at=window.AtlasDeepLink?.parsePoint(new URLSearchParams(location.search).get('at'));   // from Transit Reach: the neighbourhood that contains this point
+  if(!u0.id&&at)u0.id=window.AtlasDeepLink.unitAt(D.units.features,at[0],at[1])||'';
   if(u0.id&&byId[u0.id])select(u0.id,true);
   else{const ps=F.filter(f=>f.p.res).map(f=>f.p.pop).sort((a,b)=>a-b),mid=Math.min(5000,ps[ps.length>>1]||0);const top=F.filter(f=>f.p.res&&f.p.pop>=mid).sort((a,b)=>a.p.centre_km-b.p.centre_km)[0];if(top)select(top.p.id,false)}
   addEventListener('hashchange',()=>{const id=decodeURIComponent(location.hash.slice(1));if(byId[id]&&id!==sel)select(id,true)});
@@ -593,7 +590,7 @@ loadModules().then(()=>Promise.all([fetch('map.json',{cache:'no-cache'}).then(r=
   });
   addEventListener('atlas-lang',()=>{
     const cid=cur?.id,csub=cur?.s;
-    LAYERS=layers();MET=null;fillCities();fillLayers();chipApi.render();headerText();about();
+    LAYERS=layers();MET=null;fillLayers();chipApi.render();headerText();about();
     const td=$('.tdist-l'),tr=$('.trail-l');if(td)td.textContent=groupLabel(C.group||'Districts');if(tr)tr.textContent=I.t('atlas.overlay.rail');
     if(cid)setLayer(cid,csub,false);
     if(sel&&byId[sel])profile(byId[sel].p);

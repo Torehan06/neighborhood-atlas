@@ -18,7 +18,7 @@ import numpy as np, shapely
 from shapely.geometry import shape, mapping
 from shapely.ops import unary_union
 import place_areas
-import manifest, page
+import archetypes2, change, manifest, page
 from wcommon import CITIES, ROOT, HERE, data_dir
 from common import ensure_valid_polygonal
 from geom_pack import bucket_id, num_buckets, pack_polygons, pack_rail
@@ -39,7 +39,7 @@ def stage_static_and_snapshots(out_dir):
         dst = out_dir / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src, dst)
-    for folder in ("ui", "i18n"):
+    for folder in ("ui", "i18n", "shared"):
         for src in sorted((src_site / folder).rglob("*")):
             if src.is_file():
                 dst = out_dir / src.relative_to(src_site)
@@ -543,6 +543,8 @@ def main():
     (SITE / "cities" / "index.html").write_text('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Neighbourhood atlas</title>'
                                                 '<meta http-equiv="refresh" content="0; url=../"><link rel="canonical" href="../"></head>'
                                                 '<body><a href="../">Neighbourhood atlas: every city</a></body></html>\n', encoding="utf-8")
+    archetypes2.write(SITE, archetypes2.build(SITE)[0])   # <slug>/arch2.json for every city (docs/archetypes-v2.md)
+    change.build(SITE)   # <slug>/change.json: what flipped, grew and densified, from the years that exist
     mans = manifest.build(SITE)   # <slug>/manifest.json for every city, Ankara included (docs/manifest.md)
     tpl = (HERE / "city.html").read_text(encoding="utf-8")
     for slug, m in mans.items():   # every city page, Ankara included, comes from the one template

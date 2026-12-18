@@ -5,6 +5,7 @@ const I=window.I18n,nf=n=>I.n(n),pct=v=>I.pct(v),esc=I.esc,clip=(x,a=0,b=1)=>Mat
 const shape=f=>!['age','political_history','rent'].includes(f)||(AtlasCore.ctx.C?.ext||[]).includes(f);
 const M=AtlasCore.ctx,$=s=>document.querySelector(s);
 M.archs=()=>M.raw.archetypes.map(a=>({...a,name:I.t('ankara.arch.'+a.id+'.name'),desc:I.t('ankara.arch.'+a.id+'.desc')}));
+const v1s=()=>AtlasCore.features.archetypes_v2?.available?' ('+I.t('arch2.v1_suffix')+')':'';
 const select=(...a)=>M.select(...a),setLayer=(...a)=>M.setLayer(...a),tab=t=>M.tab(t);
 
 const MIX2={university:[I.t('ankara.university_degree'),I.t('ankara.medium')],graduate:[I.t('ankara.graduate_degree_master_s_phd'),I.t('atlas.legend.low')],middle_aged:[I.t('ankara.middle_aged_40_64'),I.t('ankara.medium')],civil_servants:[I.t('ankara.civil_servants_devlet_memurlar'),I.t('atlas.legend.low')]};
@@ -79,8 +80,8 @@ AtlasCore.register({
     if(on('archetypes'))out.push(
   {grp:'ankara.estimates_and_models',id:'ses',label:I.t('ankara.wealth_level_1_5'),tag:'estimate',v:f=>f.pop>200?f.ses:null,fmt:v=>I.n(v,1),steps:[1.5,2,2.5,3,3.5,4,5]},
   {grp:'ankara.estimates_and_models',id:'mix',label:I.t('atlas.grp.who'),tag:'estimate',sub:()=>[...Object.entries(MIX),...Object.entries(MIX2).map(([k,[n,c]])=>[k,n+' ('+c+')'])],v:(f,s)=>f.pop>200?mixv(f,s):null,fmt:v=>v+'/100',steps:[5,15,30,45,60,75,101]},
-  {grp:'ankara.estimates_and_models',id:'arch',label:I.t('ankara.archetype_score'),tag:'estimate',sub:()=>D.archetypes.map(a=>[a.id,a.name]),v:(f,s)=>f.arch[s],fmt:v=>v+'/100',steps:[10,25,40,55,70,85,101]},
-  {grp:'ankara.estimates_and_models',id:'top',label:I.t('ankara.strongest_archetype'),tag:'estimate',cat:f=>f.top_arch[0],cats:()=>D.archetypes.map((a,i)=>[a.id,a.name,ARCHC[i]])},);
+  {grp:'ankara.estimates_and_models',id:'arch',label:I.t('ankara.archetype_score')+v1s(),tag:'estimate',sub:()=>D.archetypes.map(a=>[a.id,a.name]),v:(f,s)=>f.arch[s],fmt:v=>v+'/100',steps:[10,25,40,55,70,85,101]},
+  {grp:'ankara.estimates_and_models',id:'top',label:I.t('ankara.strongest_archetype')+v1s(),tag:'estimate',cat:f=>f.top_arch[0],cats:()=>D.archetypes.map((a,i)=>[a.id,a.name,ARCHC[i]])},);
     if(on('priorities_match'))out.push(
   {grp:'ankara.estimates_and_models',id:'match',label:I.t('ankara.my_match_score'),tag:'model',v:f=>matchScore[f.id]??null,fmt:v=>Math.round(v)+'/100',steps:[20,35,50,60,70,80,101]},);
     return out.map(ctx.L);
@@ -89,7 +90,7 @@ AtlasCore.register({
     const t=[];
     if(on('priorities_match'))t.push({id:'match',before:'compare',label:()=>I.t('ankara.match_me'),build(c){
       if(!M.metricsLoaded){loading('match');M.loadMetrics().then(()=>{buildMatch();runMatch();setLayer('match')})}else{if(!$('#sls'))buildMatch();runMatch();setLayer('match')}}});
-    if(on('archetypes'))t.push({id:'arch',before:'about',label:()=>I.t('ankara.archetypes'),build(c){buildArch()}});
+    if(on('archetypes'))t.push({id:'arch',before:'about',label:()=>AtlasCore.features.archetypes_v2?.available?I.t('arch2.v1_tab'):I.t('ankara.archetypes'),build(c){buildArch()}});
     return t;
   },
   profileTop(ctx,p){
@@ -101,7 +102,7 @@ AtlasCore.register({
       const arch=M.archs().map(a=>[a.name,p.arch[a.id]]).sort((a,b)=>b[1]-a[1]);
       const mix=[...Object.entries(MIX).map(([k,n])=>[n,p.mix[k]]),...(p.mix2?Object.entries(MIX2).map(([k,[n,c]])=>[n+(c==='low'?' ·  low conf.':''),p.mix2[k]]):[])].sort((a,b)=>b[1]-a[1]);
       h+=`<h3>${esc(I.t('atlas.grp.who'))} <span class="est">${esc(I.t('atlas.prof.pop_estimate'))}</span></h3>${bars(mix,100,3)}<p class="small mute" style="margin:6px 0 0">${esc(I.t('ankara.0_100_indices_not_percentages_degree_age'))}</p>
-  <h3>${esc(I.t('ankara.archetype_scores'))} <span class="est">0–100</span></h3>${bars(arch,100,3)}`;
+  <h3>${esc(I.t('ankara.archetype_scores')+v1s())} <span class="est">0–100</span></h3>${bars(arch,100,3)}`;
     }
     if(on('rent')&&p.pop!=null)h+=`<h3>${esc(I.t('ankara.housing_cost'))} <span class="est">${esc(I.t('atlas.tag.model'))}</span></h3>
   ${p.rent_m2?`<div class="kpis"><div><b>${I.cur(p.rent_m2,'TRY')}</b><span>${esc(I.t('ankara.rent_per_m_month'))}</span></div><div><b>${I.cur(p.rent_m2*100,'TRY')}</b><span>${esc(I.t('ankara.100_m_flat_month'))}</span></div><div><b>${I.cur(p.sale_m2,'TRY')}</b><span>${esc(I.t('ankara.sale_per_m'))}</span></div><div><b>₺${(p.sale_m2*100/1e6).toFixed(1)}M</b><span>${esc(I.t('ankara.100_m_flat'))}</span></div></div>`:`<p class="mute small">${esc(I.t('ankara.no_meaningful_housing_market_here'))}</p>`}`;

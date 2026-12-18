@@ -107,6 +107,19 @@ def features(v):
     F["housing_tenure"] = _f(any(k in v.fields for k in ("owner", "renter", "private_rent", "social_rent")), census)
     F["rent"] = _f(v.has("rent_m2") or "rent" in v.fields, "Emlakjet/Evdeger district averages spread by estimated wealth and era" if ank else census, "model, labelled as an estimate" if ank else None)
     F["archetypes"] = _f(v.has("arch.downtown", "arch.young_urban") and bool(v.map.get("archetypes")), "formulas in pipeline/02_features.py", "derived scores from measured fields")
+    a2 = _load(v.d / "arch2.json") or {}
+    a2n = sum(1 for sc in (a2.get("u") or {}).values() if any(x is not None for x in sc))
+    loc = [d["id"] for d in a2.get("defs", []) if d.get("scope") == "local"]
+    F["archetypes_v2"] = _f(a2n >= max(1, int(v.n * MIN_SHARE)), "measured inputs only, the same formulas in every city; see docs/archetypes-v2.md",
+                            "derived scores from measured fields" + ("; local: " + ", ".join(loc) if loc else ""))
+    ch = _load(v.d / "change.json") or {}
+    ser = (ch.get("vote") or {}).get("series") or []
+    F["change_flipped"] = _f(bool(ser), (ch.get("vote") or {}).get("source"),
+                             "winner of the same kind of election, consecutive elections only: " + ", ".join(f"{x['kind']} {int(min(d for d in x['dates'] if d))}-{int(max(d for d in x['dates'] if d))}" for x in ser[:6] if any(x["dates"])))
+    yrs = (ch.get("built") or {}).get("epochs") or []
+    F["change_grew"] = _f(bool(yrs) or bool(ch.get("voters")), "; ".join(x for x in [(ch.get("built") or {}).get("source"), (ch.get("voters") or {}).get("source")] if x),
+                          "built-up surface" + (f" {yrs[0]}-{yrs[-1]} in 5-year steps" if yrs else "") + ("; registered voters 2014, 2019, 2023, 2024" if ch.get("voters") else ""))
+    F["change_densified"] = _f(bool(yrs), (ch.get("built") or {}).get("source"), "change of built-up share of the neighbourhood, where at least 10% was built at the start")
     F["commute"] = _f(v.has("commute.kizilay", "commute.ulus") and bool(v.map.get("dests")), "commute model on the rail network", "model")
     F["priorities_match"] = _f(F["archetypes"]["available"] and F["commute"]["available"] and F["rent"]["available"], "weights over measured fields and models")
     F["similar_places"] = _f(v.nonempty_dir("profiles"), "nearest neighbours on measured fields")
@@ -140,6 +153,8 @@ def features(v):
                     "walking and rail; ride times are modelled, not timetables")
     if ent:
         F["reach"].update({"id": rid, "bytes": ent.get("bytes")})
+    F["transit_reach_link"] = _f(F["reach"]["available"], "link to the same city in Transit Reach, and its share of residents within 800 m of a station from the shared reach dataset v1",
+                                 "the number is the city's, the same one Transit Reach shows; the neighbourhood profile stays here and station analysis stays in Transit Reach")
     ct = _load(v.d / "commute.json") or {}
     F["centre_travel_time"] = _f(len(ct.get("min", {})) >= max(1, int(v.n * MIN_SHARE)), "shared reach engine on the shared reach dataset v1 (walking and rail)",
                                  "model: modelled ride times, centroid of each neighbourhood to the centre point")

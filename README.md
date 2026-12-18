@@ -81,7 +81,8 @@ The OSM inputs are a committed snapshot in `data/osm/`, the two ABB GIS layers (
 | Main-road exposure | measured | residents within 100 m of OSM motorway / trunk / primary roads (`fetch_osm.py --only roads`) |
 | Walkability, similar mahalle | derived | `pipeline/derived.py`: walkability = average percentile of intersection density, everyday places within 500 m, essentials within 800 m, bus stop within 300 m and flatness; similar = 5 nearest on 12 standardised measures |
 | Description paragraph | measured | `pipeline/describe.py`, built only from the measured fields above (TÜİK, YSK, ABB, EGO, OSM/Overture, rail). A clause appears only when the mahalle stands out on that measure |
-| Archetype scores | derived | formulas in `02_features.py`, scaled so the 99th percentile = 100 |
+| Archetype scores (v1, Ankara) | derived | formulas in `02_features.py`, scaled so the 99th percentile = 100; they use the hand estimates in `data/estimates.psv` and are labelled as such on the page |
+| Archetype scores (v2, every city) | derived | measured inputs only, the same formulas in every city plus local ones where the measured signal exists: `pipeline/world/archetypes2.py`, documented with the check against v1 in `docs/archetypes-v2.md` |
 
 ### OSM building-height coverage
 

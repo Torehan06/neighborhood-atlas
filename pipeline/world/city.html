@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="../shared/brand/v1/brand.css">
 <style>
 /* One neutral palette, dark first. Blue is the only accent: links, focus, bars. */
 :root{color-scheme:dark;--bg:#141619;--ink:#e6e8ea;--mute:#9da3aa;--line:#2f3338;--soft:#1f2226;--map:#1c1f23;--acc:#8ab4f8;--data:#7fa2c8;--sel:#ffffff;--edge:rgba(0,0,0,.45);--nodata:rgba(255,255,255,.3);--casing:#141619;--f:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -137,6 +138,7 @@ table.cmp td.win{color:var(--acc);font-weight:600}
 <link rel="stylesheet" href="../ui/discover.css">
 </head>
 <body>
+<div id="brand"></div>
 <header>
   <div class="htitle">
     <a class="hbrand v2only" href="../" aria-label="All cities" data-i18n-attr="aria-label:atlas.header.all_cities;title:atlas.header.all_cities"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--acc)"/><stop offset="1" stop-color="var(--acc2)"/></linearGradient></defs><path d="M16 2l11.3 6.5v13L16 28 4.7 21.5v-13z" fill="none" stroke="url(#lg)" stroke-width="2"/><path d="M16 9l5.2 3v6L16 21l-5.2-3v-6z" fill="url(#lg)"/></svg></a>
@@ -146,7 +148,6 @@ table.cmp td.win{color:var(--acc);font-weight:600}
     </div>
   </div>
   <div class="hctl">
-    <select id="city" aria-label="City" data-i18n-attr="aria-label:atlas.header.city_aria"></select>
     <a class="finder-link" href="../places/?city=CITY_SLUG" data-i18n="directory.search_places">Search places</a>
     <a href="../" data-i18n="atlas.header.all_cities">All cities</a>
     <input id="q" class="classic-only" type="search" list="names" placeholder="Find a neighbourhood…" aria-label="Find a neighbourhood" data-i18n-attr="aria-label:atlas.search.short;placeholder:atlas.search.short">
@@ -186,6 +187,9 @@ table.cmp td.win{color:var(--acc);font-weight:600}
 <script src="../i18n/i18n.js"></script>
 <script src="../ui/ui.js"></script>
 <script src="../ui/features.js"></script>
+<script src="../ui/deeplink.js"></script>
+<script src="../shared/brand/v1/brand.js"></script>
+<script src="../ui/brand-atlas.js"></script>
 <script src="../ui/atlas.js"></script>
 <script src="../ui/metrics.js"></script>
 <script src="../ui/discover.js"></script>

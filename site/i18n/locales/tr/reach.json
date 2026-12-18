@@ -22,5 +22,7 @@
  "reach.tt.profile": "{centre} noktasına ulaşım",
  "reach.tt.sub": "yürüyüş ve raylı sistemle, mahalle merkezinden",
  "reach.tt.note": "Paylaşılan erişim motoru ve veri seti v1: 4,8 km/sa yürüyüş, hat geometrisinden modellenen yolculuk süreleri, bekleme için sefer aralığının yarısı, her aktarma için 3 dakika. Arama merkez noktasından yapılır; yürüme ve yolculuk yeterince simetriktir, iki yönde de okunabilir.",
- "reach.tt.row": "{centre} noktasına ulaşım süresi"
+ "reach.tt.row": "{centre} noktasına ulaşım süresi",
+ "reach.tr.link": "Transit Reach'te toplu taşıma erişimi",
+ "reach.tr.share": "{city} sakinlerinin {pct} kadarı bir istasyona yürüyerek 800 m içinde yaşıyor"
 }

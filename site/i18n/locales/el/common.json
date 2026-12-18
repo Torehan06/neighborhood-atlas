@@ -29,5 +29,12 @@
  "common.mode.label": "Λειτουργία προβολής",
  "common.mode.discover": "Ανακάλυψη",
  "common.mode.advanced": "Για προχωρημένους",
- "common.mode.open_lab": "Χώρος ανάλυσης"
+ "common.mode.open_lab": "Χώρος ανάλυσης",
+ "brand.atlas": "Γειτονιές",
+ "brand.transit": "Συγκοινωνίες",
+ "brand.nav": "Προϊόν",
+ "brand.picker": "Πόλη",
+ "brand.search": "Αναζήτηση πόλεων",
+ "brand.none": "Καμία πόλη δεν ταιριάζει",
+ "brand.more": "Περισσότερες πόλεις στο Transit Reach"
 }

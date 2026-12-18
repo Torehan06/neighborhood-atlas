@@ -29,5 +29,12 @@
  "common.mode.label": "Megjelenítési mód",
  "common.mode.discover": "Felfedezés",
  "common.mode.advanced": "Haladó",
- "common.mode.open_lab": "Elemző munkaterület"
+ "common.mode.open_lab": "Elemző munkaterület",
+ "brand.atlas": "Városrészek",
+ "brand.transit": "Közlekedés",
+ "brand.nav": "Termék",
+ "brand.picker": "Város",
+ "brand.search": "Városok keresése",
+ "brand.none": "Nincs egyező város",
+ "brand.more": "További városok a Transit Reachben"
 }
