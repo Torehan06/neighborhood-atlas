@@ -87,5 +87,6 @@
  "directory.year_contest_or_choice": "연도, 콘테스트 또는 선택",
  "directory.search_election_results": "검색 선거 결과",
  "directory.count": "표시 {shown} of {total} 장소",
- "directory.matches": "경기: {count}"
+ "directory.matches": "경기: {count}",
+ "directory.predecessor_note": "이 구는 2008년에 신설되어 그 이전의 자체 결과가 없습니다. 구역의 일부는 이전에 {parents}에 속했으며, 아래 결과는 해당 구 전체의 것으로 이 구 밖의 지역도 포함합니다."
 }

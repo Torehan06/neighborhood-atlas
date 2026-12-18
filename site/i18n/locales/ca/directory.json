@@ -87,5 +87,6 @@
  "directory.year_contest_or_choice": "Any, concurs o elecció",
  "directory.search_election_results": "Resultats de les eleccions de cerca",
  "directory.count": "Mostrant {shown} de {total} llocs",
- "directory.matches": "Partits: {count}"
+ "directory.matches": "Partits: {count}",
+ "directory.predecessor_note": "Aquest districte es va crear el 2008 i no té resultats propis anteriors. Part de la seva superfície pertanyia abans a {parents}; els resultats següents corresponen a tot aquest districte i inclouen zones fora d'aquest."
 }

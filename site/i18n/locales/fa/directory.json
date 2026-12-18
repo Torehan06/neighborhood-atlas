@@ -87,5 +87,6 @@
  "directory.year_contest_or_choice": "سال، مسابقه یا انتخاب",
  "directory.search_election_results": "نتایج انتخابات جستجو",
  "directory.count": "نمایش {shown} از {total} مکان ها",
- "directory.matches": "مسابقات: {count}"
+ "directory.matches": "مسابقات: {count}",
+ "directory.predecessor_note": "این ناحیه در سال ۲۰۰۸ ایجاد شد و پیش از آن نتایج جداگانه‌ای ندارد. بخش‌هایی از محدوده آن پیشتر در {parents} بود؛ نتایج زیر مربوط به کل آن ناحیه است و مناطقی بیرون از این ناحیه را هم دربرمی‌گیرد."
 }

@@ -87,5 +87,6 @@
  "directory.year_contest_or_choice": "年份、比赛或选择",
  "directory.search_election_results": "搜索选举结果",
  "directory.count": "显示 {shown} 关于 {total} 地点",
- "directory.matches": "匹配:{count}"
+ "directory.matches": "匹配:{count}",
+ "directory.predecessor_note": "该区于2008年设立，此前没有自己的结果。其部分区域原属 {parents}；下面的结果针对该原区的整体，也包括本区以外的地区。"
 }

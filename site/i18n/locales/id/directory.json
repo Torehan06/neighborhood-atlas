@@ -87,5 +87,6 @@
  "directory.year_contest_or_choice": "Tahun, kontes atau pilihan",
  "directory.search_election_results": "Hasil pencarian pemilu",
  "directory.count": "Menunjukkan {shown} dari {total} tempat-tempat",
- "directory.matches": "Pertandingan: {count}"
+ "directory.matches": "Pertandingan: {count}",
+ "directory.predecessor_note": "Distrik ini dibentuk pada 2008, sehingga tidak punya hasil sendiri sebelumnya. Sebagian wilayahnya dulu termasuk {parents}; hasil di bawah ini untuk seluruh distrik tersebut dan juga mencakup area di luar distrik ini."
 }

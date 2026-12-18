@@ -87,5 +87,6 @@
  "directory.year_contest_or_choice": "Год, конкурс или выбор",
  "directory.search_election_results": "Поиск результатов выборов",
  "directory.count": "Показать {shown} из {total} Места",
- "directory.matches": "Матчи: {count}"
+ "directory.matches": "Матчи: {count}",
+ "directory.predecessor_note": "Этот район создан в 2008 году, поэтому собственных результатов до этого у него нет. Часть его территории раньше входила в: {parents}; приведённые ниже результаты относятся ко всему тому району и включают также территории за пределами нынешнего."
 }

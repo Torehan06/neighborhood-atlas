@@ -87,5 +87,6 @@
  "directory.year_contest_or_choice": "Anul, concurs sau alegere",
  "directory.search_election_results": "Rezultatele alegerilor de căutare",
  "directory.count": "Afișaj {shown} din {total} locuri",
- "directory.matches": "Meciuri: {count}"
+ "directory.matches": "Meciuri: {count}",
+ "directory.predecessor_note": "Acest district a fost creat în 2008, deci nu are rezultate proprii anterioare. Părți din teritoriul său aparțineau înainte de {parents}; rezultatele de mai jos sunt pentru întregul district respectiv și includ și zone din afara acestuia."
 }

@@ -87,5 +87,6 @@
  "directory.year_contest_or_choice": "Yıl, seçim veya tercih",
  "directory.search_election_results": "Seçim sonuçlarında ara",
  "directory.count": "{total} yerden {shown} tanesi gösteriliyor",
- "directory.matches": "Eşleşme sayısı {count}"
+ "directory.matches": "Eşleşme sayısı {count}",
+ "directory.predecessor_note": "Bu ilçe 2008'de kuruldu; öncesine ait kendi sonuçları yoktur. Alanının bir bölümü daha önce {parents} sınırlarındaydı; aşağıdaki sonuçlar o ilçenin tamamına aittir ve bu ilçenin dışındaki alanları da kapsar."
 }
