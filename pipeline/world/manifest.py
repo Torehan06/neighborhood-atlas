@@ -112,6 +112,14 @@ def features(v):
     loc = [d["id"] for d in a2.get("defs", []) if d.get("scope") == "local"]
     F["archetypes_v2"] = _f(a2n >= max(1, int(v.n * MIN_SHARE)), "measured inputs only, the same formulas in every city; see docs/archetypes-v2.md",
                             "derived scores from measured fields" + ("; local: " + ", ".join(loc) if loc else ""))
+    ch = _load(v.d / "change.json") or {}
+    ser = (ch.get("vote") or {}).get("series") or []
+    F["change_flipped"] = _f(bool(ser), (ch.get("vote") or {}).get("source"),
+                             "winner of the same kind of election, consecutive elections only: " + ", ".join(f"{x['kind']} {int(min(d for d in x['dates'] if d))}-{int(max(d for d in x['dates'] if d))}" for x in ser[:6] if any(x["dates"])))
+    yrs = (ch.get("built") or {}).get("epochs") or []
+    F["change_grew"] = _f(bool(yrs) or bool(ch.get("voters")), "; ".join(x for x in [(ch.get("built") or {}).get("source"), (ch.get("voters") or {}).get("source")] if x),
+                          "built-up surface" + (f" {yrs[0]}-{yrs[-1]} in 5-year steps" if yrs else "") + ("; registered voters 2014, 2019, 2023, 2024" if ch.get("voters") else ""))
+    F["change_densified"] = _f(bool(yrs), (ch.get("built") or {}).get("source"), "change of built-up share of the neighbourhood, where at least 10% was built at the start")
     F["commute"] = _f(v.has("commute.kizilay", "commute.ulus") and bool(v.map.get("dests")), "commute model on the rail network", "model")
     F["priorities_match"] = _f(F["archetypes"]["available"] and F["commute"]["available"] and F["rent"]["available"], "weights over measured fields and models")
     F["similar_places"] = _f(v.nonempty_dir("profiles"), "nearest neighbours on measured fields")
