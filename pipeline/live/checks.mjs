@@ -341,4 +341,25 @@ export const CHECKS = [
       await t.page.click('#scenario-btn');
       await t.page.waitForSelector('#sketch-card:not(.hidden)', { timeout: 10000 });
     } },
+  { id: '13a', title: 'Adana Çukurova: historical district elections fall back to Seyhan 1991–2007',
+    async run(t) {
+      await t.goto(`${t.A}/adana/`);
+      await helpers.atlasReady(t, { sel: false });
+      const id = await t.page.evaluate(() => {
+        const c = window.AtlasCore.ctx, f = c.F.find(f => /çukurova/i.test(f.p.district || f.p.group || ''));
+        if (!f) return null; c.select(f.p.id, false); return f.p.id + ' ' + (f.p.name || '');
+      });
+      t.assert(id, 'no Çukurova neighbourhood found');
+      t.note('selected ' + id);
+      await t.page.waitForSelector('#profile .directory details summary', { timeout: 20000 });
+      const sum = t.page.locator('#profile .directory details > summary', { hasText: /1991/ }).first();
+      await sum.click();
+      const body = sum.locator('xpath=..').locator('div').first();
+      await t.page.waitForFunction(el => /\d{4}/.test(el.textContent) && !/Loading/i.test(el.textContent), await body.elementHandle(), { timeout: 20000 });
+      const txt = await body.innerText();
+      t.note(txt.replace(/\s+/g, ' ').slice(0, 400));
+      t.assert(/Seyhan/.test(txt), 'Seyhan not shown');
+      t.assert(/2008/.test(txt), 'no created-in-2008 note');
+      t.assert(/1991/.test(txt) && /2004|1999|1994/.test(txt), 'no 1991–2007 results');
+    } },
 ];
