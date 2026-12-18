@@ -152,8 +152,27 @@ def london_age(slug):
     print(f"{slug}: {len(vals)} of {len(ids)} MSOAs matched by code")
 
 
+def probe(slug):
+    """Print the open-data catalogue entries that could hold rent or building age for a city (writes nothing)."""
+    import json as _j
+    cat = {"barcelona": ("https://opendata-ajuntament.barcelona.cat/data/api/3/action/package_search", ["lloguer", "antiguitat edificis", "any construcció"]),
+           "madrid": ("https://datos.madrid.es/egob/catalogo.json?", None),
+           "milan": ("https://dati.comune.milano.it/api/3/action/package_search", ["epoca costruzione", "affitto", "canone"]),
+           "berlin": ("https://daten.berlin.de/api/3/action/package_search", ["Baualter", "Mieten", "Angebotsmieten"]),
+           "amsterdam": ("https://api.data.amsterdam.nl/v1/", None)}
+    if slug not in cat: return
+    url, qs = cat[slug]
+    for q in qs or []:
+        try:
+            d = get(url, params={"q": q, "rows": 12}).json()["result"]["results"]
+            print(f"--- {slug} q={q}: {len(d)}")
+            for r in d:
+                print("*", r.get("title"), "|", r.get("name"), "|", [(x.get("format"), x.get("url")) for x in r.get("resources", [])][:4])
+        except Exception as e: print(slug, q, e)
+
+
 SOURCES = {s: [acs] for s in ("boston", "chicago", "losangeles", "newyork", "philadelphia", "sanfrancisco", "washington")}
-SOURCES.update({"paris": [paris_age], "toronto": [toronto_profile], "london": [london_age]})
+SOURCES.update({"paris": [paris_age], "toronto": [toronto_profile], "london": [london_age], "barcelona": [probe], "milan": [probe], "berlin": [probe]})
 
 if __name__ == "__main__":
     for fn in SOURCES.get(sys.argv[1], []): fn(sys.argv[1])
