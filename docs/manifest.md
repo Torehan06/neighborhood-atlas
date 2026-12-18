@@ -13,7 +13,7 @@ The build writes `<slug>/manifest.json` for every city (Ankara included) with `p
 - `note`: optional caveat, for example that a value is a model or an estimate.
 - `schema`: bumped when the shape changes.
 
-Features: density, walkability, amenities, street_connectivity, green_space, building_cover, footprints, transit_access, centre_distance, heat, terrain, skyline, floors, building_age, earthquake_code, hazards, census, age, income, housing_tenure, rent, archetypes, commute, priorities_match, similar_places, rail, rail_q, station_catchments, elections, election_turnout, contests, political_history, twins, places, websites, directory, representatives, reach, reach_poi, centre_travel_time.
+Features: density, walkability, amenities, street_connectivity, green_space, building_cover, footprints, transit_access, centre_distance, heat, terrain, skyline, floors, building_age, earthquake_code, hazards, census, age, income, housing_tenure, rent, archetypes, commute, priorities_match, similar_places, rail, rail_q, station_catchments, elections, election_turnout, contests, political_history, twins, places, websites, directory, representatives, reach, reach_poi, centre_travel_time, where_live.
 
 A missing feature is hidden, never filled in. Run `python3 pipeline/world/manifest.py --dir dist` to rebuild the manifests and print per-feature availability counts.
 
@@ -31,3 +31,5 @@ A missing feature is hidden, never filled in. Run `python3 pipeline/world/manife
 
 `centre_travel_time`: `pipeline/reach_commute.mjs` (run by `fetch_reach.py` right after the engine is installed) writes `<slug>/commute.json`: minutes on foot and by rail from the centre point in `cities.json` to each neighbourhood's centroid, one decimal; neighbourhoods with no street within 400 m of the centroid or more than 120 minutes away are left out. The page adds the layer `tt_centre`, a profile block and a compare row, all labelled a model. Ankara keeps its own commute model (`commute`, with its five destinations and bus-and-rail assumptions) and shows this engine number next to it, labelled as such.
 
+
+`where_live` ("Where should I live?", `mod-where.js`): available when `reach`, `centre_travel_time` and `density` are. A tab with a destination (places search, map click or the centre), a commute limit and 0 to 3 weights over the measured metrics the city's manifest has (density, green space, walkability, amenities, rail access, heat, rent where a census rent field exists). Each measure is a 0 to 100 percentile among residential neighbourhoods; the score is the weighted mean; a neighbourhood missing a weighted measure is left out. Where a city has Match me (`priorities_match`, Ankara) there is no second tab: Match me gains the same destination and commute limit, and its old `layer=match` URL is unchanged. Shareable state: `?where=lon,lat&max=<min>&w=<key:weight,...>&rail=0`.

@@ -38,7 +38,34 @@ function ensure() {
     return info;
   })().catch(e => { ready = null; throw e; }));
 }
-AtlasCore.reach = { rpc, ensure, id: () => feat()?.id, hasPoi: () => poiOn, base: BASE, get info() { return info; }, get meta() { return meta; } };
+/* centroids of the neighbourhoods (area centroid of the largest part), for point-to-point times */
+let CEN = null;
+function centroids() {
+  if (CEN) return CEN;
+  const g = M.raw.geom, ids = M.raw.u.id, o = g.origin, sc = g.scale, ok = [], xy = [];
+  ids.forEach((id, i) => {
+    let best = null;
+    for (const poly of g.g[i]) {
+      const r = poly[0]; let x = 0, y = 0; const pts = [];
+      for (let k = 0; k < r.length; k += 2) { x += r[k]; y += r[k + 1]; pts.push([o[0] + x / sc, o[1] + y / sc]); }
+      pts.push(pts[0]);
+      let A = 0, cx = 0, cy = 0;
+      for (let k = 0; k < pts.length - 1; k++) { const f = pts[k][0] * pts[k + 1][1] - pts[k + 1][0] * pts[k][1]; A += f; cx += (pts[k][0] + pts[k + 1][0]) * f; cy += (pts[k][1] + pts[k + 1][1]) * f; }
+      if (A && (!best || Math.abs(A) / 2 > best.a)) best = { a: Math.abs(A) / 2, p: [cx / (3 * A), cy / (3 * A)] };
+    }
+    if (best) { ok.push(id); xy.push(best.p[0], best.p[1]); }
+  });
+  return (CEN = { ids: ok, xy: new Float64Array(xy) });
+}
+/* minutes from a point to every neighbourhood centroid, as {unitId: minutes}; units out of reach are absent */
+async function timesFrom(lon, lat, { rail = true, maxMin = 90 } = {}) {
+  await ensure();
+  const c = centroids(), res = await rpc('times', { lon, lat, targets: c.xy.slice(), rail, maxMin });
+  if (res.none) return null;
+  const out = {}; c.ids.forEach((id, i) => { if (!isNaN(res.minutes[i])) out[id] = res.minutes[i]; });
+  return out;
+}
+AtlasCore.reach = { timesFrom, centroids, rpc, ensure, id: () => feat()?.id, hasPoi: () => poiOn, base: BASE, get info() { return info; }, get meta() { return meta; } };
 
 /* ---- travel time to the city centre (manifest feature centre_travel_time): dist/<slug>/commute.json, read before the layers are built */
 let TT = null;
