@@ -87,5 +87,6 @@
  "directory.year_contest_or_choice": "年份、競賽或選擇",
  "directory.search_election_results": "搜尋選舉結果",
  "directory.count": "顯示 {shown} 的 {total} 地點",
- "directory.matches": "比賽內容: {count}"
+ "directory.matches": "比賽內容: {count}",
+ "directory.predecessor_note": "該區於2008年設立，此前沒有自己的結果。其部分區域原屬 {parents}；以下結果針對該原區整體，也包括本區以外的地區。"
 }

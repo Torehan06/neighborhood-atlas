@@ -87,5 +87,6 @@
  "directory.year_contest_or_choice": "वर्ष, प्रतियोगिता या पसंद",
  "directory.search_election_results": "चुनाव परिणाम खोजें",
  "directory.count": "दिखाना {shown} का {total} स्थान",
- "directory.matches": "मैच: {count}"
+ "directory.matches": "मैच: {count}",
+ "directory.predecessor_note": "यह ज़िला 2008 में बना था, इसलिए उससे पहले के इसके अपने नतीजे नहीं हैं। इसके क्षेत्र के कुछ हिस्से पहले {parents} में थे; नीचे के नतीजे उस पूरे ज़िले के हैं और इस ज़िले से बाहर के इलाक़े भी शामिल करते हैं।"
 }

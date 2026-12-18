@@ -206,25 +206,34 @@ const Directory = (() => {
     const src = link(data.source_url, text(data.source_name || I18n.t('directory.source')));
     box.innerHTML = `<p><b>${text(group || '')}</b> · ${text(data.scope || '')} ${src}</p>
       <p class="mute">${text(data.note || '')}</p>`;
-    const results = data.districts?.[group] || {};
-    const items = (data.elections || []).filter(e => results[e.id]).slice().reverse();
-    if (!items.length) {
+    const own = data.districts?.[group] || {};
+    // Districts created in 2008 have no returns of their own before then: show the districts that held their area.
+    const parents = (data.predecessors?.[group] || []).filter(n => data.districts?.[n]);
+    const sources = Object.keys(own).length ? [[group, own]] : parents.map(n => [n, data.districts[n]]);
+    const sections = sources.map(([name, results]) => [name, (data.elections || []).filter(e => results[e.id]).slice().reverse(), results]).filter(([, items]) => items.length);
+    if (!sections.length) {
       box.insertAdjacentHTML('beforeend', `<p>${I18n.esc(I18n.t('directory.no_district_level_records_matched_this_d'))}</p>`);
       return;
     }
-    const years = new Map();
-    for (const e of items) {
-      if (!years.has(e.year)) years.set(e.year, []);
-      years.get(e.year).push(e);
+    if (!Object.keys(own).length) {
+      box.insertAdjacentHTML('beforeend', `<p class="small"><b>${I18n.esc(I18n.t('directory.predecessor_note', {parents: I18n.list(sections.map(([n]) => n))}))}</b></p>`);
     }
-    box.insertAdjacentHTML('beforeend', [...years].map(([year, list]) => `<h4>${text(year)}</h4>${list.map(e => {
-      const [turnout, registered, shares] = results[e.id];
-      const counts = data.counts?.[group]?.[e.id];
-      const meta = [turnout == null ? '' : `${I18n.esc(I18n.t('atlas.layer.turnout'))} ${I18n.pct(turnout,1)}`, registered == null ? '' : `${registered.toLocaleString(I18n.lang)} ${I18n.esc(I18n.t('directory.registered_44'))}`, link(e.url, I18n.t('directory.source'))].filter(Boolean).join(' · ');
-      return `<details><summary>${text(e.label)}</summary>
-        ${meta ? `<p class="mute">${meta}</p>` : ''}
-        ${resultTable(shares,counts)}</details>`;
-    }).join('')}`).join(''));
+    for (const [name, items, results] of sections) {
+      if (!Object.keys(own).length) box.insertAdjacentHTML('beforeend', `<h3>${text(name)}</h3>`);
+      const years = new Map();
+      for (const e of items) {
+        if (!years.has(e.year)) years.set(e.year, []);
+        years.get(e.year).push(e);
+      }
+      box.insertAdjacentHTML('beforeend', [...years].map(([year, list]) => `<h4>${text(year)}</h4>${list.map(e => {
+        const [turnout, registered, shares] = results[e.id];
+        const counts = data.counts?.[name]?.[e.id];
+        const meta = [turnout == null ? '' : `${I18n.esc(I18n.t('atlas.layer.turnout'))} ${I18n.pct(turnout,1)}`, registered == null ? '' : `${registered.toLocaleString(I18n.lang)} ${I18n.esc(I18n.t('directory.registered_44'))}`, link(e.url, I18n.t('directory.source'))].filter(Boolean).join(' · ');
+        return `<details><summary>${text(e.label)}</summary>
+          ${meta ? `<p class="mute">${meta}</p>` : ''}
+          ${resultTable(shares,counts)}</details>`;
+      }).join('')}`).join(''));
+    }
   }
   function resultTable(shares, counts) {
     if (counts) {

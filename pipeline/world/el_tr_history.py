@@ -29,6 +29,25 @@ ELECTIONS = [
 ]
 
 
+# Districts created in the 2008 splits have no returns under their own name before then.
+# Each maps to the pre-2008 districts that held its area (English Wikipedia district articles,
+# "In 2008 the district X was created from part(s) of ..."). Only parents that exist as present
+# districts in the atlas can be shown. Başakşehir is left out: no source found for its parents.
+PREDECESSORS = {
+    "adana": {"Çukurova": ["Seyhan"], "Sarıçam": ["Yüreğir"]},
+    "izmir": {"Bayraklı": ["Karşıyaka"], "Karabağlar": ["Konak"]},
+    "istanbul": {
+        "Arnavutköy": ["Çatalca", "Gaziosmanpaşa"],
+        "Ataşehir": ["Kadıköy", "Üsküdar", "Ümraniye", "Kartal"],
+        "Sultangazi": ["Gaziosmanpaşa", "Eyüpsultan", "Esenler"],
+        "Esenyurt": ["Büyükçekmece"],
+        "Beylikdüzü": ["Büyükçekmece"],
+        "Sancaktepe": ["Kartal", "Ümraniye"],
+        "Çekmeköy": ["Ümraniye"],
+    },
+}
+
+
 def load_city_districts(slug):
     """Return {norm_name: exact_group_name} from the committed site atlas."""
     from common import norm
@@ -110,6 +129,11 @@ def build_all():
             "districts": districts,
             "counts": counts,
         }
+        pred = {d: [x for x in parents if x in districts] for d, parents in PREDECESSORS.get(slug, {}).items()
+                if d in districts and not districts[d]}
+        pred = {d: x for d, x in pred.items() if x}
+        if pred:
+            out["predecessors"] = pred
         (ROOT / "site" / slug / "district_elections.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
         matched_counts = [sum(1 for d in districts.values() if e["id"] in d) for e in present_eids]
         print(f"  {slug}: {len(present_eids)} elections written -> district matches per contest {matched_counts}")
