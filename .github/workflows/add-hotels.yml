@@ -34,6 +34,7 @@ jobs:
           cd "$RUNNER_TEMP/wd"
           PYTHONPATH="$GITHUB_WORKSPACE/pipeline/world" python3 "$GITHUB_WORKSPACE/pipeline/world/add_hotels.py" $CITIES
       - name: Push the snapshot to a branch
+        if: ${{ !cancelled() }}
         run: |
           git add data/snapshots
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi

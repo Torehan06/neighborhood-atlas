@@ -28,8 +28,8 @@ from wcommon import ROOT
 
 SNAP = ROOT / "data/snapshots"
 KINDS = ("hotel", "hostel")
-MIRRORS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter",
-           "https://maps.mail.ru/osm/tools/overpass/api/interpreter"]
+MIRRORS = ["https://overpass.private.coffee/api/interpreter", "https://overpass-api.de/api/interpreter",
+           "https://overpass.kumi.systems/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter"]
 HEADERS = {"User-Agent": "NeighborhoodAtlas/1.0 (https://github.com/Torehan06/neighborhood-atlas)"}
 TWITTER = ("contact:twitter", "twitter", "contact:x", "social_media:twitter")
 
@@ -47,7 +47,7 @@ def overpass(bbox):
     south, west, north, east = bbox
     query = (f'[out:json][timeout:180];nwr["tourism"~"^(hotel|hostel)$"]["name"]({south},{west},{north},{east});'
              'out tags center;')
-    for attempt in range(6):
+    for attempt in range(12):
         mirror = MIRRORS[attempt % len(MIRRORS)]
         try:
             response = requests.post(mirror, data={"data": query}, headers=HEADERS, timeout=240)
@@ -56,7 +56,7 @@ def overpass(bbox):
             print("overpass", mirror, response.status_code, flush=True)
         except (requests.RequestException, ValueError) as error:
             print("overpass", mirror, error, flush=True)
-        time.sleep(20 * (attempt + 1))
+        time.sleep(min(15 * (attempt + 1), 60))
     raise RuntimeError("Overpass unavailable")
 
 
@@ -103,7 +103,7 @@ def main(slugs):
         {h.lower() for h in wikidata.values()}
     existing_items = Counter(r[5] for f in SNAP.glob("*/places.json.gz") for rows in read(f).values()
                              for r in rows if len(r) > 5)
-    added, own_account = {}, set()
+    added, own_account, failed = {}, set(), []
     for slug in slugs:
         places = read(SNAP / slug / "places.json.gz")
         if any(r[1] in KINDS for rows in places.values() for r in rows):
@@ -111,7 +111,13 @@ def main(slugs):
             continue
         sites, accounts = read(SNAP / slug / "websites.json.gz"), all_accounts.setdefault(slug, {})
         count = 0
-        for uid, row, tagged, urls in gather(slug):
+        try:
+            found = list(gather(slug))
+        except RuntimeError as error:
+            print(slug, "FAILED:", error, flush=True)
+            failed.append(slug)
+            continue
+        for uid, row, tagged, urls in found:
             places.setdefault(uid, []).append(row)
             count += 1
             if len(tagged) == 1:
@@ -147,6 +153,8 @@ def main(slugs):
             wikidata[q] = h
     (SNAP / "place-wikidata.json.gz").write_bytes(gzip.compress(
         (json.dumps(wikidata, sort_keys=True, indent=2) + "\n").encode(), mtime=0))
+    if failed:
+        print("Not done, rerun for:", " ".join(failed))
 
 
 if __name__ == "__main__":
