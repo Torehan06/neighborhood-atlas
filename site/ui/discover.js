@@ -416,8 +416,9 @@
         civicDet.dataset.loaded = '1';
         const cBody = bodyEl.querySelector('#disc-civic-body');
         const eBody = bodyEl.querySelector('#disc-el-body');
-        if (cBody && B.mountDirectory) B.mountDirectory(cBody, p);
-        if (eBody && B.mountElections) B.mountElections(eBody, p);
+        // Mount each part on its own, so one failure cannot leave the whole section empty.
+        try { if (cBody && B.mountDirectory) B.mountDirectory(cBody, p); } catch (e) { console.error(e); }
+        try { if (eBody && B.mountElections) B.mountElections(eBody, p); } catch (e) { console.error(e); }
       });
     }
 
