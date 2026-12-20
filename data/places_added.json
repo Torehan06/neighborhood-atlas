@@ -1,0 +1,11 @@
+[
+  {
+    "city": "ankara",
+    "name": "Taka Balık Restaurant",
+    "kind": "restaurant",
+    "lat": 39.913817,
+    "lon": 32.805513,
+    "location": "OSM way 1043586190 (AK Plaza, Yaşam Caddesi 7), the building of the published address Yaşam Caddesi 7/4",
+    "reason": "Operating restaurant missing from OpenStreetMap, reported 2026-12-20"
+  }
+]
