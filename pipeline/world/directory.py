@@ -52,8 +52,10 @@ def objects(slug, fields, hobbies_only=False):
         if slug == "istanbul":
             path = ROOT / "data/raw/world/pbf/Istanbul-metro.osm.pbf"
     supplement = RAW / "shops" / f"{source}.osm.pbf"
-    paths = [path]
-    supplemented = supplement.exists()
+    # Prefer a current extract covering every category over legacy partial caches.
+    complete = RAW / "complete" / f"{source}.osm.pbf"
+    paths = [complete if complete.exists() else path]
+    supplemented = not complete.exists() and supplement.exists()
     if supplemented:
         paths = [supplement] if hobbies_only else [path, supplement]
     for current in paths:
@@ -93,6 +95,8 @@ def listings(slug, hobbies_only=False):
         row = [name, kind, round(pt.y, 6), round(pt.x, 6)]
         article = obj.tags.get("wikipedia")
         item = obj.tags.get("wikidata", "")
+        if not re.fullmatch(r"[a-z-]+:.+", article or ""):
+            article = None
         if not article and kind in HOBBY_SHOPS:
             article = SHOP_ARTICLES.get(item)
         if article:
