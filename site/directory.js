@@ -260,6 +260,7 @@ const Directory = (() => {
     london:'London', amsterdam:'Amsterdam', berlin:'Berlin', paris:'Paris', milan:'Milan',
     toronto:'Toronto', sydney:'Sydney', melbourne:'Melbourne', mexicocity:'Mexico City',
     tokyo:'Tokyo', osaka:'Osaka', astana:'Astana', almaty:'Almaty', shymkent:'Shymkent',
+    madrid:'Madrid', barcelona:'Barcelona',
   };
   const cityNotes = () => ({
     boston:I18n.t('directory.massachusetts_election_statistics_shares'),
