@@ -10,7 +10,9 @@ function sky(p){
 }
 AtlasCore.register({
   layers(ctx){
-    if(!on('building_age'))return [];
+    // These layers read the ABB building report fields (urban, floors, era), which only come with the
+    // earthquake-code data; other cities with building_age draw their own building-age layers.
+    if(!on('building_age')||!on('earthquake_code'))return [];
     const D=ctx.raw;
     return [
   {grp:'buildings',id:'bldg',label:I.t('ankara.buildings_per_km'),tag:'ABB',v:f=>f.urban.bldg_km2,fmt:nf},
