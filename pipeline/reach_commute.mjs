@@ -35,7 +35,7 @@ for (const slug of fs.readdirSync(dist).sort()) {
   if (!fs.existsSync(mp)) continue;
   const rid = ids[slug] || slug;
   if (!index.includes(rid)) continue;
-  const map = JSON.parse(read(mp, 'utf8')), dir = path.join(dist, 'reach', 'v1', rid);
+  const map = JSON.parse(read(mp, 'utf8')), dir = path.join(dist, 'reach', fs.existsSync(path.join(dist, 'reach', 'v2', rid)) ? 'v2' : 'v1', rid);
   const city = parseCity({
     id: rid, stations: JSON.parse(read(path.join(dir, 'stations.json'), 'utf8')), lines: JSON.parse(read(path.join(dir, 'lines.json'), 'utf8')),
     walk: new Uint8Array(read(path.join(dir, 'walk.bin'))), pop: new Uint8Array(read(path.join(dir, 'pop.bin'))),

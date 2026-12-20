@@ -415,6 +415,11 @@ def main():
             shutil.copyfile(data_dir(s) / "rail.json", out / "rail.json")
             if rail_exists:
                 rail_obj = json.loads((data_dir(s) / "rail.json").read_text(encoding="utf-8"))
+                from station_catalog import catalog, rail_map
+                source = catalog(s)
+                if source:
+                    rail_obj = rail_map(s, source)
+                    dump_json_det(out / "rail.json", rail_obj)
                 dump_json_det(out / "rail-q.json", pack_rail(rail_obj))
         el_meta = None
         n_buckets = num_buckets(len(props))

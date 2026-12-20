@@ -153,16 +153,17 @@ def features(v):
     F["representatives"] = _f(v.file("seats.json") or v.file("city_elections.json") or v.file("district_elections.json"), "official results and rosters")
     # --- shared reach dataset (installed into the site by pipeline/fetch_reach.py, after the build)
     rid = (_load(REACH_IDS) or {}).get("map", {}).get(v.slug, v.slug)
-    idx = _load(v.root / "reach" / "v1" / "index.json") or {}
+    version = "v2" if (v.root / "reach/v2" / rid / "manifest.json").exists() else "v1"
+    idx = _load(v.root / "reach" / version / "index.json") or {}
     ent = next((c for c in idx.get("cities", []) if c.get("id") == rid), None)
-    F["reach"] = _f(bool(ent), "shared reach dataset v1 (OpenStreetMap streets, stations and lines; GHSL GHS-POP 2025) and reach engine",
+    F["reach"] = _f(bool(ent), f"shared reach dataset {version} (OpenStreetMap streets, stations and lines; GHSL GHS-POP 2025) and reach engine",
                     "walking and rail; ride times are modelled, not timetables")
     if ent:
-        F["reach"].update({"id": rid, "bytes": ent.get("bytes")})
-    F["transit_reach_link"] = _f(F["reach"]["available"], "link to the same city in Transit Reach, and its share of residents within 800 m of a station from the shared reach dataset v1",
+        F["reach"].update({"id": rid, "bytes": ent.get("bytes"), "version": version})
+    F["transit_reach_link"] = _f(F["reach"]["available"], f"link to the same city in Transit Reach, and its share of residents within 800 m of a station from the shared reach dataset {version}",
                                  "the number is the city's, the same one Transit Reach shows; the neighbourhood profile stays here and station analysis stays in Transit Reach")
     ct = _load(v.d / "commute.json") or {}
-    F["centre_travel_time"] = _f(len(ct.get("min", {})) >= max(1, int(v.n * MIN_SHARE)), "shared reach engine on the shared reach dataset v1 (walking and rail)",
+    F["centre_travel_time"] = _f(len(ct.get("min", {})) >= max(1, int(v.n * MIN_SHARE)), f"shared reach engine on the shared reach dataset {version} (walking and rail)",
                                  "model: modelled ride times, centroid of each neighbourhood to the centre point")
     F["where_live"] = _f(F["reach"]["available"] and F["centre_travel_time"]["available"] and F["density"]["available"],
                          "shared reach engine commute times plus the city's measured metrics", "model: a ranking from the weights you set, not a recommendation")

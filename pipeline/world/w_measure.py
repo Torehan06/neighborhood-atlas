@@ -130,9 +130,14 @@ def main(slug):
     named = json.load(open(osm / "named.json", encoding="utf-8"))
     # stations: one point per (name, kind) within 300 m (node, area and platform duplicates)
     st = []
-    for la, lo, nm, kind, oid in named["stations"]:
+    from station_catalog import catalog, KINDS
+    source = catalog(slug)
+    stations = named["stations"] if source is None else [
+        (lat, lon, name, KINDS[mode], i)
+        for i, mode, name, lon, lat, _ in source["stations"] if mode in KINDS]
+    for la, lo, nm, kind, oid in stations:
         x, y = xy([lo], [la])[0]
-        if any(s[2] == nm and (s[0] - x) ** 2 + (s[1] - y) ** 2 < 300 ** 2 for s in st if nm): continue
+        if source is None and any(s[2] == nm and (s[0] - x) ** 2 + (s[1] - y) ** 2 < 300 ** 2 for s in st if nm): continue
         st.append((x, y, nm, kind))
     SP = np.array([[s[0], s[1]] for s in st]) if st else np.zeros((0, 2))
     if len(SP):
