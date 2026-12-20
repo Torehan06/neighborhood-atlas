@@ -250,6 +250,12 @@ def check():
             p = rows[uid]
             assert group == (p.get('district') or p.get('group')) and p['name'] in name, (slug, uid)
         assert place_counts[slug] == Counter(r[1] for items in listings.values() for r in items), slug
+        # Legacy extracts omitted entire groups even when counts matched the listings.
+        if slug in {"amsterdam", "barcelona", "berlin", "boston", "chicago", "madrid",
+                    "melbourne", "mexicocity", "sanfrancisco", "stockholm", "sydney",
+                    "toronto", "washington"}:
+            for kind in ("nightclub", "place_of_worship", "fitness_centre", "convenience", "post_office"):
+                assert place_counts[slug].get(kind, 0) > 0, (slug, kind, "check OSM extract filters")
         assert listings and listings.keys() <= rows.keys(), slug
         for items in listings.values():
             for name,category,lat,lon,*article in items:

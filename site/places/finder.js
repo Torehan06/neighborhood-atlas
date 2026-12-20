@@ -6,7 +6,7 @@
   const city = $('city'), type = $('type'), district = $('district'), area = $('area'), q = $('q');
   const params = new URLSearchParams(location.search);
   const json = async url => {
-    const response = await fetch(url);
+    const response = await fetch(url, {cache: 'no-cache'});
     if (!response.ok) throw Error(response.statusText || response.status);
     return response.json();
   };
@@ -141,7 +141,13 @@
         link.href = target;
         link.className = 'city';
         link.onclick = () => track('places_city_select', { target_city: c.slug, source: 'city_card' });
-        link.innerHTML = '<b>'+I.esc(cityName(c))+'</b><span>'+I.n(n)+'</span><small>'+I.esc(country)+'</small>';
+        const count = n ? '<span>'+I.n(n)+'</span>' : '';
+        link.innerHTML = '<b>'+I.esc(cityName(c))+'</b>'+count+'<small>'+I.esc(country)+'</small>';
+        if (!n) {
+          const empty = document.createElement('small');
+          empty.textContent = I.t('directory.no_named_places_matched_this_area');
+          link.append(empty);
+        }
         $('cities').append(link);
         total += n;
       }
