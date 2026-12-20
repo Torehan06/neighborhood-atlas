@@ -451,5 +451,7 @@
  "atlas.summary.density": "Nüfus yoğunluğu {density}.",
  "atlas.summary.rail": "Sakinlerin {share} kadarı bir istasyona en fazla 800 m uzaklıkta yaşıyor.",
  "atlas.summary.walk": "Yürünebilirlik puanı 100 üzerinden {score}.",
- "atlas.summary.area": "{name} mahallesinin yüzölçümü {area}."
+ "atlas.summary.area": "{name} mahallesinin yüzölçümü {area}.",
+ "atlas.heat.partial": "<b>Eksik veri.</b> Yaz yüzey sıcaklığı, {city} mahallelerinin yalnızca {pct} kadarını kapsıyor: bulutlar ve uydu görüntüsü boşlukları geri kalanını boş bırakıyor; karşılaştırma yalnızca kapsanan alanların ortalamasına göredir. <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">Kaynak veri: Landsat Collection 2 Level-2</a>",
+ "atlas.heat.partial_blank": "Bu mahalle için ölçüm yok (boş, serin değil, veri yok demektir)."
 }

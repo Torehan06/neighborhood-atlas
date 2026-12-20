@@ -451,5 +451,7 @@
  "atlas.summary.density": "인구 밀도는 {density}입니다.",
  "atlas.summary.rail": "주민의 {share}가 역에서 800 m 이내에 거주합니다.",
  "atlas.summary.walk": "보행 편의성은 100점 만점에 {score}점입니다.",
- "atlas.summary.area": "{name}의 면적은 {area}입니다."
+ "atlas.summary.area": "{name}의 면적은 {area}입니다.",
+ "atlas.heat.partial": "<b>불완전한 데이터.</b> 여름 지표면 온도는 {city} 지역의 {pct}만 포함합니다. 구름과 위성 영상의 공백 때문에 나머지는 비어 있으며, 비교는 포함된 지역의 평균을 기준으로 합니다. <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">원본 데이터: Landsat Collection 2 Level-2</a>",
+ "atlas.heat.partial_blank": "이 지역은 측정값이 없습니다(비어 있음은 데이터 없음이며 시원하다는 뜻이 아닙니다)."
 }

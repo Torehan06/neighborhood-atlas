@@ -451,5 +451,7 @@
  "atlas.summary.density": "人口密度は{density}です。",
  "atlas.summary.rail": "住民の{share}が駅から800 m以内に住んでいます。",
  "atlas.summary.walk": "歩きやすさは100点満点で{score}点です。",
- "atlas.summary.area": "{name}の面積は{area}です。"
+ "atlas.summary.area": "{name}の面積は{area}です。",
+ "atlas.heat.partial": "<b>データが不完全です。</b>夏の地表面温度は{city}の地区の{pct}しかカバーしていません。雲や衛星画像の欠落により残りは空白で、比較はカバーされた地区の平均に対して行われます。<a href=\"{url}\" target=\"_blank\" rel=\"noopener\">元データ: Landsat Collection 2 Level-2</a>",
+ "atlas.heat.partial_blank": "この地区の観測値はありません(空白はデータなしの意味で、涼しいという意味ではありません)。"
 }
