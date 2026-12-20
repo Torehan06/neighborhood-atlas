@@ -451,5 +451,7 @@
  "atlas.summary.density": "Densitatea populației este de {density}.",
  "atlas.summary.rail": "{share} dintre locuitori stau la cel mult 800 m de o stație.",
  "atlas.summary.walk": "Scorul pentru mersul pe jos este de {score} din 100.",
- "atlas.summary.area": "{name} ocupă {area}."
+ "atlas.summary.area": "{name} ocupă {area}.",
+ "atlas.heat.partial": "<b>Date incomplete.</b> Temperatura la suprafață din timpul verii acoperă doar {pct} din cartierele orașului {city}: norii și golurile din scenele satelitare lasă restul necompletat, iar comparația se face cu media cartierelor acoperite. <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">Date sursă: Landsat Collection 2 Level-2</a>",
+ "atlas.heat.partial_blank": "Nu există măsurătoare pentru acest cartier (gol înseamnă fără date, nu răcoros)."
 }

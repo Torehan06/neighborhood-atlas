@@ -451,5 +451,7 @@
  "atlas.summary.density": "La densité est de {density}.",
  "atlas.summary.rail": "{share} des habitants vivent à moins de 800 m d’une station.",
  "atlas.summary.walk": "Le score de marchabilité est de {score} sur 100.",
- "atlas.summary.area": "{name} couvre {area}."
+ "atlas.summary.area": "{name} couvre {area}.",
+ "atlas.heat.partial": "<b>Données incomplètes.</b> La température de surface en été ne couvre que {pct} des quartiers de {city} : les nuages et les trous des scènes satellite laissent le reste vide, et la comparaison se fait avec la moyenne des quartiers couverts. <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">Données sources : Landsat Collection 2 Level-2</a>",
+ "atlas.heat.partial_blank": "Aucune mesure pour ce quartier (vide signifie sans données, pas frais)."
 }

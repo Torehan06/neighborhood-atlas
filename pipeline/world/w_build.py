@@ -334,6 +334,10 @@ def describe(p, C, pc, cityname, centre_name, fields=(), prefix="Census:"):
     return " ".join(s)
 
 
+# Landsat Collection 2 Level-2 surface temperature, the source of the heat layer (the scene ids used are in heat_partial.scenes)
+HEAT_SOURCE_URL = "https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2"
+
+
 def dump_json_det(path, obj):
     path.write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":"), sort_keys=True), encoding="utf-8")
 
@@ -397,11 +401,17 @@ def main():
         lp = (data_dir(s) / "land_passes.txt").read_text().split() if (data_dir(s) / "land_passes.txt").exists() else []
         rail_exists = (data_dir(s) / "rail.json").exists() and bool(json.loads((data_dir(s) / "rail.json").read_text()).get("lines"))
         el_exists = (data_dir(s) / "elections.json").exists()
+        hp_file = data_dir(s) / "land_heat.json"      # only cities with heat_min_cover (too cloudy for a full map), see w_land.py
+        heat_partial = None
+        if hp_file.exists():
+            hj = json.loads(hp_file.read_text())
+            heat_partial = {"share_pct": round(100 * hj["share_units_shown"], 1), "units_shown": hj["units_shown"], "units": hj["units"],
+                            "passes": len(hj["passes"]), "scenes": hj["scenes"], "source_url": HEAT_SOURCE_URL}
         city_meta = {**{k: c[k] for k in ("name", "country", "centre", "centre_name", "unit", "group", "source", "lang") if k in c},
                      "notes": c.get("notes", []), "slug": s,
                      "census": meta["census"], "fields": meta["fields"],
                      "city_avg": {k: (round(v, 1) if v is not None else None) for k, v in C.items()},
-                     "heat_passes": lp, "rail": rail_exists, "elections": el_exists,
+                     "heat_passes": lp, **({"heat_partial": heat_partial} if heat_partial else {}), "rail": rail_exists, "elections": el_exists,
                      "local_tag": c.get("local_tag", "census"), "pop_label": c.get("pop_label", "official count")}
         dist_fc = districts(feats)
         atlas = {"city": city_meta,

@@ -451,5 +451,7 @@
  "atlas.summary.density": "人口密度为{density}。",
  "atlas.summary.rail": "{share}的居民住在车站周边800米以内。",
  "atlas.summary.walk": "步行友好度为{score}分，满分100分。",
- "atlas.summary.area": "{name}面积为{area}。"
+ "atlas.summary.area": "{name}面积为{area}。",
+ "atlas.heat.partial": "<b>数据不完整。</b>夏季地表温度仅覆盖{city}{pct}的街区：云层和卫星影像的缺口使其余街区为空白，对比基准是已覆盖街区的平均值。<a href=\"{url}\" target=\"_blank\" rel=\"noopener\">源数据：Landsat Collection 2 Level-2</a>",
+ "atlas.heat.partial_blank": "该街区没有读数（空白表示无数据，而不是凉爽）。"
 }
