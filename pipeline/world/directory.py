@@ -1,7 +1,10 @@
 """Build per-unit named places from local OSM PBF extracts. Run with city slugs."""
+import gzip
 import json
-import sys
+import os
 import re
+import sys
+from pathlib import Path
 from collections import defaultdict
 
 import osmium
@@ -11,7 +14,9 @@ from shapely.geometry import shape
 from wcommon import ROOT, load_units
 
 RAW = ROOT / "data/raw/directory"
-SITE = ROOT / "site"
+_out = os.environ.get("ATLAS_OUT_DIR")
+SITE = (Path(_out) if Path(_out).is_absolute() else ROOT / _out) if _out else ROOT / "dist"  # built atlas.json
+SNAP = ROOT / "data/snapshots"
 HOBBY_SHOPS = frozenset("""
     video_games games hobby model toys comics anime collector trading_cards
     craft art_supplies fabric wool yarn music musical_instrument sheet_music
@@ -104,10 +109,13 @@ def listings(slug, hobbies_only=False):
 
 
 def build(slug):
+    from add_places import apply
     data, total = listings(slug)
     if not data:
         raise ValueError(f"No matches in {slug}")
-    (SITE / slug / "places.json").write_text(json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(",", ":")))
+    apply(slug, data)  # reviewed places OSM lacks (data/places_added.json)
+    text = json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    (SNAP / slug / "places.json.gz").write_bytes(gzip.compress(text.encode(), mtime=0))
     print(slug, len(data), total, sum(map(len, data.values())), flush=True)
 
 
