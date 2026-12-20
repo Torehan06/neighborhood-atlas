@@ -353,6 +353,13 @@ def wfs_json(base, layer, path, **extra):
                                 "outputFormat": "application/json", "srsName": "EPSG:4326", **extra})
     return json.loads(get(f"{base}?{q}", path).read_text())["features"]
 
+def berlin_age_fields(a):
+    """Age shares from the Einwohnerregister age bands of one planning area (data/age/berlin_plr_age.csv, see berlin_age.py)."""
+    T = int(a["total"]) if a else 0
+    n = lambda *ks: sum(int(a[k]) for k in ks)
+    if T < 100: return {"p65": None, "u15": None, "young_adults": None}
+    return {"p65": pct(n("a65p"), T), "u15": pct(n("u6", "a6_14"), T), "young_adults": pct(n("a18_26", "a27_44"), T)}
+
 def berlin(c):
     """Berlin: Monitoring Soziale Stadtentwicklung 2025 (Senate department, data 31.12.2024) on the 542 LOR planning areas."""
     raw = raw_dir(c["slug"]); B = "https://gdi.berlin.de/services/wfs/"
@@ -360,6 +367,7 @@ def berlin(c):
     idx = {f["properties"]["plr_id"]: f["properties"] for f in wfs_json(B + "mss_2025", "mss_2025:mss2025_indexind_542", raw / "mss_idx.json")}
     ctx = {f["properties"]["plr_id"]: f["properties"] for f in wfs_json(B + "mss_2025", "mss_2025:mss2025_kontextind_542", raw / "mss_ctx.json")}
     ok = lambda v: None if v is None or v <= -999 else round(v, 1)
+    age = {r["plr_id"]: r for r in csv.DictReader(l for l in open(ROOT / "data" / "age" / "berlin_plr_age.csv", encoding="utf-8") if not l.startswith("#"))}
     units = []
     for f in plr:
         p = f["properties"]; i, k = idx.get(p["plr_id"], {}), ctx.get(p["plr_id"], {})
@@ -368,10 +376,12 @@ def berlin(c):
                "single_parent": ok(k.get("ki_02")), "old_poverty": ok(k.get("ki_03")), "migration": ok(k.get("ki_05")),
                "foreign": ok(k.get("ki_16")), "city_owned": ok(k.get("ki_08")), "stayers": ok(k.get("ki_10")), "space": ok(k.get("ki_15"))}
         if not valid: loc = {x: None for x in loc}
+        loc = {**berlin_age_fields(age.get(p["plr_id"])), **loc}
         units.append({"id": p["plr_id"], "name": p["plr_name"], "alt": p["bzr_name"], "group": p["bez"].split(" - ", 1)[-1],
                       "pop": int(P), "res": valid and P >= 300, "geometry": shapely.make_valid(shape(f["geometry"])), "local": loc})
-    return units, {"census": "Monitoring Soziale Stadtentwicklung 2025 (Senatsverwaltung für Stadtentwicklung, register data 31.12.2024), LOR 2021 planning areas",
-                   "fields": [("unemployed", "Registered unemployed (of 15–65)", "pct"), ("transfer", "Receiving welfare transfers (SGB II/XII)", "pct"),
+    return units, {"census": "Monitoring Soziale Stadtentwicklung 2025 (Senatsverwaltung für Stadtentwicklung, register data 31.12.2024) and Einwohnerregisterstatistik A I 16 (Amt für Statistik Berlin-Brandenburg, age bands at 31.12.2025, CC BY 3.0 DE), LOR 2021 planning areas",
+                   "fields": [("p65", "Aged 65+", "pct"), ("u15", "Under 15", "pct"), ("young_adults", "Aged 18–44", "pct"),
+                              ("unemployed", "Registered unemployed (of 15–65)", "pct"), ("transfer", "Receiving welfare transfers (SGB II/XII)", "pct"),
                               ("child_poverty", "Children under 15 in households on SGB II", "pct"), ("single_parent", "Single-parent households (of households with children)", "pct"),
                               ("old_poverty", "Aged 65+ receiving basic income support", "pct"), ("migration", "Migration background", "pct"),
                               ("foreign", "Foreign nationals", "pct"), ("city_owned", "Homes owned by the city's housing companies", "pct"),
