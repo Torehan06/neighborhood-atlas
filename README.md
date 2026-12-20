@@ -132,7 +132,7 @@ Profiles now include searchable named places (482,537 mapped places with Google 
 | `kazakhstan` | Almaty, Astana, Shymkent | Bureau of National Statistics population by city district (estimate of 1 January 2026), spread over ~1 km² hexagons by GHSL GHS-POP 2020; OSM district boundaries and place names; no census fields, no elections |
 | `cbs` | Amsterdam | CBS Kerncijfers wijken en buurten (PDOK) |
 | `insee` | Paris | INSEE Recensement 2021 and Filosofi 2021 by IRIS |
-| `berlin` | Berlin | Monitoring Soziale Stadtentwicklung 2025, LOR planning areas |
+| `berlin` | Berlin | Monitoring Soziale Stadtentwicklung 2025 and Einwohnerregister age bands (CC BY 3.0 DE), LOR planning areas |
 | `scb` | Stockholm | Statistics Sweden RegSO statistics |
 | `ine_es` | Madrid, Barcelona | INE Atlas de distribución de renta de los hogares, census sections |
 | `toronto` | Toronto | City of Toronto 2021 Neighbourhood Profiles |
