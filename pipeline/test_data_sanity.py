@@ -22,10 +22,7 @@ DATA_WORLD = ROOT / "data" / "world"
 
 ISSUE_TURNOUT = "https://github.com/Torehan06/neighborhood-atlas/issues/75"
 ISSUE_COUNTS = "https://github.com/Torehan06/neighborhood-atlas/issues/76"
-ISSUE_BOSTON_URL = "https://github.com/Torehan06/neighborhood-atlas/issues/77"
-ISSUE_PROFILE_CASE = "https://github.com/Torehan06/neighborhood-atlas/issues/78"
 ISSUE_RAW_GEOM = "https://github.com/Torehan06/neighborhood-atlas/issues/79"
-ISSUE_DUP_HANDLE = "https://github.com/Torehan06/neighborhood-atlas/issues/80"
 
 RESERVED_HANDLES = {
     "search", "home", "intent", "share", "explore", "hashtag",
@@ -74,38 +71,6 @@ KNOWN_DISTRICT_COUNT_MISMATCHES = {
 }
 KNOWN_ARCHIVE_CAST_GT_REG = {
     ("madrid", "11.json", "1995 · Regional Assembly", "104"),
-}
-KNOWN_BAD_URLS = {
-    ("boston", "seats.json", "State legislature · Second Suffolk District",
-     "https://malegislature.gov/Legislators/Profile/L M0"),
-}
-KNOWN_PROFILE_ORPHANS = {
-    ("istanbul", "articles", "Mesut Kösedağı"),
-}
-KNOWN_DUP_ACCOUNT_OFFICE = {
-    ("en:Adriano Espaillat", "repespaillat"),
-    ("en:Brian Fitzpatrick (American politician)", "repbrianfitz"),
-    ("en:Danny Davis (Illinois politician)", "repdannydavis"),
-    ("en:Delia Ramirez", "repdeliaramirez"),
-    ("en:Dwight Evans (politician)", "repdwightevans"),
-    ("en:George Latimer (New York politician)", "repglatimer"),
-    ("en:George T. Whitesides", "rep_whitesides"),
-    ("en:Gregory Meeks", "repgregorymeeks"),
-    ("en:Hakeem Jeffries", "repjeffries"),
-    ("en:Jake Auchincloss", "repauchincloss"),
-    ("en:Jerry Nadler", "repjerrynadler"),
-    ("en:Jimmy Gomez", "repjimmygomez"),
-    ("en:Judy Chu", "repjudychu"),
-    ("en:Julia Brownley", "repbrownley"),
-    ("en:Katherine Clark", "repkclark"),
-    ("en:Kevin Mullin", "repkevinmullin"),
-    ("en:Mary Gay Scanlon", "repmgs"),
-    ("en:Mike Quigley", "repmikequigley"),
-    ("en:Nancy Pelosi", "speakerpelosi"),
-    ("en:Nanette Barragán", "repbarragan"),
-    ("en:Raja Krishnamoorthi", "congressmanraja"),
-    ("en:Robin Kelly", "reprobinkelly"),
-    ("en:Stephen Lynch (politician)", "repstephenlynch"),
 }
 
 
@@ -449,15 +414,9 @@ class DataSanityTests(unittest.TestCase):
                         bad.append((slug, "district_elections.json", e["id"], e["url"]))
         return bad
 
-    def test_officials_urls_valid_no_new_regressions(self):
-        unexpected = [x for x in self._collect_bad_urls() if x not in KNOWN_BAD_URLS]
-        self.assertEqual(unexpected, [], f"Invalid URLs found (see {ISSUE_BOSTON_URL}): {unexpected}")
-
-    @unittest.expectedFailure
-    def test_officials_urls_strict_known_issue_77(self):
-        """Strict URL format check — fails on Boston seat URL tracked in issue #77."""
+    def test_officials_urls_valid(self):
         bad = self._collect_bad_urls()
-        self.assertEqual(bad, [], f"See {ISSUE_BOSTON_URL}: {bad}")
+        self.assertEqual(bad, [], f"Invalid URLs found: {bad}")
 
     def test_officials_no_current_holder_conflicts(self):
         officials = load_json(self.site / "officials.json")
@@ -569,6 +528,14 @@ class DataSanityTests(unittest.TestCase):
                         seen_qids.add(r[5])
         self.assertEqual(seen_qids, set(place_wikidata), "Orphan QIDs in place-wikidata.json")
 
+    def test_reviewed_added_places_are_listed(self):
+        """Every entry in data/places_added.json reaches its city's places (run add_places.py)."""
+        for e in json.loads((ROOT / "data" / "places_added.json").read_text(encoding="utf-8")):
+            places = load_json(self.site / e["city"] / "places.json")
+            row = (e["name"], e["kind"], round(e["lat"], 6), round(e["lon"], 6))
+            self.assertTrue(any(tuple(r[:4]) == row for rows in places.values() for r in rows),
+                            f"{e['city']}: {e['name']} missing; run pipeline/world/add_places.py")
+
     def _collect_profile_orphans(self):
         officials = load_json(self.site / "officials.json")
         profiles = load_json(self.site / "profiles.json")
@@ -594,7 +561,7 @@ class DataSanityTests(unittest.TestCase):
                         orphans.append((slug, sec, name))
         return orphans
 
-    def test_joins_officials_twins_and_profiles_no_new_regressions(self):
+    def test_joins_officials_twins_and_profiles(self):
         officials = load_json(self.site / "officials.json")
         profiles = load_json(self.site / "profiles.json")
         osites = load_json(self.site / "official-sites.json")
@@ -643,14 +610,9 @@ class DataSanityTests(unittest.TestCase):
                         self.assertIn(tid, unit_ids_by_city[target_city], f"{slug}/{uid}: missing twin {target_city}/{tid}")
                         self.assertIn(tid, tw["names"][target_city], f"{slug}/{uid}: missing twin name {target_city}/{tid}")
 
-        unexpected_orphans = [x for x in self._collect_profile_orphans() if x not in KNOWN_PROFILE_ORPHANS]
-        self.assertEqual(unexpected_orphans, [], f"New profile join orphans (see {ISSUE_PROFILE_CASE}): {unexpected_orphans}")
-
-    @unittest.expectedFailure
-    def test_joins_profiles_strict_known_issue_78(self):
-        """Strict profiles.json name join check — fails on Istanbul case mismatch tracked in issue #78."""
+    def test_joins_profiles_name_keys_resolve(self):
         orphans = self._collect_profile_orphans()
-        self.assertEqual(orphans, [], f"See {ISSUE_PROFILE_CASE}: {orphans}")
+        self.assertEqual(orphans, [], f"profiles.json name keys with no matching official: {orphans}")
 
     def _collect_dup_account_office_handles(self):
         officials = load_json(self.site / "officials.json")
@@ -686,18 +648,9 @@ class DataSanityTests(unittest.TestCase):
                     dups.add((tag or f"{slug}:{name}", account.lower()))
         return sorted(dups)
 
-    def test_officials_no_duplicate_account_and_office_handle_no_new_regressions(self):
-        unexpected = [x for x in self._collect_dup_account_office_handles() if x not in KNOWN_DUP_ACCOUNT_OFFICE]
-        self.assertEqual(
-            unexpected, [],
-            f"Duplicate individual/office handle (see {ISSUE_DUP_HANDLE}): {unexpected}",
-        )
-
-    @unittest.expectedFailure
-    def test_officials_no_duplicate_account_and_office_handle_strict_known_issue_80(self):
-        """Strict duplicate account/office handle check — fails on entry tracked in issue #80."""
+    def test_officials_no_duplicate_account_and_office_handle(self):
         dups = self._collect_dup_account_office_handles()
-        self.assertEqual(dups, [], f"See {ISSUE_DUP_HANDLE}: {dups}")
+        self.assertEqual(dups, [], f"Handle listed as both individual and office account: {dups}")
 
 
 class AgeCheckTests(unittest.TestCase):

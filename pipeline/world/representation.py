@@ -13,7 +13,7 @@ from shapely.geometry import shape
 
 from adapters import read_shp
 from itertools import chain
-from urllib.parse import unquote as requests_unquote
+from urllib.parse import quote, unquote as requests_unquote, urlsplit, urlunsplit
 from local_seats import COUNCILS, australia, council
 from directory import RAW, SITE, units
 
@@ -26,8 +26,24 @@ def key(name):
     return re.sub(r"[^a-z0-9]", "", name.lower().replace("&", "and"))
 
 
+def clean_url(url):
+    """Percent-encode unsafe characters (e.g. a space) in an http(s) URL; None when it is not a usable link."""
+    url = (url or "").strip()
+    if not url:
+        return None
+    try:
+        parts = urlsplit(url)
+        if parts.scheme not in ("http", "https") or "." not in (parts.hostname or ""):
+            return None
+        safe = "/%:@!$&'()*+,;=~-._"
+        return urlunsplit((parts.scheme, parts.netloc, quote(parts.path, safe=safe),
+                           quote(parts.query, safe=safe + "?"), quote(parts.fragment, safe=safe + "?")))
+    except ValueError:
+        return None
+
+
 def person(name, party, url, wiki=None):
-    return dict(name=name, party=party, url=url, wiki=wiki)
+    return dict(name=name, party=party, url=clean_url(url), wiki=wiki)
 
 
 def american(slug, citywide):

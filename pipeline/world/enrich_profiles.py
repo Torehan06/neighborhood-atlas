@@ -52,6 +52,34 @@ VERIFIED_OFFICES = {
 }
 
 
+OFFICE_HANDLE_RE = re.compile(r"^(rep|sen|speaker|congress|senator)", re.I)
+
+
+def dedupe_handles(profiles):
+    """Never list one X handle as both a person's account and their office account.
+
+    A Rep.../Sen.../Speaker... handle is the office's account, so it stays in `offices` and leaves
+    `accounts`. Any other duplicated handle is personal: it stays in `accounts` and leaves `offices`.
+    The same rule applies to the per-city `local` / `localOffices` maps. Returns the number removed.
+    """
+    removed = 0
+    pairs = [(profiles["accounts"], profiles["offices"], True)]
+    for slug, offices in profiles.get("localOffices", {}).items():
+        pairs.append((profiles.get("local", {}).get(slug, {}), offices, False))
+    for people, offices, nested in pairs:
+        for key in list(offices):
+            rec = people.get(key)
+            handle = rec[0] if nested and rec else rec
+            if not handle or handle.lower() != offices[key].lower():
+                continue
+            if OFFICE_HANDLE_RE.match(handle):
+                del people[key]
+            else:
+                del offices[key]
+            removed += 1
+    return removed
+
+
 def norm(text):
     """ASCII-fold and keep lowercase alphanumeric characters for name matching."""
     text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
@@ -493,6 +521,8 @@ def main():
                     loc[name] = h
                     added_acc += 1
 
+        deduped = dedupe_handles(profiles)
+        print(f"Removed {deduped} handles listed as both account and office")
         (SITE / "profiles.json").write_text(
             json.dumps(profiles, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
             encoding="utf-8",
