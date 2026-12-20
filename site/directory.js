@@ -258,7 +258,7 @@ const Directory = (() => {
     boston:'Boston', chicago:'Chicago', losangeles:'Los Angeles', newyork:'New York City',
     philadelphia:'Philadelphia', sanfrancisco:'San Francisco', washington:'Washington, D.C.',
     london:'London', amsterdam:'Amsterdam', berlin:'Berlin', paris:'Paris', milan:'Milan',
-    toronto:'Toronto', sydney:'Sydney', melbourne:'Melbourne', mexicocity:'Mexico City',
+    toronto:'Toronto', madrid:'Madrid', barcelona:'Barcelona', sydney:'Sydney', melbourne:'Melbourne', mexicocity:'Mexico City',
     tokyo:'Tokyo', osaka:'Osaka', astana:'Astana', almaty:'Almaty', shymkent:'Shymkent',
   };
   const cityNotes = () => ({
@@ -274,6 +274,8 @@ const Directory = (() => {
     berlin:I18n.t('directory.berlin_state_level_historical_election_a'),
     paris:I18n.t('directory.paris_citywide_totals_covering_the_1992_'),
     milan:I18n.t('directory.comune_di_milano_mayoral_election_totals'),
+    madrid:I18n.t('directory.ayuntamiento_de_madrid_municipal_election_totals'),
+    barcelona:I18n.t('directory.ajuntament_de_barcelona_municipal_election_totals'),
     toronto:I18n.t('directory.metropolitan_and_amalgamated_city_of_tor'),
     sydney:I18n.t('directory.new_south_wales_house_of_representatives'),
     melbourne:I18n.t('directory.victoria_house_of_representatives_first_'),

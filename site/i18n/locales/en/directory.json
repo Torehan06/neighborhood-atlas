@@ -88,5 +88,7 @@
  "directory.search_election_results": "Search election results",
  "directory.count": "Showing {shown} of {total} places",
  "directory.matches": "Matches: {count}",
- "directory.predecessor_note": "This district was created in 2008, so it has no returns of its own before then. Parts of its area belonged to {parents} earlier; the results below are for the whole of that district and also cover areas outside this one."
+ "directory.predecessor_note": "This district was created in 2008, so it has no returns of its own before then. Parts of its area belonged to {parents} earlier; the results below are for the whole of that district and also cover areas outside this one.",
+ "directory.ayuntamiento_de_madrid_municipal_election_totals": "Ayuntamiento de Madrid municipal elections 2007–2023 (city open data, results by electoral mesa, total row). Shares use the votes for candidacies; blank and null votes are left out.",
+ "directory.ajuntament_de_barcelona_municipal_election_totals": "Ajuntament de Barcelona municipal elections 1979–2023 (city open data, results by census section, summed). Shares use the votes for candidacies; blank and null votes are left out."
 }
