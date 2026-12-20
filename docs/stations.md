@@ -21,3 +21,9 @@ walking engine. v1 remains available at its original URL.
 M12 opening status and transfers come from [Metro İstanbul](https://www.metro.istanbul/Hatlarimiz/HatDetay?hat=M12).
 Station locations and tracks © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
 (ODbL), Geofabrik Turkey 2026-12-19, relations 23131333 and 23131334.
+
+On scheduled drift, the parity check stays red. A separate job stages a validated
+mirror update on a review branch and attempts to create a draft PR. If the
+repository disallows Actions-created PRs, the job summary links to the branch.
+Regenerate the residential measures and checksums before merging. No automatic
+merge, deployment or changes to repository permissions are involved.

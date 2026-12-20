@@ -26,3 +26,44 @@ jobs:
           git clone --depth 1 --branch "$ref" --filter=blob:none --sparse "$PEER" ../peer
           git -C ../peer sparse-checkout set data/network data/reach src public/network public/reach
           python3 pipeline/station_sync.py ../peer
+
+  prepare-sync:
+    needs: stations
+    if: failure() && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Torehan06/transit-reach
+          ref: main
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            public/network
+            public/reach
+      - name: Stage validated station drift for review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 pipeline/station_sync.py upstream --update
+          git add data/network data/reach/v2
+          if git diff --cached --quiet; then exit 0; fi
+          rev=$(git -C upstream rev-parse HEAD)
+          branch="codex/stations-$rev"
+          if ! git ls-remote --exit-code origin "refs/heads/$branch" >/dev/null; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Sync Transit Reach station snapshot $rev"
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+          echo "Review https://github.com/$GITHUB_REPOSITORY/compare/main...$branch" >> "$GITHUB_STEP_SUMMARY"
+          if [[ -z "$(gh pr list --head "$branch" --json number --jq '.[0].number // empty')" ]]; then
+            gh pr create --draft --base main --head "$branch" --title "Sync Transit Reach stations" \
+              --body "Transit Reach $rev. Regenerate residential measures and build checksums per docs/stations.md before merging." ||
+              echo "::warning::Draft PR creation unavailable. The review branch is linked in the job summary."
+          fi
