@@ -590,6 +590,14 @@ class DataSanityTests(unittest.TestCase):
                         seen_qids.add(r[5])
         self.assertEqual(seen_qids, set(place_wikidata), "Orphan QIDs in place-wikidata.json")
 
+    def test_reviewed_added_places_are_listed(self):
+        """Every entry in data/places_added.json reaches its city's places (run add_places.py)."""
+        for e in json.loads((ROOT / "data" / "places_added.json").read_text(encoding="utf-8")):
+            places = load_json(self.site / e["city"] / "places.json")
+            row = (e["name"], e["kind"], round(e["lat"], 6), round(e["lon"], 6))
+            self.assertTrue(any(tuple(r[:4]) == row for rows in places.values() for r in rows),
+                            f"{e['city']}: {e['name']} missing; run pipeline/world/add_places.py")
+
     def _collect_profile_orphans(self):
         officials = load_json(self.site / "officials.json")
         profiles = load_json(self.site / "profiles.json")
