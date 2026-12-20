@@ -386,19 +386,20 @@
   "local_prefix": "Residents:",
   "notes": [
    "Boundaries are OpenStreetMap mahalle polygons (no open mahalle layer is published); population is TÜİK's official 2023 count, matched by name. The map covers the central districts (Osmangazi, Nilüfer, Yıldırım, Gürsu, Kestel). Outlying rural mahalles that have no outline in OpenStreetMap are left out, so the map holds about 91% of these districts' residents.",
-   "TÜİK publishes no ages by mahalle, and no open district age groups were found for this province, so the age model is not run here. The share of residents not on the 2023 voter roll (mostly under-18s) is shown instead.",
+   "TÜİK publishes no ages by mahalle. Median age and the 65+ share are estimates from Ankara's age model: each mahalle's share of residents not on the 2023 voter roll (mostly children) tilts a real Turkish age pyramid, and every district's figures add up to TÜİK's 2023 district age groups (ADNKS, as reprinted in the provincial İŞKUR employment board's 2024 report). Prisons, campuses and workplaces with unusable voter rolls are left blank.",
    "Elections: all 15 votes since 2009, ballot box by ballot box, aggregated to mahalle (YSK via turkiye-secim-haritasi). Local races are the district-mayor vote, as in Ankara."
   ],
   "elections": "turkey",
   "tr_province": "Bursa",
   "tr_plate": "16",
-  "local_tag": "records",
+  "local_tag": "estimates + records",
   "bbox": [
    28.5,
    39.85,
    29.6,
    40.45
-  ]
+  ],
+  "tr_age": "csv"
  },
  "adana": {
   "name": "Adana",
@@ -425,19 +426,20 @@
   "local_prefix": "Residents:",
   "notes": [
    "Boundaries are OpenStreetMap mahalle polygons (no open mahalle layer is published); population is TÜİK's official 2023 count, matched by name. The map covers the central districts (Seyhan, Yüreğir, Çukurova, Sarıçam). Outlying rural mahalles that have no outline in OpenStreetMap are left out, so the map holds about 91% of these districts' residents.",
-   "TÜİK publishes no ages by mahalle, and no open district age groups were found for this province, so the age model is not run here. The share of residents not on the 2023 voter roll (mostly under-18s) is shown instead.",
+   "TÜİK publishes no ages by mahalle. Median age and the 65+ share are estimates from Ankara's age model: each mahalle's share of residents not on the 2023 voter roll (mostly children) tilts a real Turkish age pyramid, and every district's figures add up to TÜİK's 2023 district age groups (ADNKS, as reprinted in the provincial İŞKUR employment board's 2024 report). Prisons, campuses and workplaces with unusable voter rolls are left blank.",
    "Elections: all 15 votes since 2009, ballot box by ballot box, aggregated to mahalle (YSK via turkiye-secim-haritasi). Local races are the district-mayor vote, as in Ankara."
   ],
   "elections": "turkey",
   "tr_province": "Adana",
   "tr_plate": "01",
-  "local_tag": "records",
+  "local_tag": "estimates + records",
   "bbox": [
    35.0,
    36.65,
    35.8,
    37.45
-  ]
+  ],
+  "tr_age": "csv"
  },
  "almaty": {
   "name": "Almaty",

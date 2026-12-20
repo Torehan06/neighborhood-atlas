@@ -200,6 +200,10 @@ def turkey(c):
         n = int(r["ERKEK"] or 0) + int(r["KADIN"] or 0); lo = int(re.match(r"\d+", r["YAS_GRUBU"]).group())
         a = acc.setdefault(norm(r["ILCE"]), [0, 0, 0]); a[0] += n; a[1] += n * (lo < 15); a[2] += n * (lo >= 65)
       agesh = {d: (a[1] / a[0], a[2] / a[0]) for d, a in acc.items() if a[0]}
+    elif c.get("tr_age") == "csv":                          # TÜİK district age groups reprinted by the provincial İŞKUR board (tr_district_age.py)
+      import csv as _csv
+      for r in _csv.DictReader(l for l in open(ROOT / "data" / "age" / f"tuik_ilce_yas_2023_{c['slug']}.csv", encoding="utf-8") if not l.startswith("#")):
+        t = float(r["total"]); agesh[norm(r["district"])] = (float(r["age0_14"]) / t, float(r["age65plus"]) / t)
     aid = {}
     if c.get("tr_aid") == "ibb":                            # İBB monthly cash support (Sosyal Destek İstanbulkart), households per mahalle
       A = read_xlsx(get("https://data.ibb.gov.tr/dataset/1f92165c-d8f4-4020-a858-3fd9cf6d00b7/resource/7d35492c-255c-46d7-b640-c0e60b3b2d3b/download/mahallelere-gore-sosyal-yardm-alan-istanbulkart-hane-says_2024.xlsx",
@@ -244,7 +248,8 @@ def turkey(c):
             P = u["pop"]
             u["local"] = {"nonvoter": round(100 * max(0.0, 1 - v / P), 1) if P >= 500 and v and v <= P * 1.05 else None, **u["local"]}
     print(f"{c['slug']}: {len(keep)} districts, {len(units)} mahalle, {len(miss)} without a TÜİK match: {miss[:12]}")
-    src = {"ibb": "2023 district age groups (via İBB)", "izmir": "district age groups (TÜİK via İzmir BB open data)"}.get(c.get("tr_age"))
+    src = {"ibb": "2023 district age groups (via İBB)", "izmir": "district age groups (TÜİK via İzmir BB open data)",
+           "csv": "2023 district age groups (TÜİK ADNKS, reprinted by the provincial İŞKUR employment board)"}.get(c.get("tr_age"))
     census = "TÜİK ADNKS 31.12.2023 mahalle population" + (f" and {src}" if src else "") + "; YSK 2023 voter roll via hamikumbasar/turkiye-secim-haritasi" \
              + ("; İBB social support 2024" if aid else "") + "; mahalle boundaries from OpenStreetMap"
     fields = ([("median_age", "Median age (estimate)", "age"), ("p65", "Aged 65+ (estimate)", "pct")] if agesh else []) \
