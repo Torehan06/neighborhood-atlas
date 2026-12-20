@@ -1,0 +1,19 @@
+# TÜİK ADNKS 2023, population by broad age group for the districts of Adana province.
+# Reprinted in ADANA İL İSTİHDAM VE MESLEKİ EĞİTİM KURULU 2024 YILI FAALİYET RAPORU, Tablo 1 (TÜİK Adana Bölge Müdürlüğü, 2023) (https://www.iskur.gov.tr/medya/up5hcbnb/adana.pdf)
+# Checked on conversion: 0-14 + 15-64 + 65+ = total for every district.
+district,total,age0_14,age15_64,age65plus
+Aladağ,16954,3117,11077,2760
+Ceyhan,156610,36719,102192,17699
+Feke,17304,2576,11563,3165
+Karataş,25245,5419,16666,3160
+Karaisalı,23105,4050,15267,3788
+Kozan,132642,28474,88564,15604
+Pozantı,20733,3707,13539,3487
+Sarıçam,236298,55955,168005,12338
+Saimbeyli,13857,2295,9146,2416
+Seyhan,787771,189674,527624,70473
+Tufanbeyli,17258,3203,10886,3169
+Yumurtalık,18630,3327,12447,2856
+Yüreğir,402345,108929,260661,32755
+Çukurova,374205,73855,259999,40351
+İmamoğlu,27341,5808,18099,3434

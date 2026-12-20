@@ -1,6 +1,21 @@
 {
- "census": "Monitoring Soziale Stadtentwicklung 2025 (Senatsverwaltung für Stadtentwicklung, register data 31.12.2024), LOR 2021 planning areas",
+ "census": "Monitoring Soziale Stadtentwicklung 2025 (Senatsverwaltung für Stadtentwicklung, register data 31.12.2024) and Einwohnerregisterstatistik A I 16 (Amt für Statistik Berlin-Brandenburg, age bands at 31.12.2025, CC BY 3.0 DE), LOR 2021 planning areas",
  "fields": [
+  [
+   "p65",
+   "Aged 65+",
+   "pct"
+  ],
+  [
+   "u15",
+   "Under 15",
+   "pct"
+  ],
+  [
+   "young_adults",
+   "Aged 18–44",
+   "pct"
+  ],
   [
    "unemployed",
    "Registered unemployed (of 15–65)",
@@ -52,5 +67,5 @@
    "num"
   ]
  ],
- "source": "Senate Department for Urban Development: Monitoring Soziale Stadtentwicklung 2025; LOR 2021 boundaries (Geoportal Berlin)"
+ "source": "Senate Department for Urban Development: Monitoring Soziale Stadtentwicklung 2025; Amt für Statistik Berlin-Brandenburg: Einwohnerregisterstatistik A I 16 (CC BY 3.0 DE); LOR 2021 boundaries (Geoportal Berlin)"
 }

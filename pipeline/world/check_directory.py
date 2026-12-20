@@ -330,6 +330,20 @@ def check():
     assert 'party_switch' not in ist_mps['Zekeriya YAPICIOĞLU']
     assert 'party_switch' not in ist_mps['Mehmet Önder AKSAKAL']
     assert len([k for k in officials['istanbul']['units'] if k.startswith('kadikoy-')]) == 21
+    for slug, role, seats in [
+            ('madrid', 'Ayuntamiento de Madrid · Concejal', {'PP': 29, 'Más Madrid': 12, 'PSOE': 11, 'Vox': 3, 'No adscrito': 2}),
+            ('barcelona', 'Ajuntament de Barcelona · Regidor/a',
+             {'Junts per Barcelona': 11, 'PSC': 10, 'Barcelona en Comú': 9, 'ERC': 5, 'PP': 4, 'Vox': 2})]:
+        # The Pleno is one city-wide constituency: every district lists all of it, like TBMM bölge members.
+        council = None
+        for district, ppl in officials[slug]['groups'].items():
+            members = [p for p in ppl if p['role'] == role]
+            assert len(members) == len({p['url'] for p in members}) == sum(seats.values()), (slug, district)
+            assert all(p['name'] and p['party'] and p['url'].startswith('https://') for p in members)
+            assert dict(Counter(p['party'] for p in members)) == seats, (slug, district)
+            assert council in (None, members), (slug, district)
+            council = members
+            assert any(p['role'] in ('Concejal Presidente', f'Regidor del districte · {district}') for p in ppl), (slug, district)
     assert len(officials['berlin']['groups']) == 12
     assert len(officials['mexicocity']['groups']) == 13
     assert len(officials['newyork']['groups']) == 5
