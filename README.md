@@ -157,7 +157,7 @@ and an adapter function for its official statistics; everything else is shared.
 
 ## Licences
 
-Code: MIT.
+Code: [MITNC-1.0](LICENSE) (MIT + NO CLAUDE; SPDX `LicenseRef-MITNC-1.0`). Source-available, not OSI open source.
 
 Rail stations, track geometry, building heights, footprints, streets, amenities, green space and the admin boundaries used by the station check are © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the [Open Database Licence (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/). The snapshot in `data/osm/` and the data derived from it (`data/rail.json`, the floor and rail fields in `site/atlas.json`) are shared under the ODbL. The derived `site/atlas.json` and `site/elections.json` contain election data under CC BY-SA 4.0, so share them alike, and credit [ABB Şeffaf Ankara](https://seffaf.ankara.bel.tr/) (CC BY 4.0) and TÜİK.
 
