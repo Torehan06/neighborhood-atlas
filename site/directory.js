@@ -311,7 +311,9 @@ const Directory = (() => {
   function mount(root, slug, p) {
     const section = document.createElement('div');
     section.className = 'directory small';
-    root.querySelector('.kpis').after(section);
+    // The Advanced profile puts the panels after its key figures; Discover passes an empty box.
+    const anchor = root.querySelector('.kpis');
+    if (anchor) anchor.after(section); else root.append(section);
     function panel(title, open) {
       const d = document.createElement('details');
       d.innerHTML = `<summary>${text(title)}</summary><div>${I18n.esc(I18n.t('directory.loading'))}</div>`;
