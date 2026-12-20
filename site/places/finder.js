@@ -160,12 +160,10 @@
     const scoped = rows.filter(r => (!group || r.group === group) && (!unit || r.id === unit));
     const totals = new Map();
     for (const r of scoped) totals.set(r.item[1],(totals.get(r.item[1]) || 0)+1);
-    for (const option of type.options) {
-      if (!option.value) continue;
-      const count = totals.get(option.value) || 0;
-      option.text = label(option.value)+' ('+I.n(count)+')';
-      option.hidden = !count && option.value !== category;
-    }
+    options(type,I.t('directory.all_categories'),
+      categories.filter(t => totals.get(t) || t === category)
+        .map(t => [t,label(t)+' ('+I.n(totals.get(t) || 0)+')']),
+      category);
     matches = scoped.filter(r => (!category || r.item[1] === category) && hit(r.search));
     shown = 0;
     $('list').replaceChildren();
@@ -201,7 +199,7 @@
       }
       $('list').append(div);
     }
-    $('status').textContent = I.t('directory.count',{shown,total:matches.length});
+    $('status').textContent = I.t('directory.count',{shown:I.n(shown),total:I.n(matches.length)});
     $('more').hidden = shown === matches.length;
   }
   function popup(r) {
