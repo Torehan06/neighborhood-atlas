@@ -451,5 +451,6 @@
  "atlas.summary.density": "Population density is {density}.",
  "atlas.summary.rail": "{share} of residents live within 800 m of a station.",
  "atlas.summary.walk": "The walkability score is {score} out of 100.",
- "atlas.summary.area": "{name} covers {area}."
+ "atlas.summary.area": "{name} covers {area}.",
+ "atlas.age_check": "Estimate may be unreliable here: the voter roll this model relies on looks unusual for this neighbourhood."
 }

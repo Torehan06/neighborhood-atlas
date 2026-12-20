@@ -451,5 +451,6 @@
  "atlas.summary.density": "Gęstość zaludnienia wynosi {density}.",
  "atlas.summary.rail": "W promieniu 800 m od stacji mieszka {share} ludności.",
  "atlas.summary.walk": "Warunki dla pieszych oceniono na {score} na 100 punktów.",
- "atlas.summary.area": "Powierzchnia obszaru {name} wynosi {area}."
+ "atlas.summary.area": "Powierzchnia obszaru {name} wynosi {area}.",
+ "atlas.age_check": "Szacunek może być tu niewiarygodny: spis wyborców, na którym opiera się model, wygląda w tej dzielnicy nietypowo."
 }

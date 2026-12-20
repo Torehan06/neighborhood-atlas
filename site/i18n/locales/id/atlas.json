@@ -451,5 +451,6 @@
  "atlas.summary.density": "Kepadatan penduduknya {density}.",
  "atlas.summary.rail": "{share} penduduk tinggal dalam radius 800 m dari stasiun.",
  "atlas.summary.walk": "Skor kenyamanan berjalan kaki adalah {score} dari 100.",
- "atlas.summary.area": "Luas wilayah {name} adalah {area}."
+ "atlas.summary.area": "Luas wilayah {name} adalah {area}.",
+ "atlas.age_check": "Perkiraan di sini mungkin kurang andal: daftar pemilih yang menjadi dasar model tampak tidak biasa untuk lingkungan ini."
 }

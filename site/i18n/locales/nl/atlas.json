@@ -451,5 +451,6 @@
  "atlas.summary.density": "De bevolkingsdichtheid is {density}.",
  "atlas.summary.rail": "{share} van de inwoners woont binnen 800 m van een station.",
  "atlas.summary.walk": "De loopvriendelijkheid scoort {score} op 100.",
- "atlas.summary.area": "{name} beslaat {area}."
+ "atlas.summary.area": "{name} beslaat {area}.",
+ "atlas.age_check": "De schatting is hier mogelijk onbetrouwbaar: de kiezerslijst waarop het model steunt, ziet er voor deze buurt ongebruikelijk uit."
 }

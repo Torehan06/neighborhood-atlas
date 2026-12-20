@@ -700,5 +700,39 @@ class DataSanityTests(unittest.TestCase):
         self.assertEqual(dups, [], f"See {ISSUE_DUP_HANDLE}: {dups}")
 
 
+class AgeCheckTests(unittest.TestCase):
+    """local.age_check (pipeline/age.py age_checks) flags implausible age ESTIMATES only; official ages are never flagged."""
+    ESTIMATED = {"istanbul", "izmir", "bursa", "adana"}      # Ankara's estimate lives in the build, not in data/world
+
+    def _units(self, slug):
+        fc = json.loads(gzip.open(DATA_WORLD / slug / "units.geojson.gz", "rt", encoding="utf-8").read())
+        return [f["properties"] for f in fc["features"]]
+
+    def test_flags_only_on_estimated_units(self):
+        flagged = {}
+        for gz in sorted(DATA_WORLD.glob("*/units.geojson.gz")):
+            slug = gz.parent.name
+            for p in self._units(slug):
+                chk = p["local"].get("age_check")
+                if chk is None: continue
+                self.assertIn(slug, self.ESTIMATED, f"{slug}: age_check on a city whose age is official")
+                self.assertEqual(chk, "low_confidence", f"{slug}/{p['id']}")
+                self.assertIsNotNone(p["local"].get("median_age"), f"{slug}/{p['id']}: flag without an estimate")
+                flagged[slug] = flagged.get(slug, 0) + 1
+        for slug in self.ESTIMATED:
+            self.assertGreater(flagged.get(slug, 0), 0, f"{slug}: expected some flagged units")
+            self.assertLess(flagged[slug], 0.1 * len(self._units(slug)), f"{slug}: far too many flagged")
+
+    def test_rule(self):
+        import sys
+        sys.path.insert(0, str(ROOT / "pipeline"))
+        from age import age_checks
+        rows = [(f"u{i}", 35.0 + (i % 3), 25.0, 5000) for i in range(30)]
+        self.assertEqual(age_checks(rows), set())
+        self.assertEqual(age_checks(rows + [("hi", 55.0, 20.0, 800)]), {"hi"})            # far from the district
+        self.assertEqual(age_checks(rows + [("nv", 36.0, 5.0, 800)]), {"nv"})             # roll covers almost everyone
+        self.assertEqual(age_checks(rows + [("few", 36.0, 52.0, 800)]), {"few"})          # roll covers far too few
+
+
 if __name__ == "__main__":
     unittest.main()
