@@ -107,17 +107,6 @@ KNOWN_DUP_ACCOUNT_OFFICE = {
     ("en:Robin Kelly", "reprobinkelly"),
     ("en:Stephen Lynch (politician)", "repstephenlynch"),
 }
-KNOWN_RAW_INVALID_COUNTS = {
-    "tokyo": 227,
-    "osaka": 100,
-    "london": 6,
-    "newyork": 6,
-    "sanfrancisco": 4,
-    "amsterdam": 1,
-    "berlin": 1,
-    "paris": 1,
-    "stockholm": 1,
-}
 
 
 def resolve_site_dir():
@@ -517,20 +506,10 @@ class DataSanityTests(unittest.TestCase):
                     counts[slug] += 1
         return counts
 
-    def test_geo_raw_units_no_new_regressions(self):
+    def test_geo_raw_units_valid(self):
+        """Every committed units.geojson.gz polygon is valid (repair with pipeline/world/repair_units.py)."""
         counts = self._count_raw_invalid_geoms()
-        for slug, cnt in counts.items():
-            allowed = KNOWN_RAW_INVALID_COUNTS.get(slug, 0)
-            self.assertLessEqual(
-                cnt, allowed,
-                f"New raw invalid geometry in data/world/{slug}/units.geojson.gz: {cnt} > {allowed} (see {ISSUE_RAW_GEOM})",
-            )
-
-    @unittest.expectedFailure
-    def test_geo_raw_units_strict_known_issue_79(self):
-        """Strict raw units.geojson.gz validity check — fails on known inputs tracked in issue #79."""
-        counts = self._count_raw_invalid_geoms()
-        self.assertEqual(dict(counts), {}, f"See {ISSUE_RAW_GEOM}: {dict(counts)}")
+        self.assertEqual(dict(counts), {}, f"Invalid raw geometry (see {ISSUE_RAW_GEOM}): {dict(counts)}")
 
     def test_geo_unique_ids(self):
         slugs = [c["slug"] for c in self.cities_meta["cities"]]
