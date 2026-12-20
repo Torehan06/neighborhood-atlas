@@ -52,7 +52,8 @@ def diff_hashes(expected: dict[str, str], actual: dict[str, str], label_a="expec
     for k in extra[:20]:
         print(f"  + extra:   {k}", file=sys.stderr)
     for k in changed[:20]:
-        print(f"  ~ changed: {k} ({expected[k][:12]} != {actual[k][:12]})", file=sys.stderr)
+        # Full digests, so a platform-dependent file can be pinned from the CI log.
+        print(f"  ~ changed: {k} ({expected[k]} != {actual[k]})", file=sys.stderr)
     return False
 
 
