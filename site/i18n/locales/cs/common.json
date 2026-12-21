@@ -15,10 +15,21 @@
  "common.footer.classic": "Přepnout na klasický vzhled",
  "common.footer.new": "Přepnout na nový vzhled",
  "common.footer.classic.note": "Nový vzhled lze kdykoli vypnout; nic jiného se nezmění.",
- "common.footer.analytics": "Používá souhrnnou analytiku bez cookies (GoatCounter). Žádné cookies ani sledovací identifikátory.",
  "common.unit.pp": "{v} p. b.",
  "common.unit.m2": "{v} m²",
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
- "common.unit.fl": "{v} podl."
+ "common.unit.fl": "{v} podl.",
+ "common.mode.label": "Režim zobrazení",
+ "common.mode.discover": "Objevovat",
+ "common.mode.advanced": "Pokročilý",
+ "common.mode.open_lab": "Analytické prostředí",
+ "brand.atlas": "Čtvrti",
+ "brand.transit": "Doprava",
+ "brand.nav": "Produkt",
+ "brand.picker": "Město",
+ "brand.search": "Hledat města",
+ "brand.none": "Žádné město nevyhovuje",
+ "brand.more": "Další města v Transit Reach",
+ "common.footer.analytics": "Používá souhrnnou analytiku bez cookies (GoatCounter). Žádné cookies ani sledovací identifikátory."
 }

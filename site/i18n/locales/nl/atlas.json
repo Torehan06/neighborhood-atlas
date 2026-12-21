@@ -451,5 +451,8 @@
  "atlas.summary.density": "De bevolkingsdichtheid is {density}.",
  "atlas.summary.rail": "{share} van de inwoners woont binnen 800 m van een station.",
  "atlas.summary.walk": "De loopvriendelijkheid scoort {score} op 100.",
- "atlas.summary.area": "{name} beslaat {area}."
+ "atlas.summary.area": "{name} beslaat {area}.",
+ "atlas.heat.partial": "<b>Onvolledige gegevens.</b> De zomerse oppervlaktetemperatuur dekt slechts {pct} van de wijken van {city}: wolken en gaten in de satellietbeelden laten de rest leeg, en de vergelijking is met het gemiddelde van de gedekte wijken. <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">Brongegevens: Landsat Collection 2 Level-2</a>",
+ "atlas.heat.partial_blank": "Geen meting voor deze wijk (leeg betekent geen gegevens, niet koel).",
+ "atlas.age_check": "De schatting is hier mogelijk onbetrouwbaar: de kiezerslijst waarop het model steunt, ziet er voor deze buurt ongebruikelijk uit."
 }

@@ -1,0 +1,47 @@
+name: Add hotels to place snapshots
+
+# Queries Overpass for named OSM hotels and hostels in cities whose place snapshot has none, merges them into
+# data/snapshots, and pushes the result to a branch for review. Needs network access that only runners have.
+on:
+  workflow_dispatch:
+    inputs:
+      cities:
+        description: "Space-separated city slugs (cities that already list hotels are skipped)"
+        required: true
+        default: "amsterdam barcelona berlin boston chicago madrid melbourne mexicocity sanfrancisco stockholm sydney toronto washington"
+
+permissions:
+  contents: write
+
+jobs:
+  hotels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r pipeline/requirements.txt osmium
+      - name: Merge hotels into the snapshots
+        working-directory: pipeline/world
+        env:
+          CITIES: ${{ inputs.cities }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/wd"
+          cd "$RUNNER_TEMP/wd"
+          PYTHONPATH="$GITHUB_WORKSPACE/pipeline/world" python3 "$GITHUB_WORKSPACE/pipeline/world/add_hotels.py" $CITIES
+      - name: Push the snapshot to a branch
+        if: ${{ !cancelled() }}
+        run: |
+          git add data/snapshots
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          BRANCH="add-hotels-$GITHUB_RUN_ID"
+          git checkout -b "$BRANCH"
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add hotels and hostels to city place snapshots"
+          git push origin "$BRANCH"
+          echo "Pushed $BRANCH" >> "$GITHUB_STEP_SUMMARY"

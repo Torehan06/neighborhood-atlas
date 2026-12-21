@@ -289,6 +289,11 @@ def norm(s):
     return re.sub('[^a-z0-9]', '', unicodedata.normalize('NFD', s.lower().replace('ı', 'i')))
 
 
+def wiki_for(mayor_wiki, name):
+    """Look up a mayor's Wikipedia tag ignoring Turkish case (roster pages print surnames as KÖSEDAĞI)."""
+    return next((v for k, v in mayor_wiki.items() if norm(k) == norm(name)), None)
+
+
 def tr_title(s):
     words = []
     for w in s.split():
@@ -513,7 +518,7 @@ def district_mayors(slug, districts, groups, mayor_wiki):
                 party_switch=act.get('party_switch')))
             groups[district].append(entry(
                 district + ' · Elected district mayor (suspended)', el['name'], el['party'], el['url'],
-                wiki=el.get('wiki') or mayor_wiki.get(el['name']), party_switch=el.get('party_switch')))
+                wiki=el.get('wiki') or wiki_for(mayor_wiki, el['name']), party_switch=el.get('party_switch')))
             continue
         name = ' '.join(re.sub(r'\[.*?\]|\(.*?\)', '', tds[1].get_text(' ', strip=True)).split())
         party, party_switch = parse_tr_party_chain(tds[2].get_text(' ', strip=True))
@@ -522,7 +527,7 @@ def district_mayors(slug, districts, groups, mayor_wiki):
         n_key = norm(district)
         url = MUN_OVERRIDES.get(n_key, f'https://www.{n_key}.bel.tr/')
         groups[district].append(entry(
-            district + ' · District mayor', name, party, url, wiki=mayor_wiki.get(name), party_switch=party_switch))
+            district + ' · District mayor', name, party, url, wiki=wiki_for(mayor_wiki, name), party_switch=party_switch))
 
 
 def supplement_istanbul(data):
@@ -547,7 +552,8 @@ def metropolitan_muhtars(data):
                        ('yuregir', 'pttevleri'): 'ptt', ('yuregir', 'kislamerkez'): 'kisla',
                        ('yuregir', 'cumhuriyetmerkez'): 'cumhuriyet', ('yenimahalle', 'ayahyalar'): 'asagiyahyalar',
                        ('gursu', 'canbazlarkoyu'): 'canbazlar', ('nilufer', 'yaylacik'): 'yayalacik',
-                       ('osmangazi', 'ahmetpasa'): 'ahmatpasa', ('osmangazi', 'alacamescit'): 'alacamascit'}
+                       ('osmangazi', 'ahmetpasa'): 'ahmatpasa', ('osmangazi', 'alacamescit'): 'alacamascit',
+                       ('seyhan', 'kdortagac'): 'dortagac'}
             uid = index.get((location[0], aliases.get(location, location[1])))
             name = ' '.join(name.split())
             if uid and len(name.split()) >= 2 and not re.search(r'[0-9@]', name):
@@ -611,7 +617,7 @@ def build():
                         groups[district].append(entry(district + ' · District chair', card.select_one('.name').text,
                             'AK Parti', 'https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari'))
             for i, x in enumerate(soup('kad-council').select('[data-id=tab1] h4')):
-                w = mayor_wiki.get(x.text.strip()) if i == 0 else None
+                w = wiki_for(mayor_wiki, x.text) if i == 0 else None
                 raw_p = x.parent.span.get_text(strip=True)
                 p = normalize_tr_party(raw_p) if i == 0 else raw_p
                 ps = 'CHP → Yeni Parti' if i == 0 else None
@@ -649,7 +655,7 @@ def build():
                 title += ' · ' + role.get_text(strip=True)
             mname = card.strong.text.strip()
             is_mayor = title.endswith('Belediye Başkanı') or title.endswith('Belediye Başkan V.')
-            w = next((v for k, v in mayor_wiki.items() if norm(k) == norm(mname)), None) if title.endswith('Belediye Başkanı') else None
+            w = wiki_for(mayor_wiki, mname) if title.endswith('Belediye Başkanı') else None
             raw_party = card.select_one('.party').text.strip()
             party = normalize_tr_party(raw_party) if is_mayor else raw_party
             ps = ank_switches.get(district) if is_mayor else None

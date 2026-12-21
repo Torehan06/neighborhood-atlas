@@ -90,7 +90,7 @@ def pack_rail(rail_obj, scale=100000):
                 flat.append(qlon - plon)
                 plat, plon = qlat, qlon
             enc_segs.append(flat)
-        stops = [[s[0], round(s[1], 5), round(s[2], 5)] for s in line.get("stops", [])]
+        stops = [[s[0], round(s[1], 5), round(s[2], 5), *s[3:]] for s in line.get("stops", [])]
         rec = {
             "id": line.get("id"),
             "name": line.get("name"),
@@ -101,5 +101,7 @@ def pack_rail(rail_obj, scale=100000):
         }
         if line.get("ref"):
             rec["ref"] = line["ref"]
+        if line.get("status") and line["status"] != "open":
+            rec["status"] = line["status"]    # planned / under construction / disused lines are drawn dashed
         out_lines.append(rec)
     return {"scale": scale, "origin": [olat, olon], "lines": out_lines}

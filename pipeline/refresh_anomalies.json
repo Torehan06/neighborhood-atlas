@@ -1,0 +1,56 @@
+{
+  "_doc": [
+    "Anomaly rules for the weekly OSM refresh (pipeline/data_diff.py). Thresholds are deliberately conservative: a weekly refresh of an",
+    "unchanged city should change a few buildings and places, not move whole neighbourhoods. Any anomaly blocks the refresh PR (status",
+    "'refresh-anomaly-gate') until a maintainer adds data/refresh-reports/<report>.ack or the 'anomaly-reviewed' label.",
+    "unit_metrics: per neighbourhood metric (name patterns, dotted paths into the unit properties). A unit is flagged when its change is",
+    "  above max_pct AND at least min_abs (a % swing on a tiny count is noise), or above max_abs (for metrics already in 0-100 points).",
+    "  The metric is an anomaly when at least min_units units are flagged.",
+    "city_totals: the sum of the matching metrics over all neighbourhoods may not move by more than max_pct (and min_abs).",
+    "stations: a station that disappears is an anomaly unless a station appears within replace_radius_m (then it counts as renamed or moved).",
+    "  A line that disappears (no line with the same id or name) is an anomaly. Station or line counts may not move by more than max_pct_total",
+    "  (when at least min_abs_total stations change). A line may not lose more than line_max_loss_pct of its stations (at least line_min_loss).",
+    "units: neighbourhoods are identified by id; max_removed / max_added are the number allowed to change per city."
+  ],
+  "unit_metrics": {
+    "urban.bldg":        {"max_pct": 30, "min_abs": 150},
+    "m.bldg":            {"max_pct": 30, "min_abs": 150},
+    "urban.poi_total":   {"max_pct": 40, "min_abs": 30},
+    "urban.poi_near.*":  {"max_pct": 50, "min_abs": 60},
+    "m.poi_near.*":      {"max_pct": 50, "min_abs": 60},
+    "area_km2":          {"max_pct": 10, "min_abs": 0.2},
+    "pop2023":           {"max_pct": 25, "min_abs": 500},
+    "pop":               {"max_pct": 25, "min_abs": 500},
+    "density":           {"max_pct": 25, "min_abs": 300},
+    "walk.score":        {"max_abs": 20},
+    "walk.global":       {"max_abs": 20},
+    "access.*":          {"max_abs": 30},
+    "m.rail800":         {"max_abs": 30},
+    "m.ess800":          {"max_abs": 30},
+    "m.bus300":          {"max_abs": 30},
+    "rail.share800":     {"max_abs": 30},
+    "floors.typ":        {"max_pct": 40, "min_abs": 1.5},
+    "m.floors":          {"max_pct": 40, "min_abs": 1.5},
+    "land.lst_c":        {"max_abs": 5},
+    "land.heat":         {"max_abs": 4},
+    "land.elev_m":       {"max_abs": 40},
+    "urban.green_pc":    {"max_pct": 60, "min_abs": 10},
+    "m.green_pc":        {"max_pct": 60, "min_abs": 10}
+  },
+  "min_units": 1,
+  "city_totals": [
+    {"label": "Buildings", "metric": ["urban.bldg", "m.bldg"], "max_pct": 10, "min_abs": 500},
+    {"label": "Mapped places (within each neighbourhood)", "metric": ["urban.poi.*", "m.poi.*"], "max_pct": 10, "min_abs": 300},
+    {"label": "Population", "metric": ["pop2023", "pop"], "max_pct": 10, "min_abs": 1000}
+  ],
+  "stations": {
+    "replace_radius_m": 400,
+    "max_pct_total": 10,
+    "min_abs_total": 3,
+    "line_max_loss_pct": 30,
+    "line_min_loss": 3
+  },
+  "units": {"max_removed": 0, "max_added": 0},
+  "table_rows": 10,
+  "unit_lines_per_city": 25
+}

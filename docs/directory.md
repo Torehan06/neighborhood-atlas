@@ -127,3 +127,22 @@ Run `python pipeline/world/official_sites.py` to rebuild official-sites.json fro
 Open `places/` to compare category counts across cities. A URL such as `places/?city=london&type=place_of_worship&district=Westminster` opens a filtered list and map. The optional `area` parameter uses the atlas unit ID and `q` searches names, categories and area labels. Counts cover the named directory only. Each result belongs to its existing atlas unit and uses that unit's district or local grouping. A city with one group offers the unit filter directly.
 
 Run `python pipeline/world/place_areas.py` after changing listings or boundaries. The world build also refreshes the category counts and per-city area indexes. The finder loads only the selected city's listings and websites. Map markers group nearby results at the current zoom. The list remains usable without Leaflet.
+
+### Rebuilding the place finder from full extracts
+
+In December 2026, 13 city extracts still used the original subset of categories. The repair retained existing listings (including separately imported hotels, hostels and hobby shops) and joined missing categories from the BBBike city extracts and Geofabrik Berlin listed in `cities.json`. As in `directory.py`, a named place must fall within exactly one unit. A venue mapped in multiple roles can appear in multiple categories. Counts describe mapped listings and do not establish how many venues are open.
+
+For a fresh import, save a full city PBF under `data/raw/directory/complete/<slug>.osm.pbf`. This file takes precedence over both older filtered files and shop supplements for places, websites and accounts. To reduce its size, run the following from the repository root with the source path and city slug set. The filter derives all values from the importer and retains geometry dependencies.
+
+```sh
+mkdir -p data/raw/directory/complete
+PYTHONPATH=pipeline/world python3 - "$source" "$slug" <<'PY'
+import subprocess, sys
+from directory import CATEGORIES, RAW
+filters = [f"nwr/{key}=" + ",".join(values) for key, values in CATEGORIES.items()]
+subprocess.run(["osmium", "tags-filter", sys.argv[1], *filters,
+                "-o", RAW / "complete" / (sys.argv[2] + ".osm.pbf")], check=True)
+PY
+```
+
+Recreate filtered files when categories change. Run `check_directory.py` and `verify_places.py` against the built site before release.

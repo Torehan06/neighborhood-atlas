@@ -3,7 +3,7 @@
   python3 pipeline/world/w_build.py  ->  dist/<slug>/atlas.json, dist/<slug>/map.json, dist/<slug>/metrics.json,
                                          dist/<slug>/profiles/<bkt>.json, dist/<slug>/twins/<bkt>.json,
                                          dist/<slug>/el/<bkt>.json, dist/<slug>/rail-q.json,
-                                         dist/<slug>/index.html, dist/cities.json, dist/index.html
+                                         dist/<slug>/index.html (every city, from city.html), dist/<slug>/manifest.json, dist/cities.json, dist/index.html
 
 Adds walkability (as in Ankara: average percentile of intersection density, everyday places within 500 m, every
 essential within 800 m, bus stop within 300 m and flat ground; once within the city and once across every city),
@@ -18,6 +18,7 @@ import numpy as np, shapely
 from shapely.geometry import shape, mapping
 from shapely.ops import unary_union
 import place_areas
+import archetypes2, change, manifest, page
 from wcommon import CITIES, ROOT, HERE, data_dir
 from common import ensure_valid_polygonal
 from geom_pack import bucket_id, num_buckets, pack_polygons, pack_rail
@@ -32,13 +33,13 @@ def stage_static_and_snapshots(out_dir):
     """Copy hand-authored frontend assets from site/ and decompress data/snapshots/*.gz into out_dir."""
     src_site = ROOT / "site"
     out_dir.mkdir(parents=True, exist_ok=True)
-    for rel in ("directory.js", "directory.css", "ankara/index.html",
+    for rel in ("directory.js", "directory.css",
                 "places/index.html", "places/finder.js", "places/finder.css"):
         src = src_site / rel
         dst = out_dir / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src, dst)
-    for folder in ("ui", "i18n"):
+    for folder in ("ui", "i18n", "shared"):
         for src in sorted((src_site / folder).rglob("*")):
             if src.is_file():
                 dst = out_dir / src.relative_to(src_site)
@@ -119,7 +120,37 @@ def load_city(slug):
         if h and (h[0] is not None or h[2] is not None):
             p["ht"] = {"osm": h[0], "osm90": h[1], "m": h[2], "m90": h[3]}
         feats.append(f)
+    add_extras(slug, feats, meta)
     return feats, meta
+
+
+def add_extras(slug, feats, meta):
+    """Optional per-unit fields from outside the main census adapter, merged into the unit's `local` values and the city's field list:
+    data/world/<slug>/extras-*.json (official rent / building-age tables: {"source", "fields": [[key, label, kind]], "values": {unit id: {key: value}}})
+    and, for a city with no official building-age field, age-osm.json (building age from OpenStreetMap start_date tags where most
+    residential buildings carry one). A value that is missing stays missing. Extra fields are kept out of the twin matching so twins do
+    not change when a city gains one."""
+    d = data_dir(slug)
+    docs = [json.load(open(p, encoding="utf-8")) for p in sorted(d.glob("extras-*.json"))]
+    if not any(k.startswith("built_") for doc in docs for k, _, _ in doc["fields"]) and (d / "age-osm.json").exists():
+        a = json.load(open(d / "age-osm.json", encoding="utf-8"))
+        vals = {u: {"built_pre1945": r["pre1945"], "built_since2000": r["since2000"]} for u, r in a["u"].items() if "pre1945" in r}
+        if len(vals) >= max(1, int(0.10 * len(feats))):
+            docs.append({"source": f"OpenStreetMap start_date tags ({a['dated']:,} of {a['buildings']:,} residential buildings dated; only neighbourhoods where at least half are dated)",
+                         "fields": [["built_pre1945", "Buildings built before 1945 (share of those with a year in OpenStreetMap)", "pct"],
+                                    ["built_since2000", "Buildings built since 2000 (share of those with a year in OpenStreetMap)", "pct"]], "values": vals})
+    extra = meta.setdefault("extra_keys", [])
+    have = {k for k, _, _ in meta["fields"]}
+    for doc in docs:
+        n = 0
+        for k, label, kind in doc["fields"]:
+            if k in have: continue
+            meta["fields"].append((k, label, kind)); have.add(k); extra.append(k)
+        for f in feats:
+            v = doc["values"].get(f["properties"]["id"])
+            if v:
+                loc = f["properties"].setdefault("local", {}); loc.update({k: x for k, x in v.items() if k in extra and x is not None}); n += 1
+        if n: meta["census"] = meta["census"] + "; " + doc["source"]
 
 
 def tier1(p):
@@ -303,6 +334,10 @@ def describe(p, C, pc, cityname, centre_name, fields=(), prefix="Census:"):
     return " ".join(s)
 
 
+# Landsat Collection 2 Level-2 surface temperature, the source of the heat layer (the scene ids used are in heat_partial.scenes)
+HEAT_SOURCE_URL = "https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2"
+
+
 def dump_json_det(path, obj):
     path.write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":"), sort_keys=True), encoding="utf-8")
 
@@ -330,8 +365,9 @@ def main():
         R = [{"t": tier1(p)} for p in res]
         cw = walk_scores(R)
         loc_keys = [k for k, _, _ in meta["fields"]]
-        sim_rows = [{"t": {**tier1(p), **{("l_" + k): (p.get("local") or {}).get(k) for k in loc_keys}}} for p in res]
-        Zs = zmatrix(sim_rows, TWIN + [("l_" + k, None) for k in loc_keys])
+        sim_keys = [k for k in loc_keys if k not in meta.get("extra_keys", [])]
+        sim_rows = [{"t": {**tier1(p), **{("l_" + k): (p.get("local") or {}).get(k) for k in sim_keys}}} for p in res]
+        Zs = zmatrix(sim_rows, TWIN + [("l_" + k, None) for k in sim_keys])
         D = ((Zs[:, None, :] - Zs[None, :, :]) ** 2).sum(-1); np.fill_diagonal(D, np.inf)
         # percentiles within the city, for descriptions and the city-average line
         paths = ["density", "streetlife", "m.green_pc", "land.slope"] + ["local." + k for k in loc_keys]
@@ -365,11 +401,17 @@ def main():
         lp = (data_dir(s) / "land_passes.txt").read_text().split() if (data_dir(s) / "land_passes.txt").exists() else []
         rail_exists = (data_dir(s) / "rail.json").exists() and bool(json.loads((data_dir(s) / "rail.json").read_text()).get("lines"))
         el_exists = (data_dir(s) / "elections.json").exists()
+        hp_file = data_dir(s) / "land_heat.json"      # only cities with heat_min_cover (too cloudy for a full map), see w_land.py
+        heat_partial = None
+        if hp_file.exists():
+            hj = json.loads(hp_file.read_text())
+            heat_partial = {"share_pct": round(100 * hj["share_units_shown"], 1), "units_shown": hj["units_shown"], "units": hj["units"],
+                            "passes": len(hj["passes"]), "scenes": hj["scenes"], "source_url": HEAT_SOURCE_URL}
         city_meta = {**{k: c[k] for k in ("name", "country", "centre", "centre_name", "unit", "group", "source", "lang") if k in c},
                      "notes": c.get("notes", []), "slug": s,
                      "census": meta["census"], "fields": meta["fields"],
                      "city_avg": {k: (round(v, 1) if v is not None else None) for k, v in C.items()},
-                     "heat_passes": lp, "rail": rail_exists, "elections": el_exists,
+                     "heat_passes": lp, **({"heat_partial": heat_partial} if heat_partial else {}), "rail": rail_exists, "elections": el_exists,
                      "local_tag": c.get("local_tag", "census"), "pop_label": c.get("pop_label", "official count")}
         dist_fc = districts(feats)
         atlas = {"city": city_meta,
@@ -377,11 +419,17 @@ def main():
                  "units": {"type": "FeatureCollection", "features": feats}}
         dump_json_det(out / "atlas.json", atlas)
         dump_json_det(out / "twins.json", {"names": TN, "twins": TW})
-        (out / "index.html").write_text((HERE / "city.html").read_text(encoding="utf-8").replace("CITY_SLUG", s), encoding="utf-8")
+        if (data_dir(s) / "reach-poi.json").exists():
+            shutil.copyfile(data_dir(s) / "reach-poi.json", out / "reach-poi.json")
         if (data_dir(s) / "rail.json").exists():
             shutil.copyfile(data_dir(s) / "rail.json", out / "rail.json")
             if rail_exists:
                 rail_obj = json.loads((data_dir(s) / "rail.json").read_text(encoding="utf-8"))
+                from station_catalog import catalog, rail_map
+                source = catalog(s)
+                if source:
+                    rail_obj = rail_map(s, source)
+                    dump_json_det(out / "rail.json", rail_obj)
                 dump_json_det(out / "rail-q.json", pack_rail(rail_obj))
         el_meta = None
         n_buckets = num_buckets(len(props))
@@ -503,6 +551,33 @@ def main():
         summary.append({"slug": s, "name": c["name"], "country": c["country"], "cc": COUNTRY_CODE[c["country"]], "units": len(props), "pop": tp, "unit": c["unit"],
                         "lon": round(c["centre"][0], 3), "lat": round(c["centre"][1], 3)})
         print(f"{s}: {len(props)} units, {tp:,} residents, map {(out / 'map.json').stat().st_size // 1024} KB (atlas {(out / 'atlas.json').stat().st_size // 1024} KB)")
+    # Ankara is built by 03_build.py, but its twins come from the same pooled rows and distance as every other city's
+    ank_rows = [j for j, r in enumerate(rows) if r["city"] == "ankara"]
+    if ank_rows and (SITE / "ankara" / "map.json").exists():
+        nb = json.loads((SITE / "ankara" / "map.json").read_text(encoding="utf-8"))["city"]["buckets"]
+        a_tw, a_tn = {}, defaultdict(dict)
+        for j in ank_rows:
+            tw = {}
+            for oc in allc:
+                if oc == "ankara": continue
+                idx = by_city[oc]; d = ((Z[idx] - Z[j]) ** 2).sum(1)
+                best = [rows[idx[k]] for k in np.argsort(d, kind="stable")[:2]]
+                tw[oc] = [r["id"] for r in best]
+                for r in best: a_tn[oc][r["id"]] = [r["name"], r["group"]]
+            a_tw[rows[j]["id"]] = tw
+        out = SITE / "ankara"
+        dump_json_det(out / "twins.json", {"names": a_tn, "twins": a_tw})
+        tw_dir = out / "twins"; tw_dir.mkdir(exist_ok=True)
+        by_bkt = defaultdict(dict)
+        for uid, peers in a_tw.items(): by_bkt[bucket_id(uid, nb)][uid] = peers
+        for bkt in range(nb):
+            sub = by_bkt.get(f"{bkt:02d}", {})
+            names_sub = defaultdict(dict)
+            for peers in sub.values():
+                for oc, ids in peers.items():
+                    for tid in ids: names_sub[oc][tid] = a_tn[oc][tid]
+            dump_json_det(tw_dir / f"{bkt:02d}.json", {"names": names_sub, "twins": sub})
+        print(f"ankara: twins for {len(a_tw)} mahalle in {len(allc) - 1} other cities")
     summary.sort(key=lambda x: x["name"])
     summary.append({"slug": "ankara", "name": "Ankara", "country": "Türkiye", "cc": "TR", "units": 497, "pop": 5157000, "unit": "mahalle", "lon": 32.86, "lat": 39.93, "href": "../ankara/"})
     names = {"ankara": "Ankara", **{s: CITIES[s]["name"] for s in cities}}
@@ -516,6 +591,12 @@ def main():
     (SITE / "cities" / "index.html").write_text('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Neighbourhood atlas</title>'
                                                 '<meta http-equiv="refresh" content="0; url=../"><link rel="canonical" href="../"></head>'
                                                 '<body><a href="../">Neighbourhood atlas: every city</a></body></html>\n', encoding="utf-8")
+    archetypes2.write(SITE, archetypes2.build(SITE)[0])   # <slug>/arch2.json for every city (docs/archetypes-v2.md)
+    change.build(SITE)   # <slug>/change.json: what flipped, grew and densified, from the years that exist
+    mans = manifest.build(SITE)   # <slug>/manifest.json for every city, Ankara included (docs/manifest.md)
+    tpl = (HERE / "city.html").read_text(encoding="utf-8")
+    for slug, m in mans.items():   # every city page, Ankara included, comes from the one template
+        (SITE / slug / "index.html").write_text(page.render(tpl, slug, page.layout_flags(m), names.get(slug, slug)), encoding="utf-8")
 
 
 if __name__ == "__main__":

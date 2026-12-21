@@ -87,5 +87,6 @@
  "directory.year_contest_or_choice": "Жыл, сайлау немесе таңдау",
  "directory.search_election_results": "Сайлау нәтижелерін іздеу",
  "directory.count": "{total} нысанның {shown} көрсетілді",
- "directory.matches": "Сәйкестіктер саны {count}"
+ "directory.matches": "Сәйкестіктер саны {count}",
+ "directory.predecessor_note": "Бұл аудан 2008 жылы құрылған, сондықтан одан бұрынғы жеке нәтижелері жоқ. Аумағының бір бөлігі бұрын {parents} құрамында болған; төмендегі нәтижелер сол ауданның бүкіл аумағына арналған және осы ауданнан тыс аумақтарды да қамтиды."
 }

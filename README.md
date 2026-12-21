@@ -8,6 +8,8 @@ Beyond the profile, there are about 60 map layers. They cover every vote since 2
 
 ## Interface and translations
 
+**Discover** and **Advanced** experience modes are toggled from the header switcher across all pages (saved under `atlas-mode` in `localStorage`, or seeded with `?mode=discover` / `?mode=advanced`). Discover (the default for first-time visitors) focuses on everyday questions, story summaries, city spotlights, and visual comparisons without eagerly loading heavy analytical payloads; Advanced preserves all analytical panels, rankings, and the correlation Lab (`ui/lab.html`). Both share canonical metric definitions (`site/ui/metrics.js`), and switching preserves the active city, neighborhood, and comparison pair. See [Experience modes documentation](docs/modes.md).
+
 English is the default. Choose a language from the globe menu, or open a URL with
 `?lang=tr`. The selection is remembered across pages. Use `/` or Ctrl/⌘ K to
 search, `[` and `]` to change layers and `?` for keyboard help.
@@ -17,8 +19,11 @@ query parameter). Switch back with `?ui=new` or the interface link under the
 data notes. This changes the layout while keeping the current data and runtime.
 For a full code rollback, revert the atlas UI merge and rebuild the site.
 
-Edit the world map template in `pipeline/world/city.html` and the separate
-Ankara map in `site/ankara/index.html`. Locale files live under
+Edit the one city-page template, `pipeline/world/city.html`, which builds every
+city page including Ankara. One program, `site/ui/city-core.js`, renders every
+city; what a city has beyond the generic layers comes from capability modules
+(`site/ui/mod-*.js`) that the page loads only when the city's manifest lists the
+feature (see `docs/manifest.md`). Locale files live under
 `site/i18n/locales/<language>/`. Keep original names, code literals and
 placeholders intact. The English profiles retain their detailed source narratives.
 Other languages render the same selected facts from the structured story stored alongside each English description.
@@ -44,7 +49,7 @@ python3 03_build.py                # → site/atlas.json, site/elections.json
 python3 check_stations.py          # every station inside an official mahalle polygon; OSM disagreements listed
 ```
 
-The OSM inputs are a committed snapshot in `data/osm/`, the two ABB GIS layers (EGO bus stops; buildings by earthquake code) one in `data/abb/` (refresh with `python3 fetch_abb.py`), and Overture places one in `data/overture/` (refresh with `pip install overturemaps && python3 fetch_overture.py`), so builds never hit Overpass, ABB or Overture. To refresh it, run `python3 fetch_osm.py` (needs Overpass access) and `python3 fetch_osm.py --only buildings urban --pbf ankara.osm.pbf` on a Geofabrik Turkey extract cut with `osmium extract -s smart -b 32.23,39.24,33.18,40.22`, or let `.github/workflows/refresh-osm.yml` do it: it runs every Monday (or on demand), rebuilds, runs the station check, and commits and redeploys only if everything passes.
+The OSM inputs are a committed snapshot in `data/osm/`, the two ABB GIS layers (EGO bus stops; buildings by earthquake code) one in `data/abb/` (refresh with `python3 fetch_abb.py`), and Overture places one in `data/overture/` (refresh with `pip install overturemaps && python3 fetch_overture.py`), so builds never hit Overpass, ABB or Overture. To refresh it, run `python3 fetch_osm.py` (needs Overpass access) and `python3 fetch_osm.py --only buildings urban --pbf ankara.osm.pbf` on a Geofabrik Turkey extract cut with `osmium extract -s smart -b 32.23,39.24,33.18,40.22`, or let `.github/workflows/refresh-osm.yml` do it. It runs every Monday (or on demand): it first builds the atlas from the committed snapshot, then re-pulls the sources, rebuilds, runs the station check, and compares the two builds with `pipeline/data_diff.py`. If anything changed it opens a pull request whose body is a readable data diff (per city: stations and lines added, removed or renamed, how many neighbourhoods changed per metric, the largest swings in absolute terms and in %, and building and mapped-place totals before and after); the full report is committed as `data/refresh-reports/<date>.md`. The anomaly rules and their thresholds are in `pipeline/refresh_anomalies.json` (a station or line vanished, a neighbourhood metric beyond its limit, a city-wide total moving more than 10%, neighbourhoods added or removed). When any rule fires the PR is labelled `data-anomaly` and its `refresh-anomaly-gate` status is red, so it cannot be merged on green; a maintainer lifts it after reviewing, by adding the `anomaly-reviewed` label or committing `data/refresh-reports/<date>.ack` (`pipeline/refresh_gate.py`, `.github/workflows/refresh-gate.yml`). Start the workflow with `dry_run` to get the report as a workflow artifact without opening a PR. To make the red status a hard block, mark `refresh-anomaly-gate` as a required status check in the repository's branch rules. The refresh never commits to main directly and redeploys only after its PR is merged.
 
 ## What's measured, modelled and estimated
 
@@ -76,7 +81,8 @@ The OSM inputs are a committed snapshot in `data/osm/`, the two ABB GIS layers (
 | Main-road exposure | measured | residents within 100 m of OSM motorway / trunk / primary roads (`fetch_osm.py --only roads`) |
 | Walkability, similar mahalle | derived | `pipeline/derived.py`: walkability = average percentile of intersection density, everyday places within 500 m, essentials within 800 m, bus stop within 300 m and flatness; similar = 5 nearest on 12 standardised measures |
 | Description paragraph | measured | `pipeline/describe.py`, built only from the measured fields above (TÜİK, YSK, ABB, EGO, OSM/Overture, rail). A clause appears only when the mahalle stands out on that measure |
-| Archetype scores | derived | formulas in `02_features.py`, scaled so the 99th percentile = 100 |
+| Archetype scores (v1, Ankara) | derived | formulas in `02_features.py`, scaled so the 99th percentile = 100; they use the hand estimates in `data/estimates.psv` and are labelled as such on the page |
+| Archetype scores (v2, every city) | derived | measured inputs only, the same formulas in every city plus local ones where the measured signal exists: `pipeline/world/archetypes2.py`, documented with the check against v1 in `docs/archetypes-v2.md` |
 
 ### OSM building-height coverage
 
@@ -122,11 +128,11 @@ Profiles now include searchable named places (482,537 mapped places with Google 
 | `london` | London | ONS Census 2021 by MSOA (Nomis); House of Commons Library names |
 | `newyork`, `us` | New York, Chicago, Boston, Washington, Philadelphia, Los Angeles, San Francisco | ACS 2019–23 5-year by tract (Census Reporter), apportioned to each city's neighbourhoods by area |
 | `tokyo`, `japan` | Tokyo, Osaka | 2020 census small-area tables (e-Stat) |
-| `istanbul`, `turkey` | Istanbul, İzmir, Bursa, Adana | TÜİK ADNKS 2023 mahalle population, YSK voter roll, OSM mahalle boundaries; district age groups via İBB (Istanbul) and İzmir BB open data |
+| `istanbul`, `turkey` | Istanbul, İzmir, Bursa, Adana | TÜİK ADNKS 2023 mahalle population, YSK voter roll, OSM mahalle boundaries; district age groups via İBB (Istanbul), İzmir BB open data, and the provincial İŞKUR employment-board reports that reprint TÜİK (Bursa, Adana) |
 | `kazakhstan` | Almaty, Astana, Shymkent | Bureau of National Statistics population by city district (estimate of 1 January 2026), spread over ~1 km² hexagons by GHSL GHS-POP 2020; OSM district boundaries and place names; no census fields, no elections |
 | `cbs` | Amsterdam | CBS Kerncijfers wijken en buurten (PDOK) |
 | `insee` | Paris | INSEE Recensement 2021 and Filosofi 2021 by IRIS |
-| `berlin` | Berlin | Monitoring Soziale Stadtentwicklung 2025, LOR planning areas |
+| `berlin` | Berlin | Monitoring Soziale Stadtentwicklung 2025 and Einwohnerregister age bands (CC BY 3.0 DE), LOR planning areas |
 | `scb` | Stockholm | Statistics Sweden RegSO statistics |
 | `ine_es` | Madrid, Barcelona | INE Atlas de distribución de renta de los hogares, census sections |
 | `toronto` | Toronto | City of Toronto 2021 Neighbourhood Profiles |
@@ -151,7 +157,7 @@ and an adapter function for its official statistics; everything else is shared.
 
 ## Licences
 
-Code: MIT.
+Code: [MITNC-1.0](LICENSE) (MIT + NO CLAUDE; SPDX `LicenseRef-MITNC-1.0`). Source-available, not OSI open source.
 
 Rail stations, track geometry, building heights, footprints, streets, amenities, green space and the admin boundaries used by the station check are © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the [Open Database Licence (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/). The snapshot in `data/osm/` and the data derived from it (`data/rail.json`, the floor and rail fields in `site/atlas.json`) are shared under the ODbL. The derived `site/atlas.json` and `site/elections.json` contain election data under CC BY-SA 4.0, so share them alike, and credit [ABB Şeffaf Ankara](https://seffaf.ankara.bel.tr/) (CC BY 4.0) and TÜİK.
 

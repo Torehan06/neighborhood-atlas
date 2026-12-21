@@ -87,5 +87,6 @@
  "directory.year_contest_or_choice": "Anno, concorso o scelta",
  "directory.search_election_results": "Ricerca risultati elettorali",
  "directory.count": "Mostrare {shown} di {total} luoghi",
- "directory.matches": "Partite: {count}"
+ "directory.matches": "Partite: {count}",
+ "directory.predecessor_note": "Questo distretto è stato istituito nel 2008 e quindi non ha risultati propri prima di allora. Parte del suo territorio apparteneva prima a {parents}; i risultati qui sotto riguardano l'intero distretto di allora e includono anche aree esterne a questo."
 }

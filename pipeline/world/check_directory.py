@@ -1,6 +1,7 @@
 """Offline validation for all committed profile directories and election joins."""
 from collections import Counter
 import json
+import sys
 import os
 import re
 from pathlib import Path
@@ -20,14 +21,16 @@ def check():
     assert set(officials) == cities
     place_counts = read(SITE/'places/counts.json')
     assert set(place_counts) == cities
+    names = read(SITE/'cities.json').get('names', {})
     total = named = places = wiki = wikidata = seats = results = 0
     for slug in sorted(cities):
         folder = SITE/slug
         base = SITE if slug == 'ankara' else folder
         html = (folder/'index.html').read_text()
         assert f'../places/?city={slug}"' in html, slug
-        if slug != 'ankara':
-            assert html == (ROOT/'pipeline/world/city.html').read_text().replace('CITY_SLUG', slug), slug
+        sys.path.insert(0, str(ROOT/'pipeline/world'))
+        import page
+        assert html == page.render_for(slug, folder/'manifest.json', name=names.get(slug, slug)), slug
         features = read(base/'atlas.json')['mahalle' if slug == 'ankara' else 'units']['features']
         rows = {f['properties']['id']: f['properties'] for f in features}
         groups = {p.get('district') or p.get('group') for p in rows.values()}
@@ -247,6 +250,16 @@ def check():
             p = rows[uid]
             assert group == (p.get('district') or p.get('group')) and p['name'] in name, (slug, uid)
         assert place_counts[slug] == Counter(r[1] for items in listings.values() for r in items), slug
+        # Guard every city against filtered OSM extracts silently dropping core categories.
+        for kind in (
+            "nightclub", "place_of_worship", "fitness_centre", "convenience", "post_office",
+            "cafe", "restaurant", "bar", "pub", "bakery", "supermarket", "pharmacy",
+            "school", "park", "hotel", "museum", "library", "hospital", "clinic",
+            "theatre", "books", "sports_centre", "stadium", "townhall", "university",
+            "kindergarten", "fast_food", "marketplace", "mall", "department_store",
+            "community_centre", "artwork", "attraction",
+        ):
+            assert place_counts[slug].get(kind, 0) > 0, (slug, kind, "check OSM extract filters")
         assert listings and listings.keys() <= rows.keys(), slug
         for items in listings.values():
             for name,category,lat,lon,*article in items:
@@ -321,6 +334,20 @@ def check():
     assert 'party_switch' not in ist_mps['Zekeriya YAPICIOĞLU']
     assert 'party_switch' not in ist_mps['Mehmet Önder AKSAKAL']
     assert len([k for k in officials['istanbul']['units'] if k.startswith('kadikoy-')]) == 21
+    for slug, role, seats in [
+            ('madrid', 'Ayuntamiento de Madrid · Concejal', {'PP': 29, 'Más Madrid': 12, 'PSOE': 11, 'Vox': 3, 'No adscrito': 2}),
+            ('barcelona', 'Ajuntament de Barcelona · Regidor/a',
+             {'Junts per Barcelona': 11, 'PSC': 10, 'Barcelona en Comú': 9, 'ERC': 5, 'PP': 4, 'Vox': 2})]:
+        # The Pleno is one city-wide constituency: every district lists all of it, like TBMM bölge members.
+        council = None
+        for district, ppl in officials[slug]['groups'].items():
+            members = [p for p in ppl if p['role'] == role]
+            assert len(members) == len({p['url'] for p in members}) == sum(seats.values()), (slug, district)
+            assert all(p['name'] and p['party'] and p['url'].startswith('https://') for p in members)
+            assert dict(Counter(p['party'] for p in members)) == seats, (slug, district)
+            assert council in (None, members), (slug, district)
+            council = members
+            assert any(p['role'] in ('Concejal Presidente', f'Regidor del districte · {district}') for p in ppl), (slug, district)
     assert len(officials['berlin']['groups']) == 12
     assert len(officials['mexicocity']['groups']) == 13
     assert len(officials['newyork']['groups']) == 5

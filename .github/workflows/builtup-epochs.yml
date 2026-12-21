@@ -1,0 +1,64 @@
+name: Built-up surface epochs (GHS-BUILT-S)
+
+# One-off, manual. For every city (Ankara included) sums the built-up surface of each GHS-BUILT-S epoch (1975-2020, 5-year steps; EU JRC,
+# GHSL R2023A) inside every neighbourhood, with the rule of pipeline/world/w_builtup.py, and pushes data/change/builtup/<slug>.json on a
+# branch named data/builtup-<run id>. The Change view reads these files; nothing is estimated or interpolated.
+on:
+  workflow_dispatch:
+    inputs:
+      cities:
+        description: "JSON list of city slugs, or leave the default for all"
+        default: '["ankara","adana","almaty","amsterdam","astana","barcelona","berlin","boston","bursa","chicago","istanbul","izmir","london","losangeles","madrid","melbourne","mexicocity","milan","newyork","osaka","paris","philadelphia","sanfrancisco","shymkent","stockholm","sydney","tokyo","toronto","washington"]'
+
+permissions:
+  contents: write
+
+jobs:
+  builtup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        city: ${{ fromJSON(github.event.inputs.cities) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+      - run: pip install -r pipeline/requirements.txt
+      - name: Ankara inputs
+        if: matrix.city == 'ankara'
+        run: |
+          bash pipeline/fetch_sources.sh
+          (cd pipeline && python3 01_base.py)
+      - name: Built-up surface per epoch
+        run: python3 pipeline/world/w_builtup.py ${{ matrix.city }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: builtup-${{ matrix.city }}
+          path: data/change/builtup/${{ matrix.city }}.json
+          retention-days: 3
+
+  collect:
+    needs: builtup
+    if: always() && needs.builtup.result != 'cancelled'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: builtup-*
+          path: data/change/builtup
+          merge-multiple: true
+      - name: Push the result on a branch
+        run: |
+          ls data/change/builtup | wc -l
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b data/builtup-${{ github.run_id }}
+          git add data/change/builtup
+          git commit -m "Built-up surface per neighbourhood and epoch from GHS-BUILT-S (1975-2020)"
+          git push origin data/builtup-${{ github.run_id }}

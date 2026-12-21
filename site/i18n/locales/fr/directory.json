@@ -87,5 +87,6 @@
  "directory.year_contest_or_choice": "Année, concours ou choix",
  "directory.search_election_results": "Résultats des élections de recherche",
  "directory.count": "Affichage de {shown} of {total} places",
- "directory.matches": "Matchs: {count}"
+ "directory.matches": "Matchs: {count}",
+ "directory.predecessor_note": "Ce district a été créé en 2008 et n'a donc pas de résultats propres avant cette date. Une partie de son territoire relevait auparavant de {parents} ; les résultats ci-dessous concernent l'ensemble de ce district et incluent aussi des zones extérieures à celui-ci."
 }

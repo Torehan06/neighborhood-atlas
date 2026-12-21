@@ -31,6 +31,7 @@ def ghsl_window(x0, y0, x1, y1, url=GHSL):
     for r in range(int((TOP - y1) // STEP) + 1, int((TOP - y0) // STEP) + 2):
         for c in range(int((x0 - LEFT) // STEP) + 1, int((x1 - LEFT) // STEP) + 2):
             name = f"R{r}_C{c}"; z = ROOT / "data" / "raw" / "world" / "ghsl" / Path(url.format(r=r, c=c)).name
+            z.parent.mkdir(parents=True, exist_ok=True)
             try: get(url.format(r=r, c=c), z)
             except Exception as e: print(f"  no GHSL tile {name} ({e})"); continue
             zf = zipfile.ZipFile(z); buf = zf.read(next(n for n in zf.namelist() if n.endswith(".tif")))
@@ -74,5 +75,30 @@ def main(slug):
     print(f"{slug}: {n} units, OSM floors {n_osm}, GHSL heights {n_gh}{ratio}")
 
 
+def main_ankara():
+    """Ankara's units come from data/build/base.json (pipeline/01_base.py), not from a world city folder. Only the GHSL source is
+    computed here (the OSM and estimated floors of the Ankara page are separate); same rule as main(): >= 3 built cells per unit.
+    -> data/ankara/heights.json {unit id: [ghsl_med_m, ghsl_p90_m, ghsl_cells]}"""
+    from shapely.geometry import shape
+    base = json.load(open(ROOT / "data" / "build" / "base.json", encoding="utf-8"))
+    ids = [r["id"] for r in base]; geoms = [shapely.make_valid(shape(r["geometry"])) for r in base]
+    x0, y0, x1, y1 = shapely.total_bounds(geoms)
+    A, cx0, cy0, d = ghsl_window(x0, y0, x1, y1)
+    rr, cc = np.nonzero(A > 0)
+    lon, lat, h = cx0 + cc * d, cy0 - rr * d, A[rr, cc].astype(float)
+    tree = shapely.STRtree(geoms)
+    pi, gi = tree.query(shapely.points(lon, lat), predicate="within")
+    own = np.full(len(h), -1); own[pi] = gi
+    out, n_gh = {}, 0
+    for i, uid in enumerate(ids):
+        hv = h[own == i]
+        gh = [round(float(np.median(hv)), 1), round(float(np.percentile(hv, 90)), 1), int(len(hv))] if len(hv) >= 3 else [None, None, int(len(hv))]
+        n_gh += gh[0] is not None; out[uid] = gh
+    dst = ROOT / "data" / "ankara"; dst.mkdir(exist_ok=True)
+    json.dump(out, open(dst / "heights.json", "w"), separators=(",", ":"), sort_keys=True)
+    print(f"ankara: {len(ids)} units, GHSL heights {n_gh}")
+    if n_gh == 0: sys.exit("no GHSL heights for Ankara: tile download failed")
+
+
 if __name__ == "__main__":
-    for s in sys.argv[1:]: main(s)
+    for s in sys.argv[1:]: main_ankara() if s == "--ankara" else main(s)

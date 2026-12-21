@@ -1,4 +1,5 @@
 {
+ "home.analysis": "Analiza",
  "home.title": "Atlas dzielnic: wszystkie miasta",
  "home.meta": "Porównaj dzielnice w {cities} miastach, mierzone wszędzie w ten sam sposób: ludność, transport publiczny, ulice, tereny zielone, letnie upały i nie tylko.",
  "home.nav.cities": "Miasta",
@@ -43,5 +44,20 @@
  "home.card.open": "Otwórz atlas",
  "home.data.title": "Otwarte dane, otwarta metoda",
  "home.data.text": "Każdą liczbę na każdej stronie można pobrać jako CSV lub GeoJSON, a potok przetwarzania, który ją odtwarza, znajduje się na GitHubie. Przy każdej warstwie podano, czy jest zmierzona, modelowana czy szacowana.",
- "home.data.link": "Kod źródłowy i metoda"
+ "home.data.link": "Kod źródłowy i metoda",
+ "home.discover.hero.title": "Każda dzielnica, opowiedziana jasno.",
+ "home.discover.hero.lede": "Zacznij od codziennych pytań: jak wygląda tu zwykły dzień, jak łatwo poruszać się bez samochodu, kto tu mieszka i jak wypada na tle sąsiednich miejsc.",
+ "home.discover.how.1.title": "Wybierz miasto",
+ "home.discover.how.1.text": "Wybierz motyw poniżej, wyszukaj po nazwie lub kliknij punkt na mapie gwiazd.",
+ "home.discover.how.2.title": "Zadawaj codzienne pytania",
+ "home.discover.how.2.text": "Przełączaj widoki między spacerami i komunikacją, zielenią, upałem a życiem lokalnym.",
+ "home.discover.how.3.title": "Porównuj obok siebie",
+ "home.discover.how.3.text": "Otwórz historię dowolnego obszaru, zobacz jego wyróżniki i porównaj go z innym.",
+ "home.discover.themes.label": "Odkrywaj według tematu",
+ "home.discover.theme.all": "Wszystkie miasta",
+ "home.discover.theme.mega": "Megamiasta (5M+)",
+ "home.discover.theme.mid": "Poniżej 2M mieszkańców",
+ "home.discover.theme.europe": "Europa",
+ "home.discover.theme.americas": "Ameryki",
+ "home.discover.theme.asia_pacific": "Azja i Pacyfik"
 }

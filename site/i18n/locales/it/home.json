@@ -1,4 +1,5 @@
 {
+ "home.analysis": "Analisi",
  "home.title": "Atlante dei quartieri: tutte le città",
  "home.meta": "Confronta i quartieri di {cities} città, misurati ovunque allo stesso modo: popolazione, trasporti, strade, verde, caldo estivo e altro ancora.",
  "home.nav.cities": "Città",
@@ -43,5 +44,20 @@
  "home.card.open": "Apri l'atlante",
  "home.data.title": "Dati aperti, metodo aperto",
  "home.data.text": "Ogni numero di ogni pagina può essere scaricato in formato CSV o GeoJSON e la pipeline che lo ricostruisce è su GitHub. Ogni livello indica se è misurato, modellato o stimato.",
- "home.data.link": "Codice sorgente e metodo"
+ "home.data.link": "Codice sorgente e metodo",
+ "home.discover.hero.title": "Ogni quartiere, raccontato con chiarezza.",
+ "home.discover.hero.lede": "Parti dalle domande di ogni giorno: com'è la vita quotidiana, quanto è facile spostarsi senza auto, chi ci vive e come si confronta con le zone vicine.",
+ "home.discover.how.1.title": "Scegli una città",
+ "home.discover.how.1.text": "Usa un tema qui sotto, cerca per nome o fai clic su qualsiasi punto della mappa.",
+ "home.discover.how.2.title": "Fai domande quotidiane",
+ "home.discover.how.2.text": "Passa da passeggiate e trasporti a verde pubblico, caldo estivo o vita di quartiere.",
+ "home.discover.how.3.title": "Confronta fianco a fianco",
+ "home.discover.how.3.text": "Apri la storia di una zona, scopri cosa la distingue e confrontala con un'altra.",
+ "home.discover.themes.label": "Esplora per tema",
+ "home.discover.theme.all": "Tutte le città",
+ "home.discover.theme.mega": "Megacittà (5M+)",
+ "home.discover.theme.mid": "Sotto 2M abitanti",
+ "home.discover.theme.europe": "Europa",
+ "home.discover.theme.americas": "Americhe",
+ "home.discover.theme.asia_pacific": "Asia e Pacifico"
 }

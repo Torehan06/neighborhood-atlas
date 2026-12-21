@@ -1,4 +1,5 @@
 {
+ "home.analysis": "分析",
  "home.title": "街区图集:覆盖每一座城市",
  "home.meta": "对比 {cities} 座城市的街区,各地采用统一的测量方式:人口、公共交通、街道、绿地、夏季高温等。",
  "home.nav.cities": "城市",
@@ -43,5 +44,20 @@
  "home.card.open": "打开图集",
  "home.data.title": "开放数据,开放方法",
  "home.data.text": "每个页面上的每个数字都可下载为 CSV 或 GeoJSON 格式,重新生成这些数据的流程也已发布在 GitHub 上。每个图层都会注明数据是实测、模型推算还是估算。",
- "home.data.link": "源代码与方法"
+ "home.data.link": "源代码与方法",
+ "home.discover.hero.title": "每个街区，一目了然。",
+ "home.discover.hero.lede": "从日常问题出发：这里的日常生活如何、不开车出行是否方便、居住人群特征以及与周边街区的对比。",
+ "home.discover.how.1.title": "选择一座城市",
+ "home.discover.how.1.text": "选择下方主题、按名称搜索，或点击星图上的任意城市圆点。",
+ "home.discover.how.2.title": "探索日常问题",
+ "home.discover.how.2.text": "在步行与轨道交通、绿地空间、夏季热感与本地生活之间自由切换。",
+ "home.discover.how.3.title": "并排对比",
+ "home.discover.how.3.text": "打开任一街区的故事，了解其突出特征，并与另一处直接比较。",
+ "home.discover.themes.label": "按主题浏览",
+ "home.discover.theme.all": "全部城市",
+ "home.discover.theme.mega": "超大城市 (500万+)",
+ "home.discover.theme.mid": "200万以下",
+ "home.discover.theme.europe": "欧洲",
+ "home.discover.theme.americas": "美洲",
+ "home.discover.theme.asia_pacific": "亚太地区"
 }

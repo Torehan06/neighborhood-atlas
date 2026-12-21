@@ -87,5 +87,6 @@
  "directory.year_contest_or_choice": "Jahr, Wettbewerb oder Wahl",
  "directory.search_election_results": "Wahlergebnisse suchen",
  "directory.count": "Angezeigt {shown} von {total} -plätze",
- "directory.matches": "Spiele: {count}"
+ "directory.matches": "Spiele: {count}",
+ "directory.predecessor_note": "Dieser Bezirk wurde 2008 gebildet und hat daher davor keine eigenen Ergebnisse. Teile seines Gebiets gehörten früher zu {parents}; die Ergebnisse unten gelten für den gesamten damaligen Bezirk und umfassen auch Gebiete außerhalb dieses Bezirks."
 }

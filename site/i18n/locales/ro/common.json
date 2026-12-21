@@ -15,10 +15,21 @@
  "common.footer.classic": "Comută la aspectul clasic",
  "common.footer.new": "Comută la noul aspect",
  "common.footer.classic.note": "Noul aspect poate fi dezactivat oricând; nimic altceva nu se schimbă.",
- "common.footer.analytics": "Folosește statistici agregate fără cookie-uri (GoatCounter). Fără cookie-uri, fără identificatori de urmărire.",
  "common.unit.pp": "{v} pp",
  "common.unit.m2": "{v} m²",
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
- "common.unit.fl": "{v} et."
+ "common.unit.fl": "{v} et.",
+ "common.mode.label": "Mod de explorare",
+ "common.mode.discover": "Descoperă",
+ "common.mode.advanced": "Avansat",
+ "common.mode.open_lab": "Spațiu de analiză",
+ "brand.atlas": "Cartiere",
+ "brand.transit": "Transport",
+ "brand.nav": "Produs",
+ "brand.picker": "Oraș",
+ "brand.search": "Caută orașe",
+ "brand.none": "Niciun oraș nu se potrivește",
+ "brand.more": "Mai multe orașe în Transit Reach",
+ "common.footer.analytics": "Folosește statistici agregate fără cookie-uri (GoatCounter). Fără cookie-uri, fără identificatori de urmărire."
 }

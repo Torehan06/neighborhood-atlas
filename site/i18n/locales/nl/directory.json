@@ -87,5 +87,6 @@
  "directory.year_contest_or_choice": "Jaar, wedstrijd of keuze",
  "directory.search_election_results": "Zoek verkiezingsresultaten",
  "directory.count": "Toont {shown} van {total} plaatsen",
- "directory.matches": "Wedstrijden: {count}"
+ "directory.matches": "Wedstrijden: {count}",
+ "directory.predecessor_note": "Dit district is in 2008 gevormd en heeft daarvoor geen eigen uitslagen. Delen van het gebied hoorden eerder bij {parents}; de onderstaande resultaten gelden voor dat hele district en omvatten ook gebieden buiten dit district."
 }

@@ -26,13 +26,23 @@ const Directory = (() => {
     wool: 'wool shops', yarn: 'yarn shops', music: 'music stores',
     musical_instrument: 'musical instruments', sheet_music: 'sheet music'
   };
+  const labels = {...shops, townhall: 'town hall'};
+  const aliases = {
+    books: 'book stores bookshops', games: 'board games tabletop',
+    nightclub: 'night club nightclubs club', townhall: 'townhall city hall',
+    cinema: 'movie theater movie theatre', pharmacy: 'drugstore chemist',
+    supermarket: 'grocery', fitness_centre: 'gym',
+    place_of_worship: 'church mosque synagogue temple'
+  };
   function placeTerms(type) {
     const category = type.replaceAll('_', ' ');
-    if (!Object.hasOwn(shops, type)) return category;
-    const aliases = type === 'books' ? 'book stores bookshops' : 'hobby';
-    return [category, shops[type], aliases, type === 'games' ? 'board games tabletop' : ''].join(' ');
+    const parts = [category];
+    if (Object.hasOwn(labels, type)) parts.push(labels[type]);
+    if (Object.hasOwn(shops, type) && type !== 'books') parts.push('hobby');
+    if (Object.hasOwn(aliases, type)) parts.push(aliases[type]);
+    return parts.join(' ');
   }
-  const placeLabel = type => Object.hasOwn(shops, type) ? shops[type] : type.replaceAll('_',' ');
+  const placeLabel = type => Object.hasOwn(labels, type) ? labels[type] : type.replaceAll('_',' ');
   function placeCard(accounts = [], wikidata = {}, websites = [], label = type => text(placeLabel(type))) {
     const sites = new Map(websites.map(([name,type,lat,lon,url]) =>
       [JSON.stringify([name,type,lat,lon]), url]));
@@ -206,25 +216,34 @@ const Directory = (() => {
     const src = link(data.source_url, text(data.source_name || I18n.t('directory.source')));
     box.innerHTML = `<p><b>${text(group || '')}</b> · ${text(data.scope || '')} ${src}</p>
       <p class="mute">${text(data.note || '')}</p>`;
-    const results = data.districts?.[group] || {};
-    const items = (data.elections || []).filter(e => results[e.id]).slice().reverse();
-    if (!items.length) {
+    const own = data.districts?.[group] || {};
+    // Districts created in 2008 have no returns of their own before then: show the districts that held their area.
+    const parents = (data.predecessors?.[group] || []).filter(n => data.districts?.[n]);
+    const sources = Object.keys(own).length ? [[group, own]] : parents.map(n => [n, data.districts[n]]);
+    const sections = sources.map(([name, results]) => [name, (data.elections || []).filter(e => results[e.id]).slice().reverse(), results]).filter(([, items]) => items.length);
+    if (!sections.length) {
       box.insertAdjacentHTML('beforeend', `<p>${I18n.esc(I18n.t('directory.no_district_level_records_matched_this_d'))}</p>`);
       return;
     }
-    const years = new Map();
-    for (const e of items) {
-      if (!years.has(e.year)) years.set(e.year, []);
-      years.get(e.year).push(e);
+    if (!Object.keys(own).length) {
+      box.insertAdjacentHTML('beforeend', `<p class="small"><b>${I18n.esc(I18n.t('directory.predecessor_note', {parents: I18n.list(sections.map(([n]) => n))}))}</b></p>`);
     }
-    box.insertAdjacentHTML('beforeend', [...years].map(([year, list]) => `<h4>${text(year)}</h4>${list.map(e => {
-      const [turnout, registered, shares] = results[e.id];
-      const counts = data.counts?.[group]?.[e.id];
-      const meta = [turnout == null ? '' : `${I18n.esc(I18n.t('atlas.layer.turnout'))} ${I18n.pct(turnout,1)}`, registered == null ? '' : `${registered.toLocaleString(I18n.lang)} ${I18n.esc(I18n.t('directory.registered_44'))}`, link(e.url, I18n.t('directory.source'))].filter(Boolean).join(' · ');
-      return `<details><summary>${text(e.label)}</summary>
-        ${meta ? `<p class="mute">${meta}</p>` : ''}
-        ${resultTable(shares,counts)}</details>`;
-    }).join('')}`).join(''));
+    for (const [name, items, results] of sections) {
+      if (!Object.keys(own).length) box.insertAdjacentHTML('beforeend', `<h3>${text(name)}</h3>`);
+      const years = new Map();
+      for (const e of items) {
+        if (!years.has(e.year)) years.set(e.year, []);
+        years.get(e.year).push(e);
+      }
+      box.insertAdjacentHTML('beforeend', [...years].map(([year, list]) => `<h4>${text(year)}</h4>${list.map(e => {
+        const [turnout, registered, shares] = results[e.id];
+        const counts = data.counts?.[name]?.[e.id];
+        const meta = [turnout == null ? '' : `${I18n.esc(I18n.t('atlas.layer.turnout'))} ${I18n.pct(turnout,1)}`, registered == null ? '' : `${registered.toLocaleString(I18n.lang)} ${I18n.esc(I18n.t('directory.registered_44'))}`, link(e.url, I18n.t('directory.source'))].filter(Boolean).join(' · ');
+        return `<details><summary>${text(e.label)}</summary>
+          ${meta ? `<p class="mute">${meta}</p>` : ''}
+          ${resultTable(shares,counts)}</details>`;
+      }).join('')}`).join(''));
+    }
   }
   function resultTable(shares, counts) {
     if (counts) {
@@ -251,6 +270,7 @@ const Directory = (() => {
     london:'London', amsterdam:'Amsterdam', berlin:'Berlin', paris:'Paris', milan:'Milan',
     toronto:'Toronto', sydney:'Sydney', melbourne:'Melbourne', mexicocity:'Mexico City',
     tokyo:'Tokyo', osaka:'Osaka', astana:'Astana', almaty:'Almaty', shymkent:'Shymkent',
+    madrid:'Madrid', barcelona:'Barcelona',
   };
   const cityNotes = () => ({
     boston:I18n.t('directory.massachusetts_election_statistics_shares'),
@@ -302,7 +322,9 @@ const Directory = (() => {
   function mount(root, slug, p) {
     const section = document.createElement('div');
     section.className = 'directory small';
-    root.querySelector('.kpis').after(section);
+    // The Advanced profile puts the panels after its key figures; Discover passes an empty box.
+    const anchor = root.querySelector('.kpis');
+    if (anchor) anchor.after(section); else root.append(section);
     function panel(title, open) {
       const d = document.createElement('details');
       d.innerHTML = `<summary>${text(title)}</summary><div>${I18n.esc(I18n.t('directory.loading'))}</div>`;

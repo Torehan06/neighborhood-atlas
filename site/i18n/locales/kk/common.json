@@ -15,10 +15,21 @@
  "common.footer.classic": "Классикалық дизайнға ауысу",
  "common.footer.new": "Жаңа дизайнға ауысу",
  "common.footer.classic.note": "Жаңа дизайнды кез келген уақытта өшіруге болады; басқа ештеңе өзгермейді.",
- "common.footer.analytics": "Cookie файлдарынсыз жиынтық аналитиканы (GoatCounter) пайдаланады. Cookie файлдары да, бақылау идентификаторлары да жоқ.",
  "common.unit.pp": "{v} п.т.",
  "common.unit.m2": "{v} м²",
  "common.unit.km2": "{v} км²",
  "common.unit.per_km2": "{v}/км²",
- "common.unit.fl": "{v} қаб."
+ "common.unit.fl": "{v} қаб.",
+ "common.mode.label": "Тәжірибе режимі",
+ "common.mode.discover": "Шолу",
+ "common.mode.advanced": "Кеңейтілген",
+ "common.mode.open_lab": "Талдау ортасы",
+ "brand.atlas": "Аудандар",
+ "brand.transit": "Көлік",
+ "brand.nav": "Өнім",
+ "brand.picker": "Қала",
+ "brand.search": "Қала іздеу",
+ "brand.none": "Сәйкес қала жоқ",
+ "brand.more": "Transit Reach-тегі басқа қалалар",
+ "common.footer.analytics": "Cookie файлдарынсыз жиынтық аналитиканы (GoatCounter) пайдаланады. Cookie файлдары да, бақылау идентификаторлары да жоқ."
 }

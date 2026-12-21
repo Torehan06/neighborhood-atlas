@@ -1,4 +1,5 @@
 {
+ "home.analysis": "Analysis",
  "home.title": "Neighbourhood atlas: every city",
  "home.meta": "Compare neighbourhoods across {cities} cities, measured the same way everywhere: population, transit, streets, green space, summer heat and more.",
  "home.nav.cities": "Cities",
@@ -43,5 +44,20 @@
  "home.card.open": "Open atlas",
  "home.data.title": "Open data, open method",
  "home.data.text": "Every number on every page can be downloaded as CSV or GeoJSON, and the pipeline that rebuilds it is on GitHub. Each layer says whether it is measured, modelled or estimated.",
- "home.data.link": "Source code and method"
+ "home.data.link": "Source code and method",
+ "home.discover.hero.title": "Every neighbourhood, told clearly.",
+ "home.discover.hero.lede": "Start with everyday questions: what daily life feels like, how easy it is to get around without a car, who lives there and how it compares with nearby places.",
+ "home.discover.how.1.title": "Choose a city",
+ "home.discover.how.1.text": "Use a theme below, search by name or click any dot on the star map.",
+ "home.discover.how.2.title": "Ask everyday questions",
+ "home.discover.how.2.text": "Switch lenses from walking and transit to green space, heat or local life.",
+ "home.discover.how.3.title": "Compare side by side",
+ "home.discover.how.3.text": "Open any area's story, spot its standout traits and compare it with another.",
+ "home.discover.themes.label": "Explore by theme",
+ "home.discover.theme.all": "All cities",
+ "home.discover.theme.mega": "Mega-cities (5M+)",
+ "home.discover.theme.mid": "Under 2M people",
+ "home.discover.theme.europe": "Europe",
+ "home.discover.theme.americas": "Americas",
+ "home.discover.theme.asia_pacific": "Asia & Pacific"
 }

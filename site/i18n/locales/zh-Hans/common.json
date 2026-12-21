@@ -15,10 +15,21 @@
  "common.footer.classic": "切换到经典版",
  "common.footer.new": "切换到新版",
  "common.footer.classic.note": "新版可随时关闭,其他内容不会改变。",
- "common.footer.analytics": "使用无 Cookie 的聚合统计（GoatCounter）。不使用 Cookie，也没有跟踪 ID。",
  "common.unit.pp": "{v} 个百分点",
  "common.unit.m2": "{v} m²",
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
- "common.unit.fl": "{v} 层"
+ "common.unit.fl": "{v} 层",
+ "common.mode.label": "体验模式",
+ "common.mode.discover": "探索",
+ "common.mode.advanced": "高级",
+ "common.mode.open_lab": "分析工作区",
+ "brand.atlas": "街区",
+ "brand.transit": "交通",
+ "brand.nav": "产品",
+ "brand.picker": "城市",
+ "brand.search": "搜索城市",
+ "brand.none": "没有匹配的城市",
+ "brand.more": "在 Transit Reach 中查看更多城市",
+ "common.footer.analytics": "使用无 Cookie 的聚合统计（GoatCounter）。不使用 Cookie，也没有跟踪 ID。"
 }

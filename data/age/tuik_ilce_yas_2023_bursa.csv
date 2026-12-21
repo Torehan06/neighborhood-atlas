@@ -1,0 +1,21 @@
+# TÜİK ADNKS 2023, population by broad age group for the districts of Bursa province.
+# Reprinted in BURSA İLİ İL İSTİHDAM VE MESLEKİ EĞİTİM KURULU 2024 YILI FAALİYET RAPORU, Tablo 1 (TÜİK ADNKS 2023) (https://www.iskur.gov.tr/medya/kpfisowy/bursa.pdf)
+# Checked on conversion: 0-14 + 15-64 + 65+ = total for every district.
+district,total,age0_14,age15_64,age65plus
+Büyükorhan,10325,1149,6511,2665
+Gemlik,122171,22493,84215,15463
+Gürsu,103770,25209,71136,7425
+Harmancık,6334,668,3955,1711
+Karacabey,85765,16298,57096,12371
+Keles,11321,1037,6807,3477
+Kestel,75954,15837,52289,7828
+Mustafakemalpaşa,103944,18209,69109,16626
+Mudanya,109964,16498,74412,19054
+Nilüfer,543934,104494,393421,46019
+Orhaneli,19527,2634,12256,4637
+Orhangazi,81862,15481,56036,10345
+Osmangazi,885273,181811,618305,85157
+Yenişehir,55745,10481,36561,8703
+Yıldırım,654491,145965,447616,60910
+İnegöl,299203,70278,203820,25105
+İznik,44988,7241,30255,7492

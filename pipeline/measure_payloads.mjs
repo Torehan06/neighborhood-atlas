@@ -4,6 +4,7 @@
  * Uses a local gzip-enabled HTTP server + headless Chrome over CDP (no npm deps).
  */
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import http from 'node:http';
 import zlib from 'node:zlib';
@@ -137,7 +138,11 @@ function startStaticServer(siteDir) {
   });
 }
 
-function launchChrome(chromeBin) {
+function launchChromeOnce(chromeBin) {
+  const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'atlas-chrome-'));
+  const cleanup = () => {
+    try { fs.rmSync(userDataDir, { recursive: true, force: true }); } catch { /* ignore */ }
+  };
   return new Promise((resolve, reject) => {
     const proc = spawn(chromeBin, [
       '--headless=new',
@@ -146,15 +151,24 @@ function launchChrome(chromeBin) {
       '--disable-dev-shm-usage',
       '--disable-extensions',
       '--disable-background-networking',
+      '--no-first-run',
+      '--no-default-browser-check',
+      '--password-store=basic',
+      '--use-mock-keychain',
+      `--user-data-dir=${userDataDir}`,
       '--remote-debugging-port=0',
       'about:blank',
-    ], { stdio: ['ignore', 'ignore', 'pipe'] });
+    ], {
+      stdio: ['ignore', 'ignore', 'pipe'],
+      env: { ...process.env, DBUS_SESSION_BUS_ADDRESS: '' },
+    });
 
     let stderr = '';
     const timer = setTimeout(() => {
       proc.kill('SIGKILL');
+      cleanup();
       reject(new Error(`Timed out waiting for DevTools WebSocket:\n${stderr}`));
-    }, 15000);
+    }, 45000);
 
     proc.stderr.on('data', chunk => {
       stderr += chunk.toString();
@@ -166,9 +180,19 @@ function launchChrome(chromeBin) {
     });
     proc.on('exit', code => {
       clearTimeout(timer);
+      cleanup();
       reject(new Error(`Chrome exited early (${code}):\n${stderr}`));
     });
   });
+}
+
+async function launchChrome(chromeBin) {
+  try {
+    return await launchChromeOnce(chromeBin);
+  } catch (err) {
+    console.error(`Chrome launch attempt 1 failed (${err.message.split('\n')[0]}), retrying...`);
+    return await launchChromeOnce(chromeBin);
+  }
 }
 
 class CDPClient {

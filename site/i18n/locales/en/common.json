@@ -15,10 +15,21 @@
  "common.footer.classic": "Switch to the classic look",
  "common.footer.new": "Switch to the new look",
  "common.footer.classic.note": "The new look can be switched off at any time; nothing else changes.",
- "common.footer.analytics": "Uses cookieless, aggregate analytics (GoatCounter). No cookies, no tracking IDs.",
  "common.unit.pp": "{v} pp",
  "common.unit.m2": "{v} m²",
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
- "common.unit.fl": "{v} fl"
+ "common.unit.fl": "{v} fl",
+ "common.mode.label": "Experience mode",
+ "common.mode.discover": "Discover",
+ "common.mode.advanced": "Advanced",
+ "common.mode.open_lab": "Analysis workspace",
+ "brand.atlas": "Neighborhoods",
+ "brand.transit": "Transit",
+ "brand.nav": "Product",
+ "brand.picker": "City",
+ "brand.search": "Search cities",
+ "brand.none": "No city matches",
+ "brand.more": "More cities in Transit Reach",
+ "common.footer.analytics": "Uses cookieless, aggregate analytics (GoatCounter). No cookies, no tracking IDs."
 }

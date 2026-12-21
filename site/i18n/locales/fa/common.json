@@ -15,10 +15,21 @@
  "common.footer.classic": "تغییر به نمای کلاسیک",
  "common.footer.new": "تغییر به نمای جدید",
  "common.footer.classic.note": "نمای جدید را هر زمان می‌توانید خاموش کنید؛ هیچ چیز دیگری تغییر نمی‌کند.",
- "common.footer.analytics": "از تحلیل‌های تجمیعی بدون کوکی (GoatCounter) استفاده می‌کند. بدون کوکی و بدون شناسه ردیابی.",
  "common.unit.pp": "{v} واحد درصد",
  "common.unit.m2": "{v} متر مربع",
  "common.unit.km2": "{v} کیلومتر مربع",
  "common.unit.per_km2": "{v} در کیلومتر مربع",
- "common.unit.fl": "{v} طبقه"
+ "common.unit.fl": "{v} طبقه",
+ "common.mode.label": "حالت نمایش",
+ "common.mode.discover": "کاوش",
+ "common.mode.advanced": "پیشرفته",
+ "common.mode.open_lab": "محیط تحلیل",
+ "brand.atlas": "محله‌ها",
+ "brand.transit": "حمل‌ونقل",
+ "brand.nav": "محصول",
+ "brand.picker": "شهر",
+ "brand.search": "جست‌وجوی شهر",
+ "brand.none": "شهری پیدا نشد",
+ "brand.more": "شهرهای بیشتر در Transit Reach",
+ "common.footer.analytics": "از تحلیل‌های تجمیعی بدون کوکی (GoatCounter) استفاده می‌کند. بدون کوکی و بدون شناسه ردیابی."
 }

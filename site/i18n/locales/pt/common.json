@@ -15,10 +15,21 @@
  "common.footer.classic": "Mudar para o visual clássico",
  "common.footer.new": "Mudar para o novo visual",
  "common.footer.classic.note": "O novo visual pode ser desativado a qualquer momento; nada mais muda.",
- "common.footer.analytics": "Usa estatísticas agregadas sem cookies (GoatCounter). Sem cookies nem identificadores de rastreamento.",
  "common.unit.pp": "{v} p.p.",
  "common.unit.m2": "{v} m²",
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
- "common.unit.fl": "{v} and."
+ "common.unit.fl": "{v} and.",
+ "common.mode.label": "Modo de experiência",
+ "common.mode.discover": "Descobrir",
+ "common.mode.advanced": "Avançado",
+ "common.mode.open_lab": "Espaço de análise",
+ "brand.atlas": "Bairros",
+ "brand.transit": "Transporte",
+ "brand.nav": "Produto",
+ "brand.picker": "Cidade",
+ "brand.search": "Pesquisar cidades",
+ "brand.none": "Nenhuma cidade corresponde",
+ "brand.more": "Mais cidades no Transit Reach",
+ "common.footer.analytics": "Usa estatísticas agregadas sem cookies (GoatCounter). Sem cookies nem identificadores de rastreamento."
 }

@@ -4,6 +4,8 @@
   const I = window.I18n, $ = (s, r = document) => r.querySelector(s);
   const GLOBE = '<svg viewBox="0 0 16 16" aria-hidden="true" width="16" height="16"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M1.8 8h12.4M8 1.8c2 1.8 3 3.9 3 6.2s-1 4.4-3 6.2c-2-1.8-3-3.9-3-6.2s1-4.4 3-6.2z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
   const CHEV = '<svg viewBox="0 0 10 6" aria-hidden="true" width="10" height="6"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+  const COMPASS = '<svg viewBox="0 0 16 16" aria-hidden="true" width="14" height="14"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/><polygon points="10.8,5.2 9.1,9.1 5.2,10.8 6.9,6.9" fill="currentColor"/></svg>';
+  const SLIDERS = '<svg viewBox="0 0 16 16" aria-hidden="true" width="14" height="14"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="5" cy="4" r="1.6" fill="currentColor"/><circle cx="11" cy="8" r="1.6" fill="currentColor"/><circle cx="6.5" cy="12" r="1.6" fill="currentColor"/></svg>';
   let uid = 0;
 
   const refreshers = [];
@@ -64,7 +66,46 @@
     label();
   }
 
-  /* classic / new look switch. Stored in localStorage and shared by every page; ?ui=classic and ?ui=new do the same. */
+  function mountModeSwitch(host) {
+    if (host.dataset.mounted) return;
+    host.dataset.mounted = '1';
+    host.classList.add('mode-sw');
+    host.setAttribute('role', 'group');
+    host.innerHTML = `<button type="button" data-mode-btn="discover">${COMPASS}<span></span></button><button type="button" data-mode-btn="advanced">${SLIDERS}<span></span></button>`;
+    const dBtn = host.querySelector('[data-mode-btn="discover"]');
+    const aBtn = host.querySelector('[data-mode-btn="advanced"]');
+    const sync = () => {
+      const cur = host.dataset.modeActive || document.documentElement.dataset.mode || 'discover';
+      dBtn.setAttribute('aria-pressed', String(cur === 'discover'));
+      aBtn.setAttribute('aria-pressed', String(cur === 'advanced'));
+      if (!commonReady && !I.has('common.mode.discover')) return;
+      host.setAttribute('aria-label', I.t('common.mode.label'));
+      dBtn.querySelector('span').textContent = I.t('common.mode.discover');
+      aBtn.querySelector('span').textContent = I.t('common.mode.advanced');
+    };
+    host.onclick = e => {
+      const b = e.target.closest('button[data-mode-btn]');
+      if (!b) return;
+      const next = b.dataset.modeBtn;
+      const prev = host.dataset.modeActive || document.documentElement.dataset.mode || 'discover';
+      window.AtlasBoot?.setMode?.(next, true);
+      if (typeof window.AtlasModeNavigate === 'function') {
+        window.AtlasModeNavigate(next);
+        return;
+      }
+      const u = new URL(location.href);
+      if (u.searchParams.has('mode')) {
+        u.searchParams.delete('mode');
+        try { history.replaceState(null, '', u.href); } catch (_) { }
+      }
+    };
+    addEventListener('atlas-lang', sync);
+    addEventListener('atlas-mode', sync);
+    refreshers.push(sync);
+    sync();
+  }
+
+  /* classic / new look. Stored in localStorage and shared by every page; ?ui=classic and ?ui=new do the same. */
   function mountUiSwitch(host) {
     const classic = document.documentElement.dataset.ui === 'classic';
     host.innerHTML = `<button type="button" class="linklike ui-btn"></button>`;
@@ -83,10 +124,11 @@
   }
 
   function init() {
+    document.querySelectorAll('[data-mode-switch]').forEach(mountModeSwitch);
     document.querySelectorAll('[data-lang-menu]').forEach(mountLang);
     document.querySelectorAll('[data-ui-switch]').forEach(mountUiSwitch);
   }
-  window.AtlasUI = { mountLang, mountUiSwitch, init };
+  window.AtlasUI = { mountModeSwitch, mountLang, mountUiSwitch, init };
   const go = () => {
     init();
     I.load(['common']).then(() => {

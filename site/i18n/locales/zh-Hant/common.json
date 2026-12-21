@@ -15,10 +15,21 @@
  "common.footer.classic": "切換至經典版面",
  "common.footer.new": "切換至新版面",
  "common.footer.classic.note": "隨時都可以關閉新版面,其他設定不會有任何變動。",
- "common.footer.analytics": "使用無 Cookie 的彙總統計（GoatCounter）。不使用 Cookie，也沒有追蹤 ID。",
  "common.unit.pp": "{v} 個百分點",
  "common.unit.m2": "{v} m²",
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
- "common.unit.fl": "{v} 層樓"
+ "common.unit.fl": "{v} 層樓",
+ "common.mode.label": "體驗模式",
+ "common.mode.discover": "探索",
+ "common.mode.advanced": "進階",
+ "common.mode.open_lab": "分析工作區",
+ "brand.atlas": "街區",
+ "brand.transit": "交通",
+ "brand.nav": "產品",
+ "brand.picker": "城市",
+ "brand.search": "搜尋城市",
+ "brand.none": "沒有符合的城市",
+ "brand.more": "在 Transit Reach 中查看更多城市",
+ "common.footer.analytics": "使用無 Cookie 的彙總統計（GoatCounter）。不使用 Cookie，也沒有追蹤 ID。"
 }

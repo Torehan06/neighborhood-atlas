@@ -200,6 +200,10 @@ def turkey(c):
         n = int(r["ERKEK"] or 0) + int(r["KADIN"] or 0); lo = int(re.match(r"\d+", r["YAS_GRUBU"]).group())
         a = acc.setdefault(norm(r["ILCE"]), [0, 0, 0]); a[0] += n; a[1] += n * (lo < 15); a[2] += n * (lo >= 65)
       agesh = {d: (a[1] / a[0], a[2] / a[0]) for d, a in acc.items() if a[0]}
+    elif c.get("tr_age") == "csv":                          # TÜİK district age groups reprinted by the provincial İŞKUR board (tr_district_age.py)
+      import csv as _csv
+      for r in _csv.DictReader(l for l in open(ROOT / "data" / "age" / f"tuik_ilce_yas_2023_{c['slug']}.csv", encoding="utf-8") if not l.startswith("#")):
+        t = float(r["total"]); agesh[norm(r["district"])] = (float(r["age0_14"]) / t, float(r["age65plus"]) / t)
     aid = {}
     if c.get("tr_aid") == "ibb":                            # İBB monthly cash support (Sosyal Destek İstanbulkart), households per mahalle
       A = read_xlsx(get("https://data.ibb.gov.tr/dataset/1f92165c-d8f4-4020-a858-3fd9cf6d00b7/resource/7d35492c-255c-46d7-b640-c0e60b3b2d3b/download/mahallelere-gore-sosyal-yardm-alan-istanbulkart-hane-says_2024.xlsx",
@@ -240,11 +244,13 @@ def turkey(c):
             e = est.get(u["id"]); ok = e and e["conf"] != "district"
             u["local"] = {"median_age": e["median"] if ok else None, "p65": e["p65"] if ok else None,
                           "nonvoter": e["nonvoter"] if e else None, **u["local"]}
+            if ok and e.get("check"): u["local"]["age_check"] = e["check"]    # implausible estimate (pipeline/age.py age_checks): keep the numbers, flag them
         else:                                               # no district age groups: only the voter-roll gap, from the counts
             P = u["pop"]
             u["local"] = {"nonvoter": round(100 * max(0.0, 1 - v / P), 1) if P >= 500 and v and v <= P * 1.05 else None, **u["local"]}
     print(f"{c['slug']}: {len(keep)} districts, {len(units)} mahalle, {len(miss)} without a TÜİK match: {miss[:12]}")
-    src = {"ibb": "2023 district age groups (via İBB)", "izmir": "district age groups (TÜİK via İzmir BB open data)"}.get(c.get("tr_age"))
+    src = {"ibb": "2023 district age groups (via İBB)", "izmir": "district age groups (TÜİK via İzmir BB open data)",
+           "csv": "2023 district age groups (TÜİK ADNKS, reprinted by the provincial İŞKUR employment board)"}.get(c.get("tr_age"))
     census = "TÜİK ADNKS 31.12.2023 mahalle population" + (f" and {src}" if src else "") + "; YSK 2023 voter roll via hamikumbasar/turkiye-secim-haritasi" \
              + ("; İBB social support 2024" if aid else "") + "; mahalle boundaries from OpenStreetMap"
     fields = ([("median_age", "Median age (estimate)", "age"), ("p65", "Aged 65+ (estimate)", "pct")] if agesh else []) \
@@ -353,6 +359,13 @@ def wfs_json(base, layer, path, **extra):
                                 "outputFormat": "application/json", "srsName": "EPSG:4326", **extra})
     return json.loads(get(f"{base}?{q}", path).read_text())["features"]
 
+def berlin_age_fields(a):
+    """Age shares from the Einwohnerregister age bands of one planning area (data/age/berlin_plr_age.csv, see berlin_age.py)."""
+    T = int(a["total"]) if a else 0
+    n = lambda *ks: sum(int(a[k]) for k in ks)
+    if T < 100: return {"p65": None, "u15": None, "young_adults": None}
+    return {"p65": pct(n("a65p"), T), "u15": pct(n("u6", "a6_14"), T), "young_adults": pct(n("a18_26", "a27_44"), T)}
+
 def berlin(c):
     """Berlin: Monitoring Soziale Stadtentwicklung 2025 (Senate department, data 31.12.2024) on the 542 LOR planning areas."""
     raw = raw_dir(c["slug"]); B = "https://gdi.berlin.de/services/wfs/"
@@ -360,6 +373,7 @@ def berlin(c):
     idx = {f["properties"]["plr_id"]: f["properties"] for f in wfs_json(B + "mss_2025", "mss_2025:mss2025_indexind_542", raw / "mss_idx.json")}
     ctx = {f["properties"]["plr_id"]: f["properties"] for f in wfs_json(B + "mss_2025", "mss_2025:mss2025_kontextind_542", raw / "mss_ctx.json")}
     ok = lambda v: None if v is None or v <= -999 else round(v, 1)
+    age = {r["plr_id"]: r for r in csv.DictReader(l for l in open(ROOT / "data" / "age" / "berlin_plr_age.csv", encoding="utf-8") if not l.startswith("#"))}
     units = []
     for f in plr:
         p = f["properties"]; i, k = idx.get(p["plr_id"], {}), ctx.get(p["plr_id"], {})
@@ -368,10 +382,12 @@ def berlin(c):
                "single_parent": ok(k.get("ki_02")), "old_poverty": ok(k.get("ki_03")), "migration": ok(k.get("ki_05")),
                "foreign": ok(k.get("ki_16")), "city_owned": ok(k.get("ki_08")), "stayers": ok(k.get("ki_10")), "space": ok(k.get("ki_15"))}
         if not valid: loc = {x: None for x in loc}
+        loc = {**berlin_age_fields(age.get(p["plr_id"])), **loc}
         units.append({"id": p["plr_id"], "name": p["plr_name"], "alt": p["bzr_name"], "group": p["bez"].split(" - ", 1)[-1],
                       "pop": int(P), "res": valid and P >= 300, "geometry": shapely.make_valid(shape(f["geometry"])), "local": loc})
-    return units, {"census": "Monitoring Soziale Stadtentwicklung 2025 (Senatsverwaltung für Stadtentwicklung, register data 31.12.2024), LOR 2021 planning areas",
-                   "fields": [("unemployed", "Registered unemployed (of 15–65)", "pct"), ("transfer", "Receiving welfare transfers (SGB II/XII)", "pct"),
+    return units, {"census": "Monitoring Soziale Stadtentwicklung 2025 (Senatsverwaltung für Stadtentwicklung, register data 31.12.2024) and Einwohnerregisterstatistik A I 16 (Amt für Statistik Berlin-Brandenburg, age bands at 31.12.2025, CC BY 3.0 DE), LOR 2021 planning areas",
+                   "fields": [("p65", "Aged 65+", "pct"), ("u15", "Under 15", "pct"), ("young_adults", "Aged 18–44", "pct"),
+                              ("unemployed", "Registered unemployed (of 15–65)", "pct"), ("transfer", "Receiving welfare transfers (SGB II/XII)", "pct"),
                               ("child_poverty", "Children under 15 in households on SGB II", "pct"), ("single_parent", "Single-parent households (of households with children)", "pct"),
                               ("old_poverty", "Aged 65+ receiving basic income support", "pct"), ("migration", "Migration background", "pct"),
                               ("foreign", "Foreign nationals", "pct"), ("city_owned", "Homes owned by the city's housing companies", "pct"),

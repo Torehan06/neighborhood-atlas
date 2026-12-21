@@ -15,10 +15,21 @@
  "common.footer.classic": "क्लासिक रूप पर जाएँ",
  "common.footer.new": "नए रूप पर जाएँ",
  "common.footer.classic.note": "नया रूप किसी भी समय बंद किया जा सकता है; बाकी कुछ भी नहीं बदलता।",
- "common.footer.analytics": "कुकी-रहित, समेकित एनालिटिक्स (GoatCounter) का उपयोग करता है। कोई कुकी नहीं, कोई ट्रैकिंग आईडी नहीं।",
  "common.unit.pp": "{v} प्रतिशत अंक",
  "common.unit.m2": "{v} m²",
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
- "common.unit.fl": "{v} मंज़िल"
+ "common.unit.fl": "{v} मंज़िल",
+ "common.mode.label": "अनुभव मोड",
+ "common.mode.discover": "खोजें",
+ "common.mode.advanced": "उन्नत",
+ "common.mode.open_lab": "विश्लेषण कार्यक्षेत्र",
+ "brand.atlas": "मोहल्ले",
+ "brand.transit": "परिवहन",
+ "brand.nav": "उत्पाद",
+ "brand.picker": "शहर",
+ "brand.search": "शहर खोजें",
+ "brand.none": "कोई शहर नहीं मिला",
+ "brand.more": "Transit Reach में और शहर",
+ "common.footer.analytics": "कुकी-रहित, समेकित एनालिटिक्स (GoatCounter) का उपयोग करता है। कोई कुकी नहीं, कोई ट्रैकिंग आईडी नहीं।"
 }

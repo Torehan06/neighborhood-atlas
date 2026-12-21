@@ -1,0 +1,9 @@
+{
+  "name": "atlas-live-check",
+  "private": true,
+  "description": "Smoke test of the live Atlas and Transit Reach sites (see pipeline/live/run.mjs and .github/workflows/live-check.yml)",
+  "type": "module",
+  "dependencies": {
+    "playwright": "1.49.1"
+  }
+}

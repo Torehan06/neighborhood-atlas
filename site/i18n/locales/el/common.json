@@ -15,10 +15,21 @@
  "common.footer.classic": "Μετάβαση στην κλασική εμφάνιση",
  "common.footer.new": "Μετάβαση στη νέα εμφάνιση",
  "common.footer.classic.note": "Η νέα εμφάνιση μπορεί να απενεργοποιηθεί ανά πάσα στιγμή· τίποτα άλλο δεν αλλάζει.",
- "common.footer.analytics": "Χρησιμοποιεί συγκεντρωτικά στατιστικά χωρίς cookies (GoatCounter). Χωρίς cookies, χωρίς αναγνωριστικά παρακολούθησης.",
  "common.unit.pp": "{v} π.μ.",
  "common.unit.m2": "{v} m²",
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
- "common.unit.fl": "{v} ορ."
+ "common.unit.fl": "{v} ορ.",
+ "common.mode.label": "Λειτουργία προβολής",
+ "common.mode.discover": "Ανακάλυψη",
+ "common.mode.advanced": "Για προχωρημένους",
+ "common.mode.open_lab": "Χώρος ανάλυσης",
+ "brand.atlas": "Γειτονιές",
+ "brand.transit": "Συγκοινωνίες",
+ "brand.nav": "Προϊόν",
+ "brand.picker": "Πόλη",
+ "brand.search": "Αναζήτηση πόλεων",
+ "brand.none": "Καμία πόλη δεν ταιριάζει",
+ "brand.more": "Περισσότερες πόλεις στο Transit Reach",
+ "common.footer.analytics": "Χρησιμοποιεί συγκεντρωτικά στατιστικά χωρίς cookies (GoatCounter). Χωρίς cookies, χωρίς αναγνωριστικά παρακολούθησης."
 }

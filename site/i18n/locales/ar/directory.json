@@ -87,5 +87,6 @@
  "directory.year_contest_or_choice": "السنة، المسابقة أو الاختيار",
  "directory.search_election_results": "نتائج انتخابات البحث",
  "directory.count": "عرض {shown} عن {total} أماكن",
- "directory.matches": "المباريات: {count}"
+ "directory.matches": "المباريات: {count}",
+ "directory.predecessor_note": "أُنشئت هذه المنطقة عام 2008، لذا لا توجد لها نتائج خاصة قبل ذلك. كانت أجزاء من مساحتها تابعة سابقًا لـ {parents}؛ والنتائج أدناه تخص المنطقة بأكملها وتشمل أيضًا مناطق خارج هذه المنطقة."
 }

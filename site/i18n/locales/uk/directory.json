@@ -87,5 +87,6 @@
  "directory.year_contest_or_choice": "Рік, конкурс або вибір",
  "directory.search_election_results": "Результати виборів у пошуках",
  "directory.count": "Показуючи {shown} від {total} місця",
- "directory.matches": "Матчі: {count}"
+ "directory.matches": "Матчі: {count}",
+ "directory.predecessor_note": "Цей район створено 2008 року, тож власних результатів до того в нього немає. Частина його території раніше входила до: {parents}; наведені нижче результати стосуються всього того району й охоплюють також території поза нинішнім."
 }

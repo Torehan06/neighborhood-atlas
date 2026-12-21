@@ -1,4 +1,5 @@
 {
+ "home.analysis": "Analyse",
  "home.title": "Wijkenatlas: elke stad",
  "home.meta": "Vergelijk wijken in {cities} steden, overal op dezelfde manier gemeten: bevolking, openbaar vervoer, straten, groen, zomerhitte en meer.",
  "home.nav.cities": "Steden",
@@ -43,5 +44,20 @@
  "home.card.open": "Open atlas",
  "home.data.title": "Open data, open methode",
  "home.data.text": "Elk getal op elke pagina kan worden gedownload als CSV of GeoJSON, en de pijplijn die alles opnieuw opbouwt staat op GitHub. Elke laag geeft aan of de gegevens gemeten, gemodelleerd of geschat zijn.",
- "home.data.link": "Broncode en methode"
+ "home.data.link": "Broncode en methode",
+ "home.discover.hero.title": "Elke buurt, helder verteld.",
+ "home.discover.hero.lede": "Begin met alledaagse vragen: hoe voelt het dagelijks leven, hoe makkelijk reis je zonder auto, wie woont er en hoe verhoudt het zich tot buurten in de buurt.",
+ "home.discover.how.1.title": "Kies een stad",
+ "home.discover.how.1.text": "Gebruik een thema hieronder, zoek op naam of klik op een stip op de sterrenkaart.",
+ "home.discover.how.2.title": "Stel alledaagse vragen",
+ "home.discover.how.2.text": "Schakel tussen lopen en ov, groen, zomerhitte of het dagelijks leven ter plekke.",
+ "home.discover.how.3.title": "Vergelijk zij aan zij",
+ "home.discover.how.3.text": "Open het verhaal van een buurt, zie wat opvalt en vergelijk haar met een andere buurt.",
+ "home.discover.themes.label": "Verken op thema",
+ "home.discover.theme.all": "Alle steden",
+ "home.discover.theme.mega": "Megasteden (5M+)",
+ "home.discover.theme.mid": "Minder dan 2M inwoners",
+ "home.discover.theme.europe": "Europa",
+ "home.discover.theme.americas": "Amerika",
+ "home.discover.theme.asia_pacific": "Azië & Pacific"
 }

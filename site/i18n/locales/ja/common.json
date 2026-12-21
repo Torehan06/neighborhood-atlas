@@ -15,10 +15,21 @@
  "common.footer.classic": "従来のデザインに切り替える",
  "common.footer.new": "新しいデザインに切り替える",
  "common.footer.classic.note": "新しいデザインはいつでもオフにできます。ほかの設定は変わりません。",
- "common.footer.analytics": "Cookieを使わない集計アクセス解析（GoatCounter）を使用しています。Cookieも追跡IDもありません。",
  "common.unit.pp": "{v}ポイント",
  "common.unit.m2": "{v} m²",
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
- "common.unit.fl": "{v}階"
+ "common.unit.fl": "{v}階",
+ "common.mode.label": "表示モード",
+ "common.mode.discover": "ディスカバー",
+ "common.mode.advanced": "詳細分析",
+ "common.mode.open_lab": "分析ワークスペース",
+ "brand.atlas": "近隣地区",
+ "brand.transit": "交通",
+ "brand.nav": "プロダクト",
+ "brand.picker": "都市",
+ "brand.search": "都市を検索",
+ "brand.none": "該当する都市がありません",
+ "brand.more": "Transit Reach のその他の都市",
+ "common.footer.analytics": "Cookieを使わない集計アクセス解析（GoatCounter）を使用しています。Cookieも追跡IDもありません。"
 }

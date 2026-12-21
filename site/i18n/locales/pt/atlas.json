@@ -451,5 +451,8 @@
  "atlas.note.stockholm.0": "Categoria: Municípios de Estocolmo, Solna e Sundbyberg. O rendimento é equivalizado à renda disponível por pessoa.",
  "atlas.note.sydney.0": "Apenas áreas SA2 que caem totalmente dentro do extrato do OpenStreetMap estão incluídas, o que abrange os subúrbios interno e médio, mas não o anel externo.",
  "atlas.note.toronto.0": "Os 158 bairros de planejamento social da cidade de Toronto, de seus perfis de vizinhança de 2021 (25% de dados de amostra do censo).",
- "atlas.note.washington.0": "As unidades são os 46 aglomerados de bairros do Escritório de Planejamento da DC; cada um é nomeado após seus três primeiros bairros. Os tratos são repartidos por área."
+ "atlas.note.washington.0": "As unidades são os 46 aglomerados de bairros do Escritório de Planejamento da DC; cada um é nomeado após seus três primeiros bairros. Os tratos são repartidos por área.",
+ "atlas.heat.partial": "<b>Dados incompletos.</b> A temperatura de superfície no verão cobre apenas {pct} dos bairros de {city}: nuvens e lacunas nas cenas de satélite deixam o resto em branco, e a comparação é com a média dos bairros cobertos. <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">Dados de origem: Landsat Collection 2 Level-2</a>",
+ "atlas.heat.partial_blank": "Sem medição para este bairro (em branco significa sem dados, não fresco).",
+ "atlas.age_check": "A estimativa pode não ser fiável aqui: o recenseamento eleitoral em que o modelo se baseia parece invulgar para este bairro."
 }

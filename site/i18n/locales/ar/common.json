@@ -15,10 +15,21 @@
  "common.footer.classic": "التبديل إلى المظهر الكلاسيكي",
  "common.footer.new": "التبديل إلى المظهر الجديد",
  "common.footer.classic.note": "يمكن إيقاف المظهر الجديد في أي وقت، ولا يتغيّر أي شيء آخر.",
- "common.footer.analytics": "يستخدم تحليلات إجمالية بدون ملفات تعريف ارتباط (GoatCounter). بلا ملفات تعريف ارتباط وبلا معرّفات تتبع.",
  "common.unit.pp": "{v} نقطة مئوية",
  "common.unit.m2": "{v} م²",
  "common.unit.km2": "{v} كم²",
  "common.unit.per_km2": "{v}/كم²",
- "common.unit.fl": "{v} طابق"
+ "common.unit.fl": "{v} طابق",
+ "common.mode.label": "وضع التجربة",
+ "common.mode.discover": "استكشاف",
+ "common.mode.advanced": "متقدم",
+ "common.mode.open_lab": "مساحة التحليل",
+ "brand.atlas": "الأحياء",
+ "brand.transit": "النقل",
+ "brand.nav": "المنتج",
+ "brand.picker": "المدينة",
+ "brand.search": "ابحث عن مدينة",
+ "brand.none": "لا توجد مدينة مطابقة",
+ "brand.more": "مدن أخرى في Transit Reach",
+ "common.footer.analytics": "يستخدم تحليلات إجمالية بدون ملفات تعريف ارتباط (GoatCounter). بلا ملفات تعريف ارتباط وبلا معرّفات تتبع."
 }

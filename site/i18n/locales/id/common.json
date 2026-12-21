@@ -15,10 +15,21 @@
  "common.footer.classic": "Beralih ke tampilan klasik",
  "common.footer.new": "Beralih ke tampilan baru",
  "common.footer.classic.note": "Tampilan baru dapat dinonaktifkan kapan saja; tidak ada hal lain yang berubah.",
- "common.footer.analytics": "Menggunakan analitik agregat tanpa cookie (GoatCounter). Tanpa cookie, tanpa ID pelacakan.",
  "common.unit.pp": "{v} pp",
  "common.unit.m2": "{v} m²",
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
- "common.unit.fl": "{v} lantai"
+ "common.unit.fl": "{v} lantai",
+ "common.mode.label": "Mode pengalaman",
+ "common.mode.discover": "Jelajah",
+ "common.mode.advanced": "Lanjutan",
+ "common.mode.open_lab": "Ruang kerja analisis",
+ "brand.atlas": "Lingkungan",
+ "brand.transit": "Transportasi",
+ "brand.nav": "Produk",
+ "brand.picker": "Kota",
+ "brand.search": "Cari kota",
+ "brand.none": "Tidak ada kota yang cocok",
+ "brand.more": "Kota lain di Transit Reach",
+ "common.footer.analytics": "Menggunakan analitik agregat tanpa cookie (GoatCounter). Tanpa cookie, tanpa ID pelacakan."
 }

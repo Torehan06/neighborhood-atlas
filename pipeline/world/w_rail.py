@@ -117,10 +117,17 @@ def main(slug):
                       "geometry": [[[round(la, 5), round(lo, 5)] for lo, la in p.coords] for p in parts], "stops": st})
     order = {m: i for i, m in enumerate(("train", "subway", "monorail", "light_rail", "tram"))}
     lines.sort(key=lambda l: (order[l["mode"]], l["ref"], l["name"], l["id"]))
+    from station_catalog import catalog
+    source = catalog(slug)
+    if source:
+        supplied = {line["ref"] for line in source["lines"]}
+        lines = [line for line in lines if line["ref"] not in supplied]
+        for line in lines:
+            line.pop("stops")
     json.dump({"lines": lines}, open(data_dir(slug) / "rail.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     by = {}
     for l in lines: by[l["mode"]] = by.get(l["mode"], 0) + 1
-    print(f"{slug}: {len(lines)} lines {by}, {sum(len(l['stops']) for l in lines)} stops, "
+    print(f"{slug}: {len(lines)} lines {by}, {sum(len(l.get('stops', [])) for l in lines)} stops, "
           f"{(data_dir(slug) / 'rail.json').stat().st_size // 1024} KB")
 
 

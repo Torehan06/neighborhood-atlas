@@ -87,5 +87,6 @@
  "directory.year_contest_or_choice": "Ano, concurso ou escolha",
  "directory.search_election_results": "Pesquisar resultados eleitorais",
  "directory.count": "Mostrando {shown} de {total} locais",
- "directory.matches": "Jogos: {count}"
+ "directory.matches": "Jogos: {count}",
+ "directory.predecessor_note": "Este distrito foi criado em 2008, por isso não tem resultados próprios anteriores. Partes da sua área pertenciam antes a {parents}; os resultados abaixo são de todo esse distrito e incluem também áreas fora deste."
 }

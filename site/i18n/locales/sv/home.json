@@ -1,4 +1,5 @@
 {
+ "home.analysis": "Analys",
  "home.title": "Stadsdelsatlas: alla städer",
  "home.meta": "Jämför stadsdelar i {cities} städer, mätta på samma sätt överallt: befolkning, kollektivtrafik, gator, grönytor, sommarvärme med mera.",
  "home.nav.cities": "Städer",
@@ -43,5 +44,20 @@
  "home.card.open": "Öppna atlasen",
  "home.data.title": "Öppna data, öppen metod",
  "home.data.text": "Varje siffra på varje sida kan laddas ned som CSV eller GeoJSON, och pipelinen som bygger upp den på nytt finns på GitHub. Varje lager anger om det är uppmätt, modellerat eller uppskattat.",
- "home.data.link": "Källkod och metod"
+ "home.data.link": "Källkod och metod",
+ "home.discover.hero.title": "Varje stadsdel, tydligt berättad.",
+ "home.discover.hero.lede": "Börja med vardagsfrågor: hur känns vardagen där, hur lätt är det att ta sig fram utan bil, vilka bor där och hur står den sig mot andra platser.",
+ "home.discover.how.1.title": "Välj en stad",
+ "home.discover.how.1.text": "Välj ett tema nedan, sök på namn eller klicka på en prick på stjärnkartan.",
+ "home.discover.how.2.title": "Ställ vardagsfrågor",
+ "home.discover.how.2.text": "Växla mellan gång och kollektivtrafik, grönytor, sommarvärme eller lokalt stadsliv.",
+ "home.discover.how.3.title": "Jämför sida vid sida",
+ "home.discover.how.3.text": "Öppna ett områdes berättelse, se vad som utmärker det och jämför med ett annat.",
+ "home.discover.themes.label": "Utforska efter tema",
+ "home.discover.theme.all": "Alla städer",
+ "home.discover.theme.mega": "Megastäder (5M+)",
+ "home.discover.theme.mid": "Under 2M invånare",
+ "home.discover.theme.europe": "Europa",
+ "home.discover.theme.americas": "Amerika",
+ "home.discover.theme.asia_pacific": "Asien och Stillahavet"
 }

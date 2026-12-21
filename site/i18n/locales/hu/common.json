@@ -15,10 +15,21 @@
  "common.footer.classic": "Váltás a klasszikus kinézetre",
  "common.footer.new": "Váltás az új kinézetre",
  "common.footer.classic.note": "Az új kinézet bármikor kikapcsolható; semmi más nem változik.",
- "common.footer.analytics": "Süti nélküli, összesített analitikát használ (GoatCounter). Nincsenek sütik, nincsenek nyomkövető azonosítók.",
  "common.unit.pp": "{v} százalékpont",
  "common.unit.m2": "{v} m²",
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
- "common.unit.fl": "{v} emelet"
+ "common.unit.fl": "{v} emelet",
+ "common.mode.label": "Megjelenítési mód",
+ "common.mode.discover": "Felfedezés",
+ "common.mode.advanced": "Haladó",
+ "common.mode.open_lab": "Elemző munkaterület",
+ "brand.atlas": "Városrészek",
+ "brand.transit": "Közlekedés",
+ "brand.nav": "Termék",
+ "brand.picker": "Város",
+ "brand.search": "Városok keresése",
+ "brand.none": "Nincs egyező város",
+ "brand.more": "További városok a Transit Reachben",
+ "common.footer.analytics": "Süti nélküli, összesített analitikát használ (GoatCounter). Nincsenek sütik, nincsenek nyomkövető azonosítók."
 }

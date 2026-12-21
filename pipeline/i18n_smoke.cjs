@@ -29,7 +29,7 @@ const { I18n: I, AtlasApp: A } = context.window;
 async function test() {
   assert.equal(I.lang, 'en');
   assert.equal(I.LANGS.length, 26);
-  await I.load(['common', 'cities', 'home', 'atlas', 'directory', 'ankara', 'controls', 'story', 'terms']);
+  await I.load(['common', 'cities', 'home', 'atlas', 'discover', 'directory', 'ankara', 'controls', 'story', 'terms']);
   const unit = { name: 'İstasyon', area_km2: 1.25, pop: 12345, density: 9876, m: { rail800: 0 } };
   for (const { code } of I.LANGS) {
     await I.setLang(code, { persist: false, url: false });
@@ -51,6 +51,8 @@ async function test() {
     for (const n of [0, 1, 2, 5, 100]) {
       assert.ok(I.t('atlas.header.sub', { n, pop: 'P', country: 'C' }).includes(I.n(n)), code);
     }
+    assert.doesNotMatch(I.t('discover.q.like'), /discover\.|[{}]|undefined/);
+    assert.ok(I.t('discover.legend.you_are_here', { v: I.n(42) }).includes(I.n(42)), code);
   }
   assert.deepEqual(failures, []);
   console.log('Verified formatting and profiles in all 26 locales.');

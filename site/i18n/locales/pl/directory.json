@@ -87,5 +87,6 @@
  "directory.year_contest_or_choice": "Rok, konkurs lub wybór",
  "directory.search_election_results": "Wyniki wyborów wyszukiwania",
  "directory.count": "Pokaz {shown} z {total} miejsca",
- "directory.matches": "Mecze: {count}"
+ "directory.matches": "Mecze: {count}",
+ "directory.predecessor_note": "Ta dzielnica powstała w 2008 roku, więc nie ma własnych wyników sprzed tej daty. Części jej obszaru należały wcześniej do: {parents}; poniższe wyniki dotyczą całej tamtej dzielnicy i obejmują też obszary spoza obecnej."
 }

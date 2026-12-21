@@ -1,0 +1,4 @@
+{
+  "note": "Features the capability manifest lists as available that the city page does not render yet. The parity test (pipeline/visual/parity.mjs) fails if a feature is missing from this list and not rendering, and also fails if a listed gap now renders, so this file can only shrink.",
+  "gaps": []
+}

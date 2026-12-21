@@ -15,10 +15,21 @@
  "common.footer.classic": "Вернуться к классическому оформлению",
  "common.footer.new": "Перейти к новому оформлению",
  "common.footer.classic.note": "Новое оформление можно отключить в любой момент; больше ничего не изменится.",
- "common.footer.analytics": "Использует агрегированную аналитику без cookie (GoatCounter). Никаких cookie и идентификаторов отслеживания.",
  "common.unit.pp": "{v} п. п.",
  "common.unit.m2": "{v} м²",
  "common.unit.km2": "{v} км²",
  "common.unit.per_km2": "{v}/км²",
- "common.unit.fl": "{v} эт."
+ "common.unit.fl": "{v} эт.",
+ "common.mode.label": "Режим просмотра",
+ "common.mode.discover": "Обзор",
+ "common.mode.advanced": "Расширенный",
+ "common.mode.open_lab": "Аналитическая среда",
+ "brand.atlas": "Районы",
+ "brand.transit": "Транспорт",
+ "brand.nav": "Продукт",
+ "brand.picker": "Город",
+ "brand.search": "Поиск городов",
+ "brand.none": "Город не найден",
+ "brand.more": "Больше городов в Transit Reach",
+ "common.footer.analytics": "Использует агрегированную аналитику без cookie (GoatCounter). Никаких cookie и идентификаторов отслеживания."
 }

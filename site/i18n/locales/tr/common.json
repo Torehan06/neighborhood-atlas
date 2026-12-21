@@ -15,10 +15,21 @@
  "common.footer.classic": "Klasik görünüme geç",
  "common.footer.new": "Yeni görünüme geç",
  "common.footer.classic.note": "Yeni görünüm istediğiniz zaman kapatılabilir; başka hiçbir şey değişmez.",
- "common.footer.analytics": "Çerezsiz, toplu analitik (GoatCounter) kullanır. Çerez yok, takip kimliği yok.",
  "common.unit.pp": "{v} yüzde puan",
  "common.unit.m2": "{v} m²",
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
- "common.unit.fl": "{v} kat"
+ "common.unit.fl": "{v} kat",
+ "common.mode.label": "Deneyim modu",
+ "common.mode.discover": "Keşfet",
+ "common.mode.advanced": "Gelişmiş",
+ "common.mode.open_lab": "Analiz çalışma alanı",
+ "brand.atlas": "Mahalleler",
+ "brand.transit": "Ulaşım",
+ "brand.nav": "Ürün",
+ "brand.picker": "Kent",
+ "brand.search": "Kent ara",
+ "brand.none": "Eşleşen kent yok",
+ "brand.more": "Transit Reach'te daha fazla kent",
+ "common.footer.analytics": "Çerezsiz, toplu analitik (GoatCounter) kullanır. Çerez yok, takip kimliği yok."
 }

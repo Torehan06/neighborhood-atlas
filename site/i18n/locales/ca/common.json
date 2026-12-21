@@ -15,10 +15,21 @@
  "common.footer.classic": "Canvia a l'aspecte clàssic",
  "common.footer.new": "Canvia al nou aspecte",
  "common.footer.classic.note": "El nou aspecte es pot desactivar en qualsevol moment; no canvia res més.",
- "common.footer.analytics": "Utilitza analítiques agregades sense galetes (GoatCounter). Sense galetes ni identificadors de seguiment.",
  "common.unit.pp": "{v} pp",
  "common.unit.m2": "{v} m²",
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
- "common.unit.fl": "{v} pl."
+ "common.unit.fl": "{v} pl.",
+ "common.mode.label": "Mode d’experiència",
+ "common.mode.discover": "Descobrir",
+ "common.mode.advanced": "Avançat",
+ "common.mode.open_lab": "Espai d’anàlisi",
+ "brand.atlas": "Barris",
+ "brand.transit": "Transport",
+ "brand.nav": "Producte",
+ "brand.picker": "Ciutat",
+ "brand.search": "Cerca ciutats",
+ "brand.none": "Cap ciutat coincideix",
+ "brand.more": "Més ciutats a Transit Reach",
+ "common.footer.analytics": "Utilitza analítiques agregades sense galetes (GoatCounter). Sense galetes ni identificadors de seguiment."
 }

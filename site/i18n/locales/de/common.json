@@ -15,10 +15,21 @@
  "common.footer.classic": "Zur klassischen Ansicht wechseln",
  "common.footer.new": "Zur neuen Ansicht wechseln",
  "common.footer.classic.note": "Die neue Ansicht lässt sich jederzeit wieder ausschalten; sonst ändert sich nichts.",
- "common.footer.analytics": "Verwendet aggregierte Analysen ohne Cookies (GoatCounter). Keine Cookies, keine Tracking-IDs.",
  "common.unit.pp": "{v} Pp.",
  "common.unit.m2": "{v} m²",
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
- "common.unit.fl": "{v} Gesch."
+ "common.unit.fl": "{v} Gesch.",
+ "common.mode.label": "Ansichtsmodus",
+ "common.mode.discover": "Entdecken",
+ "common.mode.advanced": "Erweitert",
+ "common.mode.open_lab": "Analysebereich",
+ "brand.atlas": "Stadtviertel",
+ "brand.transit": "Nahverkehr",
+ "brand.nav": "Produkt",
+ "brand.picker": "Stadt",
+ "brand.search": "Städte suchen",
+ "brand.none": "Keine Stadt gefunden",
+ "brand.more": "Weitere Städte in Transit Reach",
+ "common.footer.analytics": "Verwendet aggregierte Analysen ohne Cookies (GoatCounter). Keine Cookies, keine Tracking-IDs."
 }

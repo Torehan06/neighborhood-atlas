@@ -15,10 +15,21 @@
  "common.footer.classic": "Overschakelen naar de klassieke weergave",
  "common.footer.new": "Overschakelen naar de nieuwe weergave",
  "common.footer.classic.note": "De nieuwe weergave kan op elk moment worden uitgeschakeld; verder verandert er niets.",
- "common.footer.analytics": "Gebruikt geaggregeerde statistieken zonder cookies (GoatCounter). Geen cookies, geen tracking-ID’s.",
  "common.unit.pp": "{v} %-punt",
  "common.unit.m2": "{v} m²",
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
- "common.unit.fl": "{v} verd."
+ "common.unit.fl": "{v} verd.",
+ "common.mode.label": "Ervaringsmodus",
+ "common.mode.discover": "Ontdekken",
+ "common.mode.advanced": "Geavanceerd",
+ "common.mode.open_lab": "Analysewerkruimte",
+ "brand.atlas": "Buurten",
+ "brand.transit": "Openbaar vervoer",
+ "brand.nav": "Product",
+ "brand.picker": "Stad",
+ "brand.search": "Steden zoeken",
+ "brand.none": "Geen stad gevonden",
+ "brand.more": "Meer steden in Transit Reach",
+ "common.footer.analytics": "Gebruikt geaggregeerde statistieken zonder cookies (GoatCounter). Geen cookies, geen tracking-ID’s."
 }
