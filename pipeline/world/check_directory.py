@@ -250,6 +250,16 @@ def check():
             p = rows[uid]
             assert group == (p.get('district') or p.get('group')) and p['name'] in name, (slug, uid)
         assert place_counts[slug] == Counter(r[1] for items in listings.values() for r in items), slug
+        # Guard every city against filtered OSM extracts silently dropping core categories.
+        for kind in (
+            "nightclub", "place_of_worship", "fitness_centre", "convenience", "post_office",
+            "cafe", "restaurant", "bar", "pub", "bakery", "supermarket", "pharmacy",
+            "school", "park", "hotel", "museum", "library", "hospital", "clinic",
+            "theatre", "books", "sports_centre", "stadium", "townhall", "university",
+            "kindergarten", "fast_food", "marketplace", "mall", "department_store",
+            "community_centre", "artwork", "attraction",
+        ):
+            assert place_counts[slug].get(kind, 0) > 0, (slug, kind, "check OSM extract filters")
         assert listings and listings.keys() <= rows.keys(), slug
         for items in listings.values():
             for name,category,lat,lon,*article in items:
