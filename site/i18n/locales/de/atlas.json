@@ -452,5 +452,7 @@
  "atlas.summary.rail": "{share} der Bevölkerung wohnen höchstens 800 m von einer Station entfernt.",
  "atlas.summary.walk": "Die Fußgängerfreundlichkeit erreicht {score} von 100 Punkten.",
  "atlas.summary.area": "{name} umfasst {area}.",
+ "atlas.heat.partial": "<b>Unvollständige Daten.</b> Die sommerliche Oberflächentemperatur deckt nur {pct} der Viertel von {city} ab: Wolken und Lücken in den Satellitenszenen lassen den Rest leer, verglichen wird mit dem Durchschnitt der erfassten Viertel. <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">Quelldaten: Landsat Collection 2 Level-2</a>",
+ "atlas.heat.partial_blank": "Für dieses Viertel liegt kein Wert vor (leer heißt keine Daten, nicht kühl).",
  "atlas.age_check": "Die Schätzung ist hier möglicherweise unzuverlässig: Das Wählerverzeichnis, auf das sich das Modell stützt, wirkt für dieses Viertel ungewöhnlich."
 }

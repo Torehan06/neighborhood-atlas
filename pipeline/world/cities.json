@@ -725,6 +725,7 @@
   "name": "Stockholm",
   "country": "Sweden",
   "lang": "sv",
+  "heat_min_cover": 0.25,
   "centre": [
    18.0686,
    59.3326
@@ -810,6 +811,7 @@
   "name": "Toronto",
   "country": "Canada",
   "lang": "en",
+  "heat_min_cover": 0.7,
   "centre": [
    -79.3806,
    43.6525

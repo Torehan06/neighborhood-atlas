@@ -23,7 +23,8 @@ from common import ROOT
 A = np.arange(101)
 
 def _base():
-    rows = [r for r in csv.reader(l for l in open(ROOT / "data" / "age" / "kadikoy_single_age_2023.csv") if not l.startswith("#"))][1:]
+    with (ROOT / "data" / "age" / "kadikoy_single_age_2023.csv").open(encoding="utf-8") as source:
+        rows = list(csv.reader(l for l in source if not l.startswith("#")))[1:]
     v = np.array([float(r[1]) for r in rows])                       # ages 0..74, then 75+
     mu = 0.0004 + 2.2e-5 * np.exp(0.095 * A); surv = np.exp(-np.cumsum(mu))   # Gompertz tail to spread 75+
     tail = surv[75:] / surv[75:].sum() * v[75]
@@ -75,7 +76,8 @@ def estimate(props):
     conf: "model" = normal case; "low" = under 65% of residents on the voter roll (students, conscripts,
     non-citizens) or under 1,000 residents; "district" = voter roll unusable (prisons, dorm campuses, workplaces),
     so the mahalle gets its district's average shape."""
-    tuik = {r["district"]: r for r in csv.DictReader(l for l in open(ROOT / "data" / "age" / "tuik_ilce_yas_2023.csv") if not l.startswith("#"))}
+    with (ROOT / "data" / "age" / "tuik_ilce_yas_2023.csv").open(encoding="utf-8") as source:
+        tuik = {r["district"]: r for r in csv.DictReader(l for l in source if not l.startswith("#"))}
     out = {}
     for d, t in tuik.items():
         Q = [p for p in props if p["district"] == d and (p.get("pop2023") or 0) > 0 and not p.get("osb")]

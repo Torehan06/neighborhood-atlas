@@ -44,8 +44,7 @@ INPUTS = {
     "slope": "mean slope of the ground in degrees (Copernicus DEM)",
     "relief": "elevation range inside the unit in metres (Copernicus DEM)",
 }
-LOG = {"dens", "bk", "inter"}
-LOG1P = {"street", "cen"}
+RANK_FLOORS = {"dens": 1, "bk": 1, "inter": 1, "street": 0, "cen": 0}
 
 # ---- core archetypes: (id, [(input, mode, weight)]), mode + (percentile), - (100 - percentile), mid (closeness to the middle)
 CORE = [
@@ -162,8 +161,9 @@ def tf(k, x):
     if x is None: return None
     x = float(x)
     if not math.isfinite(x): return None
-    if k in LOG: return math.log10(max(x, 1))
-    if k in LOG1P: return math.log1p(max(x, 0))
+    # Only rank matters. Keep the floors, but avoid log rounding that can
+    # collapse adjacent values into different ties on macOS and Linux.
+    if k in RANK_FLOORS: return max(x, RANK_FLOORS[k])
     return x
 
 

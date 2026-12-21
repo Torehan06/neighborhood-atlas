@@ -2,24 +2,15 @@
    All UI text comes from I18n ('atlas' + 'common' namespaces) and re-renders cleanly on 'atlas-lang'. */
 (() => {
   const I = window.I18n, $ = (s, r = document) => r.querySelector(s);
-  const track = (name, params) => window.AtlasBoot?.analytics?.track?.(name, params);
   const clip = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
-  let hasInteracted = false;
 
   // The selected panel can also change via map clicks and keyboard shortcuts.
   const tabs = [...document.querySelectorAll('.tabs [data-tab]')];
-  let lastTab = tabs.find(b => b.classList.contains('on'))?.dataset.tab || null;
   function syncTabs() {
-    let activeTab = null;
     for (const button of tabs) {
       const selected = button.classList.contains('on');
-      if (selected) activeTab = button.dataset.tab;
       button.tabIndex = selected ? 0 : -1;
       button.setAttribute('aria-selected', String(selected));
-    }
-    if (activeTab && activeTab !== lastTab) {
-      lastTab = activeTab;
-      if (hasInteracted) track('tab_view', { tab: activeTab });
     }
   }
   const observer = new MutationObserver(syncTabs);
@@ -105,10 +96,7 @@
     }
     host.onclick = e => {
       const b = e.target.closest('button[data-grp]');
-      if (b) {
-        track('layer_category_filter', { category: b.dataset.grp || 'all' });
-        onPick(b.dataset.grp);
-      }
+      if (b) onPick(b.dataset.grp);
     };
     render();
     return { render };
@@ -126,7 +114,6 @@
       host.querySelector('.onboard-close').onclick = () => {
         AtlasBoot.put('atlas-onboard', '1');
         host.hidden = true;
-        track('onboarding_dismiss', {});
       };
     }
     render();
@@ -194,11 +181,10 @@
       });
     }
 
-    function open(trig = 'shortcut') {
+    function open() {
       lastFocus = document.activeElement;
       labels(); inp.value = ''; idx = 0; back.hidden = false;
       renderList(); inp.focus({ preventScroll: true });
-      track('command_palette_open', { trigger: trig });
     }
     function close() {
       if (back.hidden) return;
@@ -214,10 +200,7 @@
         e.preventDefault();
         const it = flat[idx];
         close();
-        if (it) {
-          track('command_palette_select', { item_type: it.type || (it.layer ? 'layer' : 'unit'), item_id: it.id || it.slug || it.layer });
-          onSelect(it);
-        }
+        if (it) onSelect(it);
       }
       else if (e.key === 'Escape') { e.preventDefault(); close(); }
     };
@@ -226,23 +209,19 @@
       const b = e.target.closest('.cmdk-item');
       if (!b) return;
       const it = flat[+b.dataset.i];
-      if (it) {
-        close();
-        track('command_palette_select', { item_type: it.type || (it.layer ? 'layer' : 'unit'), item_id: it.id || it.slug || it.layer });
-        onSelect(it);
-      }
+      if (it) { close(); onSelect(it); }
     };
     cls.onclick = close;
     back.onpointerdown = e => { if (e.target === back) close(); };
-    if (trigger) trigger.onclick = () => open('button');
+    if (trigger) trigger.onclick = () => open();
     document.addEventListener('keydown', e => {
       if (back.hidden && document.querySelector('.modal-back:not([hidden]), .lang.open')) return;
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); back.hidden ? open('shortcut') : close(); return; }
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); back.hidden ? open() : close(); return; }
       if (!back.hidden && e.key === 'Escape') { e.preventDefault(); close(); return; }
       if (back.hidden && e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey) {
         const tag = document.activeElement?.tagName;
         if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT' && !document.activeElement?.isContentEditable) {
-          e.preventDefault(); open('shortcut');
+          e.preventDefault(); open();
         }
       }
     });
@@ -268,22 +247,19 @@
     };
     containFocus(dlg);
     let previous;
-    const open = (trig = 'shortcut') => {
-      previous = document.activeElement; render(); back.hidden = false; cls.focus();
-      track('shortcuts_help_open', { trigger: trig });
-    };
+    const open = () => { previous = document.activeElement; render(); back.hidden = false; cls.focus(); };
     const close = () => { back.hidden = true; previous?.focus(); };
     cls.onclick = close;
     back.onpointerdown = e => { if (e.target === back) close(); };
-    if (btn) btn.onclick = () => open('button');
+    if (btn) btn.onclick = open;
     document.addEventListener('keydown', e => {
       if (!back.hidden && e.key === 'Escape') { e.preventDefault(); close(); return; }
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.defaultPrevented || document.querySelector('.modal-back:not([hidden]), .lang.open')) return;
       const tag = document.activeElement?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || document.activeElement?.isContentEditable) return;
-      if (e.key === '?') { e.preventDefault(); open('shortcut'); return; }
-      if (onAction(e.key)) { e.preventDefault(); track('keyboard_shortcut', { shortcut_key: e.key.toLowerCase() }); }
+      if (e.key === '?') { e.preventDefault(); open(); return; }
+      if (onAction(e.key)) e.preventDefault();
     });
     addEventListener('atlas-lang', render);
     render();
@@ -294,8 +270,6 @@
   function shareButton(btn, getUrl) {
     if (!btn) return;
     btn.onclick = async () => {
-      const { layer, id } = readUrl();
-      track('share_link_copy', { layer_id: layer || 'density', unit_id: id });
       const url = getUrl ? getUrl() : location.href;
       try { await navigator.clipboard.writeText(url); } catch (e) {
         const ta = document.createElement('textarea'); ta.value = url; document.body.append(ta); ta.select();
@@ -370,13 +344,7 @@
   }
 
   /* ---------- downloads & URL state ---------- */
-  let lastDownloadAt = 0;
   function download(name, text, type) {
-    lastDownloadAt = Date.now();
-    track('data_download', {
-      format: /\.geojson$/i.test(name) || /geo/i.test(type) ? 'geojson' : 'csv',
-      filename: name,
-    });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([text], { type }));
     a.download = name; document.body.append(a); a.click();
@@ -400,24 +368,19 @@
     const q = new URLSearchParams(location.search);
     return { layer: q.get('layer'), sub: q.get('sub'), id: decodeURIComponent(location.hash.slice(1)) };
   }
-  let seenInitUnit = false, lastUnit = null, lastLayerKey = null;
-  function syncUrl({ layer, sub, id }) {
+  const initHashId = typeof location !== 'undefined' ? decodeURIComponent((location.hash || '').slice(1)) : '';
+  let seenInitUnit = false, lastUnit = null;
+  function syncUrl({ layer, sub, id, name, city, cityName }) {
     if (id !== undefined) {
       if (!seenInitUnit) {
         seenInitUnit = true;
         lastUnit = id;
+        if (id && id === initHashId) {
+          window.AtlasBoot?.analytics?.trackHood?.(city, name, id, cityName);
+        }
       } else if (id && id !== lastUnit) {
         lastUnit = id;
-        track('unit_select', { unit_id: id });
-      }
-    }
-    if (layer !== undefined) {
-      const key = (layer || '') + '|' + (sub || '');
-      if (!hasInteracted && lastLayerKey === null) {
-        lastLayerKey = key;
-      } else if (key !== lastLayerKey) {
-        lastLayerKey = key;
-        track('layer_change', { layer_id: layer, sublayer_id: sub || '' });
+        window.AtlasBoot?.analytics?.trackHood?.(city, name, id, cityName);
       }
     }
     const u = new URL(location.href);
@@ -471,105 +434,6 @@
     if (Number.isFinite(p.walk?.score))
       sentences.push(I.t('atlas.summary.walk', { score: I.n(p.walk.score) }));
     return sentences.join(' ');
-  }
-
-  if (typeof document.addEventListener === 'function') {
-    const markInteract = () => { hasInteracted = true; };
-    for (const ev of ['pointerdown', 'keydown', 'change', 'click']) {
-      document.addEventListener(ev, markInteract, true);
-    }
-
-    document.addEventListener('change', e => {
-      const t = e.target;
-      if (!t || !t.id) return;
-      if (t.id === 'city') {
-        track('city_switch', { to_city: t.value, source: 'header_select' });
-      } else if (t.id === 'trail' || t.id === 'tdist') {
-        track('overlay_toggle', { overlay: t.id === 'trail' ? 'rail' : 'districts', enabled: t.checked });
-      } else if ((t.id === 'sx' || t.id === 'sy' || t.id === 'lx' || t.id === 'ly' || t.id === 'sz') && t.closest('#explore')) {
-        track('scatter_update', {
-          x_metric: document.getElementById('sx')?.value,
-          y_metric: document.getElementById('sy')?.value,
-          log_x: Boolean(document.getElementById('lx')?.checked),
-          log_y: Boolean(document.getElementById('ly')?.checked),
-          size_by_pop: Boolean(document.getElementById('sz')?.checked),
-        });
-      } else if (t.id === 'rk' && t.closest('#explore')) {
-        track('rank_metric_change', { metric_id: t.value });
-      } else if (t.id === 'dm' && t.closest('#explore')) {
-        track('group_metric_change', { metric_id: t.value });
-      } else if ((t.id === 'ca' || t.id === 'cb') && t.closest('#compare')) {
-        track('compare_select', {
-          slot: t.id === 'ca' ? 'a' : 'b',
-          unit_id: t.value,
-          complete: Boolean(document.getElementById('ca')?.value && document.getElementById('cb')?.value),
-        });
-      }
-    });
-
-    document.addEventListener('click', e => {
-      const t = e.target;
-      if (!t || typeof t.closest !== 'function') return;
-      const xvBtn = t.closest('#explore .sub button[data-xv]');
-      if (xvBtn) { track('explore_subview', { subview: xvBtn.dataset.xv }); return; }
-      if (t.closest('#explore #paint')) {
-        track('rank_show_on_map', { metric_id: document.getElementById('rk')?.value });
-        return;
-      }
-      const dlBtn = t.closest('#explore #dcsv, #explore #dgeo');
-      if (dlBtn) {
-        const isCsv = dlBtn.id === 'dcsv';
-        setTimeout(() => {
-          if (Date.now() - lastDownloadAt > 100) {
-            track('data_download', {
-              format: isCsv ? 'csv' : 'geojson',
-              filename: location.pathname.replace(/\/+$/, '').split('/').pop() + (isCsv ? '-atlas.csv' : '-atlas.geojson'),
-            });
-          }
-        }, 0);
-        return;
-      }
-      const cmpBtn = t.closest('#profile #toA, #profile #toB');
-      if (cmpBtn) {
-        track('compare_select', {
-          slot: cmpBtn.id === 'toA' ? 'a' : 'b',
-          unit_id: readUrl().id,
-          complete: false,
-        });
-        return;
-      }
-      const twinLink = t.closest('#twins a[href]');
-      if (twinLink) {
-        try {
-          const u = new URL(twinLink.href, location.href);
-          const parts = u.pathname.split('/').filter(Boolean);
-          const target_city = parts[parts.length - 1] || '';
-          const target_unit = decodeURIComponent((u.hash || '').slice(1));
-          track('twin_click', { target_city, target_unit });
-        } catch (_) { }
-        return;
-      }
-      const simLink = t.closest('.sim a[href^="#"]');
-      if (simLink) {
-        track('similar_unit_click', { target_unit: decodeURIComponent(simLink.getAttribute('href').slice(1)) });
-        return;
-      }
-      const legBtn = t.closest('#legend .leg-toggle');
-      if (legBtn) {
-        track('legend_toggle', { expanded: legBtn.getAttribute('aria-expanded') !== 'true' });
-      }
-    });
-
-    document.addEventListener('toggle', e => {
-      const d = e.target;
-      if (!d || d.tagName !== 'DETAILS' || !d.open || typeof d.closest !== 'function' || !d.closest('#profile')) return;
-      const section = (d.classList.contains('el') || d.closest('#contests'))
-        ? 'elections'
-        : d.closest('.dir, .dir-box')
-          ? 'directory'
-          : 'profile_details';
-      track('profile_section_expand', { section });
-    }, true);
   }
 
   window.AtlasApp = {

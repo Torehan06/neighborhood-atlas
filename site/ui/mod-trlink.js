@@ -9,7 +9,7 @@ let share, loading;
 function loadShare() {
   const id = AtlasCore.features.reach?.id;
   if (loading || !id) return;
-  loading = fetch(`../reach/v1/${id}/manifest.json`, { cache: 'no-cache' }).then(r => r.json()).then(m => {
+  loading = fetch(`../reach/${AtlasCore.features.reach.version || 'v1'}/${id}/manifest.json`, { cache: 'no-cache' }).then(r => r.json()).then(m => {
     share = DL.checkShare(m, 800);
     document.querySelectorAll('.tr-link .tr-num').forEach(el => { el.textContent = numText(); });
   }).catch(() => { share = null; });

@@ -1,12 +1,18 @@
 {
+"admin_source": "extract ankara.osm.pbf (osmium areas)",
 "buildings_source": "Geofabrik extract ankara.osm.pbf (osmium), clipped to (39.24, 32.23, 40.22, 33.18)",
 "endpoints": [
 "https://overpass-api.de/api/interpreter"
 ],
-"fetched": "2026-12-14T21:20:30Z",
-"osm_base": "2026-12-14T13:33:50Z",
+"fetched": "2026-12-21T11:21:51Z",
+"osm_base": "2026-12-21T11:20:04Z",
 "osm_base_by_section": {
-"admin": "2026-12-14T15:12:50Z"
+"admin": "2026-12-14T15:12:50Z",
+"aerialway": "2026-12-21T11:20:04Z",
+"construction": "2026-12-21T11:17:06Z",
+"route_candidates": "2026-12-21T11:11:02Z",
+"routes": "2026-12-21T11:12:04Z",
+"stations": "2026-12-21T11:13:03Z"
 },
 "queries": {
 "admin": "[out:json][timeout:600];\n    relation[\"boundary\"=\"administrative\"][\"admin_level\"~\"^(6|7|8|9|10)$\"](39.70,32.45,40.10,33.10);\n    out geom;",

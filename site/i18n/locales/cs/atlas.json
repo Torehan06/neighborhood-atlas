@@ -452,5 +452,7 @@
  "atlas.summary.rail": "Do 800 m od stanice žije {share} obyvatel.",
  "atlas.summary.walk": "Podmínky pro pěší získaly {score} bodů ze 100.",
  "atlas.summary.area": "Oblast {name} má rozlohu {area}.",
+ "atlas.heat.partial": "<b>Neúplná data.</b> Letní povrchová teplota pokrývá jen {pct} čtvrtí města {city}: mraky a mezery v satelitních snímcích nechávají zbytek prázdný a srovnání je s průměrem pokrytých čtvrtí. <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">Zdrojová data: Landsat Collection 2 Level-2</a>",
+ "atlas.heat.partial_blank": "Pro tuto čtvrť není měření (prázdné znamená bez dat, ne chladno).",
  "atlas.age_check": "Odhad zde může být nespolehlivý: seznam voličů, o který se model opírá, vypadá pro tuto čtvrť neobvykle."
 }

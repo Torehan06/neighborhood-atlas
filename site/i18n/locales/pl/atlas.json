@@ -452,5 +452,7 @@
  "atlas.summary.rail": "W promieniu 800 m od stacji mieszka {share} ludności.",
  "atlas.summary.walk": "Warunki dla pieszych oceniono na {score} na 100 punktów.",
  "atlas.summary.area": "Powierzchnia obszaru {name} wynosi {area}.",
+ "atlas.heat.partial": "<b>Niepełne dane.</b> Letnia temperatura powierzchni obejmuje tylko {pct} dzielnic miasta {city}: chmury i luki w scenach satelitarnych zostawiają resztę pustą, a porównanie odbywa się ze średnią objętych dzielnic. <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">Dane źródłowe: Landsat Collection 2 Level-2</a>",
+ "atlas.heat.partial_blank": "Brak pomiaru dla tej dzielnicy (puste znaczy brak danych, nie chłodno).",
  "atlas.age_check": "Szacunek może być tu niewiarygodny: spis wyborców, na którym opiera się model, wygląda w tej dzielnicy nietypowo."
 }

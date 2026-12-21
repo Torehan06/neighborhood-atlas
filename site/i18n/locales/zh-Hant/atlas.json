@@ -452,5 +452,7 @@
  "atlas.summary.rail": "{share}的居民住在車站周邊800公尺以內。",
  "atlas.summary.walk": "步行友善度為{score}分，滿分100分。",
  "atlas.summary.area": "{name}面積為{area}。",
+ "atlas.heat.partial": "<b>資料不完整。</b>夏季地表溫度僅涵蓋{city}{pct}的街區：雲層與衛星影像缺口使其餘街區留白，比較基準為已涵蓋街區的平均值。<a href=\"{url}\" target=\"_blank\" rel=\"noopener\">原始資料：Landsat Collection 2 Level-2</a>",
+ "atlas.heat.partial_blank": "此街區沒有讀數（留白表示無資料，而非涼爽）。",
  "atlas.age_check": "此處的估算可能不可靠：模型所依據的選民名冊在這個街區看起來不尋常。"
 }

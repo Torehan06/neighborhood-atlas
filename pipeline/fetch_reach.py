@@ -123,6 +123,9 @@ def main() -> None:
         target = dist / 'reach'
         shutil.rmtree(target, ignore_errors=True)
         shutil.copytree(stage / 'reach', target)
+        # Keep the immutable v1 URLs. Migrated cities use the separately versioned snapshot.
+        shutil.copytree(ROOT / 'data/reach/v2', target / 'v2')
+        verify_dataset(target / 'v2')
         (dist / 'ui').mkdir(exist_ok=True)
         shutil.copyfile(tmpd / 'reach-engine.js', dist / 'ui' / 'reach-engine.js')
     # travel time from every neighbourhood to the city centre, from the engine just installed (dist/<slug>/commute.json)

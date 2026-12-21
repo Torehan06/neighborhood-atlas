@@ -452,5 +452,7 @@
  "atlas.summary.rail": "{share} of residents live within 800 m of a station.",
  "atlas.summary.walk": "The walkability score is {score} out of 100.",
  "atlas.summary.area": "{name} covers {area}.",
+ "atlas.heat.partial": "<b>Incomplete data.</b> Summer ground temperature covers only {pct} of {city}'s neighbourhoods: clouds and gaps in the satellite scenes leave the rest blank, and the comparison is against the average of the covered ones. <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">Source data: Landsat Collection 2 Level-2</a>",
+ "atlas.heat.partial_blank": "No reading for this neighbourhood (blank means no data, not cool).",
  "atlas.age_check": "Estimate may be unreliable here: the voter roll this model relies on looks unusual for this neighbourhood."
 }

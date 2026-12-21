@@ -6,7 +6,7 @@
 (() => {
 const I = window.I18n, esc = I.esc, M = AtlasCore.ctx, $ = s => document.querySelector(s);
 const feat = () => AtlasCore.features.reach;
-const BASE = '../reach/v1';
+const BASE = '../reach/' + (feat()?.version || 'v1');
 const MIN = [15, 30, 45], COL = { 15: '#0b4fb3', 30: '#2a9fd6', 45: '#8fd8ee' };
 const POI_KINDS = ['grocery', 'park'];
 let worker = null, seq = 0, ready = null, info = null, meta = null, origin = null, rail = true, busy = false, imgs = [], dot = null, poiOn = false;

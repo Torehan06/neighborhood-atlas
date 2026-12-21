@@ -152,6 +152,21 @@ class DataSanityTests(unittest.TestCase):
                             f"{slug}/{dist}/{eid}: district share sum {total:.2f}",
                         )
 
+    def test_spanish_municipal_archive(self):
+        for city in ("madrid", "barcelona"):
+            rows = load_json(self.site / city / "city_elections.json")
+            municipal = [r for r in rows if "Municipal" in r["label"]]
+            years = [r["year"] for r in municipal]
+            self.assertEqual(years, sorted(set(years)))
+            self.assertTrue(any("Congress" in r["label"] for r in rows))
+            for r in municipal:
+                self.assertEqual(sum(r["votes"].values()), r["listed"])
+            if city == "barcelona":
+                self.assertNotIn(1991, years)
+                self.assertTrue(set(range(1979, 2024, 4)) - {1991} <= set(years))
+            else:
+                self.assertEqual(next(r["listed"] for r in municipal if r["year"] == 2007), 1545004)
+
     def test_elections_no_negative_counts(self):
         for slug in self.cities:
             el_path = self.site / ("elections.json" if slug == "ankara" else f"{slug}/elections.json")
@@ -651,6 +666,19 @@ class DataSanityTests(unittest.TestCase):
     def test_officials_no_duplicate_account_and_office_handle(self):
         dups = self._collect_dup_account_office_handles()
         self.assertEqual(dups, [], f"Handle listed as both individual and office account: {dups}")
+
+
+class RankInputTests(unittest.TestCase):
+    def test_archetype_rank_floors_and_distinct_neighbours(self):
+        import math
+        import sys
+        sys.path.insert(0, str(ROOT / "pipeline" / "world"))
+        from archetypes2 import tf, Ranker
+        self.assertEqual(tf("bk", 0.1), tf("bk", 1.0))
+        self.assertEqual(tf("cen", -1.0), tf("cen", 0))
+        values = [tf("bk", v) for v in (1000.0, math.nextafter(1000.0, math.inf))]
+        rank = Ranker(values)
+        self.assertLess(rank(values[0]), rank(values[1]))
 
 
 class AgeCheckTests(unittest.TestCase):

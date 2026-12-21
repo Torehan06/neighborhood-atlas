@@ -452,5 +452,7 @@
  "atlas.summary.rail": "Il {share} dei residenti vive entro 800 m da una stazione.",
  "atlas.summary.walk": "La pedonabilità è valutata {score} su 100.",
  "atlas.summary.area": "{name} si estende su {area}.",
+ "atlas.heat.partial": "<b>Dati incompleti.</b> La temperatura superficiale estiva copre solo {pct} dei quartieri di {city}: nuvole e vuoti nelle scene satellitari lasciano il resto in bianco, e il confronto è con la media dei quartieri coperti. <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">Dati di origine: Landsat Collection 2 Level-2</a>",
+ "atlas.heat.partial_blank": "Nessuna misura per questo quartiere (vuoto significa senza dati, non fresco).",
  "atlas.age_check": "La stima qui potrebbe non essere affidabile: l'elenco degli elettori su cui si basa il modello sembra insolito per questo quartiere."
 }

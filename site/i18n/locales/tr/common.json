@@ -20,12 +20,6 @@
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
  "common.unit.fl": "{v} kat",
- "common.analytics.label": "Analitik bildirimi",
- "common.analytics.notice": "Bu ticari olmayan proje, atlası geliştirmek için anonim kullanım istatistikleri toplar. Reklam yok, kişisel veri yok ve size geri izlenebilecek hiçbir bilgi kaydedilmez.",
- "common.analytics.ok": "Anladım",
- "common.analytics.optout": "Devre dışı bırak",
- "common.analytics.on": "Analitik: açık",
- "common.analytics.off": "Analitik: kapalı",
  "common.mode.label": "Deneyim modu",
  "common.mode.discover": "Keşfet",
  "common.mode.advanced": "Gelişmiş",
@@ -36,5 +30,6 @@
  "brand.picker": "Kent",
  "brand.search": "Kent ara",
  "brand.none": "Eşleşen kent yok",
- "brand.more": "Transit Reach'te daha fazla kent"
+ "brand.more": "Transit Reach'te daha fazla kent",
+ "common.footer.analytics": "Çerezsiz, toplu analitik (GoatCounter) kullanır. Çerez yok, takip kimliği yok."
 }

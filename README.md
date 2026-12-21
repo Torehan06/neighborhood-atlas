@@ -91,16 +91,16 @@ A mahalle uses OSM floors when at least 30 of its buildings carry `building:leve
 <!-- coverage:start -->
 | District | Mahalle | Using OSM floors | OSM buildings | With `building:levels` | Tagged share |
 |---|---:|---:|---:|---:|---:|
-| Çankaya | 124 | 25 | 43,610 | 2,543 | 6% |
-| Altındağ | 26 | 3 | 15,858 | 349 | 2% |
+| Çankaya | 124 | 25 | 43,625 | 2,543 | 6% |
+| Altındağ | 26 | 3 | 15,859 | 349 | 2% |
 | Keçiören | 51 | 1 | 22,826 | 421 | 2% |
 | Mamak | 64 | 3 | 19,636 | 317 | 2% |
-| Yenimahalle | 57 | 7 | 24,617 | 1,115 | 5% |
+| Yenimahalle | 57 | 7 | 24,618 | 1,116 | 5% |
 | Etimesgut | 38 | 8 | 20,127 | 694 | 3% |
 | Sincan | 62 | 3 | 16,702 | 629 | 4% |
 | Pursaklar | 21 | 0 | 8,234 | 17 | 0% |
-| Gölbaşı | 54 | 0 | 14,165 | 67 | 0% |
-| **Total** | **497** | **50** | **185,775** | **6,152** | **3%** |
+| Gölbaşı | 54 | 0 | 14,168 | 67 | 0% |
+| **Total** | **497** | **50** | **185,795** | **6,153** | **3%** |
 <!-- coverage:end -->
 
 Known gaps. Each was checked against all the sources (ABB, TÜİK, YSK and OSM); none of these values exists in them, so the atlas leaves them blank rather than guessing:

@@ -20,12 +20,6 @@
  "common.unit.km2": "{v} کیلومتر مربع",
  "common.unit.per_km2": "{v} در کیلومتر مربع",
  "common.unit.fl": "{v} طبقه",
- "common.analytics.label": "اعلان آمار",
- "common.analytics.notice": "این پروژه غیرتجاری برای بهبود اطلس، آمار استفاده را به‌صورت ناشناس گردآوری می‌کند. بدون تبلیغات، بدون داده شخصی و بدون هیچ اطلاعاتی که به شما قابل ردیابی باشد.",
- "common.analytics.ok": "متوجه شدم",
- "common.analytics.optout": "غیرفعال کردن",
- "common.analytics.on": "آمار: روشن",
- "common.analytics.off": "آمار: خاموش",
  "common.mode.label": "حالت نمایش",
  "common.mode.discover": "کاوش",
  "common.mode.advanced": "پیشرفته",
@@ -36,5 +30,6 @@
  "brand.picker": "شهر",
  "brand.search": "جست‌وجوی شهر",
  "brand.none": "شهری پیدا نشد",
- "brand.more": "شهرهای بیشتر در Transit Reach"
+ "brand.more": "شهرهای بیشتر در Transit Reach",
+ "common.footer.analytics": "از تحلیل‌های تجمیعی بدون کوکی (GoatCounter) استفاده می‌کند. بدون کوکی و بدون شناسه ردیابی."
 }

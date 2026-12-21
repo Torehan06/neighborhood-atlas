@@ -7,6 +7,7 @@
 :root[dir=rtl] .leaflet-tooltip{direction:rtl;text-align:start}
 :root[dir=rtl] aside{border-left:0;border-right:1px solid var(--line)}
 .leg-toggle{display:none}
+.heat-warn{margin:4px 0 6px;padding:4px 8px;border-inline-start:3px solid #c77d00;background:rgba(199,125,0,.1);line-height:1.35}
 .leg-def{margin:0 0 6px;color:var(--mute);font-size:11.5px;line-height:1.35}
 .hist{display:block;width:100%;height:26px;margin:2px 0 4px}
 .est-pill{font-size:11px;color:var(--mute)}

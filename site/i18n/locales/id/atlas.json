@@ -452,5 +452,7 @@
  "atlas.summary.rail": "{share} penduduk tinggal dalam radius 800 m dari stasiun.",
  "atlas.summary.walk": "Skor kenyamanan berjalan kaki adalah {score} dari 100.",
  "atlas.summary.area": "Luas wilayah {name} adalah {area}.",
+ "atlas.heat.partial": "<b>Data tidak lengkap.</b> Suhu permukaan musim panas hanya mencakup {pct} permukiman di {city}: awan dan celah pada citra satelit membuat sisanya kosong, dan perbandingan dilakukan terhadap rata-rata area yang tercakup. <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">Data sumber: Landsat Collection 2 Level-2</a>",
+ "atlas.heat.partial_blank": "Tidak ada pengukuran untuk area ini (kosong berarti tanpa data, bukan sejuk).",
  "atlas.age_check": "Perkiraan di sini mungkin kurang andal: daftar pemilih yang menjadi dasar model tampak tidak biasa untuk lingkungan ini."
 }

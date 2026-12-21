@@ -20,12 +20,6 @@
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
  "common.unit.fl": "{v} podl.",
- "common.analytics.label": "Upozornění o analytice",
- "common.analytics.notice": "Tento nekomerční projekt sbírá anonymní statistiky používání pro vylepšení atlasu. Žádné reklamy, žádné osobní údaje a nic, co by šlo vysledovat zpět k vám.",
- "common.analytics.ok": "Rozumím",
- "common.analytics.optout": "Vypnout",
- "common.analytics.on": "Analytika: zap.",
- "common.analytics.off": "Analytika: vyp.",
  "common.mode.label": "Režim zobrazení",
  "common.mode.discover": "Objevovat",
  "common.mode.advanced": "Pokročilý",
@@ -36,5 +30,6 @@
  "brand.picker": "Město",
  "brand.search": "Hledat města",
  "brand.none": "Žádné město nevyhovuje",
- "brand.more": "Další města v Transit Reach"
+ "brand.more": "Další města v Transit Reach",
+ "common.footer.analytics": "Používá souhrnnou analytiku bez cookies (GoatCounter). Žádné cookies ani sledovací identifikátory."
 }
