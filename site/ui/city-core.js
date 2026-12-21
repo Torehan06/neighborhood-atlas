@@ -231,6 +231,7 @@ function profile(p){
     if(lf.length){
       h+=`<h3>${esc(I.t('atlas.prof.who_lives'))} <span class="est">${esc(localTag(C.local_tag))}</span></h3>${bars(lf.map(([k,l,f])=>{const v=p.local[k],a=C.city_avg[k],lb=localLabel(k,l);return f==='age'?[lb,v,I.n(v,1)+' · '+I.n(a,1),a,70]:f!=='pct'?[lb,v,fmtVal(f,v,true)+' · '+fmtVal(f,a,true),a,fieldMax[k]??=(C.field_max?.[k]||(Math.max(...F.map(u=>u.p.local?.[k]??0))*1.05))]:[lb,v,I.pct(Math.round(v))+' · '+I.pct(Math.round(a??0)),a,100]}))}`;
       h+=`<p class="small mute">${esc(I.t('atlas.prof.who_note',{city:cn,census:C.census}))}</p>`;
+      if(p.local.age_check&&lf.some(([k])=>k==='median_age'||k==='p65'))h+=`<p class="small mute age-check">⚠ ${esc(I.t('atlas.age_check'))}</p>`;
     }
     if(p.walk){
       const wn=['atlas.walk.inter','atlas.walk.every','atlas.walk.ess','atlas.walk.bus','atlas.walk.flat'].map(k=>I.t(k));
@@ -378,10 +379,10 @@ function compare(){
       [I.t('atlas.compare.row.green'),p=>p.res?p.m.green_pc:null,v=>v==null?'–':I.m2(Math.round(v)),1],
       [I.t('atlas.compare.row.heat'),p=>p.res&&(p.land.passes||0)>=3?p.land.heat:null,v=>v==null?'–':I.tempDelta(v,1),0],
       [I.t('atlas.compare.row.slope'),p=>p.land.slope,v=>I.pct(v,1),0],
-      ...C.fields.map(([k,l,f])=>[localLabel(k,l),p=>p.res?p.local?.[k]??null:null,v=>fmtVal(f,v,true),0]),
+      ...C.fields.map(([k,l,f])=>[localLabel(k,l),p=>p.res?p.local?.[k]??null:null,v=>fmtVal(f,v,true),0,k==='median_age'||k==='p65'?p=>!!p.local?.age_check:null]),
       ...hook('compareRows')
     ];
-    h+=`<table class="cmp" style="margin-top:12px"><tr><th></th><th>${esc(a.en||a.name)}</th><th>${esc(b.en||b.name)}</th></tr>${rows.map(([l,g,fm,dir])=>{const va=g(a),vb=g(b);let ca='',cb='';if(dir&&va!=null&&vb!=null&&va!==vb){const aw=dir>0?va>vb:va<vb;ca=aw?'win':'';cb=aw?'':'win'}return `<tr><td>${esc(l)}</td><td class="${ca}">${esc(fm(va))}</td><td class="${cb}">${esc(fm(vb))}</td></tr>`}).join('')}</table><p class="small mute">${esc(I.t('atlas.compare.note'))}</p>`;
+    h+=`<table class="cmp" style="margin-top:12px"><tr><th></th><th>${esc(a.en||a.name)}</th><th>${esc(b.en||b.name)}</th></tr>${rows.map(([l,g,fm,dir,wf])=>{const va=g(a),vb=g(b);const wm=(p,v)=>wf&&v!=null&&wf(p)?` <span class="age-warn" role="img" title="${esc(I.t('atlas.age_check'))}" aria-label="${esc(I.t('atlas.age_check'))}">⚠</span>`:'';let ca='',cb='';if(dir&&va!=null&&vb!=null&&va!==vb){const aw=dir>0?va>vb:va<vb;ca=aw?'win':'';cb=aw?'':'win'}return `<tr><td>${esc(l)}</td><td class="${ca}">${esc(fm(va))}${wm(a,va)}</td><td class="${cb}">${esc(fm(vb))}${wm(b,vb)}</td></tr>`}).join('')}</table><p class="small mute">${esc(I.t('atlas.compare.note'))}</p>`;
   } else h+=`<p class="mute">${esc(I.t('atlas.compare.prompt'))}</p>`;
   $('#compare').innerHTML=h;
   $('#ca').value=cmp[0]||'';$('#cb').value=cmp[1]||'';

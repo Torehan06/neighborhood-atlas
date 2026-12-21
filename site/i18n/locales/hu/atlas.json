@@ -453,5 +453,6 @@
  "atlas.summary.walk": "A gyalogosbarát környezet pontszáma {score} a 100-ból.",
  "atlas.summary.area": "{name} területe {area}.",
  "atlas.heat.partial": "<b>Hiányos adatok.</b> A nyári felszíni hőmérséklet csak {city} városrészeinek {pct}-át fedi le: a felhők és a műholdfelvételek hiányai miatt a többi üres, az összehasonlítás a lefedett városrészek átlagához történik. <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">Forrásadatok: Landsat Collection 2 Level-2</a>",
- "atlas.heat.partial_blank": "Ehhez a városrészhez nincs mérés (az üres adathiányt jelent, nem hűvöset)."
+ "atlas.heat.partial_blank": "Ehhez a városrészhez nincs mérés (az üres adathiányt jelent, nem hűvöset).",
+ "atlas.age_check": "A becslés itt megbízhatatlan lehet: a modell alapjául szolgáló választói névjegyzék szokatlannak tűnik ebben a városrészben."
 }

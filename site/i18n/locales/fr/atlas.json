@@ -453,5 +453,6 @@
  "atlas.summary.walk": "Le score de marchabilité est de {score} sur 100.",
  "atlas.summary.area": "{name} couvre {area}.",
  "atlas.heat.partial": "<b>Données incomplètes.</b> La température de surface en été ne couvre que {pct} des quartiers de {city} : les nuages et les trous des scènes satellite laissent le reste vide, et la comparaison se fait avec la moyenne des quartiers couverts. <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">Données sources : Landsat Collection 2 Level-2</a>",
- "atlas.heat.partial_blank": "Aucune mesure pour ce quartier (vide signifie sans données, pas frais)."
+ "atlas.heat.partial_blank": "Aucune mesure pour ce quartier (vide signifie sans données, pas frais).",
+ "atlas.age_check": "L'estimation peut être peu fiable ici : la liste électorale sur laquelle repose le modèle semble inhabituelle pour ce quartier."
 }

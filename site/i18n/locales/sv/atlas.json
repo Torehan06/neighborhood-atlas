@@ -453,5 +453,6 @@
  "atlas.summary.walk": "Gångvänligheten får {score} av 100 poäng.",
  "atlas.summary.area": "{name} omfattar {area}.",
  "atlas.heat.partial": "<b>Ofullständiga data.</b> Sommarens yttemperatur täcker bara {pct} av områdena i {city}: moln och luckor i satellitbilderna lämnar resten tomt, och jämförelsen görs mot genomsnittet för de täckta områdena. <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">Källdata: Landsat Collection 2 Level-2</a>",
- "atlas.heat.partial_blank": "Ingen mätning för det här området (tomt betyder inga data, inte svalt)."
+ "atlas.heat.partial_blank": "Ingen mätning för det här området (tomt betyder inga data, inte svalt).",
+ "atlas.age_check": "Uppskattningen kan vara osäker här: röstlängden som modellen bygger på ser ovanlig ut för det här området."
 }

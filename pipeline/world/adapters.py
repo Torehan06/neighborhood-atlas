@@ -244,6 +244,7 @@ def turkey(c):
             e = est.get(u["id"]); ok = e and e["conf"] != "district"
             u["local"] = {"median_age": e["median"] if ok else None, "p65": e["p65"] if ok else None,
                           "nonvoter": e["nonvoter"] if e else None, **u["local"]}
+            if ok and e.get("check"): u["local"]["age_check"] = e["check"]    # implausible estimate (pipeline/age.py age_checks): keep the numbers, flag them
         else:                                               # no district age groups: only the voter-roll gap, from the counts
             P = u["pop"]
             u["local"] = {"nonvoter": round(100 * max(0.0, 1 - v / P), 1) if P >= 500 and v and v <= P * 1.05 else None, **u["local"]}

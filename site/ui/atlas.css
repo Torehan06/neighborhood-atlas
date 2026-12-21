@@ -152,3 +152,7 @@ html[data-ui="2"] .about-foot{margin-top:24px;padding-top:14px;border-top:1px so
 }
 html[data-ui=classic] .ctl-bar{display:contents}
 html[data-ui=classic] .ctl-bar select{pointer-events:auto}
+
+/* Estimated age flagged as unreliable (local.age_check / age.check): small muted note and a marker in compare rows */
+.age-check{margin:6px 0 0;font-size:.82em}
+.age-warn{cursor:help;font-size:.85em;opacity:.8}

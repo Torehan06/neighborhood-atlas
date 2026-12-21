@@ -244,6 +244,8 @@
       </section>`;
   }
 
+  const ageWarnMark = () => ` <span class="age-warn" role="img" title="${esc(I.t('atlas.age_check'))}" aria-label="${esc(I.t('atlas.age_check'))}">⚠</span>`;
+
   function renderWhoSection(r, p) {
     const cn = B.cityName();
     let body = '';
@@ -255,6 +257,7 @@
           p65: I.pct(Math.round(p.age.p65 || 0)),
           newc: p.newcomers != null ? I.pct(p.newcomers) : '–',
         }))}</p>`);
+        if (p.age.check) parts.push(`<p class="small mute age-check">⚠ ${esc(I.t('atlas.age_check'))}</p>`);   // implausible estimate (pipeline/age.py age_checks)
       }
       if (Array.isArray(p.top_arch) && p.top_arch.length && B.cityMeta.archetypes) {
         const top = p.top_arch.slice(0, 3).map(id => B.cityMeta.archetypes.find(a => a.id === id)).filter(Boolean);
@@ -290,7 +293,7 @@
               <div class="disc-div-track"><span class="disc-div-mid" aria-hidden="true"></span><i class="${diff >= 0 ? 'pos' : 'neg'}" style="left:${left.toFixed(1)}%;width:${w.toFixed(1)}%"></i></div>
               <div class="disc-div-avg">${esc(I.t('discover.who.city_avg', { v: avgStr }))}</div>
             </div>`;
-          }).join('')}</div>`;
+          }).join('')}</div>${r.local.age_check && items.some(([k]) => k === 'median_age' || k === 'p65') ? `<p class="small mute age-check">⚠ ${esc(I.t('atlas.age_check'))}</p>` : ''}`;
       }
     } else if (r.res) {
       body = `<p class="small mute">${esc(I.t('discover.who.no_census', { city: cn }))}</p>`;
@@ -615,8 +618,8 @@
           return `<div class="disc-cmp-row">
             <div class="disc-cmp-lbl">${esc(lbl)}</div>
             <div class="disc-cmp-pair">
-              <div class="disc-cmp-bar"><span class="disc-cmp-track"><i class="a" style="width:${pctA.toFixed(1)}%"></i></span><em>${esc(fmtMetric(row.fmt, row.va))}</em></div>
-              <div class="disc-cmp-bar"><span class="disc-cmp-track"><i class="b" style="width:${pctB.toFixed(1)}%"></i></span><em>${esc(fmtMetric(row.fmt, row.vb))}</em></div>
+              <div class="disc-cmp-bar"><span class="disc-cmp-track"><i class="a" style="width:${pctA.toFixed(1)}%"></i></span><em>${esc(fmtMetric(row.fmt, row.va))}${row.warnA ? ageWarnMark() : ''}</em></div>
+              <div class="disc-cmp-bar"><span class="disc-cmp-track"><i class="b" style="width:${pctB.toFixed(1)}%"></i></span><em>${esc(fmtMetric(row.fmt, row.vb))}${row.warnB ? ageWarnMark() : ''}</em></div>
             </div>
           </div>`;
         }).join('');
