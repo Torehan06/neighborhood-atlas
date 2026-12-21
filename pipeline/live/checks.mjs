@@ -308,7 +308,7 @@ export const CHECKS = [
       await helpers.brand(t);
       await helpers.picker(t);
     } },
-  { id: '11e', title: 'Elsewhere (experimental tab): notice, landscape, one place',
+  { id: '11f', title: 'Elsewhere (experimental tab): notice, landscape, one place',
     async run(t) {
       await t.goto(`${t.A}/elsewhere/#london`);
       await helpers.brand(t);
@@ -322,8 +322,8 @@ export const CHECKS = [
       await t.goto(`${t.T}/#city=new-york`);
       await helpers.trReady(t);
       await helpers.brand(t);
-      await t.page.waitForSelector('.brand-sw a[data-p=transit]', { timeout: 15000 });
-      const href = await t.page.getAttribute('.brand-sw a[data-p=transit]', 'href');
+      await t.page.waitForSelector('.brand-sw a[data-p=atlas]', { timeout: 15000 });
+      const href = await t.page.getAttribute('.brand-sw a[data-p=atlas]', 'href');
       t.assert(href.includes('/neighborhood-atlas/') && href.includes('newyork'), `switcher link is ${href}`);
       await helpers.picker(t);
     } },
