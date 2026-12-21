@@ -31,5 +31,6 @@
  "brand.search": "Rechercher une ville",
  "brand.none": "Aucune ville ne correspond",
  "brand.more": "Plus de villes dans Transit Reach",
+ "brand.experimental": "Expérimental",
  "common.footer.analytics": "Utilise des statistiques agrégées sans cookies (GoatCounter). Sans cookies ni identifiants de suivi."
 }

@@ -31,5 +31,6 @@
  "brand.search": "Cerca ciutats",
  "brand.none": "Cap ciutat coincideix",
  "brand.more": "Més ciutats a Transit Reach",
+ "brand.experimental": "Experimental",
  "common.footer.analytics": "Utilitza analítiques agregades sense galetes (GoatCounter). Sense galetes ni identificadors de seguiment."
 }

@@ -31,5 +31,6 @@
  "brand.search": "Sök städer",
  "brand.none": "Ingen stad matchar",
  "brand.more": "Fler städer i Transit Reach",
+ "brand.experimental": "Experimentell",
  "common.footer.analytics": "Använder aggregerad analys utan cookies (GoatCounter). Inga cookies, inga spårnings-ID:n."
 }

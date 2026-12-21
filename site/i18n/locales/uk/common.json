@@ -31,5 +31,6 @@
  "brand.search": "Пошук міст",
  "brand.none": "Місто не знайдено",
  "brand.more": "Більше міст у Transit Reach",
+ "brand.experimental": "Експеримент",
  "common.footer.analytics": "Використовує агреговану аналітику без файлів cookie (GoatCounter). Жодних cookie і жодних ідентифікаторів відстеження."
 }

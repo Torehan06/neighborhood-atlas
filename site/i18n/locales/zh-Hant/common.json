@@ -31,5 +31,6 @@
  "brand.search": "搜尋城市",
  "brand.none": "沒有符合的城市",
  "brand.more": "在 Transit Reach 中查看更多城市",
+ "brand.experimental": "實驗性",
  "common.footer.analytics": "使用無 Cookie 的彙總統計（GoatCounter）。不使用 Cookie，也沒有追蹤 ID。"
 }

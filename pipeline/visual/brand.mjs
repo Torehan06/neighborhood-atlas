@@ -50,10 +50,10 @@ const tr = href => { const u = new URL(href); return { origin: u.origin + u.path
 {
   const p = await ctx.newPage();
   await open(p, '/amsterdam/?lang=de&mode=advanced', '#profile .kpis');
-  await p.waitForFunction(() => document.querySelector('.brand-sw a'), null, { timeout: 15000 });
+  await p.waitForFunction(() => document.querySelector('.brand-sw a[data-p=transit]'), null, { timeout: 15000 });
   assert.equal(await p.locator('.brand-sw [aria-current=page]').count(), 1); ok('strip: current product marked');
-  await p.hover('.brand-sw a');
-  const h = tr(await p.getAttribute('.brand-sw a', 'href'));
+  await p.hover('.brand-sw a[data-p=transit]');
+  const h = tr(await p.getAttribute('.brand-sw a[data-p=transit]', 'href'));
   assert.equal(h.origin, 'https://torehan06.github.io/transit-reach/');
   assert.equal(h.p.get('city'), 'amsterdam'); assert.equal(h.p.get('lang'), 'de'); assert.equal(h.p.get('mode'), 'advanced');
   assert.ok(h.p.get('at') && h.p.get('nb'), 'the selected neighbourhood is in the link once it is used'); ok('switch to Transit: city, language, mode and the selected neighbourhood');
@@ -75,9 +75,25 @@ const tr = href => { const u = new URL(href); return { origin: u.origin + u.path
 {
   const p = await ctx.newPage();
   await open(p, '/?lang=fr&mode=discover');
-  await p.waitForSelector('.brand-sw a', { timeout: 10000 });
-  const h = tr(await p.getAttribute('.brand-sw a', 'href'));
+  await p.waitForSelector('.brand-sw a[data-p=transit]', { timeout: 10000 });
+  const h = tr(await p.getAttribute('.brand-sw a[data-p=transit]', 'href'));
   assert.equal(h.p.get('lang'), 'fr'); assert.equal(h.p.has('city'), false); ok('home: switch to Transit Reach keeps language and mode, no city');
+  await p.close();
+}
+/* the experimental tab: reachable from a city, says so at the top, and leads back to the same neighbourhood */
+{
+  const p = await ctx.newPage();
+  await open(p, '/amsterdam/?lang=de&mode=advanced', '#profile .kpis');
+  const sel = await p.evaluate(() => window.AtlasCore.ctx.sel);
+  assert.match(await p.textContent('.brand-sw a[data-p=elsewhere]'), /Elsewhere\s+Experimentell/); ok('Elsewhere tab carries a translated experimental badge');
+  await Promise.all([p.waitForURL(/\/elsewhere\//), p.click('.brand-sw a[data-p=elsewhere]')]);
+  await p.waitForSelector('#ms', { timeout: 30000 });
+  assert.equal(decodeURIComponent(new URL(p.url()).hash), `#amsterdam/${sel}`); ok('it opens on the selected neighbourhood');
+  assert.ok(await p.isVisible('#trial strong')); assert.match(await p.textContent('.brand-sw [aria-current=page]'), /Elsewhere\s+Experimental/); ok('the page says it is experimental at the top');
+  const back = new URL(await p.getAttribute('.brand-sw a[data-p=atlas]', 'href'));
+  assert.ok(back.pathname.endsWith('/amsterdam/') && back.searchParams.get('lang') === 'de' && decodeURIComponent(back.hash) === '#' + sel); ok('and leads back to the same neighbourhood and language');
+  await p.setViewportSize({ width: 360, height: 740 });
+  assert.ok(await p.isVisible('#trial strong') && await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); ok('phone: the notice stays, nothing overflows');
   await p.close();
 }
 /* phone */

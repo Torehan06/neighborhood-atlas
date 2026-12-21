@@ -31,5 +31,6 @@
  "brand.search": "Search cities",
  "brand.none": "No city matches",
  "brand.more": "More cities in Transit Reach",
+ "brand.experimental": "Experimental",
  "common.footer.analytics": "Uses cookieless, aggregate analytics (GoatCounter). No cookies, no tracking IDs."
 }

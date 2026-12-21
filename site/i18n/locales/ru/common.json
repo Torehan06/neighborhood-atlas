@@ -31,5 +31,6 @@
  "brand.search": "Поиск городов",
  "brand.none": "Город не найден",
  "brand.more": "Больше городов в Transit Reach",
+ "brand.experimental": "Эксперимент",
  "common.footer.analytics": "Использует агрегированную аналитику без cookie (GoatCounter). Никаких cookie и идентификаторов отслеживания."
 }

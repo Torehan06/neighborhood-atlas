@@ -6,6 +6,11 @@ Beyond the profile, there are about 60 map layers. They cover every vote since 2
 
 `site/` is a static page (Leaflet + one `atlas.json`), deployed to GitHub Pages by `.github/workflows/build-deploy.yml` on every push to `main`. Locally: `python3 -m http.server -d site`.
 
+## Elsewhere (experimental)
+
+`site/elsewhere/` drops the city as the unit: every populated neighbourhood of all 29 cities lies on one landscape, arranged by likeness.
+It is a separate tab, marked experimental. `python3 pipeline/elsewhere.py`, after the normal build, builds its data. See [docs/elsewhere.md](docs/elsewhere.md).
+
 ## Interface and translations
 
 **Discover** and **Advanced** experience modes are toggled from the header switcher across all pages (saved under `atlas-mode` in `localStorage`, or seeded with `?mode=discover` / `?mode=advanced`). Discover (the default for first-time visitors) focuses on everyday questions, story summaries, city spotlights, and visual comparisons without eagerly loading heavy analytical payloads; Advanced preserves all analytical panels, rankings, and the correlation Lab (`ui/lab.html`). Both share canonical metric definitions (`site/ui/metrics.js`), and switching preserves the active city, neighborhood, and comparison pair. See [Experience modes documentation](docs/modes.md).

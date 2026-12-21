@@ -287,8 +287,8 @@ export const CHECKS = [
       await t.goto(`${t.A}/amsterdam/?lang=de&mode=advanced`);
       await helpers.atlasReady(t);
       await helpers.brand(t);
-      await t.page.waitForSelector('.brand-sw a', { timeout: 15000 });
-      const href = await t.page.getAttribute('.brand-sw a', 'href');
+      await t.page.waitForSelector('.brand-sw a[data-p=transit]', { timeout: 15000 });
+      const href = await t.page.getAttribute('.brand-sw a[data-p=transit]', 'href');
       const p = new URLSearchParams(new URL(href).hash.slice(1));
       t.assert(href.includes('/transit-reach/') && p.get('city') === 'amsterdam' && p.get('lang') === 'de', `switcher link is ${href}`);
       await helpers.picker(t);
@@ -297,8 +297,8 @@ export const CHECKS = [
     async run(t) {
       await t.goto(`${t.A}/?lang=fr`);
       await helpers.brand(t);
-      await t.page.waitForSelector('.brand-sw a', { timeout: 15000 });
-      const href = await t.page.getAttribute('.brand-sw a', 'href');
+      await t.page.waitForSelector('.brand-sw a[data-p=transit]', { timeout: 15000 });
+      const href = await t.page.getAttribute('.brand-sw a[data-p=transit]', 'href');
       t.assert(href.includes('/transit-reach/') && /lang=fr/.test(href), `switcher link is ${href}`);
       await helpers.picker(t);
     } },
@@ -308,13 +308,22 @@ export const CHECKS = [
       await helpers.brand(t);
       await helpers.picker(t);
     } },
+  { id: '11e', title: 'Elsewhere (experimental tab): notice, landscape, one place',
+    async run(t) {
+      await t.goto(`${t.A}/elsewhere/#london`);
+      await helpers.brand(t);
+      await t.visible('#trial strong', 'experimental notice');
+      await t.page.waitForFunction(() => window.elsewhere?.D.n > 10000, null, { timeout: 30000 });
+      await t.page.evaluate(() => { const D = window.elsewhere.D; location.hash = D.key(D.city.indexOf(D.cities.findIndex(c => c.slug === 'london'))); });
+      await t.visible('#there .post', 'signposts to similar places');
+    } },
   { id: '11d', title: 'Transit Reach new-york: strip, switcher to the Atlas, picker',
     async run(t) {
       await t.goto(`${t.T}/#city=new-york`);
       await helpers.trReady(t);
       await helpers.brand(t);
-      await t.page.waitForSelector('.brand-sw a', { timeout: 15000 });
-      const href = await t.page.getAttribute('.brand-sw a', 'href');
+      await t.page.waitForSelector('.brand-sw a[data-p=transit]', { timeout: 15000 });
+      const href = await t.page.getAttribute('.brand-sw a[data-p=transit]', 'href');
       t.assert(href.includes('/neighborhood-atlas/') && href.includes('newyork'), `switcher link is ${href}`);
       await helpers.picker(t);
     } },
