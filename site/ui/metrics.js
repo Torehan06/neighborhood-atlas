@@ -433,6 +433,7 @@
       va, vb, fmt,
       max: opts.max ?? null,
       div: Boolean(opts.div),
+      warnA: Boolean(opts.warnA), warnB: Boolean(opts.warnB),     // estimate flagged as unreliable (local.age_check)
     });
 
     const groups = [
@@ -471,6 +472,7 @@
             row('', a.local?.[k] ?? null, b.local?.[k] ?? null, fmt, {
               rawLabel: helpers.localLabel ? helpers.localLabel(k, rawL) : rawL,
               max: fmt === 'pct' ? 100 : null,
+              ...(k === 'median_age' || k === 'p65' ? { warnA: Boolean(a.local?.age_check) && a.local?.[k] != null, warnB: Boolean(b.local?.age_check) && b.local?.[k] != null } : {}),
             })
           ))),
         ],

@@ -451,5 +451,6 @@
  "atlas.summary.density": "Befolkningstätheten är {density}.",
  "atlas.summary.rail": "{share} av invånarna bor inom 800 m från en station.",
  "atlas.summary.walk": "Gångvänligheten får {score} av 100 poäng.",
- "atlas.summary.area": "{name} omfattar {area}."
+ "atlas.summary.area": "{name} omfattar {area}.",
+ "atlas.age_check": "Uppskattningen kan vara osäker här: röstlängden som modellen bygger på ser ovanlig ut för det här området."
 }

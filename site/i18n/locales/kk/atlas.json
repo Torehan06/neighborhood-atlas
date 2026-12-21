@@ -451,5 +451,6 @@
  "atlas.summary.density": "Халық тығыздығы {density}.",
  "atlas.summary.rail": "Тұрғындардың {share} бөлігі станциядан 800 м радиуста тұрады.",
  "atlas.summary.walk": "Жаяу жүруге қолайлылық көрсеткіші 100-ден {score}.",
- "atlas.summary.area": "{name} ауданы {area}."
+ "atlas.summary.area": "{name} ауданы {area}.",
+ "atlas.age_check": "Мұнда бағалау сенімсіз болуы мүмкін: модель сүйенетін сайлаушылар тізімі осы маңай үшін әдеттен тыс көрінеді."
 }

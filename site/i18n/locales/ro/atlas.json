@@ -451,5 +451,6 @@
  "atlas.summary.density": "Densitatea populației este de {density}.",
  "atlas.summary.rail": "{share} dintre locuitori stau la cel mult 800 m de o stație.",
  "atlas.summary.walk": "Scorul pentru mersul pe jos este de {score} din 100.",
- "atlas.summary.area": "{name} ocupă {area}."
+ "atlas.summary.area": "{name} ocupă {area}.",
+ "atlas.age_check": "Estimarea poate fi nesigură aici: lista electorală pe care se bazează modelul pare neobișnuită pentru acest cartier."
 }

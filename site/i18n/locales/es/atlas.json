@@ -451,5 +451,6 @@
  "atlas.summary.density": "La densidad de población es de {density}.",
  "atlas.summary.rail": "El {share} de la población vive a menos de 800 m de una estación.",
  "atlas.summary.walk": "La puntuación de accesibilidad a pie es de {score} sobre 100.",
- "atlas.summary.area": "{name} abarca {area}."
+ "atlas.summary.area": "{name} abarca {area}.",
+ "atlas.age_check": "La estimación puede no ser fiable aquí: el censo electoral en el que se basa el modelo parece inusual para este barrio."
 }

@@ -451,5 +451,6 @@
  "atlas.summary.density": "La densité est de {density}.",
  "atlas.summary.rail": "{share} des habitants vivent à moins de 800 m d’une station.",
  "atlas.summary.walk": "Le score de marchabilité est de {score} sur 100.",
- "atlas.summary.area": "{name} couvre {area}."
+ "atlas.summary.area": "{name} couvre {area}.",
+ "atlas.age_check": "L'estimation peut être peu fiable ici : la liste électorale sur laquelle repose le modèle semble inhabituelle pour ce quartier."
 }

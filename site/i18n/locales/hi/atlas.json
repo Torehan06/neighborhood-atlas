@@ -451,5 +451,6 @@
  "atlas.summary.density": "जनसंख्या घनत्व {density} है।",
  "atlas.summary.rail": "{share} निवासी किसी स्टेशन के 800 मीटर के दायरे में रहते हैं।",
  "atlas.summary.walk": "पैदल चलने की सुविधा का स्कोर 100 में से {score} है।",
- "atlas.summary.area": "{name} का क्षेत्रफल {area} है।"
+ "atlas.summary.area": "{name} का क्षेत्रफल {area} है।",
+ "atlas.age_check": "यहाँ यह अनुमान भरोसेमंद न हो सकता है: मॉडल जिस मतदाता सूची पर निर्भर है, वह इस मोहल्ले के लिए असामान्य दिखती है।"
 }

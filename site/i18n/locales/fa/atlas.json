@@ -451,5 +451,6 @@
  "atlas.summary.density": "تراکم جمعیت {density} است.",
  "atlas.summary.rail": "{share} از ساکنان در شعاع ۸۰۰ متری یک ایستگاه زندگی می‌کنند.",
  "atlas.summary.walk": "امتیاز پیاده‌روی {score} از ۱۰۰ است.",
- "atlas.summary.area": "مساحت {name} برابر با {area} است."
+ "atlas.summary.area": "مساحت {name} برابر با {area} است.",
+ "atlas.age_check": "برآورد در اینجا ممکن است قابل اتکا نباشد: فهرست رأی‌دهندگانی که مدل به آن تکیه دارد برای این محله غیرعادی به نظر می‌رسد."
 }
