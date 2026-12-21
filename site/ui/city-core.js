@@ -166,6 +166,10 @@ function setLayer(id,s,sync=true){
   if(!CORE_IDS.has(b.id)&&(b.grp!=='elections'||b.metrics)&&!metricsLoaded){loadMetrics().then(()=>applyLayer(id,s,sync));return}
   applyLayer(id,s,sync);
 }
+/* Cities whose summers are too cloudy for a full heat map (Stockholm, Toronto) say so wherever heat is shown: C.heat_partial comes from
+   the build (land_heat.json). Blank neighbourhoods have no reading; they are drawn as no-data, never as cool. */
+function heatWarn(){const h=C.heat_partial;if(!h)return '';
+  return `<p class="heat-warn small" role="note">${I.th('atlas.heat.partial',{pct:I.pct(Math.round(h.share_pct)),city:cityName(C.slug),url:h.source_url})}</p>`}
 function color(v){if(cur.cats){if(v==null)return null;const c=cur.cats().find(x=>x[0]===v);return c?c[2]:'#bbb'}
   if(v==null||!isFinite(v))return null;
   if(cur.ramp)return R(cur.ramp.pal)[Math.round(clip(cur.ramp.at(v))*6)];
@@ -179,7 +183,7 @@ function legend(){
   const hist=cur.cats?'':A.legendHistogram({values:vals,selected:sv,colorFn:color,log:!!cur.log,div:cur.div});
   const tagTxt=cur.tag?`<span class="est-pill" data-q="${esc(cur.tag)}">${esc(I.has('atlas.tag.'+cur.tag)?I.t('atlas.tag.'+cur.tag):cur.tag)}</span>`:'';
   let h=`<div class="leg-head"><b>${esc(cur.label)}</b><div class="row" style="gap:4px;flex:none">${tagTxt}<button type="button" class="leg-toggle">${esc(I.t(legCollapsed?'atlas.legend.more':'atlas.legend.less'))}</button></div></div>`;
-  h+=`<div class="leg-body">${cur.def?`<p class="leg-def">${esc(cur.def)}</p>`:''}${hist}`;
+  h+=`<div class="leg-body">${cur.def?`<p class="leg-def">${esc(cur.def)}</p>`:''}${cur.id==='heat'?heatWarn():''}${hist}`;
   if(cur.cats){const used=new Set(F.map(f=>cur.v(f.p)));h+=`<div class="lcats">${cur.cats().filter(c=>used.has(c[0])).map(c=>`<span><i style="background:${c[2]}"></i>${esc(c[1])}</span>`).join('')}</div>`}
   else if(cur.ramp)h+=`<div class="ramp">${R(cur.ramp.pal).map(c=>`<i style="background:${c}"></i>`).join('')}</div><div class="rlab">${cur.ramp.lab.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`;
   else if(cur.div)h+=`<div class="ramp">${R(cur.pal).map(c=>`<i style="background:${c}"></i>`).join('')}</div><div class="rlab">${cur.lab.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`;
@@ -253,7 +257,7 @@ function profile(p){
    <div><b>${L.elev_m==null?'–':esc(I.unit(Math.round(L.elev_m),'meter',0))}</b><span>${esc(I.t('atlas.prof.elev'))}</span></div>
    <div><b>${L.slope==null?'–':esc(I.pct(L.slope,1))}</b><span>${esc(I.t('atlas.prof.slope'))}${L.relief_m!=null?' · '+esc(I.t('atlas.prof.relief',{v:I.unit(Math.round(L.relief_m),'meter',0)})):''}</span></div>
    <div><b>${L.heat==null?'–':esc(I.tempDelta(L.heat,1))}</b><span>${esc(I.t('atlas.prof.heat'))}${L.lst_c!=null?` (${esc(I.t('atlas.prof.heat_detail',{temp:I.temp(Math.round(L.lst_c),0),passes:L.passes}))})`:''}</span></div>
-   <div><b>${m.road100==null?'–':esc(I.pct(Math.round(m.road100)))}</b><span>${esc(I.t('atlas.prof.road100'))}</span></div></div>`;
+   <div><b>${m.road100==null?'–':esc(I.pct(Math.round(m.road100)))}</b><span>${esc(I.t('atlas.prof.road100'))}</span></div></div>${heatWarn()}${C.heat_partial&&L.heat==null?`<p class="small mute">${esc(I.t('atlas.heat.partial_blank'))}</p>`:''}`;
   if(p.similar?.length)h+=`<h3>${esc(I.t('atlas.prof.similar',{city:cn}))} <span class="est">${esc(I.t('atlas.prof.similar_tag'))}</span></h3><ol class="sim">${p.similar.filter(id=>byId[id]).map(id=>{const q=byId[id].p;return `<li><a href="#${encodeURIComponent(id)}">${esc(q.en||q.name)}</a> <span class="mute small">${esc(q.group)}</span></li>`}).join('')}</ol>`;
   if(p.res&&p.pop>=1000&&feats().twins?.available!==false){h+=`<details class="prof-det" id="twins-det"><summary>${esc(I.t('atlas.prof.twins'))} <span class="est">${esc(I.t('atlas.prof.twins_tag'))}</span></summary><div id="twins"><p class="small mute">${esc(I.t('common.loading'))}</p></div><p class="small mute">${esc(I.t('atlas.prof.twins_note'))}</p></details>`}
   h+=hook('profile',p).join('');
@@ -400,6 +404,7 @@ function about(){
    <li>${I.th('atlas.about.li.cov')}</li>
    ${notes}
    <li>${hp.length?I.th('atlas.about.li.heat_some',{count:hp.length,dates}):I.th('atlas.about.li.heat_none')}</li>
+   ${C.heat_partial?`<li>${heatWarn().replace(/^<p[^>]*>|<\/p>$/g,'')}</li>`:''}
    <li>${I.th('atlas.about.li.height')}</li>
    <li>${I.th('atlas.about.li.rail')}</li>
    <li>${I.th('atlas.about.li.walk')}</li>

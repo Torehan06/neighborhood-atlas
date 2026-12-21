@@ -97,6 +97,10 @@ def features(v):
     F["centre_distance"] = _f(any(x is not None for x in v.map.get("u", {}).get("centre_km", v.map.get("u", {}).get("dist_kizilay_km", []))), "distance to the city centre point")
     # --- land
     F["heat"] = _f(v.has("land.heat"), "Landsat 8/9 surface temperature", "summer pass average vs city average")
+    hp = v.city.get("heat_partial")
+    if hp and F["heat"]["available"]:     # too cloudy for a full map: say how much is covered and where the data is
+        F["heat"].update(partial=True, covered_share=round(hp["share_pct"] / 100, 3), source_url=hp["source_url"], scenes=hp["scenes"],
+                         note="partial coverage: only the neighbourhoods with enough clear satellite passes have a value, the rest are blank")
     F["terrain"] = _f(v.has("land.slope", "land.elev_m"), "Copernicus GLO-30 DEM")
     # --- buildings
     F["skyline"] = _f(v.has("ht.m"), "GHS-BUILT-H 2018 (EU JRC) building height", "modelled height, 100 m grid")

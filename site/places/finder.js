@@ -6,7 +6,7 @@
   const city = $('city'), type = $('type'), district = $('district'), area = $('area'), q = $('q');
   const params = new URLSearchParams(location.search);
   const json = async url => {
-    const response = await fetch(url);
+    const response = await fetch(url, {cache: 'no-cache'});
     if (!response.ok) throw Error(response.statusText || response.status);
     return response.json();
   };
@@ -141,7 +141,13 @@
         link.href = target;
         link.className = 'city';
         link.onclick = () => track('places_city_select', { target_city: c.slug, source: 'city_card' });
-        link.innerHTML = '<b>'+I.esc(cityName(c))+'</b><span>'+I.n(n)+'</span><small>'+I.esc(country)+'</small>';
+        const count = n ? '<span>'+I.n(n)+'</span>' : '';
+        link.innerHTML = '<b>'+I.esc(cityName(c))+'</b>'+count+'<small>'+I.esc(country)+'</small>';
+        if (!n) {
+          const empty = document.createElement('small');
+          empty.textContent = I.t('directory.no_named_places_matched_this_area');
+          link.append(empty);
+        }
         $('cities').append(link);
         total += n;
       }
@@ -154,12 +160,10 @@
     const scoped = rows.filter(r => (!group || r.group === group) && (!unit || r.id === unit));
     const totals = new Map();
     for (const r of scoped) totals.set(r.item[1],(totals.get(r.item[1]) || 0)+1);
-    for (const option of type.options) {
-      if (!option.value) continue;
-      const count = totals.get(option.value) || 0;
-      option.text = label(option.value)+' ('+I.n(count)+')';
-      option.hidden = !count && option.value !== category;
-    }
+    options(type,I.t('directory.all_categories'),
+      categories.filter(t => totals.get(t) || t === category)
+        .map(t => [t,label(t)+' ('+I.n(totals.get(t) || 0)+')']),
+      category);
     matches = scoped.filter(r => (!category || r.item[1] === category) && hit(r.search));
     shown = 0;
     $('list').replaceChildren();
@@ -195,7 +199,7 @@
       }
       $('list').append(div);
     }
-    $('status').textContent = I.t('directory.count',{shown,total:matches.length});
+    $('status').textContent = I.t('directory.count',{shown:I.n(shown),total:I.n(matches.length)});
     $('more').hidden = shown === matches.length;
   }
   function popup(r) {

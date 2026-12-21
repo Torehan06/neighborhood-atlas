@@ -138,12 +138,19 @@
     }
 
     legEl.classList.toggle('collapsed', legCollapsed);
+    // Cities whose heat map is partial (too cloudy, see heat_partial in the build) carry the same warning as the Advanced legend.
+    const heatWarn = lens => {
+      const h = B.cityMeta.heat_partial;
+      if (lens.id !== 'heat' || !h) return '';
+      return `<p class="heat-warn small" role="note">${I.th('atlas.heat.partial', { pct: I.pct(Math.round(h.share_pct)), city: B.cityName(), url: h.source_url })}</p>`;
+    };
     legEl.innerHTML = `
       <div class="disc-leg-head">
         <b>${esc(I.t(active.qKey))}</b>
         <button type="button" class="disc-leg-toggle" aria-expanded="${!legCollapsed}">${esc(I.t(legCollapsed ? 'atlas.legend.more' : 'atlas.legend.less'))}</button>
       </div>
       <div class="disc-leg-body">
+        ${heatWarn(active)}
         <div class="disc-ramp-wrap">
           <div class="disc-ramp">${colors.map(c => `<i style="background:${c}"></i>`).join('')}</div>
           ${markerPct != null ? `<span class="disc-ramp-pin" style="left:${markerPct.toFixed(1)}%" aria-hidden="true"></span>` : ''}
@@ -416,8 +423,9 @@
         civicDet.dataset.loaded = '1';
         const cBody = bodyEl.querySelector('#disc-civic-body');
         const eBody = bodyEl.querySelector('#disc-el-body');
-        if (cBody && B.mountDirectory) B.mountDirectory(cBody, p);
-        if (eBody && B.mountElections) B.mountElections(eBody, p);
+        // Mount each part on its own, so one failure cannot leave the whole section empty.
+        try { if (cBody && B.mountDirectory) B.mountDirectory(cBody, p); } catch (e) { console.error(e); }
+        try { if (eBody && B.mountElections) B.mountElections(eBody, p); } catch (e) { console.error(e); }
       });
     }
 

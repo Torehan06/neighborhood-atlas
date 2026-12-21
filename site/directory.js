@@ -26,13 +26,23 @@ const Directory = (() => {
     wool: 'wool shops', yarn: 'yarn shops', music: 'music stores',
     musical_instrument: 'musical instruments', sheet_music: 'sheet music'
   };
+  const labels = {...shops, townhall: 'town hall'};
+  const aliases = {
+    books: 'book stores bookshops', games: 'board games tabletop',
+    nightclub: 'night club nightclubs club', townhall: 'townhall city hall',
+    cinema: 'movie theater movie theatre', pharmacy: 'drugstore chemist',
+    supermarket: 'grocery', fitness_centre: 'gym',
+    place_of_worship: 'church mosque synagogue temple'
+  };
   function placeTerms(type) {
     const category = type.replaceAll('_', ' ');
-    if (!Object.hasOwn(shops, type)) return category;
-    const aliases = type === 'books' ? 'book stores bookshops' : 'hobby';
-    return [category, shops[type], aliases, type === 'games' ? 'board games tabletop' : ''].join(' ');
+    const parts = [category];
+    if (Object.hasOwn(labels, type)) parts.push(labels[type]);
+    if (Object.hasOwn(shops, type) && type !== 'books') parts.push('hobby');
+    if (Object.hasOwn(aliases, type)) parts.push(aliases[type]);
+    return parts.join(' ');
   }
-  const placeLabel = type => Object.hasOwn(shops, type) ? shops[type] : type.replaceAll('_',' ');
+  const placeLabel = type => Object.hasOwn(labels, type) ? labels[type] : type.replaceAll('_',' ');
   function placeCard(accounts = [], wikidata = {}, websites = [], label = type => text(placeLabel(type))) {
     const sites = new Map(websites.map(([name,type,lat,lon,url]) =>
       [JSON.stringify([name,type,lat,lon]), url]));
@@ -260,6 +270,7 @@ const Directory = (() => {
     london:'London', amsterdam:'Amsterdam', berlin:'Berlin', paris:'Paris', milan:'Milan',
     toronto:'Toronto', sydney:'Sydney', melbourne:'Melbourne', mexicocity:'Mexico City',
     tokyo:'Tokyo', osaka:'Osaka', astana:'Astana', almaty:'Almaty', shymkent:'Shymkent',
+    madrid:'Madrid', barcelona:'Barcelona',
   };
   const cityNotes = () => ({
     boston:I18n.t('directory.massachusetts_election_statistics_shares'),
@@ -311,7 +322,9 @@ const Directory = (() => {
   function mount(root, slug, p) {
     const section = document.createElement('div');
     section.className = 'directory small';
-    root.querySelector('.kpis').after(section);
+    // The Advanced profile puts the panels after its key figures; Discover passes an empty box.
+    const anchor = root.querySelector('.kpis');
+    if (anchor) anchor.after(section); else root.append(section);
     function panel(title, open) {
       const d = document.createElement('details');
       d.innerHTML = `<summary>${text(title)}</summary><div>${I18n.esc(I18n.t('directory.loading'))}</div>`;
