@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Elsewhere: every neighbourhood, next to the ones most like it</title>
+<meta name="description" content="Neighbourhoods from 29 cities on one landscape, arranged by how alike they are. Find your neighbourhood's double in another city.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@1,700&family=Istok+Web:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-elsewhere>
+<canvas id="map" tabindex="0" role="application" aria-label="Landscape of neighbourhoods. Arrow keys move, plus and minus zoom, Enter opens the place in the middle."></canvas>
+<canvas id="stage" tabindex="0" role="application" aria-label="City map" hidden></canvas>
+<main id="sheet">
+  <header>
+    <a id="home" href="#">Elsewhere</a>
+    <div id="find" role="search">
+      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Find a neighbourhood" aria-label="Find a neighbourhood" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list">
+      <ul id="hits" role="listbox" aria-label="Neighbourhoods" hidden></ul>
+    </div>
+  </header>
+  <div id="body"><p>Loading the landscape…</p></div>
+</main>
+<div id="zoom"><button data-z="1.5" aria-label="Zoom in">+</button><button data-z="0.667" aria-label="Zoom out">−</button><button data-z="0" aria-label="Show the whole landscape">All</button></div>
+<label id="lens"><span>Colour the map by</span> <select id="by"></select></label>
+<dialog id="blind" aria-labelledby="blind-h"></dialog>
+<p id="say" class="vh" aria-live="polite"></p>
+<script type="module" src="app.js"></script>
+</body>
+</html>
