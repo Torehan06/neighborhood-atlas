@@ -31,5 +31,6 @@
  "brand.search": "搜索城市",
  "brand.none": "没有匹配的城市",
  "brand.more": "在 Transit Reach 中查看更多城市",
+ "brand.experimental": "实验性",
  "common.footer.analytics": "使用无 Cookie 的聚合统计（GoatCounter）。不使用 Cookie，也没有跟踪 ID。"
 }

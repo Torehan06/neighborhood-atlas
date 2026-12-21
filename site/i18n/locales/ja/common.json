@@ -31,5 +31,6 @@
  "brand.search": "都市を検索",
  "brand.none": "該当する都市がありません",
  "brand.more": "Transit Reach のその他の都市",
+ "brand.experimental": "実験版",
  "common.footer.analytics": "Cookieを使わない集計アクセス解析（GoatCounter）を使用しています。Cookieも追跡IDもありません。"
 }

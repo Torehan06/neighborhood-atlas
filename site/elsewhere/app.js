@@ -7,6 +7,9 @@ const $ = s => document.querySelector(s), body = $('#body'), say = t => { $('#sa
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const get = (f, as) => fetch(new URL(`data/${f}`, import.meta.url)).then(r => { if (!r.ok) throw new Error(`${f}: ${r.status}`); return r[as](); });
 const cityHome = new URL('../', new URL('.', import.meta.url));
+/* back to the city atlases, keeping the visitor's language and mode */
+const query = new URLSearchParams([...new URLSearchParams(location.search)].filter(([k]) => k === 'lang' || k === 'mode')).toString();
+const atlas = (slug, id) => `${cityHome}${slug ? slug + '/' : ''}${query ? '?' + query : ''}${id ? '#' + encodeURIComponent(id) : ''}`;
 const MAIN = ['density', 'height', 'green', 'lively', 'rail', 'old'], ROUNDS = 12;
 const plural = (n, w) => `${n.toLocaleString('en')} ${w}${n === 1 ? '' : 's'}`;
 const list = a => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
@@ -22,15 +25,21 @@ Promise.all([get('index.json', 'json'), get('values.bin', 'arrayBuffer'), get('s
   const first = !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches && !seen(); route(); if (first) map.intro();
 }).catch(e => { body.innerHTML = `<h1>The landscape did not load</h1><p class="lede">Reload the page to try again. If you are running it locally, build the data first with <code>python3 pipeline/elsewhere.py</code>.</p><p class="note">${esc(e.message)}</p>`; });
 
+/* ---- the strip shared by every page of the site: this tab is current, the others lead back to the same place ---- */
+function here() { const m = /^([a-z]+)(?:\/(.+))?$/.exec(decodeURIComponent(location.hash.slice(1))) || []; return m[1] === 'years' ? {} : { slug: m[1], id: m[2] }; }
+const bar = globalThis.Brand?.mount($('#brand'), { product: 'atlas', lang: 'en', homeHref: atlas(''), items: [], value: null, onPick: s => { location.hash = s; },
+  href: { atlas: () => atlas(here().slug, here().id), transit: () => 'https://torehan06.github.io/transit-reach/' }, extra: { id: 'elsewhere', label: 'Elsewhere', badge: 'Experimental', current: true } });
+fetch(new URL('cities.json', cityHome)).then(r => r.json()).then(({ cities }) => bar.setItems(cities.map(c => ({ id: c.slug, label: c.name, sub: c.country, group: Brand.continentOf({ id: c.slug, country: c.country }) })))).catch(() => {});
+
 /* ---- where we are: #city/place, #city, or nothing ---- */
 function seen() { try { const v = sessionStorage.getItem('elsewhere-intro'); sessionStorage.setItem('elsewhere-intro', '1'); return v; } catch { return false; } }
 function route() {
-  const h = decodeURIComponent(location.hash.slice(1)), [verb, rest = ''] = h.split('='), parts = rest.split('~'); clearInterval(playing); stage(null); map.set({ walk: null, year: null });
+  bar?.setValue(here().slug); const h = decodeURIComponent(location.hash.slice(1)), [verb, rest = ''] = h.split('='), parts = rest.split('~'); clearInterval(playing); stage(null); map.set({ walk: null, year: null });
   if (verb === 'read') return reading(D.cities.findIndex(c => c.slug === parts[0]), D.cities.findIndex(c => c.slug === parts[1]), D.find(parts[2] || ''));
   if (verb === 'walk') return walking(D.find(parts[0] || ''), D.find(parts[1] || ''));
   if (verb === 'years') return years();
   if (verb === 'mine') return mine(parts.map(k => D.find(k)).filter(i => i >= 0));
-  const i = D.find(h), c = D.cities.findIndex(q => q.slug === h);
+  const i = D.find(h), c = D.cities.findIndex(q => q.slug === h.split('/')[0]);
   if (i >= 0) place(i); else if (c >= 0) city(c); else home();
 }
 /* the second canvas, over the landscape: a real city map, or the city you are building */
@@ -59,7 +68,8 @@ function home() {
     <div class="key"><i style="background:linear-gradient(100deg,#86ac9e,#cfd7a8 35%,#ebdba6 55%,#f6decd)"></i><span>Higher ground: more people per km²</span><i style="background:#80b07c"></i><span>Woods: more public green space</span><i style="background:#8bb8ce"></i><span>Water: likeness changes abruptly here</span></div>
     <p class="note">Likeness compares twelve things measured the same way in every city: people, building height, ground built on, green space, street corners, places to eat and drink, everyday places, stations, main roads, slope, age and summer heat. It leaves out income, origin and votes, which each country counts differently. Zoom in to see each place's real outline.</p>
     <p class="note"><button class="link" id="replay">Play the opening again</button></p>
-    <p class="note"><a href="${new URL('cities/', cityHome)}">All city atlases</a></p>`;
+    <p class="note"><a href="${atlas('')}">All city atlases</a></p>
+    <p class="note">Uses cookieless, aggregate analytics (GoatCounter). No cookies, no tracking IDs.</p>`;
   const ways = { find: () => $('#q').focus(), blind, read: () => { location.hash = 'read=london~tokyo'; }, walk: () => { location.hash = 'walk='; }, years: () => { location.hash = 'years'; }, mine: () => { location.hash = 'mine=' + kept().join('~'); } };
   for (const b of body.querySelectorAll('[data-way]')) b.onclick = ways[b.dataset.way]; $('#replay').onclick = () => { map.fit(false); map.intro(); }; $('#cities').onchange = e => { if (e.target.value) location.hash = e.target.value; };
   map.set({ sel: -1, target: -1, posts: [], city: -1, trail: [] }); map.fit();
@@ -80,7 +90,7 @@ function place(i) {
     <div class="row"><h2>Change it</h2><button class="link" id="reset" hidden>Put it back</button></div>
     <p class="note" style="margin:-6px 0 6px">Drag anything. The model follows, and so do the signposts above.</p><div id="verdict"></div>
     <div id="ms">${MAIN.map(row).join('')}<details><summary>Six more measures</summary>${D.M.filter(m => !MAIN.includes(m.id)).map(m => row(m.id)).join('')}</details></div>
-    <p style="margin-top:22px"><a href="${new URL(`${c.slug}/#${encodeURIComponent(D.id[i])}`, cityHome)}">Full profile in the ${esc(c.name)} atlas</a></p>
+    <p style="margin-top:22px"><a href="${atlas(c.slug, D.id[i])}">Full profile in the ${esc(c.name)} atlas</a></p>
     <p style="margin-top:8px"><a href="#${c.slug}">All of ${esc(c.name)} on the landscape</a></p>
     <p class="note">Values describe the blocks around the place, averaged over a few hundred metres, so that small and large units can be compared. They can differ slightly from the city atlas.</p>`;
   body.scrollTop = 0;
@@ -136,7 +146,7 @@ function city(c) {
     <h2>What it is made of</h2><div class="bars">${bar.map(([k, v]) => `<span>${esc(k)}</span><i style="width:${v / bar[0][1] * 100}%"></i><span>${pct(v / all.length)}</span>`).join('')}</div>
     <h2>Go and look</h2><div class="posts">${[[typical(D, all), 'The most typical place in the city'], [alien, `Could pass for ${D.short(t)}, ${D.cities[D.city[t]].name}`], [rare, 'The hardest to match anywhere else']].map(([i, text]) => post({ i, text })).join('')}</div>
     <p style="margin-top:22px"><a href="#read=${me.slug}~${D.cities[kin[0][1]].slug}">Read ${esc(me.name)} through ${esc(D.cities[kin[0][1]].name)}</a></p>
-    <p style="margin-top:8px"><a href="${new URL(`${me.slug}/`, cityHome)}">Open the ${esc(me.name)} atlas</a></p>
+    <p style="margin-top:8px"><a href="${atlas(me.slug)}">Open the ${esc(me.name)} atlas</a></p>
     <p class="note">Shares count neighbourhoods, not people. Cities with few neighbourhoods here (${plural(all.length, 'neighbourhood')} for ${esc(me.name)}) give rougher shares.</p>`;
   body.scrollTop = 0; for (const b of document.querySelectorAll('.post')) b.onclick = () => open(+b.dataset.i);
   map.set({ sel: -1, target: -1, posts: [], trail: [], city: c }); map.fit(); say(`${me.name}: ${all.length} neighbourhoods`);
@@ -295,5 +305,5 @@ $('#home').onclick = e => { e.preventDefault(); if (location.hash) location.hash
 addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $('#q').focus(); } });
 
 /* phone: drag the sheet up and down */
-{ const s = $('#sheet'), b = document.createElement('button'); b.id = 'grip'; b.setAttribute('aria-label', 'Resize the panel'); s.prepend(b); const set = h => { s.style.setProperty('--sheet', `${clamp(h, 90, innerHeight - 90)}px`); if (geo) { pads(); map.draw(); geo.draw(); if ($('#stage').dataset.as === 'mine') mine.paint?.(); } }; let y = null, h0 = 0, m = 0;
-  b.onpointerdown = e => { b.setPointerCapture(e.pointerId); y = e.clientY; h0 = s.offsetHeight; m = 0; }; b.onpointermove = e => { if (y == null) return; m = Math.max(m, Math.abs(e.clientY - y)); set(h0 + y - e.clientY); }; b.onpointerup = () => { y = null; }; b.onclick = () => { if (m < 5) set(s.offsetHeight > innerHeight * 0.6 ? innerHeight * 0.46 : innerHeight * 0.85); m = 0; }; }
+{ const s = $('#sheet'), b = document.createElement('button'); b.id = 'grip'; b.setAttribute('aria-label', 'Resize the panel'); s.prepend(b); const set = h => { s.style.setProperty('--sheet', `${clamp(h, 90, $('#app').clientHeight - 90)}px`); if (geo) { pads(); map.draw(); geo.draw(); if ($('#stage').dataset.as === 'mine') mine.paint?.(); } }; let y = null, h0 = 0, m = 0;
+  b.onpointerdown = e => { b.setPointerCapture(e.pointerId); y = e.clientY; h0 = s.offsetHeight; m = 0; }; b.onpointermove = e => { if (y == null) return; m = Math.max(m, Math.abs(e.clientY - y)); set(h0 + y - e.clientY); }; b.onpointerup = () => { y = null; }; b.onclick = () => { if (m < 5) set(s.offsetHeight > $('#app').clientHeight * 0.6 ? $('#app').clientHeight * 0.5 : $('#app').clientHeight * 0.85); m = 0; }; }

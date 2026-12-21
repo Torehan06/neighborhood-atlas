@@ -1,6 +1,6 @@
 # Elsewhere
 
-An experiment. The atlas measures every neighbourhood in 29 cities the same way, then shows them in 29 separate maps. Elsewhere puts
+An experimental tab at `/elsewhere/`, marked as such in the header of every page and on the page itself. The atlas measures every neighbourhood in 29 cities the same way, then shows them in 29 separate maps. Elsewhere puts
 them on one landscape where distance is difference: two places side by side are alike, even with an ocean between them.
 
 | Feature | Address | Question it answers |
@@ -16,12 +16,12 @@ them on one landscape where distance is difference: two places side by side are 
 ## Run it
 
 ```sh
-python3 pipeline/elsewhere.py --site dist [--front-door]     # after 03_build.py and world/w_build.py, about 20 seconds, needs only numpy
+python3 pipeline/elsewhere.py --site dist     # after 03_build.py and world/w_build.py, about 20 seconds, needs only numpy
 node pipeline/elsewhere_test.mjs --site dist                 # checks the arithmetic with the page's own modules
 ```
 
-`--front-door` makes Elsewhere the home page and moves the list of cities to `/cities/`. City atlases are untouched. The deploy workflow
-does not run this script, so nothing changes on the live site until someone adds it there.
+The deploy workflow runs both after the atlas is built and verified, so the atlas's own checksums do not cover this folder and nothing in the
+atlas depends on it. To take the tab down, remove `extra` in `site/ui/brand-atlas.js` and the workflow step.
 
 ## How it works
 
@@ -44,5 +44,5 @@ does not run this script, so nothing changes on the live site until someone adds
 
 - It says how places are built and served, not how they feel, what they cost, or whether they are safe.
 - OpenStreetMap is thinner in some cities, most of all for green space in Kazakhstan. Some likeness is shared under-mapping.
-- `KINDS` names twelve clusters by hand. The build stops if a refresh moves one too far from its name.
+- `KINDS` names twelve clusters by hand. The build prints a warning if a refresh moves one too far from its name.
 - English only. The other 25 languages and right-to-left layout are not done.

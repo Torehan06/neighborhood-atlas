@@ -7,6 +7,8 @@
      family, labels: {atlas, transit, nav, picker, search, none},
      href: {atlas: () => url|null, transit: () => url|null}    the other product's link for the current place, read when the link is used;
                                                               null hides the link (the city exists in only one product)
+     extra: {id, label, badge, href: () => url, current} | null   one more tab after the products, with a small badge ("Experimental");
+                                                              current: true when this page is that tab, and `product` is then a link too
      items: [{id, label, sub, group, keys}]   cities (group: English continent name, shown in the page language where Intl can)
      value: id, onPick(id), footer: {label, href} | null, lang
    }) -> { setValue(id), setItems(items), setLabels(labels), setLang(lang), refresh(), close() }
@@ -71,13 +73,17 @@
     const other = cfg.product === 'atlas' ? 'transit' : 'atlas';
     function drawSwitch() {
       nav.setAttribute('aria-label', labels.nav);
-      const cur = `<span aria-current="page">${esc(labels[cfg.product])}</span>`;
-      const url = cfg.href && cfg.href[other] ? cfg.href[other]() : null;
-      const oth = url ? `<a data-p="${other}" href="${esc(url)}">${esc(labels[other])}</a>` : '';
-      nav.innerHTML = cfg.product === 'atlas' ? cur + oth : oth + cur;
-      // the link is rebuilt from the page's current place when it is about to be used, so it never goes stale
-      const a = nav.querySelector('a');
-      if (a) for (const ev of ['pointerdown', 'focus', 'mouseenter', 'touchstart', 'contextmenu']) a.addEventListener(ev, () => { const u = cfg.href[other](); if (u) a.href = u; }, { passive: true });
+      const x = cfg.extra, link = {};
+      const tab = (id, inner, here, to) => {
+        if (here) return `<span aria-current="page">${inner}</span>`;
+        const url = to ? to() : null; if (!url) return '';
+        link[id] = to; return `<a data-p="${id}" href="${esc(url)}">${inner}</a>`;
+      };
+      const h = cfg.href || {}, own = tab(cfg.product, esc(labels[cfg.product]), !(x && x.current), h[cfg.product]), oth = tab(other, esc(labels[other]), false, h[other]);
+      nav.innerHTML = (cfg.product === 'atlas' ? own + oth : oth + own)
+        + (x ? tab(x.id, `${esc(x.label)}${x.badge ? ` <em>${esc(x.badge)}</em>` : ''}`, x.current, x.href) : '');
+      // a link is rebuilt from the page's current place when it is about to be used, so it never goes stale
+      for (const a of nav.querySelectorAll('a')) for (const ev of ['pointerdown', 'focus', 'mouseenter', 'touchstart', 'contextmenu']) a.addEventListener(ev, () => { const u = link[a.dataset.p](); if (u) a.href = u; }, { passive: true });
     }
 
     /* ---- city picker ---- */
@@ -141,6 +147,7 @@
       setValue(v) { value = v; refresh(); },
       setItems(v) { items = v; refresh(); },
       setLabels(l) { labels = Object.assign({}, labels, l); refresh(); },
+      setExtra(x) { cfg.extra = x; refresh(); },
       setLang(l) { lang = l; refresh(); },
       refresh, close: () => close(false),
     };

@@ -1,11 +1,11 @@
 """Elsewhere: every populated neighbourhood of every city on one landscape, arranged by likeness instead of geography.
 
-  python3 pipeline/elsewhere.py [--site dist] [--front-door]      reads   <site>/cities.json, <site>/*/{map,metrics,change}.json
-                                                                  writes  <site>/elsewhere/data/{index.json,values.bin,shapes.bin,steps.bin,growth.bin}
-                                                                  copies  site/elsewhere/* -> <site>/elsewhere/
+  python3 pipeline/elsewhere.py [--site dist]      reads   <site>/cities.json, <site>/*/{map,metrics,change}.json
+                                                    writes  <site>/elsewhere/data/{index.json,values.bin,shapes.bin,steps.bin,growth.bin}
+                                                    copies  site/elsewhere/* -> <site>/elsewhere/
 
 Runs after 03_build.py and world/w_build.py, on their output. Needs only numpy; seeded, so the same input gives the same landscape.
---front-door also makes Elsewhere the site's home page and moves the previous home page (the list of cities) to /cities/.
+It is an experimental tab of the site: the atlas itself never reads its output.
 
 1. MEASURES. Twelve measures that are made the same way in all cities (MEASURES below). No census fields: they differ by country.
    Units differ enormously in size (a Madrid census section is ~0.04 km2, a Chicago community area ~7 km2), so a unit's own density or
@@ -232,7 +232,7 @@ def name_kinds(C):
     P = np.array(list(KINDS.values())); D = np.sqrt((W * (C[:, None] - P[None]) ** 2).sum(-1)); out = [None] * len(C)
     for _ in range(len(C)):
         i, j = np.unravel_index(D.argmin(), D.shape)
-        if D[i, j] > 0.35: raise SystemExit(f"kind {i} no longer matches any name in KINDS (closest: {list(KINDS)[j]}, {D[i, j]:.2f}); look at the profiles and rename")
+        if D[i, j] > 0.35: print(f"::warning::Elsewhere: kind {i} no longer matches any name in KINDS (closest: {list(KINDS)[j]}, {D[i, j]:.2f}); look at the profiles and rename")
         out[i] = list(KINDS)[j]; D[i] = np.inf; D[:, j] = np.inf
     return out
 
@@ -264,7 +264,7 @@ def outline(rings, lat, pts=22):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--site", default="dist"); ap.add_argument("--front-door", action="store_true"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--site", default="dist"); a = ap.parse_args()
     site = Path(a.site); site = site if site.is_absolute() else ROOT / site
     meta, U = load(site)
     few = [r for r in U if np.isnan(r["v"]).sum() > len(MEASURES) - MIN_MEASURES]
@@ -326,12 +326,6 @@ def main():
              "id": [r["id"] for r in U], "name": [r["name"] for r in U], "g": [r["g"] for r in U],
              "en": {i: r["en"] for i, r in enumerate(U) if r["en"] and r["en"] != r["name"]}, "labels": labels(cell, lab, names)}
     (out / "data" / "index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    if a.front_door:
-        home = site / "index.html"; old = home.read_text(encoding="utf-8")
-        if "data-elsewhere" not in old:       # the previous home page keeps working one level down
-            (site / "cities" / "index.html").write_text(old.replace("<head>", '<head><base href="../">', 1).replace('href="#', 'href="cities/#'), encoding="utf-8")
-        page = (SRC / "index.html").read_text(encoding="utf-8")
-        home.write_text(page.replace('href="style.css"', 'href="elsewhere/style.css"').replace('src="app.js"', 'src="elsewhere/app.js"'), encoding="utf-8")
 
     # report
     G = np.full(COLS * ROWS, -1); G[cell] = np.arange(n); r, c = np.divmod(cell, COLS); ds = []

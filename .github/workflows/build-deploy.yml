@@ -67,6 +67,10 @@ jobs:
           (cd pipeline && ATLAS_OUT_DIR=dist-verify python3 03_build.py)
           ATLAS_OUT_DIR=dist-verify python3 pipeline/world/w_build.py
           python3 pipeline/verify_build.py --compare dist dist-verify
+      - name: Build the experimental Elsewhere tab from the verified output, and check its arithmetic
+        run: |
+          python3 pipeline/elsewhere.py --site dist
+          node pipeline/elsewhere_test.mjs --site dist
       - name: Add the shared reach dataset and engine (release pinned by data/reach-data.lock.json)
         env:
           GH_TOKEN: ${{ github.token }}

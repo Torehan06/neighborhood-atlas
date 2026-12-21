@@ -6,10 +6,10 @@ Beyond the profile, there are about 60 map layers. They cover every vote since 2
 
 `site/` is a static page (Leaflet + one `atlas.json`), deployed to GitHub Pages by `.github/workflows/build-deploy.yml` on every push to `main`. Locally: `python3 -m http.server -d site`.
 
-## Elsewhere (experimental branch)
+## Elsewhere (experimental)
 
 `site/elsewhere/` drops the city as the unit: every populated neighbourhood of all 29 cities lies on one landscape, arranged by likeness.
-`python3 pipeline/elsewhere.py --front-door`, after the normal build, builds its data and makes it the home page. See [docs/elsewhere.md](docs/elsewhere.md).
+It is a separate tab, marked experimental. `python3 pipeline/elsewhere.py`, after the normal build, builds its data. See [docs/elsewhere.md](docs/elsewhere.md).
 
 ## Interface and translations
 

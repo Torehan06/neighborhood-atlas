@@ -31,5 +31,6 @@
  "brand.search": "Caută orașe",
  "brand.none": "Niciun oraș nu se potrivește",
  "brand.more": "Mai multe orașe în Transit Reach",
+ "brand.experimental": "Experimental",
  "common.footer.analytics": "Folosește statistici agregate fără cookie-uri (GoatCounter). Fără cookie-uri, fără identificatori de urmărire."
 }

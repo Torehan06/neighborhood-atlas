@@ -24,18 +24,24 @@
     }
     return slug ? null : DL.trCityUrl({ lang: I.lang, mode: mode() });
   }
+  /* the experimental tab, opened on the selected neighbourhood, else on the city */
+  function elsewhereHref() {
+    const sel = slug && window.AtlasCore?.ctx?.sel;
+    return `${root.href}elsewhere/${q()}${slug ? `#${slug}${sel ? '/' + encodeURIComponent(sel) : ''}` : ''}`;
+  }
+  const extra = () => ({ id: 'elsewhere', label: 'Elsewhere', badge: I.t('brand.experimental'), href: elsewhereHref });
   const footer = () => ({ label: I.t('brand.more'), href: DL.trCityUrl({ lang: I.lang, mode: mode() }) });
   function mount() {
     bar = Brand.mount(host, {
       product: 'atlas', labels: labels(), lang: I.lang, items: items(), value: slug || null,
       homeHref: root.href + q(),
-      href: { transit: transitHref },
+      href: { transit: transitHref }, extra: extra(),
       onPick: s => { location.href = `${root.href}${s}/${q()}`; },
       footer: footer(),
     });
     // a city page selects neighbourhoods and changes mode after the strip is up; the link is read when it is used, so only labels need a refresh
   }
-  const redraw = () => { if (bar) { bar.setLang(I.lang); bar.setLabels(labels()); bar.setItems(items()); } };
+  const redraw = () => { if (bar) { bar.setLang(I.lang); bar.setLabels(labels()); bar.setExtra?.(extra()); bar.setItems(items()); } };
   Promise.all([I.load(['common', 'cities']), fetch(new URL('cities.json', root), { cache: 'no-cache' }).then(r => r.json()).catch(() => ({ cities: [], names: {} }))]).then(([, cl]) => {
     cities = cl.cities || []; names = cl.names || {};
     slug = cities.some(c => c.slug === rel) ? rel : '';
