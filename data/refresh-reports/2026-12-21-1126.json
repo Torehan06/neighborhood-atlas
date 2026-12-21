@@ -1,0 +1,36 @@
+{
+ "date": "2026-12-21-1126",
+ "cities": 29,
+ "cities_changed": [
+  "adana",
+  "almaty",
+  "amsterdam",
+  "ankara",
+  "barcelona",
+  "berlin",
+  "bursa",
+  "chicago",
+  "istanbul",
+  "izmir",
+  "london",
+  "madrid",
+  "melbourne",
+  "mexicocity",
+  "newyork",
+  "osaka",
+  "paris",
+  "philadelphia",
+  "shymkent",
+  "stockholm",
+  "sydney",
+  "tokyo",
+  "toronto"
+ ],
+ "anomalies": [
+  {
+   "city": "ankara",
+   "rule": "neighbourhood metric swing",
+   "detail": "`access.grocery800`: 2 neighbourhood(s) beyond >30 points; largest: Orta İmrahor 99 to 5"
+  }
+ ]
+}
