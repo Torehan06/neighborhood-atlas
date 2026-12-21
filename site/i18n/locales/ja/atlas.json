@@ -451,5 +451,6 @@
  "atlas.summary.density": "人口密度は{density}です。",
  "atlas.summary.rail": "住民の{share}が駅から800 m以内に住んでいます。",
  "atlas.summary.walk": "歩きやすさは100点満点で{score}点です。",
- "atlas.summary.area": "{name}の面積は{area}です。"
+ "atlas.summary.area": "{name}の面積は{area}です。",
+ "atlas.age_check": "この地区では推計が信頼できない可能性があります。モデルが依拠する有権者名簿が、この地区では通常と異なるようです。"
 }

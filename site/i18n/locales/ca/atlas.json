@@ -451,5 +451,6 @@
  "atlas.summary.density": "La densitat és de {density}.",
  "atlas.summary.rail": "El {share} de la població viu a menys de 800 m d’una estació.",
  "atlas.summary.walk": "La puntuació de caminabilitat és de {score} sobre 100.",
- "atlas.summary.area": "{name} ocupa {area}."
+ "atlas.summary.area": "{name} ocupa {area}.",
+ "atlas.age_check": "L'estimació pot no ser fiable aquí: el cens electoral en què es basa el model sembla inusual per a aquest barri."
 }

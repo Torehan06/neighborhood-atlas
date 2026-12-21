@@ -451,5 +451,6 @@
  "atlas.summary.density": "Nüfus yoğunluğu {density}.",
  "atlas.summary.rail": "Sakinlerin {share} kadarı bir istasyona en fazla 800 m uzaklıkta yaşıyor.",
  "atlas.summary.walk": "Yürünebilirlik puanı 100 üzerinden {score}.",
- "atlas.summary.area": "{name} mahallesinin yüzölçümü {area}."
+ "atlas.summary.area": "{name} mahallesinin yüzölçümü {area}.",
+ "atlas.age_check": "Bu tahmin burada güvenilir olmayabilir: modelin dayandığı seçmen listesi bu mahalle için olağandışı görünüyor."
 }

@@ -451,5 +451,6 @@
  "atlas.summary.density": "Hustota zalidnění je {density}.",
  "atlas.summary.rail": "Do 800 m od stanice žije {share} obyvatel.",
  "atlas.summary.walk": "Podmínky pro pěší získaly {score} bodů ze 100.",
- "atlas.summary.area": "Oblast {name} má rozlohu {area}."
+ "atlas.summary.area": "Oblast {name} má rozlohu {area}.",
+ "atlas.age_check": "Odhad zde může být nespolehlivý: seznam voličů, o který se model opírá, vypadá pro tuto čtvrť neobvykle."
 }

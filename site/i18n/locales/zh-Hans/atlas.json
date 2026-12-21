@@ -451,5 +451,6 @@
  "atlas.summary.density": "人口密度为{density}。",
  "atlas.summary.rail": "{share}的居民住在车站周边800米以内。",
  "atlas.summary.walk": "步行友好度为{score}分，满分100分。",
- "atlas.summary.area": "{name}面积为{area}。"
+ "atlas.summary.area": "{name}面积为{area}。",
+ "atlas.age_check": "此处的估算可能不可靠：模型所依据的选民名册在这个街区看起来不寻常。"
 }

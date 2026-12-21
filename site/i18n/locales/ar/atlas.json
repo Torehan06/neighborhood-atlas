@@ -451,5 +451,6 @@
  "atlas.summary.density": "تبلغ الكثافة السكانية {density}.",
  "atlas.summary.rail": "يسكن {share} من السكان ضمن مسافة 800 متر من محطة.",
  "atlas.summary.walk": "تبلغ درجة سهولة المشي {score} من 100.",
- "atlas.summary.area": "تبلغ مساحة {name} نحو {area}."
+ "atlas.summary.area": "تبلغ مساحة {name} نحو {area}.",
+ "atlas.age_check": "قد لا يكون هذا التقدير موثوقًا هنا: يبدو سجل الناخبين الذي يعتمد عليه النموذج غير معتاد في هذا الحي."
 }
