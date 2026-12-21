@@ -20,12 +20,6 @@
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
  "common.unit.fl": "{v} Gesch.",
- "common.analytics.label": "Hinweis zur Nutzungsanalyse",
- "common.analytics.notice": "Dieses nicht-kommerzielle Projekt nutzt anonyme Nutzungsstatistiken, um den Atlas zu verbessern. Keine Werbung, keine personenbezogenen Daten und nichts, was auf Sie zurückzuführen ist.",
- "common.analytics.ok": "Verstanden",
- "common.analytics.optout": "Deaktivieren",
- "common.analytics.on": "Analyse: ein",
- "common.analytics.off": "Analyse: aus",
  "common.mode.label": "Ansichtsmodus",
  "common.mode.discover": "Entdecken",
  "common.mode.advanced": "Erweitert",
@@ -36,5 +30,6 @@
  "brand.picker": "Stadt",
  "brand.search": "Städte suchen",
  "brand.none": "Keine Stadt gefunden",
- "brand.more": "Weitere Städte in Transit Reach"
+ "brand.more": "Weitere Städte in Transit Reach",
+ "common.footer.analytics": "Verwendet aggregierte Analysen ohne Cookies (GoatCounter). Keine Cookies, keine Tracking-IDs."
 }

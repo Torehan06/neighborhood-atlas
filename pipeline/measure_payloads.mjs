@@ -277,8 +277,8 @@ async function measureCity(cdp, server, baseUrl, city) {
   await cdp.send('Runtime.enable', {}, sessionId);
   await cdp.send('Fetch.enable', {
     patterns: [
-      { urlPattern: 'https://www.googletagmanager.com/*' },
-      { urlPattern: 'https://www.google-analytics.com/*' },
+      { urlPattern: 'https://gc.zgo.at/*' },
+      { urlPattern: 'https://torehan.goatcounter.com/*' },
       { urlPattern: 'https://fonts.googleapis.com/*' },
       { urlPattern: 'https://fonts.gstatic.com/*' },
     ],

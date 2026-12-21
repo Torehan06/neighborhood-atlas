@@ -7,7 +7,7 @@ surface temperature from clear summer passes 2023-25 (Microsoft Planetary Comput
 tile with HTTP range requests; clouds, shadow, cirrus and water masked with QA_PIXEL; a unit counts in a pass when half
 of its residents are under clear sky; anomaly = unit mean minus the population-weighted city mean of that pass.
 """
-import csv, math, sys
+import csv, json, math, sys
 from collections import defaultdict
 import numpy as np, requests, shapely
 from pyproj import Transformer
@@ -107,7 +107,11 @@ def main(slug):
     cand, tok = passes(c, area)
     pop = np.array([u["pop"] or 0 for u in U], float)
     s = requests.Session(); s.headers["User-Agent"] = "neighborhood-atlas data pipeline"
-    T, A, used = [], [], []
+    T, A, used, scenes = [], [], [], []
+    # A pass counts when this share of units is clear. 0.8 everywhere, except cities whose summers are too cloudy for that
+    # (cities.json `heat_min_cover`): there the covered units get a reading and the rest stay blank, and the build flags the heat
+    # layer as partial (land_heat.json -> atlas city meta `heat_partial` -> manifest and a warning in the UI).
+    min_cover = c.get("heat_min_cover", 0.8)
     for cc, d, fs in cand:
         if len(used) >= 7: break
         t = np.full(len(R["lon"]), np.nan)
@@ -135,10 +139,10 @@ def main(slug):
         g = ~np.isnan(t)
         cov = np.bincount(R["own"][g], weights=R["w"][g], minlength=n)
         m = np.where(cov >= 0.5, np.bincount(R["own"][g], weights=R["w"][g] * t[g], minlength=n) / np.maximum(cov, 1e-12), np.nan)
-        if np.isfinite(m).mean() < 0.8:
+        if np.isfinite(m).mean() < min_cover:
             print(f"  {d}: only {np.isfinite(m).mean():.0%} of units clear, skipped"); continue
         cm = np.nansum(m * pop) / pop[np.isfinite(m)].sum()
-        T.append(m); A.append(m - cm); used.append(d)
+        T.append(m); A.append(m - cm); used.append(d); scenes += [f["id"] for f in fs]
         print(f"  {d}: {np.isfinite(m).sum()} units clear, city mean {cm:.1f} °C")
     T, A = np.array(T), np.array(A)
     rows = []
@@ -149,6 +153,12 @@ def main(slug):
     with open(data_dir(slug) / "land.csv", "w", newline="") as fh:
         w = csv.writer(fh, lineterminator="\n"); w.writerow(["id", "elev_m", "slope", "slope_area", "relief_m", "lst_c", "heat", "passes"]); w.writerows(sorted(rows))
     (data_dir(slug) / "land_passes.txt").write_text("\n".join(used) + "\n")
+    if "heat_min_cover" in c:
+        got = np.array([r[7] > 0 for r in rows]); full = np.array([r[7] >= 3 for r in rows])
+        info = {"min_pass_cover": min_cover, "units": n, "units_with_heat": int(got.sum()), "units_shown": int(full.sum()),
+                "share_units_shown": round(float(full.mean()), 3), "share_residents_shown": round(float(pop[full].sum() / max(pop.sum(), 1)), 3),
+                "passes": used, "scenes": sorted(scenes)}
+        (data_dir(slug) / "land_heat.json").write_text(json.dumps(info, indent=1, sort_keys=True) + "\n")
     print(f"{slug}: land rows {len(rows)}, heat passes {used}")
 
 if __name__ == "__main__":

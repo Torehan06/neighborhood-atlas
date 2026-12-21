@@ -451,5 +451,8 @@
  "atlas.summary.density": "La densidad de población es de {density}.",
  "atlas.summary.rail": "El {share} de la población vive a menos de 800 m de una estación.",
  "atlas.summary.walk": "La puntuación de accesibilidad a pie es de {score} sobre 100.",
- "atlas.summary.area": "{name} abarca {area}."
+ "atlas.summary.area": "{name} abarca {area}.",
+ "atlas.heat.partial": "<b>Datos incompletos.</b> La temperatura superficial de verano solo cubre {pct} de los barrios de {city}: las nubes y los huecos de las escenas satelitales dejan el resto en blanco, y la comparación es con la media de los barrios cubiertos. <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">Datos de origen: Landsat Collection 2 Level-2</a>",
+ "atlas.heat.partial_blank": "Sin medición para este barrio (en blanco significa sin datos, no fresco).",
+ "atlas.age_check": "La estimación puede no ser fiable aquí: el censo electoral en el que se basa el modelo parece inusual para este barrio."
 }

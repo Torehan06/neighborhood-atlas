@@ -23,7 +23,8 @@ from common import ROOT
 A = np.arange(101)
 
 def _base():
-    rows = [r for r in csv.reader(l for l in open(ROOT / "data" / "age" / "kadikoy_single_age_2023.csv") if not l.startswith("#"))][1:]
+    with (ROOT / "data" / "age" / "kadikoy_single_age_2023.csv").open(encoding="utf-8") as source:
+        rows = list(csv.reader(l for l in source if not l.startswith("#")))[1:]
     v = np.array([float(r[1]) for r in rows])                       # ages 0..74, then 75+
     mu = 0.0004 + 2.2e-5 * np.exp(0.095 * A); surv = np.exp(-np.cumsum(mu))   # Gompertz tail to spread 75+
     tail = surv[75:] / surv[75:].sum() * v[75]
@@ -47,13 +48,36 @@ def _median(n):
     c = np.cumsum(n); i = int(np.searchsorted(c, 0.5)); prev = c[i - 1] if i else 0.0
     return A[i] + (0.5 - prev) / n[i]
 
+# Plausibility check on the estimate. The model reads a mahalle's age off how many residents are NOT on the voter roll (mostly
+# under-18s), so it is only as good as that roll. Where the roll covers nearly everyone (a non-voter share far below what any
+# real age structure gives) or far fewer residents than expected, the estimate runs off to ages no district has. The thresholds
+# come from the spread across Ankara, Istanbul, Izmir, Bursa and Adana (1,962 estimated mahalle): the 1st and 99th percentile of the
+# non-voter share are 12.3% and 45.1%, and the gap to the district median is within 10 years for 97% of mahalle. The estimate itself is
+# kept; the unit only gets age_check = "low_confidence" so the site can say so next to the number.
+NONVOTER_BAND = (12.0, 45.0)      # % of residents not on the voter roll
+MAX_DISTRICT_GAP = 10.0           # years between a mahalle's estimated median age and its district's (population-weighted)
+LOW_CONFIDENCE = "low_confidence"
+
+
+def age_checks(rows):
+    """rows: [(id, median, nonvoter %, pop)] for the estimated units of ONE district (units showing the district average are left out).
+    Returns the set of ids whose estimate is implausible: non-voter share outside NONVOTER_BAND, or median more than
+    MAX_DISTRICT_GAP years from the district's population-weighted median."""
+    if not rows: return set()
+    w = np.array([max(r[3], 1) for r in rows], float)
+    dm = np.average([r[1] for r in rows], weights=w)
+    return {i for i, m, nv, _ in rows
+            if (nv is not None and not NONVOTER_BAND[0] <= nv <= NONVOTER_BAND[1]) or abs(m - dm) > MAX_DISTRICT_GAP}
+
+
 def estimate(props):
     """props: atlas property dicts. Returns {id: {"median": .., "p65": .., "conf": ..}}.
 
     conf: "model" = normal case; "low" = under 65% of residents on the voter roll (students, conscripts,
     non-citizens) or under 1,000 residents; "district" = voter roll unusable (prisons, dorm campuses, workplaces),
     so the mahalle gets its district's average shape."""
-    tuik = {r["district"]: r for r in csv.DictReader(l for l in open(ROOT / "data" / "age" / "tuik_ilce_yas_2023.csv") if not l.startswith("#"))}
+    with (ROOT / "data" / "age" / "tuik_ilce_yas_2023.csv").open(encoding="utf-8") as source:
+        tuik = {r["district"]: r for r in csv.DictReader(l for l in source if not l.startswith("#"))}
     out = {}
     for d, t in tuik.items():
         Q = [p for p in props if p["district"] == d and (p.get("pop2023") or 0) > 0 and not p.get("osb")]
@@ -76,6 +100,9 @@ def estimate(props):
             sh = ((p.get("voters") or {}).get("2023") or 0) / p["pop2023"]
             conf = "district" if not good else "low" if sh < 0.65 or p["pop2023"] < 1000 else "model"
             out[p["id"]] = {"median": round(float(_median(n)), 1), "p65": round(100 * float(n[O65].sum()), 1), "conf": conf}
+        for i in age_checks([(p["id"], out[p["id"]]["median"], 100 * (1 - sh), p["pop2023"])
+                             for p, sh in zip(Q, share) if out[p["id"]]["conf"] != "district"]):
+            out[i]["check"] = LOW_CONFIDENCE
         print(f"age model {d}: under-18 scale {kappa:.2f}, 65+ scale {k:.2f}, "
               f"median age range {min(o['median'] for o in (out[p['id']] for p in Q)):.0f}–{max(o['median'] for o in (out[p['id']] for p in Q)):.0f}")
     return out
@@ -86,7 +113,7 @@ def estimate_units(units, totals):
 
     units: [{"id", "group" (district), "pop", "voters"}] with population and the voter roll of the same year;
     totals: {group: (share aged 0-14, share aged 65+)} from TÜİK district figures for that year.
-    Returns {id: {"median", "p65", "nonvoter", "conf"}}; nonvoter = % of residents not on the voter roll."""
+    Returns {id: {"median", "p65", "nonvoter", "conf", ["check"]}}; nonvoter = % of residents not on the voter roll."""
     out = {}
     for d, (C, S) in totals.items():
         Q = [u for u in units if u["group"] == d and (u.get("pop") or 0) > 0]
@@ -109,4 +136,6 @@ def estimate_units(units, totals):
             conf = "district" if not good else "low" if sh < 0.65 or q["pop"] < 1000 else "model"
             out[q["id"]] = {"median": round(float(_median(n)), 1), "p65": round(100 * float(n[O65].sum()), 1),
                             "nonvoter": round(100 * (1 - sh), 1) if good else None, "conf": conf}
+        for i in age_checks([(q["id"], out[q["id"]]["median"], out[q["id"]]["nonvoter"], q["pop"]) for q in Q if out[q["id"]]["conf"] != "district"]):
+            out[i]["check"] = LOW_CONFIDENCE
     return out

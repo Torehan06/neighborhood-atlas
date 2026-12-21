@@ -20,12 +20,6 @@
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
  "common.unit.fl": "{v} pl.",
- "common.analytics.label": "Aviso de analítica",
- "common.analytics.notice": "Este proyecto sin fines comerciales utiliza analíticas anónimas para mejorar el atlas. Sin anuncios, sin datos personales y sin nada que pueda rastrearse hasta ti.",
- "common.analytics.ok": "Entendido",
- "common.analytics.optout": "Desactivar",
- "common.analytics.on": "Analítica: activada",
- "common.analytics.off": "Analítica: desactivada",
  "common.mode.label": "Modo de experiencia",
  "common.mode.discover": "Descubrir",
  "common.mode.advanced": "Avanzado",
@@ -36,5 +30,6 @@
  "brand.picker": "Ciudad",
  "brand.search": "Buscar ciudades",
  "brand.none": "Ninguna ciudad coincide",
- "brand.more": "Más ciudades en Transit Reach"
+ "brand.more": "Más ciudades en Transit Reach",
+ "common.footer.analytics": "Usa analíticas agregadas sin cookies (GoatCounter). Sin cookies ni identificadores de seguimiento."
 }

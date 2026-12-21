@@ -20,12 +20,6 @@
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
  "common.unit.fl": "{v} et.",
- "common.analytics.label": "Notificare privind analiza",
- "common.analytics.notice": "Acest proiect necomercial colectează statistici anonime de utilizare pentru a îmbunătăți atlasul. Fără reclame, fără date personale și fără nimic care să poată fi asociat cu tine.",
- "common.analytics.ok": "Am înțeles",
- "common.analytics.optout": "Dezactivează",
- "common.analytics.on": "Analiză: activată",
- "common.analytics.off": "Analiză: dezactivată",
  "common.mode.label": "Mod de explorare",
  "common.mode.discover": "Descoperă",
  "common.mode.advanced": "Avansat",
@@ -36,5 +30,6 @@
  "brand.picker": "Oraș",
  "brand.search": "Caută orașe",
  "brand.none": "Niciun oraș nu se potrivește",
- "brand.more": "Mai multe orașe în Transit Reach"
+ "brand.more": "Mai multe orașe în Transit Reach",
+ "common.footer.analytics": "Folosește statistici agregate fără cookie-uri (GoatCounter). Fără cookie-uri, fără identificatori de urmărire."
 }

@@ -20,12 +20,6 @@
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
  "common.unit.fl": "{v} 層樓",
- "common.analytics.label": "統計說明",
- "common.analytics.notice": "本非商業專案僅收集匿名使用統計資料以改進地圖集。不含廣告，不收集個人資料，且無法追溯到您的個人身分。",
- "common.analytics.ok": "知道了",
- "common.analytics.optout": "停用",
- "common.analytics.on": "統計：開",
- "common.analytics.off": "統計：關",
  "common.mode.label": "體驗模式",
  "common.mode.discover": "探索",
  "common.mode.advanced": "進階",
@@ -36,5 +30,6 @@
  "brand.picker": "城市",
  "brand.search": "搜尋城市",
  "brand.none": "沒有符合的城市",
- "brand.more": "在 Transit Reach 中查看更多城市"
+ "brand.more": "在 Transit Reach 中查看更多城市",
+ "common.footer.analytics": "使用無 Cookie 的彙總統計（GoatCounter）。不使用 Cookie，也沒有追蹤 ID。"
 }

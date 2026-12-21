@@ -20,12 +20,6 @@
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
  "common.unit.fl": "{v} lantai",
- "common.analytics.label": "Pemberitahuan analitik",
- "common.analytics.notice": "Proyek nonkomersial ini mengumpulkan statistik penggunaan anonim untuk meningkatkan atlas. Tanpa iklan, tanpa data pribadi, dan tidak dapat dilacak kembali ke Anda.",
- "common.analytics.ok": "Mengerti",
- "common.analytics.optout": "Nonaktifkan",
- "common.analytics.on": "Analitik: aktif",
- "common.analytics.off": "Analitik: nonaktif",
  "common.mode.label": "Mode pengalaman",
  "common.mode.discover": "Jelajah",
  "common.mode.advanced": "Lanjutan",
@@ -36,5 +30,6 @@
  "brand.picker": "Kota",
  "brand.search": "Cari kota",
  "brand.none": "Tidak ada kota yang cocok",
- "brand.more": "Kota lain di Transit Reach"
+ "brand.more": "Kota lain di Transit Reach",
+ "common.footer.analytics": "Menggunakan analitik agregat tanpa cookie (GoatCounter). Tanpa cookie, tanpa ID pelacakan."
 }

@@ -166,6 +166,10 @@ function setLayer(id,s,sync=true){
   if(!CORE_IDS.has(b.id)&&(b.grp!=='elections'||b.metrics)&&!metricsLoaded){loadMetrics().then(()=>applyLayer(id,s,sync));return}
   applyLayer(id,s,sync);
 }
+/* Cities whose summers are too cloudy for a full heat map (Stockholm, Toronto) say so wherever heat is shown: C.heat_partial comes from
+   the build (land_heat.json). Blank neighbourhoods have no reading; they are drawn as no-data, never as cool. */
+function heatWarn(){const h=C.heat_partial;if(!h)return '';
+  return `<p class="heat-warn small" role="note">${I.th('atlas.heat.partial',{pct:I.pct(Math.round(h.share_pct)),city:cityName(C.slug),url:h.source_url})}</p>`}
 function color(v){if(cur.cats){if(v==null)return null;const c=cur.cats().find(x=>x[0]===v);return c?c[2]:'#bbb'}
   if(v==null||!isFinite(v))return null;
   if(cur.ramp)return R(cur.ramp.pal)[Math.round(clip(cur.ramp.at(v))*6)];
@@ -179,7 +183,7 @@ function legend(){
   const hist=cur.cats?'':A.legendHistogram({values:vals,selected:sv,colorFn:color,log:!!cur.log,div:cur.div});
   const tagTxt=cur.tag?`<span class="est-pill" data-q="${esc(cur.tag)}">${esc(I.has('atlas.tag.'+cur.tag)?I.t('atlas.tag.'+cur.tag):cur.tag)}</span>`:'';
   let h=`<div class="leg-head"><b>${esc(cur.label)}</b><div class="row" style="gap:4px;flex:none">${tagTxt}<button type="button" class="leg-toggle">${esc(I.t(legCollapsed?'atlas.legend.more':'atlas.legend.less'))}</button></div></div>`;
-  h+=`<div class="leg-body">${cur.def?`<p class="leg-def">${esc(cur.def)}</p>`:''}${hist}`;
+  h+=`<div class="leg-body">${cur.def?`<p class="leg-def">${esc(cur.def)}</p>`:''}${cur.id==='heat'?heatWarn():''}${hist}`;
   if(cur.cats){const used=new Set(F.map(f=>cur.v(f.p)));h+=`<div class="lcats">${cur.cats().filter(c=>used.has(c[0])).map(c=>`<span><i style="background:${c[2]}"></i>${esc(c[1])}</span>`).join('')}</div>`}
   else if(cur.ramp)h+=`<div class="ramp">${R(cur.ramp.pal).map(c=>`<i style="background:${c}"></i>`).join('')}</div><div class="rlab">${cur.ramp.lab.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`;
   else if(cur.div)h+=`<div class="ramp">${R(cur.pal).map(c=>`<i style="background:${c}"></i>`).join('')}</div><div class="rlab">${cur.lab.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`;
@@ -227,6 +231,7 @@ function profile(p){
     if(lf.length){
       h+=`<h3>${esc(I.t('atlas.prof.who_lives'))} <span class="est">${esc(localTag(C.local_tag))}</span></h3>${bars(lf.map(([k,l,f])=>{const v=p.local[k],a=C.city_avg[k],lb=localLabel(k,l);return f==='age'?[lb,v,I.n(v,1)+' · '+I.n(a,1),a,70]:f!=='pct'?[lb,v,fmtVal(f,v,true)+' · '+fmtVal(f,a,true),a,fieldMax[k]??=(C.field_max?.[k]||(Math.max(...F.map(u=>u.p.local?.[k]??0))*1.05))]:[lb,v,I.pct(Math.round(v))+' · '+I.pct(Math.round(a??0)),a,100]}))}`;
       h+=`<p class="small mute">${esc(I.t('atlas.prof.who_note',{city:cn,census:C.census}))}</p>`;
+      if(p.local.age_check&&lf.some(([k])=>k==='median_age'||k==='p65'))h+=`<p class="small mute age-check">⚠ ${esc(I.t('atlas.age_check'))}</p>`;
     }
     if(p.walk){
       const wn=['atlas.walk.inter','atlas.walk.every','atlas.walk.ess','atlas.walk.bus','atlas.walk.flat'].map(k=>I.t(k));
@@ -253,7 +258,7 @@ function profile(p){
    <div><b>${L.elev_m==null?'–':esc(I.unit(Math.round(L.elev_m),'meter',0))}</b><span>${esc(I.t('atlas.prof.elev'))}</span></div>
    <div><b>${L.slope==null?'–':esc(I.pct(L.slope,1))}</b><span>${esc(I.t('atlas.prof.slope'))}${L.relief_m!=null?' · '+esc(I.t('atlas.prof.relief',{v:I.unit(Math.round(L.relief_m),'meter',0)})):''}</span></div>
    <div><b>${L.heat==null?'–':esc(I.tempDelta(L.heat,1))}</b><span>${esc(I.t('atlas.prof.heat'))}${L.lst_c!=null?` (${esc(I.t('atlas.prof.heat_detail',{temp:I.temp(Math.round(L.lst_c),0),passes:L.passes}))})`:''}</span></div>
-   <div><b>${m.road100==null?'–':esc(I.pct(Math.round(m.road100)))}</b><span>${esc(I.t('atlas.prof.road100'))}</span></div></div>`;
+   <div><b>${m.road100==null?'–':esc(I.pct(Math.round(m.road100)))}</b><span>${esc(I.t('atlas.prof.road100'))}</span></div></div>${heatWarn()}${C.heat_partial&&L.heat==null?`<p class="small mute">${esc(I.t('atlas.heat.partial_blank'))}</p>`:''}`;
   if(p.similar?.length)h+=`<h3>${esc(I.t('atlas.prof.similar',{city:cn}))} <span class="est">${esc(I.t('atlas.prof.similar_tag'))}</span></h3><ol class="sim">${p.similar.filter(id=>byId[id]).map(id=>{const q=byId[id].p;return `<li><a href="#${encodeURIComponent(id)}">${esc(q.en||q.name)}</a> <span class="mute small">${esc(q.group)}</span></li>`}).join('')}</ol>`;
   if(p.res&&p.pop>=1000&&feats().twins?.available!==false){h+=`<details class="prof-det" id="twins-det"><summary>${esc(I.t('atlas.prof.twins'))} <span class="est">${esc(I.t('atlas.prof.twins_tag'))}</span></summary><div id="twins"><p class="small mute">${esc(I.t('common.loading'))}</p></div><p class="small mute">${esc(I.t('atlas.prof.twins_note'))}</p></details>`}
   h+=hook('profile',p).join('');
@@ -271,7 +276,7 @@ function profile(p){
     $('#twins').innerHTML=t?Object.entries(t).sort((a,b)=>I.collator().compare(cityName(a[0]),cityName(b[0]))).map(([c,list])=>`<div class="twin"><b>${esc(cityName(c))}</b>: ${list.map(id=>{const [n,g]=TW.names[c][id];return cityLink(c,id,n)+` <span class="mute small">${esc(g)}</span>`}).join(', ')}</div>`).join(''):`<p class="small mute">${esc(I.t('atlas.prof.twins_none'))}</p>`}).catch(()=>{if($('#twins'))$('#twins').innerHTML=`<p class="small mute">${esc(I.t('atlas.prof.twins_err'))}</p>`})};
 }
 function select(id,zoom,stay=false){const f=byId[id];if(!f)return;sel=id;lay.setStyle(style);legend();profile(f.p);if(!stay)tab('profile');
-  A.syncUrl({id});
+  A.syncUrl({id,name:f.p.en||f.p.name,city:C.slug,cityName:C.name});
   const el=$('#explore .lab-link');if(el)el.href=`../ui/lab.html?city=${encodeURIComponent(C.slug)}&unit=${encodeURIComponent(id)}${cmp[1]&&cmp[1]!==id?'&cmp='+encodeURIComponent(cmp[1]):(cmp[0]&&cmp[0]!==id?'&cmp='+encodeURIComponent(cmp[0]):'')}`;
   if(zoom)map.fitBounds(f.layer.getBounds(),{maxZoom:14,padding:[30,30]});
   if(innerWidth<=900&&!zoom&&!stay)$('aside').scrollIntoView({behavior:'smooth'});
@@ -374,10 +379,10 @@ function compare(){
       [I.t('atlas.compare.row.green'),p=>p.res?p.m.green_pc:null,v=>v==null?'–':I.m2(Math.round(v)),1],
       [I.t('atlas.compare.row.heat'),p=>p.res&&(p.land.passes||0)>=3?p.land.heat:null,v=>v==null?'–':I.tempDelta(v,1),0],
       [I.t('atlas.compare.row.slope'),p=>p.land.slope,v=>I.pct(v,1),0],
-      ...C.fields.map(([k,l,f])=>[localLabel(k,l),p=>p.res?p.local?.[k]??null:null,v=>fmtVal(f,v,true),0]),
+      ...C.fields.map(([k,l,f])=>[localLabel(k,l),p=>p.res?p.local?.[k]??null:null,v=>fmtVal(f,v,true),0,k==='median_age'||k==='p65'?p=>!!p.local?.age_check:null]),
       ...hook('compareRows')
     ];
-    h+=`<table class="cmp" style="margin-top:12px"><tr><th></th><th>${esc(a.en||a.name)}</th><th>${esc(b.en||b.name)}</th></tr>${rows.map(([l,g,fm,dir])=>{const va=g(a),vb=g(b);let ca='',cb='';if(dir&&va!=null&&vb!=null&&va!==vb){const aw=dir>0?va>vb:va<vb;ca=aw?'win':'';cb=aw?'':'win'}return `<tr><td>${esc(l)}</td><td class="${ca}">${esc(fm(va))}</td><td class="${cb}">${esc(fm(vb))}</td></tr>`}).join('')}</table><p class="small mute">${esc(I.t('atlas.compare.note'))}</p>`;
+    h+=`<table class="cmp" style="margin-top:12px"><tr><th></th><th>${esc(a.en||a.name)}</th><th>${esc(b.en||b.name)}</th></tr>${rows.map(([l,g,fm,dir,wf])=>{const va=g(a),vb=g(b);const wm=(p,v)=>wf&&v!=null&&wf(p)?` <span class="age-warn" role="img" title="${esc(I.t('atlas.age_check'))}" aria-label="${esc(I.t('atlas.age_check'))}">⚠</span>`:'';let ca='',cb='';if(dir&&va!=null&&vb!=null&&va!==vb){const aw=dir>0?va>vb:va<vb;ca=aw?'win':'';cb=aw?'':'win'}return `<tr><td>${esc(l)}</td><td class="${ca}">${esc(fm(va))}${wm(a,va)}</td><td class="${cb}">${esc(fm(vb))}${wm(b,vb)}</td></tr>`}).join('')}</table><p class="small mute">${esc(I.t('atlas.compare.note'))}</p>`;
   } else h+=`<p class="mute">${esc(I.t('atlas.compare.prompt'))}</p>`;
   $('#compare').innerHTML=h;
   $('#ca').value=cmp[0]||'';$('#cb').value=cmp[1]||'';
@@ -387,8 +392,9 @@ function compare(){
 function aboutKeys(){const a=C.about;
   return `<h2>${esc(I.t(a.title))}</h2><p>${I.th(a.intro)}</p>${a.sections.map(sc=>`<h3>${esc(I.t(sc.h))}</h3>${sc.items.length?`<ul>${sc.items.map(k=>`<li>${I.th(k)}</li>`).join('')}</ul>`:''}${(sc.p||[]).map(k=>`<p>${I.th(k)}</p>`).join('')}`).join('')}<p class="mute small">${esc(I.t('ankara.built',{date:I.date(a.built,{dateStyle:'long',timeZone:'UTC'})}))}</p>`}
 function about(){
-  if(C.about){$('#about').innerHTML=aboutKeys()+'<div class="about-foot small mute"><span data-ui-switch></span></div>';window.AtlasUI?.mountUiSwitch($('#about [data-ui-switch]'));return}
-  const full=hook('aboutFull');if(full.length){$('#about').innerHTML=full.join('')+'<div class="about-foot small mute"><span data-ui-switch></span></div>';window.AtlasUI?.mountUiSwitch($('#about [data-ui-switch]'));return}
+  const foot = `<div class="about-foot small mute"><p>${esc(I.t('common.footer.analytics'))}</p><span data-ui-switch></span></div>`;
+  if(C.about){$('#about').innerHTML=aboutKeys()+foot;window.AtlasUI?.mountUiSwitch($('#about [data-ui-switch]'));return}
+  const full=hook('aboutFull');if(full.length){$('#about').innerHTML=full.join('')+foot;window.AtlasUI?.mountUiSwitch($('#about [data-ui-switch]'));return}
   const hp=(C.heat_passes||[]).map(d=>I.date(d+'T12:00:00Z',{dateStyle:'medium',timeZone:'UTC'}));
   const dates=hp.length?I.list(hp):'';
   const cn=cityName(C.slug);
@@ -400,6 +406,7 @@ function about(){
    <li>${I.th('atlas.about.li.cov')}</li>
    ${notes}
    <li>${hp.length?I.th('atlas.about.li.heat_some',{count:hp.length,dates}):I.th('atlas.about.li.heat_none')}</li>
+   ${C.heat_partial?`<li>${heatWarn().replace(/^<p[^>]*>|<\/p>$/g,'')}</li>`:''}
    <li>${I.th('atlas.about.li.height')}</li>
    <li>${I.th('atlas.about.li.rail')}</li>
    <li>${I.th('atlas.about.li.walk')}</li>
@@ -408,7 +415,7 @@ function about(){
   </ul>
   ${hook('about').join('')}
   <p class="small mute">${I.th('atlas.about.foot',{link:'github.com/Torehan06/neighborhood-atlas'}).replace('github.com/Torehan06/neighborhood-atlas','<a href="https://github.com/Torehan06/neighborhood-atlas">github.com/Torehan06/neighborhood-atlas</a>')}</p>
-  <div class="about-foot small mute"><span data-ui-switch></span></div>`;
+  ${foot}`;
   window.AtlasUI?.mountUiSwitch($('#about [data-ui-switch]'));
 }
 
@@ -425,8 +432,12 @@ function overlays(HOVER){
     casings=lines.flatMap(l=>l.geometry.map(g=>L.polyline(g,{color:T().casing,weight:l.mode==='tram'?4:5.5,opacity:.85,interactive:false})));
     railL=L.layerGroup([...casings,
       ...lines.flatMap(l=>l.geometry.map(g=>L.polyline(g,{color:l.color,weight:l.mode==='tram'?2:3,opacity:.95,interactive:false,dashArray:l.status?'6 6':null}))),
-      ...lines.flatMap(l=>l.stops.map(s=>{const m=L.circleMarker([s[1],s[2]],{radius:l.mode==='tram'?2:3,color:l.color,weight:1.5,fillColor:'#fff',fillOpacity:1,interactive:HOVER});
-        return HOVER?m.bindTooltip(()=>`${esc(s[0]||I.t('atlas.prof.unnamed_stop'))} · ${esc(l.ref&&!l.name.includes(l.ref)?l.ref+' ':'')}${esc(l.name)} (${esc(kindOf(l.mode))})`):m}))]);
+      ...lines.flatMap(l=>l.stops.map(s=>{
+        const closed=s[3]==='not_yet_open', touch=!!s[3];
+        const m=L.circleMarker([s[1],s[2]],{radius:closed?5:l.mode==='tram'?2:3,color:closed?'#9a3412':l.color,weight:1.5,fillColor:closed?'#fed7aa':'#fff',fillOpacity:1,interactive:HOVER||touch});
+        const label=()=>esc(s[0]||I.t('atlas.prof.unnamed_stop'))+' · '+esc(l.ref&&!l.name.includes(l.ref)?l.ref+' ':'')+esc(l.name)+' ('+esc(kindOf(l.mode))+')'+(s[4]?' ↔ '+esc(s[4]):'')+(closed?' · Henüz açılmadı / Not yet open':'');
+        if(touch)m.bindPopup(label);
+        return HOVER?m.bindTooltip(label):m}))]);
     if($('#trail').checked)railL.addTo(map);
     $('#trail').onchange=e=>e.target.checked?railL.addTo(map):railL.remove();
   }).catch(e=>console.error(e))
@@ -490,7 +501,7 @@ loadModules().then(()=>Promise.all([fetch('map.json',{cache:'no-cache'}).then(r=
     properties:{id,name:raw.u.name[i],en:raw.u.en?raw.u.en[i]:null,group:raw.groups[raw.u.g[i]],pop:raw.u.pop[i],res:!!raw.u.res[i],density:raw.u.density[i],area_km2:raw.u.area_km2[i],centre_km:raw.u.centre_km[i]}
   }))};
   const districts=raw.districts?{type:'FeatureCollection',features:raw.districts.meta.map((props,i)=>({type:'Feature',properties:props,geometry:unpackGeom(raw.districts.pack,i)}))}:null;
-  D={city:raw.city,districts,units,raw};C=D.city;window.AtlasMetrics?.setCity(C);NAMES=cl.names||{};CITIES=cl.cities||[];LAYERS=layers();cur=LAYERS[0];$('#load').remove();
+  D={city:raw.city,districts,units,raw};C=D.city;window.AtlasBoot?.analytics?.trackCity?.(C.slug,C.name);window.AtlasMetrics?.setCity(C);NAMES=cl.names||{};CITIES=cl.cities||[];LAYERS=layers();cur=LAYERS[0];$('#load').remove();
   map=L.map('map',{zoomControl:false,zoomSnap:.25,preferCanvas:true}).setView([C.centre[1],C.centre[0]],11);
   L.control.zoom({position:'topright'}).addTo(map);
   map.attributionControl.setPrefix('').addAttribution(`© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL) · Overture Maps · Copernicus DEM · Landsat (USGS) · ${esc(C.source)}`);

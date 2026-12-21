@@ -451,5 +451,8 @@
  "atlas.summary.density": "La densitat és de {density}.",
  "atlas.summary.rail": "El {share} de la població viu a menys de 800 m d’una estació.",
  "atlas.summary.walk": "La puntuació de caminabilitat és de {score} sobre 100.",
- "atlas.summary.area": "{name} ocupa {area}."
+ "atlas.summary.area": "{name} ocupa {area}.",
+ "atlas.heat.partial": "<b>Dades incompletes.</b> La temperatura superficial d'estiu només cobreix {pct} dels barris de {city}: els núvols i els buits de les escenes de satèl·lit deixen la resta en blanc, i la comparació és amb la mitjana dels barris coberts. <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">Dades d'origen: Landsat Collection 2 Level-2</a>",
+ "atlas.heat.partial_blank": "Sense mesura per a aquest barri (en blanc vol dir sense dades, no fresc).",
+ "atlas.age_check": "L'estimació pot no ser fiable aquí: el cens electoral en què es basa el model sembla inusual per a aquest barri."
 }

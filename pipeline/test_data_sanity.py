@@ -152,6 +152,21 @@ class DataSanityTests(unittest.TestCase):
                             f"{slug}/{dist}/{eid}: district share sum {total:.2f}",
                         )
 
+    def test_spanish_municipal_archive(self):
+        for city in ("madrid", "barcelona"):
+            rows = load_json(self.site / city / "city_elections.json")
+            municipal = [r for r in rows if "Municipal" in r["label"]]
+            years = [r["year"] for r in municipal]
+            self.assertEqual(years, sorted(set(years)))
+            self.assertTrue(any("Congress" in r["label"] for r in rows))
+            for r in municipal:
+                self.assertEqual(sum(r["votes"].values()), r["listed"])
+            if city == "barcelona":
+                self.assertNotIn(1991, years)
+                self.assertTrue(set(range(1979, 2024, 4)) - {1991} <= set(years))
+            else:
+                self.assertEqual(next(r["listed"] for r in municipal if r["year"] == 2007), 1545004)
+
     def test_elections_no_negative_counts(self):
         for slug in self.cities:
             el_path = self.site / ("elections.json" if slug == "ankara" else f"{slug}/elections.json")
@@ -651,6 +666,53 @@ class DataSanityTests(unittest.TestCase):
     def test_officials_no_duplicate_account_and_office_handle(self):
         dups = self._collect_dup_account_office_handles()
         self.assertEqual(dups, [], f"Handle listed as both individual and office account: {dups}")
+
+
+class RankInputTests(unittest.TestCase):
+    def test_archetype_rank_floors_and_distinct_neighbours(self):
+        import math
+        import sys
+        sys.path.insert(0, str(ROOT / "pipeline" / "world"))
+        from archetypes2 import tf, Ranker
+        self.assertEqual(tf("bk", 0.1), tf("bk", 1.0))
+        self.assertEqual(tf("cen", -1.0), tf("cen", 0))
+        values = [tf("bk", v) for v in (1000.0, math.nextafter(1000.0, math.inf))]
+        rank = Ranker(values)
+        self.assertLess(rank(values[0]), rank(values[1]))
+
+
+class AgeCheckTests(unittest.TestCase):
+    """local.age_check (pipeline/age.py age_checks) flags implausible age ESTIMATES only; official ages are never flagged."""
+    ESTIMATED = {"istanbul", "izmir", "bursa", "adana"}      # Ankara's estimate lives in the build, not in data/world
+
+    def _units(self, slug):
+        fc = json.loads(gzip.open(DATA_WORLD / slug / "units.geojson.gz", "rt", encoding="utf-8").read())
+        return [f["properties"] for f in fc["features"]]
+
+    def test_flags_only_on_estimated_units(self):
+        flagged = {}
+        for gz in sorted(DATA_WORLD.glob("*/units.geojson.gz")):
+            slug = gz.parent.name
+            for p in self._units(slug):
+                chk = p["local"].get("age_check")
+                if chk is None: continue
+                self.assertIn(slug, self.ESTIMATED, f"{slug}: age_check on a city whose age is official")
+                self.assertEqual(chk, "low_confidence", f"{slug}/{p['id']}")
+                self.assertIsNotNone(p["local"].get("median_age"), f"{slug}/{p['id']}: flag without an estimate")
+                flagged[slug] = flagged.get(slug, 0) + 1
+        for slug in self.ESTIMATED:
+            self.assertGreater(flagged.get(slug, 0), 0, f"{slug}: expected some flagged units")
+            self.assertLess(flagged[slug], 0.1 * len(self._units(slug)), f"{slug}: far too many flagged")
+
+    def test_rule(self):
+        import sys
+        sys.path.insert(0, str(ROOT / "pipeline"))
+        from age import age_checks
+        rows = [(f"u{i}", 35.0 + (i % 3), 25.0, 5000) for i in range(30)]
+        self.assertEqual(age_checks(rows), set())
+        self.assertEqual(age_checks(rows + [("hi", 55.0, 20.0, 800)]), {"hi"})            # far from the district
+        self.assertEqual(age_checks(rows + [("nv", 36.0, 5.0, 800)]), {"nv"})             # roll covers almost everyone
+        self.assertEqual(age_checks(rows + [("few", 36.0, 52.0, 800)]), {"few"})          # roll covers far too few
 
 
 if __name__ == "__main__":

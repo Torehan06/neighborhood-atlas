@@ -20,12 +20,6 @@
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
  "common.unit.fl": "{v}階",
- "common.analytics.label": "アクセス解析のお知らせ",
- "common.analytics.notice": "この非営利プロジェクトでは、アトラスの改善のために匿名の利用統計を収集しています。広告や個人データはなく、個人を特定できる情報は記録されません。",
- "common.analytics.ok": "了解",
- "common.analytics.optout": "無効にする",
- "common.analytics.on": "アクセス解析：オン",
- "common.analytics.off": "アクセス解析：オフ",
  "common.mode.label": "表示モード",
  "common.mode.discover": "ディスカバー",
  "common.mode.advanced": "詳細分析",
@@ -36,5 +30,6 @@
  "brand.picker": "都市",
  "brand.search": "都市を検索",
  "brand.none": "該当する都市がありません",
- "brand.more": "Transit Reach のその他の都市"
+ "brand.more": "Transit Reach のその他の都市",
+ "common.footer.analytics": "Cookieを使わない集計アクセス解析（GoatCounter）を使用しています。Cookieも追跡IDもありません。"
 }

@@ -33,7 +33,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH 
 
 async function attempt(check, profile) {
   const ctx = await browser.newContext(profile.opts);   // a fresh context per check: no remembered mode or language
-  await ctx.route(/googletagmanager|google-analytics|doubleclick/, r => r.abort());
+  await ctx.route(/gc\.zgo\.at|goatcounter\.com/, r => r.abort());
   const page = await ctx.newPage();
   page.setDefaultTimeout(30000);
   const errors = [], bad = [], notes = [];

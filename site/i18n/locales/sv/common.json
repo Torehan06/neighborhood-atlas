@@ -20,12 +20,6 @@
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
  "common.unit.fl": "{v} vån.",
- "common.analytics.label": "Information om analys",
- "common.analytics.notice": "Det här icke-kommersiella projektet använder anonym användningsstatistik för att förbättra atlasen. Inga annonser, inga personuppgifter och inget som kan spåras tillbaka till dig.",
- "common.analytics.ok": "Uppfattat",
- "common.analytics.optout": "Stäng av",
- "common.analytics.on": "Analys: på",
- "common.analytics.off": "Analys: av",
  "common.mode.label": "Upplevelseläge",
  "common.mode.discover": "Upptäck",
  "common.mode.advanced": "Avancerat",
@@ -36,5 +30,6 @@
  "brand.picker": "Stad",
  "brand.search": "Sök städer",
  "brand.none": "Ingen stad matchar",
- "brand.more": "Fler städer i Transit Reach"
+ "brand.more": "Fler städer i Transit Reach",
+ "common.footer.analytics": "Använder aggregerad analys utan cookies (GoatCounter). Inga cookies, inga spårnings-ID:n."
 }

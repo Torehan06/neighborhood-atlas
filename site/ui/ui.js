@@ -1,8 +1,7 @@
-/* Shared interface pieces: the language menu, classic/new look switch, analytics notice, and global/home tracking.
+/* Shared interface pieces: the language menu and classic/new look switch.
    Pages put <div data-lang-menu></div> in their header; this file does the rest. */
 (() => {
   const I = window.I18n, $ = (s, r = document) => r.querySelector(s);
-  const track = (name, params) => window.AtlasBoot?.analytics?.track?.(name, params);
   const GLOBE = '<svg viewBox="0 0 16 16" aria-hidden="true" width="16" height="16"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M1.8 8h12.4M8 1.8c2 1.8 3 3.9 3 6.2s-1 4.4-3 6.2c-2-1.8-3-3.9-3-6.2s1-4.4 3-6.2z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
   const CHEV = '<svg viewBox="0 0 10 6" aria-hidden="true" width="10" height="6"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
   const COMPASS = '<svg viewBox="0 0 16 16" aria-hidden="true" width="14" height="14"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/><polygon points="10.8,5.2 9.1,9.1 5.2,10.8 6.9,6.9" fill="currentColor"/></svg>';
@@ -49,7 +48,6 @@
     ul.onclick = async e => {
       const b = e.target.closest('button[data-code]');
       if (!b) return;
-      if (b.dataset.code !== I.lang) track('language_change', { from_lang: I.lang, to_lang: b.dataset.code });
       close(true);
       await I.setLang(b.dataset.code);
     };
@@ -90,7 +88,6 @@
       if (!b) return;
       const next = b.dataset.modeBtn;
       const prev = host.dataset.modeActive || document.documentElement.dataset.mode || 'discover';
-      if (next !== prev) track('mode_switch', { from_mode: prev, to_mode: next });
       window.AtlasBoot?.setMode?.(next, true);
       if (typeof window.AtlasModeNavigate === 'function') {
         window.AtlasModeNavigate(next);
@@ -108,151 +105,30 @@
     sync();
   }
 
-  /* classic / new look + subtle analytics toggle. Stored in localStorage and shared by every page; ?ui=classic and ?ui=new do the same. */
+  /* classic / new look. Stored in localStorage and shared by every page; ?ui=classic and ?ui=new do the same. */
   function mountUiSwitch(host) {
     const classic = document.documentElement.dataset.ui === 'classic';
-    const hasAn = Boolean(window.AtlasBoot?.analytics);
-    host.innerHTML = `<button type="button" class="linklike ui-btn"></button>${hasAn ? '<span class="an-sep" aria-hidden="true">·</span><button type="button" class="linklike an-toggle"></button>' : ''}`;
-    const b = host.querySelector('.ui-btn'), an = host.querySelector('.an-toggle');
+    host.innerHTML = `<button type="button" class="linklike ui-btn"></button>`;
+    const b = host.querySelector('.ui-btn');
     const text = () => {
       const k = classic ? 'common.footer.new' : 'common.footer.classic';
       if (commonReady || I.has(k)) b.textContent = I.t(k);
-      if (an && hasAn) {
-        const ak = AtlasBoot.analytics.enabled ? 'common.analytics.on' : 'common.analytics.off';
-        if (commonReady || I.has(ak)) an.textContent = I.t(ak);
-      }
     };
-    text(); addEventListener('atlas-lang', text); addEventListener('atlas-analytics', text); refreshers.push(text);
+    text(); addEventListener('atlas-lang', text); refreshers.push(text);
     b.onclick = () => {
-      track('ui_look_switch', { to_ui: classic ? '2' : 'classic' });
       AtlasBoot.put('atlas-ui', classic ? null : 'classic');
       const u = new URL(location.href); u.searchParams.delete('ui');
       if (u.href === location.href || u.search === location.search) location.reload();
       else location.href = u.href;
     };
-    if (an && hasAn) {
-      an.onclick = () => {
-        if (AtlasBoot.analytics.enabled) AtlasBoot.analytics.optOut();
-        else AtlasBoot.analytics.optIn();
-        text();
-      };
-    }
-  }
-
-  function mountAnalyticsNotice() {
-    const ab = window.AtlasBoot?.analytics;
-    if (!ab || ab.isNoticeDismissed() || $('.an-notice')) return;
-    const el = document.createElement('aside');
-    el.className = 'an-notice';
-    el.setAttribute('role', 'region');
-    el.hidden = true;
-    el.innerHTML = '<p class="an-text"></p><div class="an-actions"><button type="button" class="an-ok"></button><button type="button" class="linklike an-optout"></button></div>';
-    document.body.append(el);
-    const render = () => {
-      if (!el.isConnected) return;
-      if (!commonReady && !I.has('common.analytics.notice')) return;
-      el.setAttribute('aria-label', I.t('common.analytics.label'));
-      el.querySelector('.an-text').textContent = I.t('common.analytics.notice');
-      el.querySelector('.an-ok').textContent = I.t('common.analytics.ok');
-      el.querySelector('.an-optout').textContent = I.t('common.analytics.optout');
-      el.hidden = false;
-    };
-    const remove = () => {
-      removeEventListener('atlas-lang', render);
-      removeEventListener('atlas-analytics', onState);
-      removeEventListener('storage', onStorage);
-      el.remove();
-    };
-    const onState = () => { if (ab.isNoticeDismissed()) remove(); };
-    const onStorage = e => {
-      if ((e.key === 'atlas-analytics-notice' || e.key === 'atlas-analytics') && ab.isNoticeDismissed()) remove();
-    };
-    el.querySelector('.an-ok').onclick = () => {
-      ab.dismissNotice();
-      remove();
-      track('analytics_notice_action', { action: 'dismiss' });
-    };
-    el.querySelector('.an-optout').onclick = () => {
-      ab.optOut();
-      remove();
-    };
-    refreshers.push(render);
-    addEventListener('atlas-lang', render);
-    addEventListener('atlas-analytics', onState);
-    addEventListener('storage', onStorage);
-    render();
-  }
-
-  let trackingMounted = false;
-  function mountTracking() {
-    if (trackingMounted) return;
-    trackingMounted = true;
-    document.addEventListener('click', e => {
-      const a = e.target.closest('a[href]');
-      if (!a) return;
-      const href = a.getAttribute('href') || '';
-      if (/(^|\/)places\/(\?|$)/.test(href)) {
-        const pt = window.AtlasBoot?.analytics?.pageContext?.().page_type;
-        track('places_entry', { source: pt === 'home' ? 'home' : 'city_header' });
-        return;
-      }
-      let u;
-      try { u = new URL(a.href, location.href); } catch (_) { return; }
-      if (/^https?:$/.test(u.protocol) && u.origin !== location.origin) {
-        const host = u.hostname;
-        let link_kind = 'external';
-        if (host === 'github.com') link_kind = 'github';
-        else if (/(^|\.)wikipedia\.org$/.test(host)) link_kind = 'wikipedia';
-        else if (/(^|\.)wikidata\.org$/.test(host)) link_kind = 'wikidata';
-        else if (/(^|\.)openstreetmap\.org$/.test(host)) link_kind = 'openstreetmap';
-        else if (a.closest('.dir-links, article')) link_kind = 'official';
-        track('outbound_click', { link_host: host, link_kind });
-      }
-    });
-
-    if (window.AtlasBoot?.analytics?.pageContext?.().page_type !== 'home') return;
-    const filterPayload = sortBy => ({
-      country: $('#country')?.value || 'all',
-      sort_by: sortBy || $('#sort')?.value || 'pop',
-      has_query: Boolean($('#q')?.value?.trim()),
-    });
-    document.addEventListener('click', e => {
-      const card = e.target.closest('#cards a[data-slug]');
-      if (card) { track('city_open', { target_city: card.dataset.slug, source: 'card' }); return; }
-      const dot = e.target.closest('#globe a[data-slug]');
-      if (dot) { track('city_open', { target_city: dot.dataset.slug, source: 'globe' }); return; }
-      const row = e.target.closest('#list tr[data-slug]');
-      if (row && !getSelection?.().toString()) { track('city_open', { target_city: row.dataset.slug, source: 'table' }); return; }
-      if (e.target.closest('#surprise')) { track('city_open', { source: 'surprise' }); return; }
-      const seg = e.target.closest('.seg button[data-view]');
-      if (seg) { track('home_view_change', { view: seg.dataset.view }); return; }
-      const thBtn = e.target.closest('th[data-k] button');
-      if (thBtn) { track('home_filter', filterPayload(thBtn.closest('th[data-k]').dataset.k)); }
-    });
-    document.addEventListener('change', e => {
-      if (e.target.id === 'country' || e.target.id === 'sort') {
-        track('home_filter', filterPayload());
-      }
-    });
-    let qTimer;
-    document.addEventListener('input', e => {
-      if (e.target.id !== 'q') return;
-      clearTimeout(qTimer);
-      qTimer = setTimeout(() => track('home_filter', filterPayload()), 800);
-    });
-    document.addEventListener('keydown', e => {
-      if (e.target.id === 'q' && e.key === 'Enter') track('city_open', { source: 'search_enter' });
-    });
   }
 
   function init() {
     document.querySelectorAll('[data-mode-switch]').forEach(mountModeSwitch);
     document.querySelectorAll('[data-lang-menu]').forEach(mountLang);
     document.querySelectorAll('[data-ui-switch]').forEach(mountUiSwitch);
-    mountAnalyticsNotice();
-    mountTracking();
   }
-  window.AtlasUI = { mountModeSwitch, mountLang, mountUiSwitch, mountAnalyticsNotice, init };
+  window.AtlasUI = { mountModeSwitch, mountLang, mountUiSwitch, init };
   const go = () => {
     init();
     I.load(['common']).then(() => {

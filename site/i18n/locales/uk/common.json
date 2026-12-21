@@ -20,12 +20,6 @@
  "common.unit.km2": "{v} км²",
  "common.unit.per_km2": "{v}/км²",
  "common.unit.fl": "{v} пов.",
- "common.analytics.label": "Повідомлення про аналітику",
- "common.analytics.notice": "Цей некомерційний проєкт збирає анонімну статистику використання для покращення атласу. Без реклами, без персональних даних і без можливості відстежити вас.",
- "common.analytics.ok": "Зрозуміло",
- "common.analytics.optout": "Вимкнути",
- "common.analytics.on": "Аналітика: увімк.",
- "common.analytics.off": "Аналітика: вимк.",
  "common.mode.label": "Режим перегляду",
  "common.mode.discover": "Огляд",
  "common.mode.advanced": "Розширений",
@@ -36,5 +30,6 @@
  "brand.picker": "Місто",
  "brand.search": "Пошук міст",
  "brand.none": "Місто не знайдено",
- "brand.more": "Більше міст у Transit Reach"
+ "brand.more": "Більше міст у Transit Reach",
+ "common.footer.analytics": "Використовує агреговану аналітику без файлів cookie (GoatCounter). Жодних cookie і жодних ідентифікаторів відстеження."
 }

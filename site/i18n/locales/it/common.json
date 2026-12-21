@@ -20,12 +20,6 @@
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
  "common.unit.fl": "{v} p.",
- "common.analytics.label": "Informativa sulle statistiche",
- "common.analytics.notice": "Questo progetto non commerciale utilizza statistiche anonime per migliorare l'atlante. Niente pubblicità, nessun dato personale e nulla che possa risalire a te.",
- "common.analytics.ok": "Ho capito",
- "common.analytics.optout": "Disattiva",
- "common.analytics.on": "Statistiche: attive",
- "common.analytics.off": "Statistiche: disattive",
  "common.mode.label": "Modalità di esperienza",
  "common.mode.discover": "Esplora",
  "common.mode.advanced": "Avanzata",
@@ -36,5 +30,6 @@
  "brand.picker": "Città",
  "brand.search": "Cerca città",
  "brand.none": "Nessuna città corrisponde",
- "brand.more": "Altre città in Transit Reach"
+ "brand.more": "Altre città in Transit Reach",
+ "common.footer.analytics": "Utilizza statistiche aggregate senza cookie (GoatCounter). Nessun cookie, nessun ID di tracciamento."
 }

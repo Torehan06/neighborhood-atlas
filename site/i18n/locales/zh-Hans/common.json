@@ -20,12 +20,6 @@
  "common.unit.km2": "{v} km²",
  "common.unit.per_km2": "{v}/km²",
  "common.unit.fl": "{v} 层",
- "common.analytics.label": "统计说明",
- "common.analytics.notice": "本非商业项目仅收集匿名使用统计数据以改进地图集。不含广告，不收集个人数据，且无法追溯到您的个人身份。",
- "common.analytics.ok": "知道了",
- "common.analytics.optout": "停用",
- "common.analytics.on": "统计：开",
- "common.analytics.off": "统计：关",
  "common.mode.label": "体验模式",
  "common.mode.discover": "探索",
  "common.mode.advanced": "高级",
@@ -36,5 +30,6 @@
  "brand.picker": "城市",
  "brand.search": "搜索城市",
  "brand.none": "没有匹配的城市",
- "brand.more": "在 Transit Reach 中查看更多城市"
+ "brand.more": "在 Transit Reach 中查看更多城市",
+ "common.footer.analytics": "使用无 Cookie 的聚合统计（GoatCounter）。不使用 Cookie，也没有跟踪 ID。"
 }

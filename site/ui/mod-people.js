@@ -18,7 +18,7 @@ AtlasCore.register({
     const kids=p.adult_share!=null&&p.adult_share>=45&&p.pop>=2000?100-p.adult_share:null;
     return `<div class="kpis"><div><b>~${Math.round(p.age.median)}</b><span>${esc(I.t('ankara.median_age'))} <i class="estt">${esc(I.t('ankara.estimated'))}${AGEC[p.age.conf]||''}</i></span></div>
    <div><b>~${I.pct(p.age.p65)}</b><span>${esc(I.t('ankara.aged_65'))} <i class="estt">${esc(I.t('ankara.estimated'))}${AGEC[p.age.conf]||''}</i></span></div>
-   ${kids==null?'':`<div><b>${I.pct(kids)}</b><span>${esc(I.t('ankara.under_18_proxy'))}</span></div>`}</div>`;
+   ${kids==null?'':`<div><b>${I.pct(kids)}</b><span>${esc(I.t('ankara.under_18_proxy'))}</span></div>`}</div>${p.age.check&&p.age.conf!=='district'?`<p class="small mute age-check">⚠ ${esc(I.t('atlas.age_check'))}</p>`:''}`;
   }
 });
 })();
