@@ -16,7 +16,7 @@ Items from [ROADMAP.md](ROADMAP.md) that cannot ship as specified, with the spec
 ## Needs the owner
 
 - **Refresh PRs opened by Actions.** GitHub refuses PR creation from workflows (HTTP 403) until the owner enables Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests". Until then the refresh job pushes its branch and the PR is opened by hand (as for #114).
-- **Deleting old branches.** 116 remote branches are the heads of merged PRs, and 15 more are superseded or throwaway (listed under Other). All 131 are safe to delete, but only with the owner's OK.
+- **Deleting old branches.** 120 remote branches are the heads of merged PRs (up to #163, plus this list's own #161), and 15 more are superseded or throwaway (listed under Other). All 135 are safe to delete, but only with the owner's OK.
 
 ## Other
 
