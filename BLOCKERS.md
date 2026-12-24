@@ -9,16 +9,22 @@ Items from [ROADMAP.md](ROADMAP.md) that cannot ship as specified, with the spec
 - **Groceries and parks in the 15/30/45-minute reach.** Now available in all 29 cities from OpenStreetMap (Ankara also merges Overture places). Counts are as complete as OpenStreetMap is in each city, which is thinner in the Kazakh cities and Mexico City.
 - **Archetypes v2 local categories for Turkish and Kazakh cities.** No open neighbourhood-level census categories exist for them; archetypes there use the measured inputs only.
 - **Change view, "grew" for world cities.** Only one census vintage is committed, so "grew" uses the GHSL built-up history and population growth is not shown. **"Flipped"** is hidden for the 6 cities without a comparable election series.
+- **Summer heat in Stockholm and Toronto** is incomplete (#151): the available Landsat passes cover 50 of 160 and 126 of 158 neighbourhoods. The rest are drawn as no data, with a warning.
 - **Deep link numbers are city-level.** `reach-data-v1` has no per-cell coordinates in the index, so the Atlas → Transit Reach link shows the city figure; a per-place figure needs dataset v2.
 - **Ankara commute.** Ankara shows the reach-engine number next to its existing modelled commute times, both labelled with their source; the two are different methods, so they can differ.
 
 ## Needs the owner
 
 - **Refresh PRs opened by Actions.** GitHub refuses PR creation from workflows (HTTP 403) until the owner enables Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests". Until then the refresh job pushes its branch and the PR is opened by hand (as for #114).
-- **Refresh PR #114** is held by the anomaly gate (a large swing in one Ankara access metric). It needs a human look before merging, which is the gate working as designed.
+- **Deleting old branches.** 116 remote branches are the heads of merged PRs, and 15 more are superseded or throwaway (listed under Other). All 131 are safe to delete, but only with the owner's OK.
 
 ## Other
 
 - **Transit Reach UI language.** Transit Reach is English-only; deep links carry `lang` and the Atlas side honours it.
 - **What-if editor coverage.** The full editor (network walk + 30-minute reach) runs in the 29 cities of the shared reach dataset. The other 229 Transit Reach cities keep the older "Sketch a line" estimate, labelled as such, until the dataset is extended.
-- **Leftover branch `data/ankara-heights`** (all-null heights, superseded) could not be deleted from this environment; safe to delete.
+- **Leftover branches that no PR merged** (checked 2026-12-24 against `main`):
+  - Same data as `main`: `data/ankara-heights-50141602472`, `data/builtup-50219880718`, `data/builtup-50221999644`, `data/extras-50276985361`, `data/extras-50280884574`, `data/extras-50288026880`.
+  - Earlier versions of what landed through #129 and #135: `data/official-extras-50287995507`, `data/official-extras-50288633348`, `data/official-extras-50290961913`, `extras/official-2`.
+  - `data/ankara-heights`: all-null heights, replaced by #108.
+  - `refresh-osm-2026-12-17-2342`: #114, closed and superseded by #157.
+  - Throwaway test branches: `probe/mirrors`, `tmp/live-adhoc`, `tmp/live-adhoc2`.

@@ -21,7 +21,7 @@ Order: template unification lands before any new city-page feature, so nothing i
 - [x] **Change view**: year slider showing what flipped, grew and densified, using only historical data that exists.
   Shipped: [#117](https://github.com/Torehan06/neighborhood-atlas/pull/117). Live: [https://torehan06.github.io/neighborhood-atlas/london/?mode=advanced&chg=flip&cs=mayor&cy=2016](https://torehan06.github.io/neighborhood-atlas/london/?mode=advanced&chg=flip&cs=mayor&cy=2016), [https://torehan06.github.io/neighborhood-atlas/ankara/?mode=advanced&chg=grew&cy=2020](https://torehan06.github.io/neighborhood-atlas/ankara/?mode=advanced&chg=grew&cy=2020). Limits: see BLOCKERS.md.
 - [x] **Scheduled OSM refresh opens a PR with a human-readable data diff**; anomalies (big metric swings, vanished stations) block it from merging.
-  Shipped: [#93](https://github.com/Torehan06/neighborhood-atlas/pull/93), [#97](https://github.com/Torehan06/neighborhood-atlas/pull/97), [#112](https://github.com/Torehan06/neighborhood-atlas/pull/112); first refresh PR [#114](https://github.com/Torehan06/neighborhood-atlas/pull/114) is held by the anomaly gate as designed. Opening the PR automatically needs a repository setting: see BLOCKERS.md.
+  Shipped: [#93](https://github.com/Torehan06/neighborhood-atlas/pull/93), [#97](https://github.com/Torehan06/neighborhood-atlas/pull/97), [#112](https://github.com/Torehan06/neighborhood-atlas/pull/112); first refresh PR [#114](https://github.com/Torehan06/neighborhood-atlas/pull/114) was held by the anomaly gate as designed, then superseded by the reviewed [#157](https://github.com/Torehan06/neighborhood-atlas/pull/157). Opening the PR automatically needs a repository setting: see BLOCKERS.md.
 
 ## Transit Reach
 
