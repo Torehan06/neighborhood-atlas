@@ -46,6 +46,11 @@ jobs:
       - name: Check stations fall in the right mahalle
         working-directory: pipeline
         run: python3 check_stations.py
+      - name: Check the hand-written Ankara descriptions name the right part of the city
+        working-directory: pipeline
+        run: |
+          python3 check_estimates.py
+          python3 -m unittest -v test_estimates
       - name: Build the world-city atlases from committed inputs (data/world/)
         run: python3 pipeline/world/w_build.py
       - name: Unit tests for the refresh data diff and PR gate
