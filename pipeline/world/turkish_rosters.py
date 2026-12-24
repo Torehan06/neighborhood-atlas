@@ -206,7 +206,7 @@ def turkish_party_chairs(data, districts_by_city):
             if t.startswith('İl Başkanı :'):
                 name = t.split(':', 1)[1].replace('Detay İçin Tıklayınız.', '').strip()
                 if name:
-                    data[slug]['city'].append(entry('Provincial chair', tr_title(name), 'MHP',
+                    data[slug]['city'].append(entry('Provincial party chair', tr_title(name), 'MHP',
                                                      'https://www.mhp.org.tr/htmldocs/kadrolar/il/mhp/Il_Baskanliklari.html'))
                 break
 
@@ -214,7 +214,7 @@ def turkish_party_chairs(data, districts_by_city):
     for tr in yrp_il.select('tr'):
         tds = [x.get_text(' ', strip=True) for x in tr.select('td,th')]
         if len(tds) >= 2 and norm(tds[0]) in data and tds[1]:
-            data[norm(tds[0])]['city'].append(entry('Provincial chair', tr_title(tds[1]), 'Yeniden Refah',
+            data[norm(tds[0])]['city'].append(entry('Provincial party chair', tr_title(tds[1]), 'Yeniden Refah',
                                                      'https://yenidenrefahpartisi.org.tr/page/il-baskanlari/26'))
 
     # Anahtar Parti provincial and district chairs (from anahtar.html)
@@ -225,7 +225,7 @@ def turkish_party_chairs(data, districts_by_city):
         block = BeautifulSoup(anahtar_txt[m.start():m.start() + 8000], 'html.parser')
         texts = [el.get_text(' ', strip=True) for el in block.select('.elementor-widget-text-editor') if el.get_text(strip=True)]
         if texts and len(texts[0].split()) <= 4:
-            data[slug]['city'].append(entry('Provincial chair', texts[0], 'Anahtar Parti',
+            data[slug]['city'].append(entry('Provincial party chair', texts[0], 'Anahtar Parti',
                                              'https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/'))
         ul = block.select_one('.elementor-widget-icon-list')
         if ul:
@@ -236,28 +236,28 @@ def turkish_party_chairs(data, districts_by_city):
                     district = districts_by_city[slug].get(norm(d_raw))
                     if district and name:
                         data[slug]['groups'][district].append(entry(
-                            district + ' · District chair', name, 'Anahtar Parti',
+                            district + ' · District party chair', name, 'Anahtar Parti',
                             'https://www.anahtarparti.org/anahtar-parti-il-ve-ilce-baskanliklari/'))
 
     # Istanbul MHP, IYI Parti, Zafer provincial & district chairs
     iyi_ist_h4 = next((el for el in soup('iyi-ist-il').select('h4') if 'İl Başkanımız' in el.get_text()), None)
     if iyi_ist_h4 and iyi_ist_h4.strong:
-        data['istanbul']['city'].append(entry('Provincial chair', iyi_ist_h4.strong.get_text(strip=True), 'İYİ Parti',
+        data['istanbul']['city'].append(entry('Provincial party chair', iyi_ist_h4.strong.get_text(strip=True), 'İYİ Parti',
                                               'https://iyipartiistanbul.org.tr/il-baskanimiz/'))
     for span in soup('mhp-ist').select('span[dew-baskan]'):
         d = districts_by_city['istanbul'].get(norm(span.get('dew-name', '')))
         name = span.get('dew-baskan', '').strip()
         if d and name:
-            data['istanbul']['groups'][d].append(entry(d + ' · District chair', name, 'MHP', 'https://www.mhpistanbul.org.tr/ilce-baskanliklari'))
+            data['istanbul']['groups'][d].append(entry(d + ' · District party chair', name, 'MHP', 'https://www.mhpistanbul.org.tr/ilce-baskanliklari'))
     for tr in soup('iyi-ist').select('tr'):
         cells = [x.get_text(' ', strip=True) for x in tr.select('td,th')]
         if len(cells) >= 2:
             m = re.match(r'^\d+\.\s*(.+)$', cells[0])
             d = districts_by_city['istanbul'].get(norm(m[1])) if m else None
             if d and cells[1]:
-                data['istanbul']['groups'][d].append(entry(d + ' · District chair', tr_title(cells[1]), 'İYİ Parti',
+                data['istanbul']['groups'][d].append(entry(d + ' · District party chair', tr_title(cells[1]), 'İYİ Parti',
                                                            'https://iyipartiistanbul.org.tr/ilce-baskanlarimiz/'))
-    data['istanbul']['city'].append(entry('Provincial chair', 'Mustafa Hakan Akşit', 'Zafer Partisi',
+    data['istanbul']['city'].append(entry('Provincial party chair', 'Mustafa Hakan Akşit', 'Zafer Partisi',
                                           'https://istanbulzaferpartisi.com/istanbul-il-divani/'))
 
     # Ankara IYI Parti 9 districts
@@ -273,16 +273,16 @@ def turkish_party_chairs(data, districts_by_city):
         district = districts_by_city['ankara'].get(d_slug)
         if m and district:
             data['ankara']['groups'][district].append(entry(
-                district + ' · District chair', tr_title(m[1].strip()), 'İYİ Parti',
+                district + ' · District party chair', tr_title(m[1].strip()), 'İYİ Parti',
                 f'https://iyipartiankara.org.tr/ilceler/{d_slug}/index.php'))
 
     # Supplemental verified provincial & district chairs
     for slug, items in EXTRA_PROVINCIAL_CHAIRS.items():
         for name, party, url in items:
-            data[slug]['city'].append(entry('Provincial chair', name, party, url))
+            data[slug]['city'].append(entry('Provincial party chair', name, party, url))
     for (slug, district), items in EXTRA_DISTRICT_CHAIRS.items():
         for name, party, url in items:
-            data[slug]['groups'][district].append(entry(district + ' · District chair', name, party, url))
+            data[slug]['groups'][district].append(entry(district + ' · District party chair', name, party, url))
 
 
 def norm(s):
@@ -602,19 +602,19 @@ def build():
         base = f'https://{slug}.chp.org.tr/'
         first = soup(slug + '-il').select_one('.sub-management-card-content-top')
         if first and 'İl Başkanı' in first.parent.get_text(' ', strip=True):
-            info['city'].append(entry('Provincial chair', first.h4.text, 'CHP', base + 'il-yonetimi'))
+            info['city'].append(entry('Provincial party chair', first.h4.text, 'CHP', base + 'il-yonetimi'))
         for card in soup(slug + '-chp').select('.sub-management-card-content-top'):
             district = districts.get(norm(card.h6.get_text(strip=True).split(' ', 1)[-1]))
             if district:
-                groups[district].append(entry(district + ' · District chair', card.h4.text, 'CHP', base + 'ilce-baskanlari'))
+                groups[district].append(entry(district + ' · District party chair', card.h4.text, 'CHP', base + 'ilce-baskanlari'))
         if slug == 'istanbul':
-            info['city'].append(entry('Provincial chair', 'Abdullah Özdemir', 'AK Parti', 'https://akpartiistanbul.com/'))
+            info['city'].append(entry('Provincial party chair', 'Abdullah Özdemir', 'AK Parti', 'https://akpartiistanbul.com/'))
             for card in soup('ist-ak').select('.info'):
                 title = card.select_one('.title')
                 if title and title.text.endswith(' İlçe Başkanı'):
                     district = districts.get(norm(title.text.removeprefix('AK Parti ').removesuffix(' İlçe Başkanı')))
                     if district:
-                        groups[district].append(entry(district + ' · District chair', card.select_one('.name').text,
+                        groups[district].append(entry(district + ' · District party chair', card.select_one('.name').text,
                             'AK Parti', 'https://akpartiistanbul.com/ak-siteler/ilce-baskanliklari'))
             for i, x in enumerate(soup('kad-council').select('[data-id=tab1] h4')):
                 w = wiki_for(mayor_wiki, x.text) if i == 0 else None

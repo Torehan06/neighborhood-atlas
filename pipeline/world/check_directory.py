@@ -292,10 +292,10 @@ def check():
     assert any('Metropolitan council' in p['role'] for p in officials['izmir']['city'])
     assert any('Metropolitan council' in p['role'] for p in officials['bursa']['groups']['Nilüfer'])
     assert any('District council' in p['role'] for p in officials['adana']['groups']['Seyhan'])
-    assert len([p for p in officials['istanbul']['city'] if p['role']=='Provincial chair']) >= 10
-    assert len([p for p in officials['ankara']['city'] if p['role']=='Provincial chair']) >= 10
-    assert len([p for p in officials['istanbul']['groups']['Kadıköy'] if p['role']=='Kadıköy · District chair']) >= 6
-    assert len([p for p in officials['ankara']['groups']['Çankaya'] if p['role']=='Çankaya · District chair']) >= 6
+    assert len([p for p in officials['istanbul']['city'] if p['role']=='Provincial party chair']) >= 10
+    assert len([p for p in officials['ankara']['city'] if p['role']=='Provincial party chair']) >= 10
+    assert len([p for p in officials['istanbul']['groups']['Kadıköy'] if p['role']=='Kadıköy · District party chair']) >= 6
+    assert len([p for p in officials['ankara']['groups']['Çankaya'] if p['role']=='Çankaya · District party chair']) >= 6
     assert len([p for p in officials['ankara']['groups']['Çankaya'] if p['role']=='TBMM · Ankara 1. Bölge']) == 13
     assert len([p for p in officials['istanbul']['groups']['Kadıköy'] if p['role']=='TBMM · İstanbul 1. Bölge']) >= 30
     assert len([p for p in officials['izmir']['groups']['Konak'] if p['role']=='TBMM · İzmir 1. Bölge']) >= 12
