@@ -17,18 +17,18 @@ Alt|Doğantepe|3|8|1|G|2|1.5|big2 fam2 lowed3 blue2 mig1|Classic gecekondu hill 
 Alt|Feridun Çelik|5|12|2|G/T|1|2|fam2 big1 lowed2 blue2|Mixed gecekondu and mid-rise on the northern edge|l
 Alt|Gültepe|12|20|2|U/T|2|2.5|fam2 yp1 lowed2|Renewal towers replacing an old gecekondu slope|m
 Alt|Güneşevler|10|18|2|U/S|2|2.5|fam2 yp1 lowed2|Renewal-era sites near Siteler|l
-Alt|Hacettepe|3|10|3|O/C|1|2.5|stu3 old1 yp1|Hamamönü wooden houses, Hacettepe hospital and dorms|h
+Alt|Hacettepe|5|10|3|O/C|1|2.5|stu3 old1 yp1|Hamamönü wooden houses, Hacettepe hospital and dorms|h
 Alt|Hacı Bayram|4|10|4|O|1|2|mig2 blue2 stu1 lowed2|Ulus historic core: markets, hans, Hacı Bayram Mosque|h
-Alt|Kale|2|3|2|O|1|1.5|old2 lowed2 mig1|Inside the citadel walls, Ottoman houses and cafés|h
-Alt|Karacaören|4|10|2|G/T|1|2|fam2 big2 blue2 lowed2|Northern fringe, Siteler workshops nearby|l
+Alt|Kale|3|5|2|O|1|1.5|old2 lowed2 mig1|Inside the citadel walls, Ottoman houses and cafés|h
+Alt|Karacaören|12|15|2|T/G|1|2|fam2 big2 blue1 lowed2|12 to 15-floor estates beyond Baraj, on the northern fringe|l
 Alt|Karapürçek|10|20|2|T/G|2|2|fam3 big2 blue2 lowed2|Huge TOKİ belt in the northeast, young families|m
-Alt|Ulubey|3|8|2|G/U|2|1.5|lowed3 blue2 mig1|Ulus-side gecekondu, much of it cleared|l
+Alt|Ulubey|3|8|2|G/U|2|1.5|lowed3 blue2 mig1|Gecekondu slope behind Siteler, much of it cleared|l
 Alt|Yıldıztepe|12|20|2|U/T|2|2|fam3 lowed2 blue1|Renewal towers on a former gecekondu hill|m
 Alt|Zübeyde Hanım|5|10|2|G/A|1|2|fam2 lowed2 blue1|Low-rise mix between Ulus and Keçiören|l
-Alt|Önder|3|8|2|G/U|2|1|mig2 blue2 lowed3|Former Syrian quarter by Siteler, largely cleared|m
+Alt|Önder|4|8|2|G/U|2|1|mig2 blue2 lowed3|Former Syrian quarter by Siteler, largely cleared|m
 Alt|Örnek|5|8|2|A|1|2.5|wc1 old1 fam1 lowed1|Ordinary 1980s apartments near the district centre|l
 Eti|30 Ağustos|5|8|2|A|1|2.5|fam2 civ1 blue1 lowed2|Old Etimesgut grid by the railway|m
-Eti|Ahi Mesut|12|20|2|S/T|0|3|fam3 yp2 wc1|New sites south of Eryaman|m
+Eti|Ahi Mesut|12|20|2|S/T|0|3|fam3 yp2 wc1|New sites southwest of central Etimesgut|m
 Eti|Alsancak|5|8|3|A|1|2.5|fam2 blue1 lowed2|Busy central Etimesgut apartment streets|m
 Eti|Altay|8|12|2|K/S|0|3.5|wc2 fam2 civ1|Eryaman cooperative blocks, orderly and green|m
 Eti|Atakent|6|10|2|A/K|0|3|wc2 fam2 civ1|Mid-rise cooperative housing|l
@@ -41,17 +41,17 @@ Eti|Elvan|6|10|2|A/T|1|2.5|fam2 blue2 lowed2|Elvankent: dense 1990s blocks by Ba
 Eti|Erler|4|8|1|V/S|0|3.5|fam2 wc2 rich1|Villas and low sites on the southern slopes|l
 Eti|Eryaman|12|18|2|K/T|0|3|fam2 wc2 old1 civ1|1990s mass-housing towers of the original Eryaman|h
 Eti|Etiler|5|10|2|A/S|1|2.5|fam2 blue1 lowed1|Mixed apartments near Etimesgut centre|l
-Eti|Fatih Sultan|10|16|2|S|0|3.5|fam2 wc2|Newer sites in greater Eryaman|l
+Eti|Fatih Sultan|10|16|2|S|0|3.5|fam2 wc2 stu1|Newer sites around Başkent University, between Bağlıca and Koru|l
 Eti|Göksu|12|20|2|T/S|0|3|fam3 wc2 yp1|Göksu Park towers, busy family suburb|m
 Eti|Güzelkent|10|14|2|K/T|0|3|fam2 wc2 old1|2000s cooperative towers in Eryaman|m
 Eti|Kazım Karabekir|5|8|3|A|1|2|fam2 blue2 lowed2|Dense old Etimesgut core|m
-Eti|Oğuzlar|10|16|2|T|0|3|fam2 wc1|Eryaman 5-ish tower blocks|l
+Eti|Oğuzlar|5|13|2|A|0|3|fam2 wc1|Uniform five-floor blocks south of Elvankent|l
 Eti|Piyade|5|8|2|A|1|2.5|civ1 fam2 lowed1 blue1|Old Etimesgut grid near the armour school|m
 Eti|Süvari|5|8|2|A|1|2.5|civ1 fam2 lowed1 blue1|Old Etimesgut grid near the armour school|m
-Eti|Topçu|5|10|2|A|1|2.5|civ1 fam2 lowed1 blue1|Old Etimesgut grid, some newer blocks|m
+Eti|Topçu|5|10|2|A|1|2.5|fam2 lowed1 blue1|Elvankent apartments, shops and some newer blocks|m
 Eti|Tunahan|12|18|2|T/S|0|3.5|fam2 wc3|Eryaman sites, middle-class families|m
 Eti|Turkuaz|10|16|2|S|0|3|fam3 yp1|New sites on former fields|l
-Eti|Yapracık|10|16|1|T/R|0|2.5|fam3 rur1|Remote TOKİ estates beyond Eryaman|m
+Eti|Yapracık|10|16|1|T/R|0|2.5|fam3 rur1|Remote TOKİ estates beyond Bağlıca|m
 Eti|Yavuz Selim|10|14|2|K/T|0|3|fam2 wc2|Eryaman tower blocks|l
 Eti|Yeni Bağlıca|14|25|2|S|0|3.5|fam3 yp2 wc2|Shiny new towers, young families|m
 Eti|Yeşilova|10|16|2|S/T|0|2.5|fam3|Fresh tower sites near Elvankent|l
@@ -65,7 +65,7 @@ Göl|Eymir|8|14|2|S|0|3|fam2 wc2|New sites along the Konya road by Lake Eymir|m
 Göl|Gaziosmanpaşa|5|10|2|A/S|0|3|fam2 wc1 old1|Gölbaşı town by Lake Mogan|l
 Göl|Hacılar|2|5|1|V/S|0|4|rich2 wc2 fam2|Villa town south of İncek|m
 Göl|Karşıyaka|6|12|2|S/V|0|3|fam2 wc2|Sites and houses near Mogan|l
-Göl|Kızılcaşar|3|12|1|V/S|0|4.5|rich3 wc2 fam2|Villas, private schools and sites south of Oran|h
+Göl|Kızılcaşar|3|12|1|V/S|0|4.5|rich3 wc2 fam2|Villas, private schools and sites beside İncek|h
 Göl|İncek|8|20|2|S/V|0|4.5|rich3 wc2 fam2|Gated towers and villas, Ankara's new money|h
 Göl|Taşpınar|3|10|1|V/S|0|4|rich2 wc2 fam2|Villas and low-rise sites near İncek|m
 Göl|Tulumtaş|6|15|1|S/V|0|4|wc2 fam2 rich1|New sites spreading from İncek|m
@@ -90,7 +90,7 @@ Keç|Gümüşdere|8|12|2|S|1|3|fam2 wc1|Newer blocks|l
 Keç|Güzelyurt|10|16|2|U/S|2|2.5|fam2|Renewal towers|l
 Keç|Güçlükaya|6|10|2|A|1|2.5|fam2 lowed1|Ordinary Keçiören blocks|l
 Keç|Hasköy|5|8|2|A/G|1|2|fam2 lowed2|Low-rise edge toward Altındağ|l
-Keç|Hisar|8|14|1|T/S|0|2|fam3 big2|New estates on the Esenboğa side|l
+Keç|Hisar|8|14|1|T/S|0|2|fam3 big2|New estates on Keçiören's far northern edge|l
 Keç|Kafkas|5|8|2|A/G|1|2|fam2 big1 lowed2|Lower-middle apartments|l
 Keç|Kalaba|5|8|3|A|1|2.5|old2 fam1|Old Keçiören core|m
 Keç|Kamil Ocak|5|8|2|A|1|2|fam2 lowed2|Dense lower-middle apartments|l
@@ -122,9 +122,9 @@ Keç|Şenlik|5|8|2|A|1|2.5|old2 fam1|Older apartments|l
 Keç|Şenyuva|10|14|1|S|0|2.5|fam3|New sites|l
 Mam|Abidinpaşa|5|8|3|A|1|2.5|old2 wc1 fam1|Mamak's established middle core|m
 Mam|Akdere|5|8|2|A/G|1|2|fam2 lowed2|Lower-middle apartments|l
-Mam|Akşemsettin|8|14|2|S/A|1|3|fam2 wc1|Newer blocks near Dikimevi side|l
+Mam|Akşemsettin|8|14|2|S/A|1|2.5|fam2 wc1|Newer blocks around the Nata Vega malls|l
 Mam|Altıağaç|8|14|2|U|2|2|fam2 lowed2|Renewal zone|l
-Mam|Altınevler|5|8|2|A|1|2.5|stu1 fam2 lowed1|Apartments near the Cebeci side|l
+Mam|Altınevler|5|13|2|A|1|2|fam2 lowed1|Older blocks and a few towers next to Siteler|l
 Mam|Araplar|2|5|1|G/R|1|1.5|rur1 lowed3|Semi-rural gecekondu edge|l
 Mam|Aşık Veysel|5|8|2|A|1|2.5|fam2 lowed1|Ordinary apartments|l
 Mam|Bahçeleriçi|5|8|2|A/G|1|2|fam2 lowed2|Lower-middle apartments|l
@@ -226,7 +226,7 @@ Yen|Burç|6|14|2|G/U|2|2|big2 lowed2|Şentepe hills|l
 Yen|Demetevler|6|10|3|A|1|2.5|fam2 lowed1 old1|Dense 70s grid, buzzing street life|h
 Yen|Demetgül|6|10|3|A|1|2.5|fam2 lowed1 old1|One of Ankara's densest apartment grids|m
 Yen|Demetlale|6|10|3|A|1|2.5|fam2 lowed1 old1|One of Ankara's densest apartment grids|m
-Yen|Emniyet|5|8|2|C/A|0|3|civ3 stu1|Police and state campuses|l
+Yen|Emniyet|5|8|2|C/A|0|3|civ2 stu2|Gazi University's main campus and hospital, plus state offices|m
 Yen|Ergazi|8|12|2|K|0|3|wc2 fam2 old1|Batıkent cooperative blocks|m
 Yen|Ergenekon|6|10|2|A|1|2.5|fam2 lowed1|Apartments near İvedik|l
 Yen|Esentepe|5|8|2|A|1|3|old2 wc2|Older Yenimahalle|l
@@ -244,16 +244,16 @@ Yen|Kentkoop|10|14|2|K|0|3|old2 wc2|Big 1990s Batıkent cooperative, now ageing|
 Yen|Kuzey Yıldızı|10|16|1|T/S|0|2.5|fam3|New northern estates|l
 Yen|Macun|5|8|2|A/I|0|2|blue2 lowed2|Workshops and apartments by Macunköy|l
 Yen|Mehmet Akif Ersoy|14|25|2|S|0|3|fam2 yp2 wc1|Towers along the boulevard|m
-Yen|Ostim|3|6|3|I|0|2|blue3|Ostim industrial zone with few homes|m
+Yen|Ostim|3|10|3|I|0|2|blue3|Ostim industrial zone with few homes|m
 Yen|Pamuklar|8|14|2|U|2|2|fam2 big1 lowed2|Şentepe renewal|l
 Yen|Ragıp Tüzün|5|8|3|A|1|3|old2 wc2|Yenimahalle centre|l
-Yen|Serhat|10|18|3|S/A|1|3|fam2 wc2 yp1|Towers near İvedik and Ankamall|l
+Yen|Serhat|10|18|3|S/A|1|3|fam2 wc2 yp1|Tower blocks beside the Ostim and İvedik industrial zones|l
 Yen|Susuz|3|6|1|R/I|0|2|rur1 blue1|Semi-rural, warehouses|l
 Yen|Tepealtı|5|8|2|A|1|3|old2 wc1|Older Yenimahalle|l
 Yen|Turgut Özal|12|20|2|T/S|0|3|fam3 yp1 wc1|Big western Batıkent estates|m
 Yen|Uğur Mumcu|8|12|2|K|0|3|old2 wc2|Batıkent cooperatives|m
 Yen|Varlık|5|10|2|A/C|1|3|wc1 old1|Next to Etlik City Hospital|l
-Yen|Yakacık|5|12|1|G/U|1|2|fam2 lowed2|Şentepe's northern fringe|l
+Yen|Yakacık|2|5|1|R/G|0|2|rur1 fam1 lowed1|Low, spread-out settlement beyond İvedikköy|l
 Yen|Yeni Batı|12|20|2|S|0|3.5|fam3 wc2 yp1|Big modern sites on the western edge|m
 Yen|Yeniçağ|5|8|2|A|1|3|old3 wc1|Older Yenimahalle|l
 Yen|Yeşilevler|5|10|2|A/G|1|2|fam2 lowed2|Dense lower-middle apartments|l
@@ -263,13 +263,13 @@ Yen|Yuvaköy|3|10|1|R/C|0|2.5|civ1 rur1|Fields plus institutional sites|l
 Yen|Çamlıca|5|8|2|A|1|2.5|fam2 old1|Apartments|l
 Yen|Çarşı|5|8|4|A|1|3|old2 wc1|Yenimahalle's old shopping core|m
 Yen|Çiğdemtepe|6|12|2|G/U|2|2|big2 lowed2|Şentepe hillside|l
-Yen|Özevler|5|8|2|A|1|2|fam2 lowed2|Dense apartments near İvedik|l
+Yen|Özevler|5|8|2|A|1|2|fam2 lowed2|Dense blocks between Demetevler and Yahyalar|l
 Yen|İlkyerleşim|8|12|2|K|0|3|old2 wc2|Batıkent's first cooperative blocks|m
 Yen|İnönü|8|12|2|K|0|3|wc2 old2|Batıkent cooperatives|l
 Yen|İvedikköy|2|5|2|R/I|0|2|blue1 rur1|Small village by İvedik OSB|l
-Çan|100.yıl|5|8|2|A|0|3.5|old2 wc2 stu1|Academic co-ops beside METU, ageing and cultured|h
-Çan|50.yıl|3|8|1|G/U|2|2|lowed2|Dikmen renewal leftovers|l
-Çan|Ahlatlıbel|12|20|2|S/U|1|3.5|fam2 wc2 yp1|New towers south of Dikmen Valley|m
+Çan|100.yıl|5|8|2|A|1|3.5|old2 wc2|Older Esat-side apartments next to Büyükesat|l
+Çan|50.yıl|4|8|1|G/U|2|2|lowed2|Hillside above Kurtuluş around 50. Yıl Park, mostly emptied since 2014|l
+Çan|Ahlatlıbel|8|20|2|S/V|0|4|fam2 wc2 rich1|New towers and low-rise sites between Beytepe and Oran|l
 Çan|Akpınar|5|8|2|A|1|3|wc1 old2|Ordinary Çankaya apartments|l
 Çan|Alacaatlı|14|30|2|S|0|4|wc3 fam3 yp2 rich1|New upscale towers south of Çayyolu|h
 Çan|Anıttepe|5|8|3|A/O|1|3.5|old2 wc2 stu1|Next to Anıtkabir: civil servants and students|m
@@ -279,42 +279,42 @@ Yen|İvedikköy|2|5|2|R/I|0|2|blue1 rur1|Small village by İvedik OSB|l
 Çan|Ayrancı|5|8|3|A|1|4|old3 wc3 rich1|Classic quiet upper-middle Ankara, ageing|h
 Çan|Aziziye|6|10|3|A|1|4|old2 wc3 rich1|Older upscale blocks near Kavaklıdere|m
 Çan|Aşağı Öveçler|6|10|2|A|1|3|wc2 old1 fam1|1980s Öveçler blocks|m
-Çan|Aşıkpaşa|5|10|2|A/U|1|2.5|fam1 lowed1|Mixed Dikmen apartments|l
-Çan|Bademlidere|6|12|2|A|1|3|wc1 old1|Apartments near Söğütözü|l
+Çan|Aşıkpaşa|5|10|2|A/U|1|2.5|fam1 lowed1|Hillside apartments between Türközü and Bağcılar, some renewal|l
+Çan|Bademlidere|5|10|2|A|1|2.5|fam1 wc1|Thinly settled hillside between Kırkkonaklar and Boztepe|l
 Çan|Bahçelievler|5|8|3|A|1|3.5|stu2 yp2 old2 wc2|7. Cadde cafés, Gazi students and old Ankara families|h
 Çan|Balgat|5|10|2|A/U|1|3|wc2 old1|Old Balgat blocks|m
 Çan|Barbaros|6|10|3|A|1|4|wc2 old2 rich1|Older upscale near Esat|m
-Çan|Bayraktar|5|8|2|A|1|2.5|fam1 old1|Dikmen apartments|l
+Çan|Bayraktar|7|9|2|A|1|3|wc1 old1|Tall older blocks on the Büyükesat side|l
 Çan|Bağcılar|5|10|2|A|1|3|wc1 old1|Apartments|l
-Çan|Beytepe|10|16|2|C/S|0|3.5|stu3 fam2 yp1|Hacettepe's Beytepe campus plus new sites|h
-Çan|Birlik|10|16|2|K/S|0|3.5|wc3 fam2|1990s co-op towers between Oran and Dikmen|m
+Çan|Beytepe|10|16|2|S|0|3.5|fam2 wc2 yp1 stu1|Fast-growing tower sites beside Hacettepe's Beytepe campus|m
+Çan|Birlik|10|16|2|K/S|0|3.5|wc3 fam2|1990s co-op blocks between Yıldız and Kırkkonaklar|m
 Çan|Boztepe|3|8|1|G/U|2|2|lowed2|Renewal pocket|l
 Çan|Büyükesat|6|10|3|A|1|4|wc2 old2 yp1|Esat: cafés and older upscale blocks|m
 Çan|Cebeci|5|8|3|A|1|2.5|stu2 old2|Cebeci: Ankara Univ. faculties and student flats|m
 Çan|Cevizlidere|8|16|3|A/U|1|3|wc2 yp2 fam1|Balgat-side, rebuilding fast|m
 Çan|Cumhuriyet|6|12|7|O/C|0|3|yp1|Kızılay offices, few residents|m
 Çan|Devlet|5|10|6|C|0|3|civ2|Ministries quarter, few real residents|m
-Çan|Dilekler|3|8|1|G/U|2|2|lowed2|Renewal pocket|l
-Çan|Dodurga|4|12|1|V/S|0|4|rich2 wc2 fam2|Villas and sites near Çayyolu|m
+Çan|Dilekler|4|8|1|G/U|2|2|lowed2|Renewal pocket|l
+Çan|Dodurga|4|12|1|V/S|0|4|rich2 wc2 fam2|Villas and sites beyond Alacaatlı|m
 Çan|Doğuş|5|8|2|A|1|3|wc1 old2|Apartments|l
 Çan|Dumlupınar|5|10|2|A|1|3|wc1 stu1|Apartments|l
 Çan|Ehlibeyt|10|20|3|A/S|1|3.5|wc2 yp2 old1|Balgat-side, old villas to towers|m
 Çan|Emek|5|8|3|A|1|3.5|old2 wc2 stu1|1960s-70s planned grid near Gazi|h
-Çan|Ertuğrulgazi|5|8|2|A|1|2.5|fam1 old1|Dikmen apartments|l
+Çan|Ertuğrulgazi|5|8|2|A|1|2.5|stu1 old1|Cebeci-side hillside flats by Dikimevi station|l
 Çan|Erzurum|5|8|2|A|1|2.5|stu1 old1|Apartments near Cebeci|l
 Çan|Esatoğlu|6|10|3|A|1|4|wc2 old2|Esat: older upscale blocks|m
-Çan|Eti|5|8|3|C/A|0|3|stu3|Gazi University's main campus|m
+Çan|Eti|5|8|3|C/A|0|3|stu3|Gazi University's Maltepe campus, hotels and older flats|m
 Çan|Fakülteler|5|8|3|A|1|2.5|stu2 old1|Cebeci campus area|m
 Çan|Fidanlık|6|10|6|O|0|3|yp2 old2|Kızılay edge: offices and old flats|m
 Çan|Gaziosmanpaşa|5|10|3|A/V|0|5|rich3 old2 wc2|Embassy row, villas and old money|h
 Çan|Gökkuşağı|5|10|2|A|1|2.5|fam1 old1|Dikmen apartments|l
-Çan|Göktürk|5|8|2|A|1|2.5|fam1 old1|Dikmen apartments|l
+Çan|Göktürk|5|8|2|A|1|3|old2 wc1|Older apartments next to Seyranbağları|l
 Çan|Güvenevler|5|8|2|A|0|4.5|rich2 old3 wc2|Quiet hillside below the Çankaya Mansion|h
 Çan|Güzeltepe|5|8|2|A|0|4|old2 wc2 rich1|Older upscale hillside|m
 Çan|Harbiye|8|14|2|A/U|1|3|wc1 fam2|Dikmen: older blocks and renewal|l
 Çan|Hilal|5|10|2|A|1|3|wc2 old1|Apartments|l
 Çan|Huzur|6|10|2|A|1|3|wc2 fam1|Öveçler-side apartments|l
-Çan|Karapınar|5|8|2|A|1|2.5|fam1 old1|Dikmen apartments|l
+Çan|Karapınar|6|8|2|A|1|2.5|fam1 old1|Dikmen apartments|l
 Çan|Kavaklıdere|6|15|6|A|0|4.5|yp3 rich2 old2 wc2|Tunalı Hilmi: bars, boutiques, embassies|h
 Çan|Kazım Özalp|5|8|2|A|0|4|wc2 old2|Older upscale|l
 Çan|Keklik Pınarı|6|12|2|A/U|1|3|fam1 wc1|Dikmen Keklikpınarı|l
@@ -324,19 +324,19 @@ Yen|İvedikköy|2|5|2|R/I|0|2|blue1 rur1|Small village by İvedik OSB|l
 Çan|Koru|8|14|2|S/K|0|4.5|wc3 rich2 fam2|Upscale Çayyolu sites at the end of the M2|h
 Çan|Kültür|7|10|7|O|0|3|yp2 stu2|Kızılay grid: offices, cafés, flats|m
 Çan|Küçükesat|6|10|3|A|1|3.5|wc2 old2|Esat apartments|l
-Çan|Kırkkonaklar|8|14|2|A/S|1|3.5|wc2 fam2|Balgat-side, mixed old and new|l
+Çan|Kırkkonaklar|6|12|2|A/S|1|3.5|wc2 fam2|Older and newer blocks between Büyükesat and Birlik|l
 Çan|Kızılay|7|15|8|O|0|3|yp2 stu2 mig1|Downtown: offices, shops, protests, few residents|h
 Çan|Kızılırmak|15|45|30|S|0|4|yp3 wc2|Ankara's CBD towers along Eskişehir Yolu|h
 Çan|Malazgirt|5|8|2|A|1|2.5|fam1 old1|Dikmen apartments|l
 Çan|Maltepe|5|8|5|O/A|1|3|stu2 old2 yp1|1950s-70s blocks, students and printers|m
 Çan|Mebusevleri|4|6|2|O/A|0|4|old3 wc2 stu1|Historic MPs' houses next to Anıttepe|h
-Çan|Metin Akkuş|5|8|2|A|1|3|wc1 old1|Balgat apartments|l
-Çan|Metin Oktay|5|8|2|A|1|2.5|fam1 old1|Dikmen apartments|l
+Çan|Metin Akkuş|5|8|2|A|1|3|wc1 old1|Thinly built Dikmen apartments next to Yukarı Dikmen|l
+Çan|Metin Oktay|5|8|2|A|1|2.5|fam1 old1|Dense older blocks between Göktürk and Türközü|l
 Çan|Meşrutiyet|6|10|7|O|0|3|yp2 stu2|Kızılay grid around Konur Sokak|m
 Çan|Mimar Sinan|5|8|2|A|1|2.5|fam1 old1|Apartments|l
-Çan|Muhsin Ertuğrul|5|8|2|A|1|3|wc1 old2|Balgat apartments|l
-Çan|Murat|5|8|2|A|1|3|wc1 old1|Dikmen apartments|l
-Çan|Mustafa Kemal|15|40|25|S|0|4|yp3 wc2 rich1|TOBB/Armada business towers and new residences|h
+Çan|Muhsin Ertuğrul|5|8|2|A|1|3|wc1 old2|Older flats around the Esat market|l
+Çan|Murat|5|8|2|A|1|3.5|wc1 old1|Almost entirely pre-2007 blocks next to Büyükesat|l
+Çan|Mustafa Kemal|15|40|25|S|0|4|yp3 wc2 rich1|Malls, offices and new residences along Eskişehir Yolu|m
 Çan|Mutlukent|6|10|2|K/V|0|4|wc3 fam2 old1|Ümitköy co-ops: low-rise, green, upper-middle|h
 Çan|Mürsel Uluç|6|12|2|A/U|1|3|fam1 wc1|Dikmen apartments, renewal|l
 Çan|Naci Çakır|8|12|2|A/S|1|3|wc2 old2 fam1|Dikmen-side 80s blocks and taller newer towers|m
@@ -350,11 +350,11 @@ Yen|İvedikköy|2|5|2|R/I|0|2|blue1 rur1|Small village by İvedik OSB|l
 Çan|Sancak|8|14|2|A/S|1|4|wc2 old1|Yıldız/Sancak near Turan Güneş|m
 Çan|Sağlık|5|8|5|O/C|0|3|stu1|Sıhhiye hospitals quarter|l
 Çan|Seyranbağları|5|8|2|A|1|3.5|old2 wc2|Older, quiet middle-upper|m
-Çan|Sokullu Mehmet Paşa|6|10|2|A|1|3|wc1 old1|Balgat apartments|l
+Çan|Sokullu Mehmet Paşa|6|10|2|A|1|3|wc1 old1|Older apartments next to Öveçler|l
 Çan|Söğütözü|15|35|30|S|0|4|yp2 wc1|Office towers with a few residences|h
 Çan|Topraklık|5|8|3|A|1|2.5|stu1 old1|Old flats near Kurtuluş|l
 Çan|Tınaztepe|5|8|2|A|1|3.5|old2 wc2|Older apartments|l
-Çan|Umut|5|8|2|A|1|3|wc1 old1|Dikmen apartments|l
+Çan|Umut|5|8|2|A|1|3|wc1 old1|Dense older blocks between Göktürk and Murat|l
 Çan|Yakupabdal|2|8|1|R/S|0|3|rur1 fam1|Semi-rural with new sites|l
 Çan|Yaşamkent|8|14|2|S/K|0|4|wc3 fam3 yp1|2000s sites, upper-middle families|h
 Çan|Yukarı Bahçelievler|5|8|3|A|1|3.5|old2 wc2 stu1|Older middle-upper apartments|m
@@ -362,21 +362,21 @@ Yen|İvedikköy|2|5|2|R/I|0|2|blue1 rur1|Small village by İvedik OSB|l
 Çan|Yukarı Öveçler|6|10|2|A|1|3|wc2 old1|Öveçler apartments|l
 Çan|Yücetepe|5|8|2|A|1|3.5|old2 wc2|Near Anıtkabir, older|m
 Çan|Yıldızevler|8|14|2|A/S|1|4|wc3 old1 fam1|Yıldız: upper-middle off Turan Güneş|m
-Çan|Zafertepe|5|8|2|A/U|1|2.5|fam1 lowed1|Dikmen apartments|l
+Çan|Zafertepe|5|8|2|A|1|3|old1 fam1|Steep older streets between Seyranbağları and İncesu|l
 Çan|Çamlıtepe|5|8|2|A|1|3|wc1 old1|Apartments|l
 Çan|Çankaya|5|10|2|A/V|0|4.5|rich2 old2 wc2|Around the Çankaya Mansion|m
 Çan|Çayyolu|4|10|2|V/K|0|4|wc3 fam2 rich1|Çayyolu's original villas and co-ops|h
-Çan|Çiğdem|6|12|2|A/S|1|3.5|wc2 fam1|Near Bilkent and Balgat|l
+Çan|Çiğdem|6|12|2|A/S|1|3.5|wc2 fam1|Apartments between METU and Balgat|l
 Çan|Çukurambar|12|30|10|S/U|2|4|yp3 wc2 fam1|Tower boom on old gecekondu land, cafés and young pros|h
 Çan|Ön Cebeci|5|8|3|A|1|3|stu2 old1|Cebeci flats|l
 Çan|Öveçler|6|10|2|A|1|3|wc2 old1|1980s Öveçler blocks|m
 Çan|Ümit|6|10|2|K/V|0|4|wc3 fam2 old1|Ümitköy: 1990s co-ops, green and upper-middle|h
-Çan|Üniversiteler|4|8|2|C|0|3.5|stu3 yp1|METU and Bilkent campuses: a dorm city|h
-Çan|İleri|5|8|2|A|1|2.5|fam1 old1|Dikmen apartments|l
+Çan|Üniversiteler|4|8|2|C|0|3.5|stu3 yp1|METU, Bilkent and Hacettepe Beytepe campuses: a dorm city|h
+Çan|İleri|5|8|2|A|1|3|old2 stu1|Older flats between Kolej and Topraklık|l
 Çan|İlkadım|6|12|2|A/U|1|3|wc1 fam1|Dikmen İlkadım|l
 Çan|İlkbahar|15|30|2|S|0|4|wc3 fam2 yp2|New towers between Dikmen and Oran|m
 Çan|İlker|5|8|2|A|1|3|wc1 old1|Dikmen apartments|l
 Çan|İncesu|5|8|2|A|1|3|old2 wc1|Older apartments|l
-Çan|İşçi Blokları|5|8|2|A|0|3|old3 wc2|1970s workers' co-ops, now ageing|h
+Çan|İşçi Blokları|5|8|2|A|0|3|old3 wc2 stu1|100. Yıl by METU: 1970s workers' co-ops, now ageing|h
 Çan|Şehit Cengiz Karaca|6|10|2|A|1|3|wc1 old1|Apartments|l
 Çan|Şehit Cevdet Özdemir|6|10|2|A|1|3|wc1 old1|Apartments|l
