@@ -46,7 +46,7 @@
       green: m.green_pct ?? null,
       greenpc: m.green_pc ?? null,
       cover: m.cover ?? null,
-      inter: m.inter_km2 ?? null,
+      inter: m.junc_km2 ?? null,
       height,
       height90: ht.m90 ?? null,
       floors,

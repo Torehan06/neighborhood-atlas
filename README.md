@@ -69,8 +69,9 @@ The OSM inputs are a committed snapshot in `data/osm/`, the two ABB GIS layers (
 | Swing, fragmentation, Erdoğan / "Yes" share | derived | 2019→24 change in the AKP+MHP+BBP district-mayor share; effective number of parties 1/Σs² (2023 general); Erdoğan's share in 2014, 2018 and 2023 and the Yes share in the 2010 and 2017 referendums |
 | Building count; share built before the 2007 and under the 2018 earthquake code | measured | ABB building report (planaski `deprem/ilceMahalleRapor`), snapshot in `data/abb/bina_donemi.csv`. Older stock is reported inconsistently (some mahalle split at 1998), so only the 2007/2018 splits are compared |
 | Bus stops | measured | EGO's 10,351 stops from ABB's city-guide map (baskentcbs `ego_kent_Rehberi`, layer 8), snapshot in `data/abb/ego_stops.csv.gz`. OSM's stops were too thin in Sincan, Etimesgut and Pursaklar to use |
-| Footprint coverage, street intersections, public green space | measured | OpenStreetMap via the Geofabrik extract (`data/osm/buildings.csv.gz`, `intersections.csv.gz`, `green.json.gz`). OSM has under half of ABB's buildings in about 200 mahalle; footprint figures are blank where it has under 70% |
+| Footprint coverage, public green space | measured | OpenStreetMap via the Geofabrik extract (`data/osm/buildings.csv.gz`, `green.json.gz`). OSM has under half of ABB's buildings in about 200 mahalle; footprint figures are blank where it has under 70% |
 | Amenities (food, cafés, grocers, shops, pharmacies, schools, health, worship, libraries, cinemas, theatres, museums, banks and ATMs, sport) | measured | the higher of two counts per mahalle: OpenStreetMap (`data/osm/pois.csv.gz`) and [Overture Maps](https://overturemaps.org/) places (`data/overture/places.csv.gz`, release 2026-11-18, confidence ≥ 0.5, not closed). OSM alone had about 2,500 places to eat for 5.2 million people; with Overture it is about 11,600. Both still undercount, so read them as minimums |
+| Street intersections per km² of built-up land | measured | OpenStreetMap streets open to walkers and ESA WorldCover 2021, counted the same way in every city ([docs/walking.md](docs/walking.md), `data/walk/`) |
 | Residents near rail / bus / everyday essentials, station catchments | derived | TÜİK population spread over each mahalle's residential-looking OSM buildings by footprint area, with the share living in buildings OSM lacks (by ABB's count) spread evenly over the mahalle; straight-line distances (800 m rail, 300 m bus, 800 m to a grocer, pharmacy, school, park ≥ 0.1 ha and a stop) |
 | Dikimevi–Natoyolu scenario | model | the commute model re-run with the line in service at its assumed speed and headway |
 | Under-18 share | proxy | 1 − voters₂₀₂₃ / population (skewed by foreigners, prisons, dorms) |
@@ -85,7 +86,7 @@ The OSM inputs are a committed snapshot in `data/osm/`, the two ABB GIS layers (
 | Flood callouts | measured | Ankara fire brigade flood callouts 2017–25 (ABB GIS `hidroloji_analizi`), placed by recorded position or mahalle name; `pipeline/fetch_hazards.py` |
 | Active faults | measured | MTA active-fault map as served by ABB (`deprem/diriFay`); distance from where people live |
 | Main-road exposure | measured | residents within 100 m of OSM motorway / trunk / primary roads (`fetch_osm.py --only roads`) |
-| Walkability, similar mahalle | derived | `pipeline/derived.py`: walkability = average percentile of intersection density, everyday places within 500 m, essentials within 800 m, bus stop within 300 m and flatness; similar = 5 nearest on 12 standardised measures |
+| Walkability, similar mahalle | derived | `pipeline/derived.py`: walkability = average percentile of street connectivity (the older intersection count in `data/osm/intersections.csv.gz`: public roads only, per km² of the whole area), everyday places within 500 m, essentials within 800 m, bus stop within 300 m and flatness; similar = 5 nearest on 12 standardised measures |
 | Description paragraph | measured | `pipeline/describe.py`, built only from the measured fields above (TÜİK, YSK, ABB, EGO, OSM/Overture, rail). A clause appears only when the mahalle stands out on that measure |
 | Archetype scores (v1, Ankara) | derived | formulas in `02_features.py`, scaled so the 99th percentile = 100; they use the hand estimates in `data/estimates.psv` and are labelled as such on the page |
 | Archetype scores (v2, every city) | derived | measured inputs only, the same formulas in every city plus local ones where the measured signal exists: `pipeline/world/archetypes2.py`, documented with the check against v1 in `docs/archetypes-v2.md` |
@@ -126,7 +127,7 @@ Profiles now include searchable named places (482,537 mapped places with Google 
 
 - **The same everywhere, so cities can be compared**: buildings, streets, green space, stations and bus stops (OSM),
   amenities (OSM + Overture, merged with the Ankara rules), height and slope (Copernicus GLO-30), summer heat (Landsat 8/9),
-  main-road exposure, walkability, and *twins* (nearest neighbourhoods in every other city, Ankara included).
+  main-road exposure, street intersections per km² of built-up land, walkability, and *twins* (nearest neighbourhoods in every other city, Ankara included).
 - **Each city's official statistics**, through one adapter per source in `adapters.py`:
 
 | Adapter | Cities | Source |

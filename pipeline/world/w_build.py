@@ -21,6 +21,7 @@ import place_areas
 import archetypes2, change, manifest, page
 from wcommon import CITIES, ROOT, HERE, data_dir
 from common import ensure_valid_polygonal
+from walk_values import walk_values
 from geom_pack import bucket_id, num_buckets, pack_polygons, pack_rail
 
 _env_out = os.environ.get("ATLAS_OUT_DIR")
@@ -106,13 +107,14 @@ def load_city(slug):
     land = {r["id"]: r for r in csv.DictReader(open(d / "land.csv"))} if (d / "land.csv").exists() else {}
     H = json.load(open(d / "heights.json")) if (d / "heights.json").exists() else {}
     num = lambda v, f=float: f(v) if v not in (None, "") else None
+    walk = walk_values(slug)
     feats = []
     for f in fc["features"]:
         f["geometry"] = ensure_valid_polygonal(shape(f["geometry"]))
         p = f["properties"]; m = M[p["id"]]; L = land.get(p["id"], {})
         p.update({k: m[k] for k in ("area_km2", "density", "centre_km")})
         p["en"] = m.get("en")
-        p["m"] = {k: v for k, v in m.items() if k not in ("area_km2", "density", "centre_km", "en")}
+        p["m"] = {k: v for k, v in m.items() if k not in ("area_km2", "density", "centre_km", "en")} | walk.get(p["id"], {})
         p["land"] = {"elev_m": num(L.get("elev_m"), int), "slope": num(L.get("slope")), "slope_area": num(L.get("slope_area")),
                      "relief_m": num(L.get("relief_m"), int), "lst_c": num(L.get("lst_c")), "heat": num(L.get("heat")),
                      "passes": num(L.get("passes"), int)}

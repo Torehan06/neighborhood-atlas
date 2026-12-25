@@ -89,7 +89,7 @@ def features(v):
     F["density"] = _f(bool(v.map.get("u", {}).get("density")) and any(x is not None for x in v.map["u"]["density"]), census)
     F["walkability"] = _f(v.has("walk.score"), "OpenStreetMap streets and places; derived score", "derived index, see About")
     F["amenities"] = _f(v.has("m.poi_near", "urban.poi_near"), "OpenStreetMap" + (" and Overture Maps places" if not ank else " merged with Overture Maps places"))
-    F["street_connectivity"] = _f(v.has("m.inter_km2", "urban.inter_km2"), "OpenStreetMap street network")
+    F["street_connectivity"] = _f(v.has("m.junc_km2", "urban.junc_km2"), "OpenStreetMap street network; built-up land from ESA WorldCover 2021")
     F["green_space"] = _f(v.has("m.green_pct", "urban.green_pct"), "OpenStreetMap land use")
     F["building_cover"] = _f(v.has("m.cover", "urban.cover"), "OpenStreetMap buildings")
     F["footprints"] = _f(v.has("m.fp_med", "urban.fp_med"), "OpenStreetMap buildings")
