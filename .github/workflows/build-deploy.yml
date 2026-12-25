@@ -106,7 +106,17 @@ jobs:
           cache: pip
           cache-dependency-path: pipeline/requirements.txt
       - run: pip install -r pipeline/requirements.txt
-      - run: bash pipeline/fetch_sources.sh
+      - uses: actions/checkout@v4
+        with:
+          path: head
+          sparse-checkout: |
+            pipeline
+            data/secim
+      - name: Fetch raw inputs with the pull request's script, so that a PR can replace a source that has gone
+        run: |
+          bash head/pipeline/fetch_sources.sh
+          mv head/data/raw data/raw
+          rm -rf head
       - name: Build the base ref (same steps as the build job, without the checks)
         working-directory: pipeline
         run: |

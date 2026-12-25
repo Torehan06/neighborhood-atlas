@@ -14,13 +14,12 @@ cp "$TMP/thv/dist/json/yerlesimler.json" "$RAW/"
 git clone -q --depth 1 https://github.com/furkanipek/turkiye-veritabani "$TMP/tv"
 cp "$TMP/tv/rawData/20240301/nufus/mahalle.csv" "$RAW/tuik_mahalle_nufus_2023.csv"
 
-# 3. YSK ballot-box results by mahalle, all 15 votes since 2009 (hamikumbasar/turkiye-secim-haritasi, CC BY-SA 4.0)
-git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/hamikumbasar/turkiye-secim-haritasi "$TMP/ts"
-for f in 2009yerel 2010referandum 2011 2014yerel 2014cb 2015Haziran 2015Kasim 2017referandum 2018 2018cb 2019yerel 2023 2023cb1tur 2023cb2tur 2024yerel; do git -C "$TMP/ts" checkout HEAD -- "data/normalized/mahalle/$f.json"; cp "$TMP/ts/data/normalized/mahalle/$f.json" "$RAW/secim/"; done
-git -C "$TMP/ts" checkout HEAD -- geo/normalized/mahalle_geo.json
-python3 - "$TMP/ts/geo/normalized/mahalle_geo.json" "$RAW/secim/mahalle_names_06.json" <<'PY'
-import json,sys
-g=json.load(open(sys.argv[1]))
-json.dump({k:{r:{'ad':v['ad']} for r,v in g[k].items()} for k in g if k.startswith('TR-D-06')},open(sys.argv[2],'w'),ensure_ascii=False)
+# 3. YSK ballot-box results by mahalle, all 15 votes since 2009 (hamikumbasar/turkiye-secim-haritasi, CC BY-SA 4.0). That repository is
+# no longer public, so the part the atlas uses is kept in data/secim/ankara.json.gz: Ankara's nine districts, taken back from the counts
+# the atlas had published from it. A build from this file is identical to one from the original.
+python3 - data/secim/ankara.json.gz "$RAW/secim" <<'PY'
+import gzip,json,sys
+for name,d in json.load(gzip.open(sys.argv[1],"rt",encoding="utf-8")).items():
+    json.dump(d,open(f"{sys.argv[2]}/{name}.json","w",encoding="utf-8"),ensure_ascii=False)
 PY
 rm -rf "$TMP"; echo "raw data ready in $RAW"
