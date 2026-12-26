@@ -71,6 +71,7 @@ export function matches(row,rules,refs,any) {
   }
   return !count||matched;
 }
+export const REACH=['food','cafe','bar','grocery','shops'];   // kinds of place in the 10-minute walk figures
 export function units(slug,map,metrics,denom) {
   const {u,groups}=map;
   return u.id.map((id,i)=>{
@@ -84,6 +85,7 @@ export function units(slug,map,metrics,denom) {
       const x=m?.poi?.[k], d=denom==='pop'?pop/1000:denom==='area'?area:1;
       row[k]=finite(x)&&d>0?x/d:null;
     }
+    for(const k of REACH) row['reach_'+k]=m?.reach?.[k];
     for(const [k,v] of Object.entries(t.local||{})) row[slug+'.'+k]=v;
     return row;
   });

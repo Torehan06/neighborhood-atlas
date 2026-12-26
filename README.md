@@ -72,6 +72,7 @@ The OSM inputs are a committed snapshot in `data/osm/`, the two ABB GIS layers (
 | Footprint coverage, public green space | measured | OpenStreetMap via the Geofabrik extract (`data/osm/buildings.csv.gz`, `green.json.gz`). OSM has under half of ABB's buildings in about 200 mahalle; footprint figures are blank where it has under 70% |
 | Amenities (food, cafés, grocers, shops, pharmacies, schools, health, worship, libraries, cinemas, theatres, museums, banks and ATMs, sport) | measured | the higher of two counts per mahalle: OpenStreetMap (`data/osm/pois.csv.gz`) and [Overture Maps](https://overturemaps.org/) places (`data/overture/places.csv.gz`, release 2026-11-18, confidence ≥ 0.5, not closed). OSM alone had about 2,500 places to eat for 5.2 million people; with Overture it is about 11,600. Both still undercount, so read them as minimums |
 | Street intersections per km² of built-up land | measured | OpenStreetMap streets open to walkers and ESA WorldCover 2021, counted the same way in every city ([docs/walking.md](docs/walking.md), `data/walk/`) |
+| Places within a 10-minute walk (places to eat, cafés, bars, groceries, shops) | model | mean over residents of the places reached within 800 m along streets, paths and stairs, across borders; OpenStreetMap or Overture Maps, whichever has more ([docs/walking.md](docs/walking.md), `data/walk/`). How complete the place data is differs between cities |
 | Residents near rail / bus / everyday essentials, station catchments | derived | TÜİK population spread over each mahalle's residential-looking OSM buildings by footprint area, with the share living in buildings OSM lacks (by ABB's count) spread evenly over the mahalle; straight-line distances (800 m rail, 300 m bus, 800 m to a grocer, pharmacy, school, park ≥ 0.1 ha and a stop) |
 | Dikimevi–Natoyolu scenario | model | the commute model re-run with the line in service at its assumed speed and headway |
 | Under-18 share | proxy | 1 − voters₂₀₂₃ / population (skewed by foreigners, prisons, dorms) |
@@ -127,7 +128,7 @@ Profiles now include searchable named places (482,537 mapped places with Google 
 
 - **The same everywhere, so cities can be compared**: buildings, streets, green space, stations and bus stops (OSM),
   amenities (OSM + Overture, merged with the Ankara rules), height and slope (Copernicus GLO-30), summer heat (Landsat 8/9),
-  main-road exposure, street intersections per km² of built-up land, walkability, and *twins* (nearest neighbourhoods in every other city, Ankara included).
+  main-road exposure, street intersections per km² of built-up land, places within a 10-minute walk, walkability, and *twins* (nearest neighbourhoods in every other city, Ankara included).
 - **Each city's official statistics**, through one adapter per source in `adapters.py`:
 
 | Adapter | Cities | Source |

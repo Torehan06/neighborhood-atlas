@@ -45,7 +45,7 @@ for p_ in (f["properties"] for f in feats):
     if h_ and h_[0] is not None: p_["ht"] = {"m": h_[0], "m90": h_[1]}      # GHS-BUILT-H 2018 average building height, same as the other cities
 from walk_values import walk_values
 WALK_M = walk_values("ankara")
-for p_ in (f["properties"] for f in feats): p_["urban"].update(WALK_M.get(p_["id"], {}))      # pipeline/world/w_junctions.py, same rules as the other cities
+for p_ in (f["properties"] for f in feats): p_["urban"].update(WALK_M.get(p_["id"], {}))      # pipeline/world/w_junctions.py and w_reach.py, same rules as the other cities
 from age import estimate as estimate_age
 from derived import walkability, similar
 props = [f["properties"] for f in feats]
@@ -148,6 +148,8 @@ ABOUT = {
     "ankara.bus_stops_are_ego_s_own_list_of_10_351_s",
     "ankara.streets_and_buildings_openstreetmap_odbl",
     "atlas.about.li.junctions",
+    "atlas.about.li.reach",
+    "atlas.reach.compare",
     "ankara.amenities_osm_s_shops_and_services_are_t"
    ]
   },
@@ -197,7 +199,7 @@ for bkt in {bucket_id(p["id"], n_buckets) for p in props}:
 
 def world_keys(p):
     u, a, h = p.get("urban") or {}, p.get("access") or {}, p.get("hazard") or {}
-    m = {k: u[k] for k in ("cover", "fp_med", "inter_km2", "junc_km2", "junc_n", "built_km2", "green_pct", "green_pc", "poi", "poi_near", "bldg") if u.get(k) is not None}
+    m = {k: u[k] for k in ("cover", "fp_med", "inter_km2", "junc_km2", "junc_n", "built_km2", "reach", "green_pct", "green_pc", "poi", "poi_near", "bldg") if u.get(k) is not None}
     m.update({k: a[k] for k in ("rail800", "bus300", "ess800") if a.get(k) is not None})
     if h.get("road100") is not None: m["road100"] = h["road100"]
     out = {"m": m}

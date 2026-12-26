@@ -114,6 +114,25 @@ export const CHECKS = [
     } },
 
   /* 4. reach */
+  { id: '3c', title: 'Street intersections and places within a 10-minute walk: values, layers, Lab note',
+    async run(t) {
+      const n = await t.page.evaluate(async A => {
+        const out = {};
+        for (const c of await (await fetch(A + '/cities.json')).json().then(r => (r.cities || r).map(x => x.slug))) {
+          const m = Object.values(await (await fetch(`${A}/${c}/metrics.json`)).json());
+          out[c] = [m.filter(u => u.m?.junc_km2 != null).length / m.length, m.filter(u => u.m?.reach).length / m.length];
+        }
+        return out;
+      }, (await t.goto(`${t.A}/istanbul/?mode=advanced&layer=reach_food`), t.A));
+      for (const [c, [j, r]] of Object.entries(n)) t.assert(j > .5 && r > .3, `${c}: intersections for ${Math.round(100 * j)}%, reach for ${Math.round(100 * r)}% of units`);
+      t.note(`${Object.keys(n).length} cities have both`);
+      await helpers.atlasReady(t);
+      await helpers.layerIs(t, 'reach_food');
+      await t.goto(`${t.A}/ui/lab.html?city=istanbul`);
+      await t.page.waitForSelector('#about', { state: 'attached', timeout: 60000 });
+      t.assert(/mapped more completely in some cities/.test(await t.page.locator('#about').textContent()), 'the Lab does not say that place data differs between cities');
+    } },
+
   { id: '4a', title: 'Amsterdam reach: 15/30/45 rows with numbers',
     async run(t) {
       await t.goto(`${t.A}/amsterdam/?mode=advanced&reach=4.90,52.37`);
