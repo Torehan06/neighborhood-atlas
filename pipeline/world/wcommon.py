@@ -106,13 +106,13 @@ def projector(c):
     return lambda lon, lat: np.column_stack(tr.transform(np.asarray(lon, float), np.asarray(lat, float)))
 
 
-def residents(c, U, cell=25.0):
+def residents(c, U, cell=25.0, buildings="buildings.npz", min_homes=20):
     """Where people live: residential-looking OSM buildings weighted by floor area (footprint x floors; untagged floors
-    take the unit's, else the city's, median), pooled into 25 m cells. Units with fewer than 20 such buildings get a
-    50 m grid instead. Returns lon, lat, x, y (metres), own (unit index), w (share of the unit, sums to 1 per unit)."""
+    take the unit's, else the city's, median), pooled into 25 m cells. Units with fewer than min_homes such buildings get a
+    50 m grid instead. Returns lon, lat, x, y (metres), own (unit index), w (share of the unit, sums to 1 per unit), floor (m2 per unit; grid units: cells)."""
     import shapely
     xy = projector(c)
-    b = np.load(raw_dir(c["slug"]) / "osm" / "buildings.npz", allow_pickle=False)
+    b = np.load(raw_dir(c["slug"]) / "osm" / buildings, allow_pickle=False)
     res = np.array([k not in NONRES for k in b["kind"]]) & (b["area"] >= 30) & (b["area"] <= 20000)
     lon, lat, area, lv = b["lon"][res], b["lat"][res], b["area"][res], b["lv"][res]
     tree = shapely.STRtree([u["geometry"] for u in U])
@@ -128,7 +128,7 @@ def residents(c, U, cell=25.0):
     keep = own >= 0
     lon, lat, own, w = lon[keep], lat[keep], own[keep], w[keep]
     n_b = np.bincount(own, minlength=len(U))
-    few = n_b < 20
+    few = n_b < min_homes
     lon, lat, own, w = lon[~few[own]], lat[~few[own]], own[~few[own]], w[~few[own]]
     G = [(lon, lat, own, w)]
     from pyproj import Transformer
@@ -149,6 +149,6 @@ def residents(c, U, cell=25.0):
     f = lambda v: np.bincount(inv, weights=v * w) / W
     out = {"lon": f(lon), "lat": f(lat), "own": uk[:, 0].astype(int), "w": W}
     tot = np.bincount(out["own"], weights=out["w"], minlength=len(U))
-    out["w"] = out["w"] / tot[out["own"]]
+    out["w"] = out["w"] / tot[out["own"]]; out["floor"] = tot
     P = xy(out["lon"], out["lat"]); out["x"], out["y"] = P[:, 0], P[:, 1]
     return out

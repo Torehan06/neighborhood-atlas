@@ -18,7 +18,7 @@ Ankara's 16 v1 archetypes (`pipeline/02_features.py`) lean on hand estimates (`d
 | `bk` | buildings per km2 (OpenStreetMap) |
 | `h50` | median building height in metres (GHS-BUILT-H 2018, 100 m grid) |
 | `h90` | 90th percentile building height in metres (GHS-BUILT-H 2018) |
-| `inter` | street intersections per km2 (OpenStreetMap) |
+| `inter` | street intersections per km2 of the whole area (OpenStreetMap, public roads only; not the per-built-up-land figure shown on the profile) |
 | `street` | food places and shops within walking distance (OpenStreetMap, Overture) |
 | `ess800` | share of residents with every essential within 800 m (model on OpenStreetMap places) |
 | `bus300` | share of residents within 300 m of a bus stop (OpenStreetMap) |

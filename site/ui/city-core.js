@@ -17,6 +17,7 @@ const unpackGeom=(pack,idx)=>{const s=pack.scale,[ox,oy]=pack.origin,polys=pack.
 const unpackRail=R=>{if(!R.origin)return R;const s=R.scale,[oa,oo]=R.origin;
   return {lines:R.lines.map(l=>({...l,geometry:l.g.map(r=>{const out=[];let a=0,o=0;for(let i=0;i<r.length;i+=2){a+=r[i];o+=r[i+1];out.push([oa+a/s,oo+o/s])}return out})}))}};
 const AMEN=['food','cafe','bar','grocery','shops','pharmacy','school','health','bank','worship','library','cinema','theatre','museum','sport'];
+const REACH=['food','cafe','bar','grocery','shops'],reachLabel=k=>I.t('atlas.layer.reach',{kind:I.t('atlas.amen.'+k)});
 const EVERY=['food','grocery','pharmacy','school','health','bank'];
 const GCOL=['#8c9bff','#4be3b0','#f2a900','#e45a65','#3aa6d8','#c77dff','#ff7b54','#8ecae6','#a8c686','#e5c185'];
 const CC={Australia:'AU',Canada:'CA',France:'FR',Germany:'DE',Italy:'IT',Japan:'JP',Kazakhstan:'KZ',Mexico:'MX',Netherlands:'NL',Spain:'ES',Sweden:'SE','Türkiye':'TR','United Kingdom':'GB','United States':'US'};
@@ -117,7 +118,8 @@ function layers(){
    {grp:'walking',id:'gwalk',tag:'derived',label:I.t('atlas.layer.gwalk'),def:I.t('atlas.def.gwalk'),v:p=>p.walk?.global??null,fmt:v=>I.n(Math.round(v))},
    {grp:'walking',id:'every',tag:'measured',label:I.t('atlas.layer.every'),def:I.t('atlas.def.every'),v:p=>p.res&&p.m?.poi_near?EVERY.reduce((a,k)=>a+(p.m.poi_near[k]||0),0):null,fmt:v=>I.n(v),log:1},
    {grp:'walking',id:'food',tag:'measured',label:I.t('atlas.layer.food'),def:I.t('atlas.def.food'),v:p=>p.res?p.m?.poi_near?.food:null,fmt:v=>I.n(v),log:1},
-   {grp:'walking',id:'inter',tag:'measured',label:I.t('atlas.layer.inter'),def:I.t('atlas.def.inter'),v:p=>p.m?.inter_km2,fmt:v=>I.n(v)},
+   ...REACH.map(k=>({grp:'walking',id:'reach_'+k,tag:'model',label:reachLabel(k),def:I.t('atlas.def.reach'),v:p=>p.res?p.m?.reach?.[k]??null:null,fmt:v=>I.n(v),log:1})),
+   {grp:'walking',id:'inter',tag:'measured',label:I.t('atlas.layer.inter'),def:I.t('atlas.def.inter'),v:p=>p.m?.junc_km2,fmt:v=>I.n(v)},
    {grp:'walking',id:'ess',tag:'model',label:I.t('atlas.layer.ess'),def:I.t('atlas.def.ess'),v:p=>p.res?p.m?.ess800:null,fmt:v=>I.pct(Math.round(v))},
    {grp:'walking',id:'green',tag:'measured',label:I.t('atlas.layer.green'),def:I.t('atlas.def.green'),v:p=>p.m?.green_pct,fmt:v=>I.pct(v,1)},
    {grp:'walking',id:'greenpc',tag:'measured',label:I.t('atlas.layer.greenpc'),def:I.t('atlas.def.greenpc'),v:p=>p.res?p.m?.green_pc:null,fmt:v=>I.m2(Math.round(v)),log:1},
@@ -236,7 +238,7 @@ function profile(p){
     if(p.walk){
       const wn=['atlas.walk.inter','atlas.walk.every','atlas.walk.ess','atlas.walk.bus','atlas.walk.flat'].map(k=>I.t(k));
       const ws=`${I.t('atlas.prof.walk_score',{score:I.n(p.walk.score),city:cn})}${p.walk.global!=null?' · '+I.t('atlas.prof.walk_global',{score:I.n(p.walk.global)}):''}`;
-      h+=`<h3>${esc(I.t('atlas.prof.walk'))} <span class="est">${esc(ws)}</span></h3>${bars(wn.map((n,i)=>[n,p.walk.parts?.[i],p.walk.parts?.[i]==null?'–':I.n(p.walk.parts[i])]),100)}<p class="small mute">${esc(I.t('atlas.prof.walk_note',{city:cn}))}</p>`;
+      h+=`<h3>${esc(I.t('atlas.prof.walk'))} <span class="est">${esc(ws)}</span></h3>${bars(wn.map((n,i)=>[n,p.walk.parts?.[i],p.walk.parts?.[i]==null?'–':I.n(p.walk.parts[i])+' / '+I.n(100)]),100)}<p class="small mute">${esc(I.t('atlas.prof.walk_note',{city:cn}))}</p>`;
     }
     h+=`<h3>${esc(I.t('atlas.prof.transit'))} <span class="est">OSM</span></h3><div class="kpis">
      <div><b>${m.rail800==null?'–':I.pct(Math.round(m.rail800))}</b><span>${esc(I.t('atlas.prof.rail800'))}</span></div>
@@ -250,10 +252,11 @@ function profile(p){
    <div><b>${p.ht?.m!=null?esc(hfmt(p.ht.m)):'–'}</b><span>${esc(I.t('atlas.prof.sat_height'))}${p.ht?.m90!=null?' · '+esc(I.t('atlas.prof.tallest_tenth',{h:hfmt(p.ht.m90)})):''}</span></div>
    <div><b>${p.ht?.osm!=null?esc(I.t('common.unit.fl',{v:I.n(Math.round(p.ht.osm))})):'–'}</b><span>${p.ht?.osm!=null?esc(I.t('atlas.prof.osm_floors',{pct:I.pct(m.floors_tagged),tall:I.t('common.unit.fl',{v:I.n(Math.round(p.ht.osm90))})})):esc(I.t('atlas.prof.osm_floors_few'))}</span></div>
    <div><b>${m.fp_med==null?'–':esc(I.m2(Math.round(m.fp_med)))}</b><span>${esc(I.t('atlas.prof.fp_med'))}</span></div>
-   <div><b>${I.n(m.inter_km2)}</b><span>${esc(I.t('atlas.prof.inter_km2'))}</span></div>
+   <div><b>${m.junc_km2==null?'–':I.n(m.junc_km2)}</b><span>${esc(I.t('atlas.prof.inter_km2'))}</span></div>
    <div><b>${I.pct(m.green_pct,1)}</b><span>${esc(I.t('atlas.prof.public_green'))}${m.green_pc!=null?' · '+esc(I.t('atlas.prof.green_pc_note',{v:I.m2(Math.round(m.green_pc))})):''}</span></div></div>`;
   if(m.poi){const mx=Math.max(1,...AMEN.map(k=>m.poi_near[k]||0));
     h+=`<h3>${esc(I.t('atlas.prof.amenities'))} <span class="est">OSM + Overture</span></h3>${bars(AMEN.map(k=>[I.t('atlas.amen.'+k),m.poi_near[k]||0,I.n(m.poi[k])+' · '+I.n(m.poi_near[k])]),mx)}<p class="small mute">${esc(I.t('atlas.prof.amen_note'))}</p>`}
+  if(m.reach)h+=`<h3>${esc(I.t('atlas.prof.reach'))} <span class="est">OSM + Overture</span></h3>${bars(REACH.map(k=>[I.t('atlas.amen.'+k),m.reach[k],I.n(m.reach[k])]),Math.max(1,...REACH.map(k=>m.reach[k])))}<p class="small mute">${esc(I.t('atlas.def.reach'))}</p>`;
   h+=`<h3>${esc(I.t('atlas.prof.land_heat'))} <span class="est">${esc(I.t('atlas.tag.measured'))}</span></h3><div class="kpis">
    <div><b>${L.elev_m==null?'–':esc(I.unit(Math.round(L.elev_m),'meter',0))}</b><span>${esc(I.t('atlas.prof.elev'))}</span></div>
    <div><b>${L.slope==null?'–':esc(I.pct(L.slope,1))}</b><span>${esc(I.t('atlas.prof.slope'))}${L.relief_m!=null?' · '+esc(I.t('atlas.prof.relief',{v:I.unit(Math.round(L.relief_m),'meter',0)})):''}</span></div>
@@ -375,7 +378,8 @@ function compare(){
       [I.t('atlas.compare.row.ess800'),p=>p.res?p.m.ess800:null,v=>v==null?'–':I.pct(Math.round(v)),1],
       [I.t('atlas.compare.row.cover'),p=>p.m.cover,v=>I.pct(v,1),0],
       [I.t('atlas.compare.row.height'),p=>p.ht?.m??null,hfmt,0],
-      [I.t('atlas.compare.row.inter'),p=>p.m.inter_km2,v=>I.n(v),0],
+      [I.t('atlas.compare.row.inter'),p=>p.m.junc_km2,v=>v==null?'–':I.n(v),0],
+      ...REACH.map(k=>[reachLabel(k),p=>p.res?p.m.reach?.[k]??null:null,v=>v==null?'–':I.n(v),1]),
       [I.t('atlas.compare.row.green'),p=>p.res?p.m.green_pc:null,v=>v==null?'–':I.m2(Math.round(v)),1],
       [I.t('atlas.compare.row.heat'),p=>p.res&&(p.land.passes||0)>=3?p.land.heat:null,v=>v==null?'–':I.tempDelta(v,1),0],
       [I.t('atlas.compare.row.slope'),p=>p.land.slope,v=>I.pct(v,1),0],
@@ -410,6 +414,8 @@ function about(){
    <li>${I.th('atlas.about.li.height')}</li>
    <li>${I.th('atlas.about.li.rail')}</li>
    <li>${I.th('atlas.about.li.walk')}</li>
+   <li>${I.th('atlas.about.li.junctions')}</li>
+   <li>${I.th('atlas.about.li.reach')} ${I.th('atlas.reach.compare')}</li>
    <li>${I.th('atlas.about.li.twins')}</li>
    <li>${I.th('atlas.about.li.missing')}</li>
   </ul>

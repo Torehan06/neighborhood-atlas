@@ -1,4 +1,4 @@
-import {units,finite,aggregate,reference,quantile,pearson,spearman,distance,matches} from './stats.mjs';
+import {units,REACH,finite,aggregate,reference,quantile,pearson,spearman,distance,matches} from './stats.mjs';
 import {plot} from './plot.mjs';
 const I=window.I18n, e=I.esc, $=id=>document.getElementById(id);
 const t=k=>I.t(k.includes('.')?'atlas.'+k:'lab.'+k);
@@ -34,6 +34,7 @@ function fields() {
     labels[k]=t('layer.'+k)+' '+u;
   for(const k of ['cafe','school','grocery','pharmacy','food','library'])
     labels[k]=t('amen.'+k)+({pop:' / 1,000 '+t('layer.pop'),area:' / km²',count:''})[s.denom];
+  for(const k of REACH) labels['reach_'+k]=I.t('atlas.layer.reach',{kind:t('amen.'+k)});
   for(const [k,label,u] of cache.get(s.city).map.city?.fields||[]) {
     let h=2166136261;
     for(const b of new TextEncoder().encode(k+'|'+label)) h=Math.imul(h^b,16777619);
@@ -269,8 +270,9 @@ function render() {
     ${s.rules.length||s.groups.length||s.q||s.only||s.similar||+s.limit?button('unfilter','↺ '+t('filters')):''}
     </div>
     ${shown.length?chart(data):'<p>'+e(t('cmdk.none'))+'</p>'}
+    ${[...cols,s.y].some(k=>k.startsWith('reach_'))?'<p class="note">'+e(t('reach.compare'))+'</p>':''}
     ${comparison(pins)}${table()}</div></div>
-    ${details('about',t('tabs.about'),'<p>'+e(I.t('common.footer.data'))+'</p>'+['rail','bus','ess','green','cover','heat','slope','inter'].map(k=>'<p>'+e(t('def.'+k))+'</p>').join('')+
+    ${details('about',t('tabs.about'),'<p>'+e(I.t('common.footer.data'))+'</p>'+['rail','bus','ess','green','cover','heat','slope','inter','reach'].map(k=>'<p>'+e(t('def.'+k))+'</p>').join('')+'<p>'+e(t('reach.compare'))+'</p>'+
     '<p>'+e(t('prof.amen_note'))+'</p>')}`;
   for(const key of open) if($(key)) $(key).open=true;
   for(const [key,y,x] of scroll) {

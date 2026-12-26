@@ -55,6 +55,8 @@ jobs:
         run: python3 pipeline/world/w_build.py
       - name: Unit tests for the refresh data diff and PR gate
         run: python3 -m unittest -v pipeline/test_refresh_diff.py
+      - name: Unit tests for the walkable junction count
+        run: python3 -m unittest -v pipeline/test_walknet.py
       - name: Check the locale files (placeholders, plural forms, tags)
         run: |
           python3 pipeline/i18n_check.py --strict
@@ -106,7 +108,17 @@ jobs:
           cache: pip
           cache-dependency-path: pipeline/requirements.txt
       - run: pip install -r pipeline/requirements.txt
-      - run: bash pipeline/fetch_sources.sh
+      - uses: actions/checkout@v4
+        with:
+          path: head
+          sparse-checkout: |
+            pipeline
+            data/secim
+      - name: Fetch raw inputs with the pull request's script, so that a PR can replace a source that has gone
+        run: |
+          bash head/pipeline/fetch_sources.sh
+          mv head/data/raw data/raw
+          rm -rf head
       - name: Build the base ref (same steps as the build job, without the checks)
         working-directory: pipeline
         run: |
