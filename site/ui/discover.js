@@ -366,6 +366,7 @@
           ${axes.length ? `<h4 class="disc-subh">${esc(I.t('discover.profile.title'))}</h4>${renderAxisRows(axes)}` : ''}
         </section>
         ${r.res ? renderConnectedSection(r, p) : ''}
+        ${r.res && window.AtlasCore?.footBlock?.(p) ? `<section class="disc-sec">${window.AtlasCore.footBlock(p)}</section>` : ''}
         ${renderWhoSection(r, p)}
         ${traits.length ? `<section class="disc-sec"><h3>${esc(I.t('discover.q.distinctive'))}</h3><div class="disc-insights">${traits.map(tr => `<div class="disc-insight" data-tone="${tr.tone}"><b>${esc(I.t(tr.labelKey, formatTraitParam(tr.params)))}</b><p>${esc(I.t(tr.detailKey, formatTraitParam(tr.params)))}</p></div>`).join('')}</div></section>` : ''}
         <section class="disc-sec">

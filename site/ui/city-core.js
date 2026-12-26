@@ -27,7 +27,7 @@ const PROF_P=new Map(),TWP_P=new Map(),ELB_P=new Map();
 const CORE_IDS=new Set(['density','pop','centre']);
 /* Capability modules: ui/mod-*.js files are loaded only for cities whose manifest lists the feature as available, and
    register hooks here (layers, profile blocks, tabs, explore views, about notes). One program renders every city. */
-const MODS=[],MODFILES={building_age:'mod-buildings.js',earthquake_code:'mod-buildings.js',hazards:'mod-hazards.js',commute:'mod-transit.js',station_catchments:'mod-transit.js',age:'mod-people.js',political_history:'mod-politics.js',archetypes:'mod-model.js',archetypes_v2:'mod-archetypes.js',priorities_match:'mod-model.js',reach:'mod-reach.js',transit_reach_link:'mod-trlink.js',centre_travel_time:'mod-reach.js',where_live:'mod-where.js',change_flipped:'mod-change.js',change_grew:'mod-change.js',change_densified:'mod-change.js'};
+const MODS=[],MODFILES={building_age:'mod-buildings.js',earthquake_code:'mod-buildings.js',hazards:'mod-hazards.js',walk_scores:'mod-foot.js',commute:'mod-transit.js',station_catchments:'mod-transit.js',age:'mod-people.js',political_history:'mod-politics.js',archetypes:'mod-model.js',archetypes_v2:'mod-archetypes.js',priorities_match:'mod-model.js',reach:'mod-reach.js',transit_reach_link:'mod-trlink.js',centre_travel_time:'mod-reach.js',where_live:'mod-where.js',change_flipped:'mod-change.js',change_grew:'mod-change.js',change_densified:'mod-change.js'};
 const feats=()=>window.AtlasCore.features;
 const hook=(name,...a)=>MODS.flatMap(m=>m[name]?[].concat(m[name](CTX,...a)||[]):[]);
 const CTX={I,A,$,esc,clip,SEQ,HEAT,DIV,POL,R,L:d=>NORM(d),fmtVal:(...a)=>fmtVal(...a),hfmt:(...a)=>hfmt(...a),bars,select:(...a)=>select(...a),bars:(...a)=>bars(...a),setLayer:(...a)=>setLayer(...a),tab:t=>tab(t),loadMetrics:()=>loadMetrics(),
@@ -37,7 +37,7 @@ window.AtlasCore={features:{},register:m=>MODS.push(m),ctx:CTX};
 async function loadModules(){
   try{const r=await fetch('manifest.json',{cache:'no-cache'});if(r.ok)window.AtlasCore.features=(await r.json()).features||{}}catch(e){}
   const files=[...new Set(Object.entries(MODFILES).filter(([k])=>feats()[k]?.available).map(([,f])=>f))];
-  if(files.length)await I.load(['ankara']);if(feats().reach?.available)await I.load(['reach','where']);if(feats().archetypes_v2?.available)await I.load(['arch2']);if(['change_flipped','change_grew','change_densified'].some(k=>feats()[k]?.available))await I.load(['change']);
+  if(files.length)await I.load(['ankara']);if(feats().walk_scores?.available)await I.load(['foot']);if(feats().reach?.available)await I.load(['reach','where']);if(feats().archetypes_v2?.available)await I.load(['arch2']);if(['change_flipped','change_grew','change_densified'].some(k=>feats()[k]?.available))await I.load(['change']);
   await Promise.all(files.map(f=>new Promise(ok=>{const sc=document.createElement('script');sc.src='../ui/'+f;sc.async=false;sc.onload=sc.onerror=ok;document.head.appendChild(sc)})));
 }
 /* Layer definitions written as {sub:()=>[...], v:(p,sub)=>..., cat/cats, div:[lo,0,hi], pol/polE} are turned into the core shape. */
@@ -177,8 +177,9 @@ function color(v){if(cur.cats){if(v==null)return null;const c=cur.cats().find(x=
   if(cur.ramp)return R(cur.ramp.pal)[Math.round(clip(cur.ramp.at(v))*6)];
   if(cur.div){const t=v<0?3-3*clip(v/cur.div[0]):3+3*clip(v/cur.div[1]);return R(cur.pal)[Math.round(t)]}
   let i=brk.findIndex(b=>v<=b);if(i<0)i=SEQ.length-1;return R(SEQ)[i]}
-function style(ft){const p=ft.properties,c=color(cur.v(p)),on=p.id===sel;
-  return {color:on?T().sel:(c?T().edge:T().nodata),weight:on?3:.5,dashArray:c?null:'3 3',fillColor:c||'transparent',fillOpacity:c?.82:0}}
+/* AtlasCore.filter {test, label, clear}, set by a module: neighbourhoods that fail the test fade out, and the legend says so */
+function style(ft){const p=ft.properties,c=color(cur.v(p)),on=p.id===sel,off=window.AtlasCore.filter&&!window.AtlasCore.filter.test(p);
+  return {color:on?T().sel:(c?T().edge:T().nodata),weight:on?3:.5,dashArray:c?null:'3 3',fillColor:c||'transparent',fillOpacity:c?(off?.08:.82):0}}
 function legend(){
   const vals=F.map(f=>cur.v(f.p)).filter(v=>v!=null&&isFinite(v));
   const sv=sel&&byId[sel]?cur.v(byId[sel].p):null;
@@ -191,8 +192,10 @@ function legend(){
   else if(cur.div)h+=`<div class="ramp">${R(cur.pal).map(c=>`<i style="background:${c}"></i>`).join('')}</div><div class="rlab">${cur.lab.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`;
   else if(brk.length)h+=`<div class="ramp">${R(SEQ).map(c=>`<i style="background:${c}"></i>`).join('')}</div><div class="rlab"><span>${esc(I.t('atlas.legend.low'))}</span><span>≤${esc(cur.fmt(brk[2]))}</span><span>≤${esc(cur.fmt(brk[4]))}</span><span>${esc(I.t('atlas.legend.high'))}</span></div>`;
   h+=`<div class="mute" style="margin-top:4px">${esc(I.t('atlas.legend.nodata'))}</div></div>`;
+  const flt=window.AtlasCore.filter;if(flt)h+=`<div class="leg-filter">${esc(I.t('foot.filter'))}: <b>${esc(flt.label())}</b> <button type="button" class="leg-unfilter" aria-label="${esc(I.t('foot.all'))}">×</button></div>`;
   const leg=$('#legend');leg.classList.toggle('collapsed',legCollapsed);leg.innerHTML=h;
   const tg=leg.querySelector('.leg-toggle');if(tg)tg.onclick=()=>{legCollapsed=!legCollapsed;legend()};
+  if(flt)leg.querySelector('.leg-unfilter').onclick=()=>flt.clear();
 }
 function bars(rows,max=100){return '<div class="bars">'+rows.map(([l,v,txt,mark,mx])=>{const M=mx??max;return `<div class="bar"><span>${esc(l)}</span><span class="t"><i style="width:${clip((v??0)/M)*100}%"></i>${mark!=null?`<u style="left:${clip(mark/M)*100}%"></u>`:''}</span><em>${esc(txt)}</em></div>`}).join('')+'</div>'}
 function cityLink(c,id,label){const href=`../${c}/#${encodeURIComponent(id)}`;return `<a href="${href}">${esc(label)}</a>`}
@@ -256,6 +259,7 @@ function profile(p){
    <div><b>${I.pct(m.green_pct,1)}</b><span>${esc(I.t('atlas.prof.public_green'))}${m.green_pc!=null?' · '+esc(I.t('atlas.prof.green_pc_note',{v:I.m2(Math.round(m.green_pc))})):''}</span></div></div>`;
   if(m.poi){const mx=Math.max(1,...AMEN.map(k=>m.poi_near[k]||0));
     h+=`<h3>${esc(I.t('atlas.prof.amenities'))} <span class="est">OSM + Overture</span></h3>${bars(AMEN.map(k=>[I.t('atlas.amen.'+k),m.poi_near[k]||0,I.n(m.poi[k])+' · '+I.n(m.poi_near[k])]),mx)}<p class="small mute">${esc(I.t('atlas.prof.amen_note'))}</p>`}
+  h+=window.AtlasCore.footBlock?.(p)||'';
   if(m.reach)h+=`<h3>${esc(I.t('atlas.prof.reach'))} <span class="est">OSM + Overture</span></h3>${bars(REACH.map(k=>[I.t('atlas.amen.'+k),m.reach[k],I.n(m.reach[k])]),Math.max(1,...REACH.map(k=>m.reach[k])))}<p class="small mute">${esc(I.t('atlas.def.reach'))}</p>`;
   h+=`<h3>${esc(I.t('atlas.prof.land_heat'))} <span class="est">${esc(I.t('atlas.tag.measured'))}</span></h3><div class="kpis">
    <div><b>${L.elev_m==null?'–':esc(I.unit(Math.round(L.elev_m),'meter',0))}</b><span>${esc(I.t('atlas.prof.elev'))}</span></div>

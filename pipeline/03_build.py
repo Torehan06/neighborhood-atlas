@@ -46,6 +46,10 @@ for p_ in (f["properties"] for f in feats):
 from walk_values import walk_values
 WALK_M = walk_values("ankara")
 for p_ in (f["properties"] for f in feats): p_["urban"].update(WALK_M.get(p_["id"], {}))      # pipeline/world/w_junctions.py and w_reach.py, same rules as the other cities
+def is_res(p): return not p.get("osb") and not p.get("institutional") and (p.get("pop2023") or 0) > 0
+from walk_scores import foot
+for p_ in (f["properties"] for f in feats):
+    if sc := foot(p_["urban"].get("reach"), p_.get("pop2023"), is_res(p_)): p_["foot"] = sc                    # errands and discovery scores, docs/walking.md
 from age import estimate as estimate_age
 from derived import walkability, similar
 props = [f["properties"] for f in feats]
@@ -112,7 +116,6 @@ ank_map = {
 }
 # --- world-layout keys, added next to the Ankara-specific ones so the one city program (site/ui/city-core.js) loads
 # Ankara like every other city. Same names as pipeline/world/w_build.py writes: u.g/pop/res/centre_km, city{}, m{}, land.passes.
-def is_res(p): return not p.get("osb") and not p.get("institutional") and (p.get("pop2023") or 0) > 0
 ank_map["u"].update({"g": ank_map["u"]["d"], "pop": ank_map["u"]["pop2023"], "centre_km": ank_map["u"]["dist_kizilay_km"],
                      "res": [1 if is_res(p) else 0 for p in props]})
 EL_OUT = ANK / "el"

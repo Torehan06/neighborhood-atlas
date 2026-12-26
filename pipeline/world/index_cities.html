@@ -161,14 +161,14 @@ html[data-mode="advanced"] .disc-themes,html[data-ui="classic"] .disc-themes{dis
 </style>
 <link rel="stylesheet" href="ui/ui.css">
 <link rel="stylesheet" href="shared/brand/v1/brand.css">
-<script>if(location.hash.length>1)location.replace('ankara/'+location.hash)</script>
+<script>if(location.hash.length>1&&location.hash!=='#foot')location.replace('ankara/'+location.hash)</script>
 </head>
 <body>
 <div id="brand"></div>
 <a class="skip v2only" href="#cities" data-i18n="common.skip">Skip to content</a>
 <header class="site-h v2only"><div class="in">
   <a class="brand" href="./" aria-label="Neighbourhood atlas" data-i18n-attr="aria-label:common.brand"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--acc)"/><stop offset="1" stop-color="var(--acc2)"/></linearGradient></defs><path d="M16 2l11.3 6.5v13L16 28 4.7 21.5v-13z" fill="none" stroke="url(#lg)" stroke-width="2"/><path d="M16 9l5.2 3v6L16 21l-5.2-3v-6z" fill="url(#lg)"/></svg><span data-i18n="common.brand">Neighbourhood atlas</span></a>
-  <nav aria-label="Sections"><a href="#cities" data-i18n="home.nav.cities">Cities</a><a href="#how" data-i18n="home.nav.how">How it works</a><a href="#data" data-i18n="home.nav.data">Open data</a></nav>
+  <nav aria-label="Sections"><a href="#cities" data-i18n="home.nav.cities">Cities</a><a href="#foot" data-i18n="foot.title">Daily life on foot</a><a href="#how" data-i18n="home.nav.how">How it works</a><a href="#data" data-i18n="home.nav.data">Open data</a></nav>
   <span class="sp"></span>
   <div class="hb"><div data-mode-switch></div><div data-lang-menu></div><button type="button" class="theme" aria-pressed="true" aria-label="Dark mode" title="Dark mode on or off" data-i18n-attr="aria-label:common.theme.dark;title:common.theme.title"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="currentColor"/></svg><span data-i18n="common.theme.dark">Dark mode</span></button></div>
 </div></header>
@@ -214,6 +214,11 @@ html[data-mode="advanced"] .disc-themes,html[data-ui="classic"] .disc-themes{dis
 </table></div>
 </section>
 
+<section class="sec" id="foot" aria-labelledby="foot-h">
+<h2 id="foot-h" data-i18n="foot.title">Daily life on foot</h2>
+<div id="foot-rank"></div>
+</section>
+
 <section class="data v2only" id="data">
   <div><h2 data-i18n="home.data.title">Open data, open method</h2><p data-i18n="home.data.text">Every number on every page can be downloaded as CSV or GeoJSON, and the pipeline that rebuilds it is on GitHub. Each layer says whether it is measured, modelled or estimated.</p></div>
   <a class="btn" href="https://github.com/Torehan06/neighborhood-atlas" data-i18n="home.data.link">Source code and method</a>
@@ -228,12 +233,13 @@ html[data-mode="advanced"] .disc-themes,html[data-ui="classic"] .disc-themes{dis
 <script src="i18n/i18n.js"></script>
 <script src="ui/ui.js"></script>
 <script src="ui/deeplink.js"></script>
+<script src="ui/mod-foot.js" defer></script>
 <script src="shared/brand/v1/brand.js"></script>
 <script src="ui/brand-atlas.js"></script>
 <script>
 (async()=>{
 const I=window.I18n,$=s=>document.querySelector(s);
-await I.load(['common','home','cities','directory']);
+await I.load(['common','home','cities','directory','foot']);
 const L=$('#list'),R=[...L.children],q=$('#q'),cs=$('#country'),srt=$('#sort'),ct=$('#count'),H=[...document.querySelectorAll('th[data-k]')],cards=$('#cards'),root=document.documentElement;
 /* what the server rendered is the source of truth: slug, official names, codes, numbers, coordinates */
 const rows=R.map(r=>({el:r,slug:r.dataset.slug,en:r.dataset.n,country:r.dataset.c,cc:r.dataset.cc,pop:+r.dataset.p,units:+r.dataset.u,unit:r.dataset.unit,lat:+r.dataset.lat,lon:+r.dataset.lon,a:r.querySelector('a')}));
