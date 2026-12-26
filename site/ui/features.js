@@ -5,7 +5,7 @@
   const opt = v => `#layer option[value="${v}"]`;
   const any = (...v) => v.map(opt).join(',');
   const TABLE = {
-    density: opt('density'), walkability: opt('walk'), amenities: opt('every'), street_connectivity: opt('inter'), walk_reach: opt('reach_food'),
+    density: opt('density'), walkability: opt('walk'), amenities: opt('every'), street_connectivity: opt('inter'), walk_reach: opt('reach_food'), walk_scores: opt('errands'),
     green_space: opt('green'), building_cover: opt('cover'), footprints: opt('fp'), transit_access: opt('bus'),
     centre_distance: opt('centre'), heat: opt('heat'), terrain: opt('slope'), skyline: opt('height'), floors: any('floors', 'fl'),
     building_age: [opt('era'), '#layer option[value^="l_built_"]'].join(','), earthquake_code: opt('pre07'), hazards: opt('flood'),

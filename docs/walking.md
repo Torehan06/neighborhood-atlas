@@ -46,6 +46,28 @@ map data. The atlas says so in the Lab, where cities are compared, and on each c
 
 `m.reach` holds the five figures. The counts inside the neighbourhood and within 500 m of its edge (`m.poi`, `m.poi_near`) are unchanged.
 
+## Errands and discovery scores
+
+`pipeline/walk_scores.py`, from `m.reach` only. Both run from 0 to 100 and say how much is nearby, not how good a place is to live.
+There is no combined score.
+
+| Score | Formula | Reading |
+|---|---|---|
+| Errands | `100 × (1 − e^(−groceries / 10))` | 2 groceries give 18, 7 give 50, 20 give 86, 23 give 90, 96 give 100 |
+| Discovery | `100 × average of n / (n + half)` over cafés (half = 30), bars (25) and other shops (150) | the half counts together give 50, four times as many give 80 |
+
+* **Other shops** are `shops − grocery`, never below 0: every OpenStreetMap grocery is also in `shops`. Each figure is the higher of two
+  sources, so the difference is approximate, and it is low where the groceries are Overture bakeries, which Overture does not list as shops.
+* **A third each** keeps one kind from standing in for the others: no kind alone can bring more than 33 points.
+* **The half counts** are what about one resident in six had in the 29 cities of December 2026 (17% have 30 cafés, 17% have 25 bars, 15% have 150
+  other shops). They were rounded once and are now constants. Nothing is rescaled when a city is added.
+
+**Type**: a score counts from 50 up, giving errands and discovery, errands only, discovery only, or neither. Unclassified, and left out of the
+ranking: no reach figure, not a residential area (`res`), or fewer than 200 residents.
+
+`foot` in `metrics.json` holds `errands`, `discovery`, `type` and `other`. `foot.json` ranks the cities by the share of classified residents in
+each type, with the scores of the average resident. `python3 pipeline/walk_scores.py` prints that table and how it moves when the cutoffs do.
+
 ## Running it again
 
 The committed figures use the OpenStreetMap planet file of 21 December 2026 (`s3://osm-planet-eu-central-1/planet/pbf/`), Overture Maps

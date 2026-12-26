@@ -3,7 +3,7 @@
   python3 pipeline/world/w_build.py  ->  dist/<slug>/atlas.json, dist/<slug>/map.json, dist/<slug>/metrics.json,
                                          dist/<slug>/profiles/<bkt>.json, dist/<slug>/twins/<bkt>.json,
                                          dist/<slug>/el/<bkt>.json, dist/<slug>/rail-q.json,
-                                         dist/<slug>/index.html (every city, from city.html), dist/<slug>/manifest.json, dist/cities.json, dist/index.html
+                                         dist/<slug>/index.html (every city, from city.html), dist/<slug>/manifest.json, dist/cities.json, dist/foot.json, dist/index.html
 
 Adds walkability (as in Ankara: average percentile of intersection density, everyday places within 500 m, every
 essential within 800 m, bus stop within 300 m and flat ground; once within the city and once across every city),
@@ -22,6 +22,7 @@ import archetypes2, change, manifest, page
 from wcommon import CITIES, ROOT, HERE, data_dir
 from common import ensure_valid_polygonal
 from walk_values import walk_values
+import walk_scores as footscores
 from geom_pack import bucket_id, num_buckets, pack_polygons, pack_rail
 
 _env_out = os.environ.get("ATLAS_OUT_DIR")
@@ -118,6 +119,8 @@ def load_city(slug):
         p["land"] = {"elev_m": num(L.get("elev_m"), int), "slope": num(L.get("slope")), "slope_area": num(L.get("slope_area")),
                      "relief_m": num(L.get("relief_m"), int), "lst_c": num(L.get("lst_c")), "heat": num(L.get("heat")),
                      "passes": num(L.get("passes"), int)}
+        sc = footscores.foot(p["m"].get("reach"), p["pop"], p["res"])
+        if sc: p["foot"] = sc
         h = H.get(p["id"])
         if h and (h[0] is not None or h[2] is not None):
             p["ht"] = {"osm": h[0], "osm90": h[1], "m": h[2], "m90": h[3]}
@@ -523,7 +526,7 @@ def main():
         }
         dump_json_det(out / "map.json", map_obj)
 
-        metrics = {p["id"]: {k: p[k] for k in ("m", "local", "land", "ht", "walk") if k in p} for p in props}
+        metrics = {p["id"]: {k: p[k] for k in ("m", "local", "land", "ht", "walk", "foot") if k in p} for p in props}
         dump_json_det(out / "metrics.json", metrics)
 
         prof_dir = out / "profiles"
@@ -535,7 +538,7 @@ def main():
         for p in props:
             uid = p["id"]
             bkt = bucket_id(uid, n_buckets)
-            prof_buckets[bkt][uid] = {k: p[k] for k in ("m", "local", "land", "ht", "walk", "similar", "desc", "story") if k in p}
+            prof_buckets[bkt][uid] = {k: p[k] for k in ("m", "local", "land", "ht", "walk", "foot", "similar", "desc", "story") if k in p}
             if uid in TW:
                 tw_buckets[bkt][uid] = TW[uid]
         for bkt, payload in prof_buckets.items():
@@ -584,6 +587,7 @@ def main():
     summary.append({"slug": "ankara", "name": "Ankara", "country": "Türkiye", "cc": "TR", "units": 497, "pop": 5157000, "unit": "mahalle", "lon": 32.86, "lat": 39.93, "href": "../ankara/"})
     names = {"ankara": "Ankara", **{s: CITIES[s]["name"] for s in cities}}
     (SITE / "cities.json").write_text(json.dumps({"cities": summary, "names": names}, ensure_ascii=False, indent=1), encoding="utf-8")
+    footscores.build(SITE)   # foot.json: cities by share of residents in each type
     place_areas.build(out_dir=SITE)
     (SITE / "cities").mkdir(exist_ok=True)
     esc = lambda t: t.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")

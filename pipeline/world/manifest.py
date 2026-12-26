@@ -91,6 +91,7 @@ def features(v):
     F["amenities"] = _f(v.has("m.poi_near", "urban.poi_near"), "OpenStreetMap" + (" and Overture Maps places" if not ank else " merged with Overture Maps places"))
     F["street_connectivity"] = _f(v.has("m.junc_km2", "urban.junc_km2"), "OpenStreetMap street network; built-up land from ESA WorldCover 2021")
     F["walk_reach"] = _f(v.has("m.reach"), "OpenStreetMap streets, homes and places; Overture Maps places", "places an average resident reaches within 800 m on foot")
+    F["walk_scores"] = _f(v.has("foot.errands"), "OpenStreetMap streets, homes and places; Overture Maps places", "errands and discovery scores from the 10-minute walk figures; how much is nearby, not how good a place is to live")
     F["green_space"] = _f(v.has("m.green_pct", "urban.green_pct"), "OpenStreetMap land use")
     F["building_cover"] = _f(v.has("m.cover", "urban.cover"), "OpenStreetMap buildings")
     F["footprints"] = _f(v.has("m.fp_med", "urban.fp_med"), "OpenStreetMap buildings")

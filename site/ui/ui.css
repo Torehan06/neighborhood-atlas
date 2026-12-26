@@ -76,3 +76,15 @@ html[data-ui="2"] .theme[aria-pressed=true]{background:color-mix(in srgb,var(--a
 html[data-ui="2"] a{text-decoration-color:color-mix(in srgb,var(--acc) 55%,transparent)}
 
 @media(prefers-reduced-motion:reduce){html[data-ui="2"] *{transition:none!important;animation:none!important}}
+/* errands and discovery (ui/mod-foot.js): type dots, share strips and the two tables */
+.foot-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;border:1px solid color-mix(in srgb,currentColor 30%,transparent)}
+.foot-strip{display:flex;gap:2px;height:8px;margin:6px 0;border-radius:4px;overflow:hidden}.foot-strip i{display:block;min-width:2px}
+.foot-key{display:flex;flex-wrap:wrap;gap:4px 14px}.foot-key span{white-space:nowrap}
+.foot-warn{border-inline-start:3px solid #d28e05;padding-inline-start:10px}
+.foot-scroll{overflow-x:auto;max-width:100%}.foot-scroll table{min-width:860px}.foot-scroll td:first-child{min-width:190px}
+.foot-scroll th button,.foot-list th button{white-space:normal}
+.foot-list{width:100%;border-collapse:collapse;font-size:13px}
+.foot-list th,.foot-list td{padding:5px 4px;border-bottom:1px solid var(--line);text-align:start;vertical-align:baseline}
+.foot-list .n{text-align:end}.foot-list button{all:unset;cursor:pointer}.foot-list button:focus-visible{outline:2px solid var(--acc)}
+.foot-list th[aria-sort] button{text-decoration:underline}.foot-list th[aria-sort=descending] button::after{content:" ↓"}.foot-list th[aria-sort=ascending] button::after{content:" ↑"}
+.leg-filter{margin-top:6px}
