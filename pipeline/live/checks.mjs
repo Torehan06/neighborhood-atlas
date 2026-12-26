@@ -399,4 +399,39 @@ export const CHECKS = [
       await t.page.click('#scenario-btn');
       await t.page.waitForSelector('#sketch-card:not(.hidden)', { timeout: 10000 });
     } },
+
+  /* 13. Errands and discovery scores */
+  { id: '13a', title: 'Home page ranks every city by errands and discovery type, and sorts',
+    async run(t) {
+      const want = await (await t.page.request.get(t.A + '/foot.json')).json(), n = want.cities.length;
+      await t.goto(t.A + '/#foot');
+      await t.visible('#foot-rank tbody tr', 'city ranking');
+      const rows = await t.page.locator('#foot-rank tbody tr').count();
+      t.assert(rows === n && n >= 29, `ranking has ${rows} rows, foot.json ${n} cities`);
+      for (const c of want.cities) {
+        const sum = Object.values(c.share).reduce((a, b) => a + Math.round(b * 10), 0);
+        t.assert(sum === 1000, `type shares of ${c.slug} add up to ${sum / 10}%`);
+      }
+      const col = async () => (await t.page.locator('#foot-rank tbody tr').first().innerText()).replace(/\s+/g, ' ');
+      const lead = await col();
+      t.assert(lead.includes(`${want.cities[0].share.both.toFixed(1)}%`), `first row is "${lead}"`);
+      await t.page.click('#foot-rank [data-fk=e]');
+      const best = Math.max(...want.cities.map(c => c.errands)).toFixed(1);
+      t.assert((await col()).includes(best), `sorted by errands, the first row is "${await col()}", expected ${best}`);
+      t.note(`${n} cities, first: ${lead}`);
+    } },
+  { id: '13b', title: 'Berlin: map by type, type filter and sort by discovery',
+    async run(t) {
+      await t.goto(t.A + '/berlin/?mode=advanced&layer=foot_type');
+      await helpers.atlasReady(t, { sel: false });
+      await helpers.layerIs(t, 'foot_type');
+      await t.page.click('.tabs button[data-tab="explore"]');
+      await t.page.click('[data-xv=foot]');
+      await t.visible('.foot-list tbody tr', 'neighbourhood list');
+      await t.page.selectOption('#foot-type', 'both');
+      await t.page.click('.foot-list [data-fk=discovery]');
+      const d = (await t.page.locator('.foot-list tbody tr td:nth-child(3)').allInnerTexts()).map(Number);
+      t.assert(d.length > 0 && d.every((v, i) => v >= 50 && (!i || v <= d[i - 1])), `filtered discovery scores: ${d.slice(0, 8)}`);
+      t.note(`${d.length} rows, top ${d.slice(0, 3)}`);
+    } },
 ];
