@@ -60,7 +60,9 @@ def extract_paths(slug, hobbies_only=False):
             path = ROOT / "data/raw/world/pbf/Istanbul-metro.osm.pbf"
     supplement = RAW / "shops" / f"{source}.osm.pbf"
     # Prefer a current extract covering every category over legacy partial caches.
-    complete = RAW / "complete" / f"{source}.osm.pbf"
+    complete = RAW / "complete" / f"{slug}.osm.pbf"
+    if not complete.exists():
+        complete = RAW / "complete" / f"{source}.osm.pbf"
     paths = [complete if complete.exists() else path]
     supplemented = not complete.exists() and supplement.exists()
     if supplemented:
