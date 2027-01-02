@@ -6,7 +6,7 @@ from local_seats import URLS
 RAW = ROOT/'data/raw/directory'
 CANKAYA = 'https://www.cankaya.bel.tr'
 ABB = 'https://www.ankara.bel.tr/meclis/uyeler'
-TIGER = 'https://www2.census.gov/geo/tiger/TIGER2025'
+TIGER = 'https://www2.census.gov/geo/tiger/TIGER'
 ONS = ('https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/'
        'Westminster_Parliamentary_Constituencies_July_2024_Boundaries_UK_BFC/FeatureServer/0/query')
 FR = 'https://static.data.gouv.fr/resources/'
@@ -18,8 +18,8 @@ def sources():
         if code != 'dc':
             us[code+'.csv'] = f'https://data.openstates.org/people/current/{code}.csv'
         for tier in (['CD'] if code == 'dc' else ['CD','SLDL','SLDU']):
-            suffix = 'cd119' if tier=='CD' else tier.lower()
-            us[f'{st}-{tier}.zip'] = f'{TIGER}/{tier}/tl_2025_{st}_{suffix}.zip'
+            year, suffix = ('2026', 'cd120') if tier=='CD' else ('2025', tier.lower())
+            us[f'{st}-{tier}.zip'] = f'{TIGER}{year}/{tier}/tl_{year}_{st}_{suffix}.zip'
     tr = {'abb2.html':ABB, 'mps.html':'https://www.tbmm.gov.tr/milletvekili/AllList',
           'Ankara30.html':'https://tr.wikipedia.org/wiki/Ankara_milletvekilleri_listesi',
           'Adana29.html':'https://tr.wikipedia.org/wiki/Adana_milletvekilleri_listesi',
