@@ -140,6 +140,16 @@ async function run() {
   assert.match(bursaHtml, /Office · @BursaValiligi/);
   assert.doesNotMatch(bursaHtml, /x\.com\/search/);
 
+  // A vacant seat shows no profile links
+  const laSeats = JSON.parse(fs.readFileSync(path.join(root, 'losangeles/seats.json'), 'utf8'));
+  const laUnit = JSON.parse(fs.readFileSync(path.join(root, 'losangeles/atlas.json'), 'utf8')).units.features
+    .find(f => laSeats.units[f.properties.id].some(([seat, share]) => share > 50 && laSeats.seats[seat].name === 'Vacant'));
+  if (laUnit) {
+    const laHtml = await renderOfficials('losangeles', laUnit.properties);
+    assert.match(laHtml, /<b>Vacant<\/b>/);
+    assert.doesNotMatch(laHtml, /search=Vacant/);
+  }
+
   // 4. Exhaustive check across sample units from all 29 cities: zero x.com/search links
   for (const slug of Object.keys(officials).sort()) {
     const atlasPath = slug === 'ankara' ? path.join(root, 'atlas.json') : path.join(root, slug, 'atlas.json');

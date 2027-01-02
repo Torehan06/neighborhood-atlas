@@ -98,7 +98,7 @@ const Directory = (() => {
   }
   function officials(box, data, seats, p, slug, profiles = {}, sites = {}) {
     function profilesFor(name, article, role, source) {
-      if (!name) return '';
+      if (!name || name === 'Vacant') return '';
       article ||= profiles.articles?.[slug]?.[name];
       article = profiles.redirects?.[article] || article;
       const handle = profiles.accounts?.[article]?.[0] || profiles.local?.[slug]?.[name];
@@ -130,7 +130,7 @@ const Directory = (() => {
       return query ? link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(query),'Google Maps') : '';
     };
     const card = ({role,name,party,position,party_switch,kayyum,url,wiki:article}) =>
-      `<article><span class="mute">${text(role)}</span><br><b>${text(name || I18n.t('terms.unknown'))}</b>${party?' · '+text(party):''}
+      `<article><span class="mute">${text(role)}</span><br><b>${text(name === 'Vacant' ? I18n.t('directory.vacant') : name || I18n.t('terms.unknown'))}</b>${party?' · '+text(party):''}
       ${position?`<div class="mute">${text(position)}</div>`:''}
       ${party_switch?`<div class="mute">${I18n.esc(I18n.t('directory.party_switch'))} ${text(party_switch)}</div>`:''}
       ${kayyum?`<div class="mute">${I18n.esc(I18n.t('directory.previous_role'))} ${text(kayyum.previous_role)}</div><div class="mute">${I18n.esc(I18n.t('directory.elected_mayor_suspended'))} <b>${text(kayyum.elected_mayor)}</b> · ${text(kayyum.elected_party)}${kayyum.elected_party_switch?' ('+text(kayyum.elected_party_switch)+')':''}${sep(profilesFor(kayyum.elected_mayor,kayyum.elected_wiki))}</div>`:''}
