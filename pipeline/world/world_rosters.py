@@ -174,6 +174,9 @@ def add_toronto_ontario(data):
         if norm not in TORONTO_ONTARIO_RIDINGS:
             continue
         name = clean_text(tds[2].get_text(" ", strip=True))
+        if "(until" in name.lower():
+            continue  # Resigned mid-term; a by-election winner has a separate "(from ...)" row.
+        name = re.sub(r"\s*\(from[^)]*\)", "", name, flags=re.I)
         party = clean_text(tds[3].get_text(" ", strip=True))
         wiki = wiki_tag_from_anchor(tds[2].select_one("a[href^='/wiki/']"), "en")
         rec = {

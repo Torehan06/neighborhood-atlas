@@ -115,6 +115,27 @@
     "party": "Liberal Democrats",
     "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/hina-bokhari",
     "wiki": "en:Hina Bokhari"
+   },
+   {
+    "role": "London Assembly · Party leader",
+    "name": "Len Duvall",
+    "party": "Labour",
+    "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/lord-duvall-woolwich-obe-am",
+    "wiki": "en:Len Duvall, Baron Duvall"
+   },
+   {
+    "role": "London Assembly · Party leader",
+    "name": "Caroline Russell",
+    "party": "City Hall Greens",
+    "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/caroline-russell",
+    "wiki": "en:Caroline Russell"
+   },
+   {
+    "role": "London Assembly · Party leader",
+    "name": "Alex Wilson",
+    "party": "Reform UK",
+    "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/alex-wilson",
+    "wiki": "en:Alex Wilson (British politician)"
    }
   ],
   "seats": true,
@@ -829,6 +850,19 @@
     "name": "森ようすけ",
     "party": "DPFP",
     "url": "https://www.new-kokumin.tokyo/"
+   },
+   {
+    "role": "Tokyo · Party chair",
+    "name": "田辺良彦",
+    "party": "JCP",
+    "url": "https://www.jcp-tokyo.net/"
+   },
+   {
+    "role": "Tokyo · Party leader",
+    "name": "阿部司",
+    "party": "Nippon Ishin no Kai",
+    "url": "https://tokyo-ishin.jp/message/",
+    "wiki": "ja:阿部司"
    }
   ],
   "groups": {
@@ -1293,7 +1327,7 @@
    },
    {
     "role": "San Francisco · Party chair",
-    "name": "Bill Jackson",
+    "name": "Nicholas Berg",
     "party": "Republican",
     "url": "https://www.sfgop.org/",
     "wiki": null
@@ -1571,6 +1605,14 @@
     "role": "Acting metropolitan mayor"
    },
    {
+    "name": "Ekrem İmamoğlu",
+    "party": "Yeni Parti",
+    "url": "https://www.ibb.istanbul/",
+    "wiki": "tr:Ekrem İmamoğlu",
+    "role": "Elected metropolitan mayor (suspended)",
+    "party_switch": "CHP → Yeni Parti"
+   },
+   {
     "name": "Davut Gül",
     "party": null,
     "url": "https://istanbul.gov.tr/yoneticilerimiz",
@@ -1804,6 +1846,13 @@
     "role": "Acting metropolitan mayor"
    },
    {
+    "name": "Zeydan Karalar",
+    "party": "CHP",
+    "url": "https://www.adana.bel.tr/",
+    "wiki": "tr:Zeydan Karalar",
+    "role": "Elected metropolitan mayor (suspended)"
+   },
+   {
     "name": "Mustafa Yavuz",
     "party": null,
     "url": "https://adana.gov.tr/yoneticilerimiz",
@@ -1820,6 +1869,13 @@
     "url": "https://www.gov.kz/org/almaty/about/structure?lang=ru",
     "wiki": "en:Darkhan Satybaldy",
     "role": "Akim"
+   },
+   {
+    "role": "Almaty · Party chair",
+    "name": "Станислав Канкуров",
+    "party": "Әділет",
+    "url": "https://exclusive.kz/novaja-vyveska-no-te-zhe-lica-kto-vozglavil-dilet-v-regionah/",
+    "wiki": "en:Stanislav Kankurov"
    }
   ],
   "groups": {
@@ -1897,6 +1953,12 @@
     "url": "https://www.gov.kz/org/astana-uir/press/news/details/1343218?lang=en",
     "wiki": "en:Nurlybek Nalibaev",
     "role": "Akim"
+   },
+   {
+    "role": "Astana · Party chair",
+    "name": "Мағжан Қыстаубаев",
+    "party": "Әділет",
+    "url": "https://exclusive.kz/novaja-vyveska-no-te-zhe-lica-kto-vozglavil-dilet-v-regionah/"
    }
   ],
   "groups": {
@@ -1961,9 +2023,9 @@
    },
    {
     "role": "Shymkent · Party chair",
-    "name": "Жолдыхожаев Мурат Жанабаевич",
-    "party": "AMANAT",
-    "url": "https://amanatpartiasy.kz/"
+    "name": "Мұрат Жолдықожаев",
+    "party": "Әділет",
+    "url": "https://exclusive.kz/novaja-vyveska-no-te-zhe-lica-kto-vozglavil-dilet-v-regionah/"
    }
   ],
   "groups": {
@@ -3575,8 +3637,8 @@
    {
     "role": "Amsterdam · Party chair",
     "name": "Jaco van der Veen",
-    "party": "GroenLinks",
-    "url": "https://amsterdam.groenlinks.nl/"
+    "party": "PRO Amsterdam",
+    "url": "https://amsterdam.progressiefnederland.nl/nieuws/voordracht-eerste-afdelingsbestuur-pro-amsterdam/"
    },
    {
     "role": "Amsterdam · Party chair",
@@ -28027,10 +28089,10 @@
    },
    {
     "role": "Legislative Assembly of Ontario · Scarborough Southwest",
-    "name": "Doly Begum (Until February 3, 2026)",
+    "name": "Fatima Shaban",
     "party": "New Democratic",
     "url": "https://www.ola.org/en/members/current",
-    "wiki": "en:Doly Begum"
+    "wiki": "en:Fatima Shaban"
    },
    {
     "role": "Legislative Assembly of Ontario · Spadina—Fort York",
@@ -28126,10 +28188,17 @@
    },
    {
     "role": "New South Wales · Party leader",
-    "name": "Mark Speakman",
+    "name": "Kellie Sloane",
     "party": "Liberal Party of Australia",
     "url": "https://nswliberal.org.au/",
-    "wiki": "en:Mark Speakman"
+    "wiki": "en:Kellie Sloane"
+   },
+   {
+    "role": "New South Wales · Party leader",
+    "name": "Gurmesh Singh",
+    "party": "National Party of Australia",
+    "url": "https://www.nswnationals.org.au/",
+    "wiki": "en:Gurmesh Singh"
    },
    {
     "role": "NSW Legislative Assembly · Maitland",
@@ -28833,6 +28902,13 @@
     "wiki": "en:Ellen Sandell"
    },
    {
+    "role": "Victoria · Party leader",
+    "name": "Danny O'Brien",
+    "party": "National Party of Australia",
+    "url": "https://vic.nationals.org.au/",
+    "wiki": "en:Danny O'Brien (politician)"
+   },
+   {
     "role": "Victorian Legislative Assembly · Frankston",
     "name": "Bree Ambry",
     "party": "Liberal",
@@ -29487,6 +29563,25 @@
     "name": "Fernando Esteban",
     "party": "Movimiento Ciudadano",
     "url": "https://movimientociudadano.mx/"
+   },
+   {
+    "role": "Mexico City · Party chair",
+    "name": "Luisa Gutiérrez Ureña",
+    "party": "PAN",
+    "url": "https://www.pancdmx.org.mx/boletines/pan-cdmx-elige-a-luisa-gutierrez-como-su-proxima-presidenta/"
+   },
+   {
+    "role": "Mexico City · Party chair",
+    "name": "Jesús Sesma",
+    "party": "PVEM",
+    "url": "https://politico.mx/2026/09/15/morena-busca-construir-alianza-con-pt-y-pvem-en-cdmx-para-las-elecciones-de-2027/",
+    "wiki": "es:Jesús Sesma Suárez"
+   },
+   {
+    "role": "Mexico City · Party chair",
+    "name": "Ernesto Villarreal Cantú",
+    "party": "PT",
+    "url": "https://politico.mx/2026/09/15/morena-busca-construir-alianza-con-pt-y-pvem-en-cdmx-para-las-elecciones-de-2027/"
    }
   ],
   "groups": {
@@ -29660,6 +29755,12 @@
     "name": "Massimo De Rosa",
     "party": "MoVimento 5 Stelle",
     "url": "https://www.movimento5stelle.eu/"
+   },
+   {
+    "role": "Milan · Party chair",
+    "name": "Francesco Ascioti",
+    "party": "Azione",
+    "url": "https://tv.alanews.it/2026/06/29/milano-ascioti-azione-priorita-ai-temi-e-a-una-citta-europea-basta-personalismi/"
    },
    {
     "role": "Consiglio Comunale · Milano",

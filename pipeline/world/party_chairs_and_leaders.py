@@ -1,5 +1,5 @@
 """Add London borough council leaders/mayors, Kazakhstan district Akims, and
-verified December 2026 city/regional party chairs across international cities.
+verified city/regional party chairs across international cities.
 
 Updates data/leadership.json idempotently. Run turkish_rosters.py afterwards
 to rebuild site/officials.json.
@@ -75,9 +75,12 @@ CITY_PARTY_LEADERS = {
         {"role": "London · Party chair", "name": "Rob Aaron-Wilson", "party": "Liberal Democrats", "url": "https://www.londonlibdems.org.uk/"},
         {"role": "London Assembly · Party leader", "name": "Susan Hall", "party": "City Hall Conservatives", "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/susan-hall", "wiki": "en:Susan Hall"},
         {"role": "London Assembly · Party leader", "name": "Hina Bokhari", "party": "Liberal Democrats", "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/hina-bokhari", "wiki": "en:Hina Bokhari"},
+        {"role": "London Assembly · Party leader", "name": "Len Duvall", "party": "Labour", "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/lord-duvall-woolwich-obe-am", "wiki": "en:Len Duvall, Baron Duvall"},
+        {"role": "London Assembly · Party leader", "name": "Caroline Russell", "party": "City Hall Greens", "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/caroline-russell", "wiki": "en:Caroline Russell"},
+        {"role": "London Assembly · Party leader", "name": "Alex Wilson", "party": "Reform UK", "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-members/alex-wilson", "wiki": "en:Alex Wilson (British politician)"},
     ],
     "amsterdam": [
-        {"role": "Amsterdam · Party chair", "name": "Jaco van der Veen", "party": "GroenLinks", "url": "https://amsterdam.groenlinks.nl/"},
+        {"role": "Amsterdam · Party chair", "name": "Jaco van der Veen", "party": "PRO Amsterdam", "url": "https://amsterdam.progressiefnederland.nl/nieuws/voordracht-eerste-afdelingsbestuur-pro-amsterdam/"},
         {"role": "Amsterdam · Party chair", "name": "Jeroen Duin", "party": "VVD", "url": "https://www.vvd.nl/"},
         {"role": "Amsterdam · Party chair", "name": "Attie Wang", "party": "D66", "url": "https://d66.nl/amsterdam/"},
     ],
@@ -104,6 +107,7 @@ CITY_PARTY_LEADERS = {
         {"role": "Milan · Party chair", "name": "Cristina Rossello", "party": "Forza Italia", "url": "https://www.forzaitalialombardia.it/"},
         {"role": "Milan · Party chair", "name": "Graziano Musella", "party": "Forza Italia", "url": "https://www.forzaitalialombardia.it/"},
         {"role": "Milan · Party chair", "name": "Massimo De Rosa", "party": "MoVimento 5 Stelle", "url": "https://www.movimento5stelle.eu/"},
+        {"role": "Milan · Party chair", "name": "Francesco Ascioti", "party": "Azione", "url": "https://tv.alanews.it/2026/06/29/milano-ascioti-azione-priorita-ai-temi-e-a-una-citta-europea-basta-personalismi/"},
     ],
     "toronto": [
         {"role": "Ontario · Party leader", "name": "Doug Ford", "party": "Progressive Conservative", "url": "https://www.ontariopc.ca/", "wiki": "en:Doug Ford"},
@@ -113,12 +117,14 @@ CITY_PARTY_LEADERS = {
     ],
     "sydney": [
         {"role": "New South Wales · Party leader", "name": "Chris Minns", "party": "Australian Labor Party", "url": "https://www.nswlabor.org.au/", "wiki": "en:Chris Minns"},
-        {"role": "New South Wales · Party leader", "name": "Mark Speakman", "party": "Liberal Party of Australia", "url": "https://nswliberal.org.au/", "wiki": "en:Mark Speakman"},
+        {"role": "New South Wales · Party leader", "name": "Kellie Sloane", "party": "Liberal Party of Australia", "url": "https://nswliberal.org.au/", "wiki": "en:Kellie Sloane"},
+        {"role": "New South Wales · Party leader", "name": "Gurmesh Singh", "party": "National Party of Australia", "url": "https://www.nswnationals.org.au/", "wiki": "en:Gurmesh Singh"},
     ],
     "melbourne": [
         {"role": "Victoria · Party leader", "name": "Jess Wilson", "party": "Liberal Party of Australia", "url": "https://vic.liberal.org.au/", "wiki": "en:Jess Wilson"},
         {"role": "Victoria · Party leader", "name": "Ben Carroll", "party": "Australian Labor Party", "url": "https://viclabor.com.au/", "wiki": "en:Ben Carroll"},
         {"role": "Victoria · Party leader", "name": "Ellen Sandell", "party": "Australian Greens", "url": "https://greens.org.au/vic", "wiki": "en:Ellen Sandell"},
+        {"role": "Victoria · Party leader", "name": "Danny O'Brien", "party": "National Party of Australia", "url": "https://vic.nationals.org.au/", "wiki": "en:Danny O'Brien (politician)"},
     ],
     "tokyo": [
         {"role": "Tokyo · Party chair", "name": "井上信治", "party": "LDP", "url": "https://www.tokyo-jimin.jp/", "wiki": "ja:井上信治"},
@@ -126,6 +132,8 @@ CITY_PARTY_LEADERS = {
         {"role": "Tokyo · Party chair", "name": "高木陽介", "party": "Komeito", "url": "https://www.komei.or.jp/", "wiki": "ja:高木陽介"},
         {"role": "Tokyo · Party leader", "name": "森村隆行", "party": "Tomin First no Kai", "url": "https://tomin1st.jp/", "wiki": "ja:森村隆行"},
         {"role": "Tokyo · Party chair", "name": "森ようすけ", "party": "DPFP", "url": "https://www.new-kokumin.tokyo/"},
+        {"role": "Tokyo · Party chair", "name": "田辺良彦", "party": "JCP", "url": "https://www.jcp-tokyo.net/"},
+        {"role": "Tokyo · Party leader", "name": "阿部司", "party": "Nippon Ishin no Kai", "url": "https://tokyo-ishin.jp/message/", "wiki": "ja:阿部司"},
     ],
     "osaka": [
         {"role": "Osaka · Party leader", "name": "吉村洋文", "party": "Osaka Ishin no Kai", "url": "https://oneosaka.jp/", "wiki": "en:Hirofumi Yoshimura"},
@@ -138,9 +146,18 @@ CITY_PARTY_LEADERS = {
         {"role": "Mexico City · Party chair", "name": "Paulo Emilio García González", "party": "Morena", "url": "https://morena.org/"},
         {"role": "Mexico City · Party chair", "name": "Israel Betanzos", "party": "PRI", "url": "https://www.congresocdmx.gob.mx/"},
         {"role": "Mexico City · Party chair", "name": "Fernando Esteban", "party": "Movimiento Ciudadano", "url": "https://movimientociudadano.mx/"},
+        {"role": "Mexico City · Party chair", "name": "Luisa Gutiérrez Ureña", "party": "PAN", "url": "https://www.pancdmx.org.mx/boletines/pan-cdmx-elige-a-luisa-gutierrez-como-su-proxima-presidenta/"},
+        {"role": "Mexico City · Party chair", "name": "Jesús Sesma", "party": "PVEM", "url": "https://politico.mx/2026/09/15/morena-busca-construir-alianza-con-pt-y-pvem-en-cdmx-para-las-elecciones-de-2027/", "wiki": "es:Jesús Sesma Suárez"},
+        {"role": "Mexico City · Party chair", "name": "Ernesto Villarreal Cantú", "party": "PT", "url": "https://politico.mx/2026/09/15/morena-busca-construir-alianza-con-pt-y-pvem-en-cdmx-para-las-elecciones-de-2027/"},
+    ],
+    "almaty": [
+        {"role": "Almaty · Party chair", "name": "Станислав Канкуров", "party": "Әділет", "url": "https://exclusive.kz/novaja-vyveska-no-te-zhe-lica-kto-vozglavil-dilet-v-regionah/", "wiki": "en:Stanislav Kankurov"},
+    ],
+    "astana": [
+        {"role": "Astana · Party chair", "name": "Мағжан Қыстаубаев", "party": "Әділет", "url": "https://exclusive.kz/novaja-vyveska-no-te-zhe-lica-kto-vozglavil-dilet-v-regionah/"},
     ],
     "shymkent": [
-        {"role": "Shymkent · Party chair", "name": "Жолдыхожаев Мурат Жанабаевич", "party": "AMANAT", "url": "https://amanatpartiasy.kz/"},
+        {"role": "Shymkent · Party chair", "name": "Мұрат Жолдықожаев", "party": "Әділет", "url": "https://exclusive.kz/novaja-vyveska-no-te-zhe-lica-kto-vozglavil-dilet-v-regionah/"},
     ],
 }
 
@@ -299,7 +316,7 @@ def build():
         replace_roles(data["stockholm"]["groups"][grp], [dict(r) for r in records], prefixes, append=True)
 
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print("Party chairs updated across 15 international cities.")
+    print(f"Party chairs updated across {len(CITY_PARTY_LEADERS) + 2} international cities.")
 
 
 if __name__ == "__main__":

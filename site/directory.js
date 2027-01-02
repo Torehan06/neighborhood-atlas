@@ -51,7 +51,7 @@ const Directory = (() => {
     function social(name, type, lat, lon, item) {
       const handle = tagged.get(JSON.stringify([name,type,lat,lon])) || wikidata[item];
       return typeof handle === 'string' && /^[A-Za-z0-9_]{1,15}$/.test(handle)
-        ? link('https://x.com/'+handle, 'X / Twitter · @'+handle) : '';
+        ? link('https://x.com/'+handle, 'Twitter/X · @'+handle) : '';
     }
     return ([name,type,lat,lon,article,item]) =>
       `<article><b>${text(name)}</b> · ${label(type)}<br>${link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(lat+','+lon),'Google Maps')} ${website(sites.get(JSON.stringify([name,type,lat,lon])))} ${wiki(article)} ${/^Q[1-9]\d*$/.test(item) ? link('https://www.wikidata.org/wiki/'+item,'Wikidata') : ''} ${social(name,type,lat,lon,item)}</article>`;
@@ -83,6 +83,19 @@ const Directory = (() => {
     more.onclick = () => { limit += 20; render(); };
     render();
   }
+  // Offices with a public address get a Google Maps search; the rosters carry no coordinates.
+  const provinces = { ankara:'Ankara', istanbul:'İstanbul', izmir:'İzmir', bursa:'Bursa', adana:'Adana' };
+  function officeQuery(role, party, area, district, slug) {
+    const province = Object.hasOwn(provinces, slug) ? provinces[slug] : '';
+    if (!province) return '';
+    if (/^Muhtar/.test(role)) return `${area} Mahallesi Muhtarlığı, ${district}, ${province}`;
+    if (/provincial governor/i.test(role)) return `${province} Valiliği`;
+    if (/provincial party chair/i.test(role)) return `${party} ${province} İl Başkanlığı`;
+    if (/district party chair/i.test(role)) return `${party} ${district} İlçe Başkanlığı, ${province}`;
+    if (/suspended/i.test(role)) return '';
+    if (/district mayor|Belediye Başkan/i.test(role)) return `${district} Belediyesi, ${province}`;
+    return /^(acting metropolitan )?mayor$/i.test(role) ? `${province} Büyükşehir Belediyesi` : '';
+  }
   function officials(box, data, seats, p, slug, profiles = {}, sites = {}) {
     function profilesFor(name, article, role, source) {
       if (!name) return '';
@@ -98,7 +111,7 @@ const Directory = (() => {
       const hasHandle = /^[a-zA-Z0-9_]{1,15}$/.test(handle || '');
       const hasOffice = /^[a-zA-Z0-9_]{1,15}$/.test(office || '');
       const accountLink = (id, label) => link('https://x.com/'+id,
-        'X / Twitter · '+(label ? text(I18n.t(label))+' · ' : '')+'@'+text(id));
+        'Twitter/X · '+(label ? text(I18n.t(label))+' · ' : '')+'@'+text(id));
       const social = hasHandle && (!hasOffice || office.toLowerCase() !== handle.toLowerCase())
         ? accountLink(handle, hasOffice ? 'directory.profile_individual' : '')
         : '';
@@ -112,12 +125,16 @@ const Directory = (() => {
     const group = p.district || p.group;
     const people = [...(data.units?.[p.id] || []), ...(data.city || []), ...(seats.city || []), ...(data.groups?.[group] || [])];
     const matches = seats.units?.[p.id] || [];
+    const maps = (role, party) => {
+      const query = officeQuery(role, party, p.name || p.mahalle, group, slug);
+      return query ? link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(query),'Google Maps') : '';
+    };
     const card = ({role,name,party,position,party_switch,kayyum,url,wiki:article}) =>
       `<article><span class="mute">${text(role)}</span><br><b>${text(name || I18n.t('terms.unknown'))}</b>${party?' · '+text(party):''}
       ${position?`<div class="mute">${text(position)}</div>`:''}
       ${party_switch?`<div class="mute">${I18n.esc(I18n.t('directory.party_switch'))} ${text(party_switch)}</div>`:''}
       ${kayyum?`<div class="mute">${I18n.esc(I18n.t('directory.previous_role'))} ${text(kayyum.previous_role)}</div><div class="mute">${I18n.esc(I18n.t('directory.elected_mayor_suspended'))} <b>${text(kayyum.elected_mayor)}</b> · ${text(kayyum.elected_party)}${kayyum.elected_party_switch?' ('+text(kayyum.elected_party_switch)+')':''}${sep(profilesFor(kayyum.elected_mayor,kayyum.elected_wiki))}</div>`:''}
-      <div>${link(url,I18n.t('directory.source'))} ${profilesFor(name,article,role,url)}</div></article>`;
+      <div>${link(url,I18n.t('directory.source'))} ${maps(role,party)} ${profilesFor(name,article,role,url)}</div></article>`;
     box.innerHTML = `<p class="mute">${I18n.esc(I18n.t('directory.december_2026_snapshot_partial_coverage_'))}</p>`;
     if (!people.length && !matches.length) box.insertAdjacentHTML('beforeend',`<p>${I18n.esc(I18n.t('directory.no_representatives_matched_this_area'))}</p>`);
     if (people.length + matches.length > 3) {
@@ -151,7 +168,7 @@ const Directory = (() => {
     for (const [title, members] of groups) {
       const cards = members.map(card).join('');
       box.insertAdjacentHTML('beforeend', members.length > 3
-        ? `<details><summary>${text(title)} · ${I18n.n(members.length)}</summary>${cards}</details>` : cards);
+        ? `<details${/party (chair|leader|secretary|co-spokesperson)/i.test(title) ? ' open' : ''}><summary>${text(title)} · ${I18n.n(members.length)}</summary>${cards}</details>` : cards);
     }
     if (matches.length) {
       box.insertAdjacentHTML('beforeend',`<p>${I18n.esc(I18n.t('directory.districts_by_approximate_area_overlap_sm'))}</p>`);

@@ -1,4 +1,4 @@
-"""Harvest verified X / Twitter handles for officials from authoritative sources.
+"""Harvest verified Twitter/X handles for officials from authoritative sources.
 
 Sources (cached under data/raw/directory/profile_cache/):
 1. unitedstates/congress-legislators (current legislators + paired official office handles)
@@ -380,7 +380,7 @@ def query_wikidata_claims(tags, websites=None):
 
 
 def query_wikipedia_extlinks(tags):
-    """Batch-query Wikipedia extlinks API for direct X/Twitter profile URLs."""
+    """Batch-query Wikipedia extlinks API for direct Twitter/X profile URLs."""
     by_lang = defaultdict(list)
     for tag in sorted(set(tags)):
         lang, title = tag.split(":", 1)

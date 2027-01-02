@@ -273,7 +273,7 @@ def check():
             places += len(items)
         named += len(listings)
         total += len(rows)
-    for slug, minimum in [('ankara',427), ('adana',163), ('istanbul',771), ('bursa',230), ('izmir',386)]:
+    for slug, minimum in [('ankara',476), ('adana',163), ('istanbul',771), ('bursa',230), ('izmir',386)]:
         muhtars = officials[slug]['units']
         assert len(muhtars) >= minimum, (slug, len(muhtars))
         for records in muhtars.values():
@@ -320,6 +320,12 @@ def check():
     ]:
         rec = next(p for p in officials['istanbul']['groups'][dist] if p['name'] == name)
         assert rec['party'] == party and rec.get('party_switch') == sw, (dist, rec)
+    main_parties = {'AK Parti', 'CHP', 'MHP', 'Yeni Parti'}
+    for slug in ('ankara', 'istanbul', 'izmir', 'bursa', 'adana'):
+        assert main_parties <= {p['party'] for p in officials[slug]['city'] if p['role'] == 'Provincial party chair'}, slug
+        for town, ppl in officials[slug]['groups'].items():
+            chairs = [p['party'] for p in ppl if p['role'] == town + ' · District party chair']
+            assert main_parties <= set(chairs) and len(chairs) == len(set(chairs)), (slug, town, chairs)
     for slug in ('ankara', 'istanbul', 'izmir', 'bursa', 'adana'):
         for ppl in [officials[slug]['city']] + list(officials[slug]['groups'].values()):
             for p in ppl:

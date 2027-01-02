@@ -119,6 +119,12 @@ async function run() {
   assert.doesNotMatch(ankHtml, /x\.com\/search/);
   assert.doesNotMatch(ankHtml, / ·  · /);
 
+  // Party chairs stay visible: their group opens by default, and offices link to a map search
+  assert.match(ankHtml, /<details open><summary>Provincial party chair · /);
+  assert.match(ankHtml, /google\.com\/maps\/search\/\?api=1&amp;query=AK%20Parti%20Ankara%20/);
+  assert.match(ankHtml, /Twitter\/X · /);
+  assert.doesNotMatch(ankHtml, /X ?\/ ?Twitter/);
+
   // 2. Kayyum card separator check (Istanbul Esenyurt)
   const istAtlas = JSON.parse(fs.readFileSync(path.join(root, 'istanbul/atlas.json'), 'utf8'));
   const esenyurtProps = istAtlas.units.features.find(f => f.properties.group === 'Esenyurt').properties;

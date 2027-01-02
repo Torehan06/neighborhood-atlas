@@ -3,7 +3,7 @@
 Needs Overpass access, so it runs on a GitHub runner (.github/workflows/add-hotels.yml). For each city it
 reads the committed units, queries OSM for named hotels and hostels in the city's bounding box, keeps the
 ones that fall strictly inside exactly one unit (the rule directory.py uses), and merges them into
-data/snapshots/<slug>/places.json.gz. The same OSM objects supply their website, their X/Twitter tag and
+data/snapshots/<slug>/places.json.gz. The same OSM objects supply their website, their Twitter/X tag and
 their Wikipedia and Wikidata tags, so the finder gives them the same links as every other place. A Wikidata
 item with exactly one non-human P2002 handle adds a Twitter link as well (place_wikidata.py's rule).
 
