@@ -3,6 +3,7 @@ import json
 import re
 import unicodedata
 from collections import defaultdict
+from pathlib import Path
 from urllib.parse import unquote
 
 from bs4 import BeautifulSoup
@@ -56,7 +57,7 @@ PARTY_MAP = {
     'iyiparti': 'İYİ Parti', 'iyip': 'İYİ Parti',
     'yeniparti': 'Yeni Parti', 'yenip': 'Yeni Parti',
     'yeniyol': 'Yeni Yol',
-    'bagimsiz': 'Bağımsız', 'bagz': 'Bağımsız',
+    'bagimsiz': 'Bağımsız', 'bagimsizmeclisuyeleri': 'Bağımsız', 'buyukbirlikpartisi': 'BBP', 'bagz': 'Bağımsız',
     'demparti': 'DEM Parti', 'halklarinesitlikvedemokrasipartisi': 'DEM Parti', 'yesillervesolgelecekpartisi': 'DEM Parti',
     'devapartisi': 'DEVA Partisi', 'demokrasiveatilimpartisi': 'DEVA Partisi',
     'gelecekpartisi': 'Gelecek Partisi',
@@ -110,15 +111,69 @@ COUNCIL_ACTING_DISTRICTS = {
         'elected': {'name': 'Alaattin Köseler', 'party': 'Yeni Parti', 'party_switch': 'CHP → Yeni Parti', 'url': 'https://www.beykoz.bel.tr/', 'wiki': 'tr:Alaattin Köseler'},
     },
     ('istanbul', 'Üsküdar'): {
-        'acting': {'name': 'Dündar Ziya Gültekin', 'party': 'AK Parti', 'url': 'https://www.uskudar.bel.tr/'},
+        'acting': {'name': 'Muhammed Emin Sarıoğlu', 'party': 'AK Parti', 'url': 'https://www.uskudar.bel.tr/'},
         'elected': {'name': 'Sinem Dedetaş', 'party': 'CHP', 'url': 'https://www.uskudar.bel.tr/', 'wiki': 'tr:Sinem Dedetaş'},
     },
-}
-# Verified Nov 2026 party switches not yet updated in cached tr-ilce-istanbul.json
-DISTRICT_MAYOR_SWITCH_OVERRIDES = {
-    ('istanbul', 'Bayrampaşa'): ('Yeni Parti', 'CHP → Yeni Parti'),
-    ('istanbul', 'Beşiktaş'): ('Yeni Parti', 'CHP → Yeni Parti'),
-    ('istanbul', 'Büyükçekmece'): ('Yeni Parti', 'CHP → Yeni Parti'),
+    ('ankara', 'Çankaya'): {
+        'acting': {'name': 'Haldun Güler', 'party': 'Yeni Parti', 'party_switch': 'CHP → Yeni Parti', 'url': 'https://www.cankaya.bel.tr/'},
+        'elected': {'name': 'Hüseyin Can Güner', 'party': 'Yeni Parti', 'party_switch': 'CHP → Yeni Parti', 'url': 'https://www.cankaya.bel.tr/'},
+    },
+    ('ankara', 'Etimesgut'): {
+        'acting': {'name': 'Seda Dilber', 'party': 'CHP', 'url': 'https://www.etimesgut.bel.tr/'},
+        'elected': {'name': 'Erdal Beşikçioğlu', 'party': 'CHP', 'url': 'https://www.etimesgut.bel.tr/'},
+    },
+    ('istanbul', 'Avcılar'): {
+        'acting': {'name': 'Yüksel Can', 'party': 'CHP', 'url': 'https://www.avcilar.bel.tr/'},
+        'elected': {'name': 'Utku Caner Çaykara', 'party': 'CHP', 'url': 'https://www.avcilar.bel.tr/'},
+    },
+    ('istanbul', 'Bayrampaşa'): {
+        'acting': {'name': 'İbrahim Akın', 'party': 'AK Parti', 'url': 'https://www.bayrampasa.bel.tr/'},
+        'elected': {'name': 'Hasan Mutlu', 'party': 'Yeni Parti', 'party_switch': 'CHP → Yeni Parti', 'url': 'https://www.bayrampasa.bel.tr/'},
+    },
+    ('istanbul', 'Beşiktaş'): {
+        'acting': {'name': 'Ömer Rasim Şişman', 'party': 'CHP', 'url': 'https://www.besiktas.bel.tr/'},
+        'elected': {'name': 'Rıza Akpolat', 'party': 'Yeni Parti', 'party_switch': 'CHP → Yeni Parti', 'url': 'https://www.besiktas.bel.tr/'},
+    },
+    ('istanbul', 'Beylikdüzü'): {
+        'acting': {'name': 'Önder Serkan Çebi', 'party': 'CHP', 'url': 'https://www.beylikduzu.istanbul/'},
+        'elected': {'name': 'Mehmet Murat Çalık', 'party': 'CHP', 'url': 'https://www.beylikduzu.istanbul/'},
+    },
+    ('istanbul', 'Beyoğlu'): {
+        'acting': {'name': 'Sefer Karaahmetoğlu', 'party': 'AK Parti', 'party_switch': 'CHP → AK Parti', 'url': 'https://beyoglu.bel.tr/'},
+        'elected': {'name': 'İnan Güney', 'party': 'CHP', 'url': 'https://beyoglu.bel.tr/'},
+    },
+    ('istanbul', 'Büyükçekmece'): {
+        'acting': {'name': 'Hakan Çebi', 'party': 'Yeni Parti', 'party_switch': 'CHP → Yeni Parti', 'url': 'https://www.bcekmece.bel.tr/'},
+        'elected': {'name': 'Hasan Akgün', 'party': 'Yeni Parti', 'party_switch': 'CHP → Yeni Parti', 'url': 'https://www.bcekmece.bel.tr/'},
+    },
+    ('istanbul', 'Eyüpsultan'): {
+        'acting': {'name': 'Muhammet Çakır', 'party': 'AK Parti', 'url': 'https://www.eyupsultan.bel.tr/'},
+        'elected': {'name': 'Mithat Bülent Özmen', 'party': 'CHP', 'url': 'https://www.eyupsultan.bel.tr/'},
+    },
+    ('istanbul', 'Gaziosmanpaşa'): {
+        'acting': {'name': 'Eray Karadeniz', 'party': 'AK Parti', 'url': 'https://www.gaziosmanpasa.bel.tr/'},
+        'elected': {'name': 'Hakan Bahçetepe', 'party': 'CHP', 'url': 'https://www.gaziosmanpasa.bel.tr/'},
+    },
+    ('izmir', 'Buca'): {
+        'acting': {'name': 'Hüseyin Benzer', 'party': 'CHP', 'url': 'https://www.buca.bel.tr/'},
+        'elected': {'name': 'Görkem Duman', 'party': 'CHP', 'url': 'https://www.buca.bel.tr/'},
+    },
+    ('izmir', 'Güzelbahçe'): {
+        'acting': {'name': 'Ayşe Akın', 'party': 'Yeni Parti', 'party_switch': 'CHP → Yeni Parti', 'url': 'https://www.guzelbahce.bel.tr/'},
+        'elected': {'name': 'Mustafa Günay', 'party': 'Yeni Parti', 'party_switch': 'CHP → Yeni Parti', 'url': 'https://www.guzelbahce.bel.tr/'},
+    },
+    ('adana', 'Çukurova'): {
+        'acting': {'name': 'Sıtkı Keskin', 'party': 'CHP', 'url': 'https://www.cukurova.bel.tr/'},
+        'elected': {'name': 'Emrah Kozay', 'party': 'Yeni Parti', 'party_switch': 'CHP → Yeni Parti', 'url': 'https://www.cukurova.bel.tr/'},
+    },
+    ('adana', 'Seyhan'): {
+        'acting': {'name': 'Hasibe Akkan', 'party': 'CHP', 'url': 'https://www.seyhan.bel.tr/'},
+        'elected': {'name': 'Oya Tekin', 'party': 'CHP', 'url': 'https://www.seyhan.bel.tr/'},
+    },
+    ('adana', 'Yüreğir'): {
+        'acting': {'name': 'Tarık Özünal', 'party': 'AK Parti', 'url': 'https://www.yuregir.bel.tr/'},
+        'elected': {'name': 'Ali Demirçalı', 'party': 'CHP', 'url': 'https://www.yuregir.bel.tr/'},
+    },
 }
 PROVINCE_LABELS = {'ankara': 'Ankara', 'istanbul': 'İstanbul', 'izmir': 'İzmir', 'bursa': 'Bursa', 'adana': 'Adana'}
 MUN_OVERRIDES = {'kagithane': 'https://www.kagithane.istanbul/'}
@@ -130,7 +185,7 @@ EXTRA_PROVINCIAL_CHAIRS = {
         ('Yılmaz Yıldırımcı', 'DEM Parti', 'https://www.demparti.org.tr/'),
         ('Gülbahar Gündüz', 'DEM Parti', 'https://www.demparti.org.tr/'),
         ('Alperen Akbaş', 'Zafer Partisi', 'https://zaferpartisi.org.tr/'),
-        ('İbrahim Karaca', 'Yeni Parti', 'https://ankahaber.net/'),
+        ('İbrahim Karaca', 'Yeni Parti', 'https://yeni-parti.org.tr/yonetim/il-ilce/ankara'),
         ('Fırat Çoban', 'TİP', 'https://tip.org.tr/'),
         ('Ahmet Yazıcı', 'Saadet Partisi', 'https://saadet.org.tr/'),
         ('Hamza Kurt', 'BBP', 'https://www.bbp.org.tr/'),
@@ -140,7 +195,7 @@ EXTRA_PROVINCIAL_CHAIRS = {
     'istanbul': [
         ('Arife Çınar', 'DEM Parti', 'https://www.demparti.org.tr/'),
         ('Vedat Çınar Altan', 'DEM Parti', 'https://www.demparti.org.tr/'),
-        ('Özgür Çelik', 'Yeni Parti', 'https://t24.com.tr/'),
+        ('Özgür Çelik', 'Yeni Parti', 'https://yeni-parti.org.tr/yonetim/il-ilce/istanbul'),
         ('Tuğrul Yalçınkaya', 'Saadet Partisi', 'https://saadet.org.tr/'),
         ('Sultan Selim Şimşek', 'BBP', 'https://www.bbpistanbul.org.tr/'),
         ('Ali Hakan Ağaoğlu', 'DEVA Partisi', 'https://devapartisi.org/'),
@@ -152,7 +207,7 @@ EXTRA_PROVINCIAL_CHAIRS = {
         ('Fulya Erdoğan', 'DEM Parti', 'https://www.demparti.org.tr/'),
         ('M. Sinan Bezircilioğlu', 'Zafer Partisi', 'https://zaferpartisi.org.tr/'),
         ('Orhan Kiper', 'TİP', 'https://tip.org.tr/'),
-        ('Çağatay Güç', 'Yeni Parti', 'https://www.sesgazete.net/'),
+        ('Çağatay Güç', 'Yeni Parti', 'https://yeni-parti.org.tr/yonetim/il-ilce/izmir'),
         ('Zekeriya Hazırbulan', 'Saadet Partisi', 'https://saadet.org.tr/'),
     ],
     'bursa': [
@@ -161,7 +216,7 @@ EXTRA_PROVINCIAL_CHAIRS = {
         ('Mehmet Deniz Büyük', 'DEM Parti', 'https://www.demparti.org.tr/'),
         ('Rabia Toktaş', 'DEM Parti', 'https://www.demparti.org.tr/'),
         ('Hamza Gürsel', 'Saadet Partisi', 'https://saadet.org.tr/'),
-        ('Nihat Yeşiltaş', 'Yeni Parti', 'https://www.bursamuhalif.com/'),
+        ('Nihat Yeşiltaş', 'Yeni Parti', 'https://yeni-parti.org.tr/yonetim/il-ilce/bursa'),
     ],
     'adana': [
         ('Mustafa Özkan', 'AK Parti', 'https://www.akparti.org.tr/'),
@@ -170,20 +225,11 @@ EXTRA_PROVINCIAL_CHAIRS = {
         ('Yakup Ataş', 'DEM Parti', 'https://www.demparti.org.tr/'),
         ('Gürbüz Çiğdemoğlu', 'Zafer Partisi', 'https://zaferpartisi.org.tr/'),
         ('Muhammet Çelebi Keyhıdır', 'Saadet Partisi', 'https://saadet.org.tr/'),
+        ('Anıl Tanburoğlu', 'Yeni Parti', 'https://yeni-parti.org.tr/yonetim/il-ilce/adana'),
     ],
 }
-EXTRA_DISTRICT_CHAIRS = {
-    ('istanbul', 'Kadıköy'): [
-        ('Asuman Taş', 'Zafer Partisi', 'https://istanbulzaferpartisi.com/ilce-baskanliklarimiz/'),
-        ('Caner Sarıtaş', 'Yeni Parti', 'https://www.kadikoylife.com/'),
-    ],
-    ('ankara', 'Çankaya'): [
-        ('Muhammed Baran Karaduman', 'AK Parti', 'https://www.akparticankaya.org.tr/'),
-        ('Ozan Özdemir', 'MHP', 'https://www.mhpankara.org.tr/'),
-        ('Bekir Kaplan', 'Yeniden Refah', 'https://yenidenrefahpartisi.org.tr/'),
-        ('Ercan Başal', 'Yeni Parti', 'https://ankahaber.net/'),
-    ],
-}
+# [city, district, name, party, source] rows, checked against official party rosters and local news, January 2027
+EXTRA_DISTRICT_CHAIRS = json.loads(Path(__file__).with_name('turkish_party_chairs.json').read_text(encoding='utf-8'))
 
 
 def turkish_party_chairs(data, districts_by_city):
@@ -280,9 +326,8 @@ def turkish_party_chairs(data, districts_by_city):
     for slug, items in EXTRA_PROVINCIAL_CHAIRS.items():
         for name, party, url in items:
             data[slug]['city'].append(entry('Provincial party chair', name, party, url))
-    for (slug, district), items in EXTRA_DISTRICT_CHAIRS.items():
-        for name, party, url in items:
-            data[slug]['groups'][district].append(entry(district + ' · District party chair', name, party, url))
+    for slug, district, name, party, url in EXTRA_DISTRICT_CHAIRS:
+        data[slug]['groups'][district].append(entry(district + ' · District party chair', name, party, url))
 
 
 def norm(s):
@@ -311,7 +356,7 @@ def wiki_soup(name):
 
 
 def entry(role, name, party, url, wiki=None, party_switch=None, kayyum=None):
-    out = dict(role=role, name=name.strip(), party=party, url=url)
+    out = dict(role=role, name=name.strip(), party=normalize_tr_party(party), url=url)
     if wiki:
         out['wiki'] = wiki
     if party_switch:
@@ -325,7 +370,7 @@ def normalize_tr_party(raw_party):
     """Normalize a single Turkish party name or abbreviation."""
     if not raw_party:
         return None
-    p = re.sub(r'\[.*?\]', '', raw_party).strip(' *-')
+    p = re.sub(r'\[.*?\]|Meclis \d\. Başkan Vekili', '', raw_party).strip(' *-')
     p = re.sub(r'\s+', ' ', p)
     return PARTY_MAP.get(norm(p), p or None)
 
@@ -490,6 +535,16 @@ def ankara_mayor_switches(districts):
     return out
 
 
+def acting_mayors(slug, district, groups, mayor_wiki):
+    """Add the council-elected acting mayor and the suspended elected mayor of a district."""
+    pair = COUNCIL_ACTING_DISTRICTS[(slug, district)]
+    for key, role in (('acting', 'District mayor (acting)'), ('elected', 'Elected district mayor (suspended)')):
+        rec = pair[key]
+        wiki = rec.get('wiki') or (wiki_for(mayor_wiki, rec['name']) if key == 'elected' else None)
+        groups[district].append(entry(f'{district} · {role}', rec['name'], rec['party'], rec['url'],
+                                      wiki=wiki, party_switch=rec.get('party_switch')))
+
+
 def district_mayors(slug, districts, groups, mayor_wiki):
     """Add verified district mayors for Istanbul, İzmir, Bursa, and Adana from cached Wikipedia tables."""
     s = wiki_soup(f'tr-ilce-{slug}.json')
@@ -511,19 +566,10 @@ def district_mayors(slug, districts, groups, mayor_wiki):
                 district + ' · District mayor (Kayyum)', k['name'], 'Kayyum', k['url'], kayyum=k['kayyum']))
             continue
         if (slug, district) in COUNCIL_ACTING_DISTRICTS:
-            c = COUNCIL_ACTING_DISTRICTS[(slug, district)]
-            act, el = c['acting'], c['elected']
-            groups[district].append(entry(
-                district + ' · District mayor (acting)', act['name'], act['party'], act['url'],
-                party_switch=act.get('party_switch')))
-            groups[district].append(entry(
-                district + ' · Elected district mayor (suspended)', el['name'], el['party'], el['url'],
-                wiki=el.get('wiki') or wiki_for(mayor_wiki, el['name']), party_switch=el.get('party_switch')))
+            acting_mayors(slug, district, groups, mayor_wiki)
             continue
         name = ' '.join(re.sub(r'\[.*?\]|\(.*?\)', '', tds[1].get_text(' ', strip=True)).split())
         party, party_switch = parse_tr_party_chain(tds[2].get_text(' ', strip=True))
-        if (slug, district) in DISTRICT_MAYOR_SWITCH_OVERRIDES:
-            party, party_switch = DISTRICT_MAYOR_SWITCH_OVERRIDES[(slug, district)]
         n_key = norm(district)
         url = MUN_OVERRIDES.get(n_key, f'https://www.{n_key}.bel.tr/')
         groups[district].append(entry(
@@ -655,11 +701,16 @@ def build():
                 title += ' · ' + role.get_text(strip=True)
             mname = card.strong.text.strip()
             is_mayor = title.endswith('Belediye Başkanı') or title.endswith('Belediye Başkan V.')
+            if is_mayor and ('ankara', district) in COUNCIL_ACTING_DISTRICTS:
+                continue  # The council list still shows suspended mayors as in office.
             w = wiki_for(mayor_wiki, mname) if title.endswith('Belediye Başkanı') else None
             raw_party = card.select_one('.party').text.strip()
-            party = normalize_tr_party(raw_party) if is_mayor else raw_party
+            party = normalize_tr_party(raw_party)
             ps = ank_switches.get(district) if is_mayor else None
             groups[district].append(entry(district + ' · ' + title, mname, party, ABB, wiki=w, party_switch=ps))
+    for slug, district in COUNCIL_ACTING_DISTRICTS:
+        if slug == 'ankara':
+            acting_mayors(slug, district, groups, mayor_wiki)
     def council(district, name, party, url):
         groups[district].append(entry(district + ' · District council', name, party, url))
     for card in soup('council').select('a.member-card'):
