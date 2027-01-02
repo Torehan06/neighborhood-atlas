@@ -1,6 +1,6 @@
 # Neighborhood profile coverage
 
-The December 2026 snapshot includes 29 cities. Of 16,966 mapped areas, 14,986 have 482,537 named places (including 23,655 Wikipedia tags and 33,961 Wikidata links), 13,708 have unit-level election returns (with additional section archives in Madrid/Barcelona, pre-2009 district archives in the 5 Turkish cities back to 1991, and ward archives in Tokyo and Osaka), and 5,138 have legislative district overlays. An area can be a census unit or grid cell. None of these numbers implies complete coverage of the people or places in an area.
+The January 2027 snapshot includes 29 cities. Of 16,966 mapped areas, 15,207 have 557,797 named places (including 27,563 Wikipedia tags and 45,189 Wikidata links), 13,708 have unit-level election returns (with additional section archives in Madrid/Barcelona, pre-2009 district archives in the 5 Turkish cities back to 1991, and ward archives in Tokyo and Osaka), and 5,138 have legislative district overlays. An area can be a census unit or grid cell. None of these numbers implies complete coverage of the people or places in an area.
 
 ## Election results
 
@@ -46,7 +46,7 @@ London covers 16 unit-level contests across 2000–2024 (Mayor of London and Lon
 
 ## Places
 
-The separate place directory contains 482,537 named points and areas, © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under ODbL. An area uses an interior point. Only records strictly within a single unit are included. Matching name, category and coordinates rounded to four decimals are deduplicated, preferring a Wikipedia tag. Maps links open coordinates. Wikipedia links require a language and title. Wikidata links use the place’s own item ID. Search by name or category, including historic sites, live music, parks, sports facilities, food shops and civic services. The source extracts vary in which categories they include. Empty listings indicate missing matches. The atlas's Overture-enhanced amenity counts use a different method.
+The separate place directory contains 557,797 named points and areas, © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under ODbL. An area uses an interior point. Only records strictly within a single unit are included. Matching name, category and coordinates rounded to four decimals are deduplicated, preferring a Wikipedia tag. Maps links open coordinates. Wikipedia links require a language and title. Wikidata links use the place’s own item ID. Search by name or category, including historic sites, live music, parks, sports facilities, food shops and civic services. The source extracts vary in which categories they include. Empty listings indicate missing matches. The atlas's Overture-enhanced amenity counts use a different method.
 
 ## Updating the snapshots
 

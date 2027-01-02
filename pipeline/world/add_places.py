@@ -3,7 +3,8 @@
 Each entry names its city, the place's name and directory kind, and a location taken from an OSM object
 (normally the building of the published address), recorded in "location". The entry joins the unit that
 contains its point, using the rule directory.py uses. The merge is idempotent, and directory.py applies the
-same entries when it rebuilds a city, so they survive a regenerated snapshot. Drop an entry once OSM has
+same entries when it rebuilds a city, so they survive a regenerated snapshot. Optional "wiki" and
+"wikidata" keys add those links. Drop an entry once OSM has
 the place.
 
 Usage: python3 add_places.py
@@ -44,9 +45,10 @@ def apply(slug, places, unit_rows=None):
         if len(hits) != 1:
             raise ValueError(f"{e['name']}: point is in {len(hits)} units of {slug}")
         row = [e["name"], e["kind"], round(e["lat"], 6), round(e["lon"], 6)]
+        links = [e.get("wiki"), e.get("wikidata")] if e.get("wikidata") else [e["wiki"]] if e.get("wiki") else []
         rows = places.setdefault(unit_rows[hits[0]]["id"], [])
         if not any(r[:4] == row for r in rows):
-            rows.append(row)
+            rows.append(row + links)
             rows.sort(key=lambda r: (r[0], r[1], r[2], r[3]))
             added += 1
     return added
