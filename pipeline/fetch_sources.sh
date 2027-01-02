@@ -9,6 +9,8 @@ git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/tteze
 git -C "$TMP/thv" checkout HEAD -- source/yayinlanabilir/municipal/06-ankara/mahalle dist/json/yerlesimler.json
 cp "$TMP"/thv/source/yayinlanabilir/municipal/06-ankara/mahalle/raw/* "$RAW/"
 cp "$TMP/thv/dist/json/yerlesimler.json" "$RAW/"
+# The district id -> name table left that repository on 2026-12-31; its manifest still records the checksum of this copy.
+cp pipeline/ankara-ilce-referans.json "$RAW/"
 
 # 2. TÜİK ADNKS 2023 mahalle population (furkanipek/turkiye-veritabani)
 git clone -q --depth 1 https://github.com/furkanipek/turkiye-veritabani "$TMP/tv"
